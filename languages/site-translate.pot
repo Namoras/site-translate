@@ -199,6 +199,15 @@ msgstr ""
 msgid "translate automatically when a page is published or changed"
 msgstr ""
 
+msgid "Visitors"
+msgstr ""
+
+msgid "open the site in the language of the visitor’s browser"
+msgstr ""
+
+msgid "A language that the visitor chooses in the menu always wins."
+msgstr ""
+
 msgid "About the site"
 msgstr ""
 

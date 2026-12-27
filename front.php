@@ -56,14 +56,28 @@ add_action('wp_head', function () {
     foreach ($o as $k => $u) echo '<link rel="alternate" hreflang="' . esc_attr($k === sitr_source() ? $k : sitr_code($k)) . '" href="' . esc_url($u) . "\" data-sitr-keep>\n";
     echo '<link rel="alternate" hreflang="x-default" href="' . esc_url($o[sitr_source()]) . "\" data-sitr-keep>\n";
 }, 2);
-/** Language switcher: [site_languages] or sitr_switcher(). Empty when the page has only one language. */
+/** Language switcher: [site_languages] or sitr_switcher(). A menu, so that twenty languages take the same place as two. Empty when the page has only one language. */
 function sitr_switcher() {
-    $v = sitr_versions(); if (count($v) < 2) return '';
+    static $n = 0; $v = sitr_versions(); if (count($v) < 2) return '';
     $names = [sitr_source() => SITR_ALL[sitr_source()][0] ?? strtoupper(sitr_source())]; foreach (sitr_langs() as $k => $l) $names[$k] = $l['name'];
-    $cur = sitr_lang() ?: sitr_source(); $h = '<nav class="sitr-switch" translate="no" aria-label="Language">';
-    foreach ($v as $k => $u) $h .= $k === $cur ? '<span aria-current="true" title="' . esc_attr($names[$k]) . '">' . esc_html(strtoupper($k)) . '</span>' : '<a data-sitr-keep hreflang="' . esc_attr(sitr_code($k)) . '" lang="' . esc_attr(sitr_code($k)) . '" title="' . esc_attr($names[$k]) . '" href="' . esc_url($u) . '">' . esc_html(strtoupper($k)) . '</a>';
-    return $h . '</nav>';
+    $cur = sitr_lang() ?: sitr_source(); $first = array_key_first($v); $rest = $v; unset($rest[$first]);
+    uksort($rest, function ($a, $b) use ($names) { return strcasecmp(remove_accents($names[$a]), remove_accents($names[$b])); });
+    $h = $n++ ? '' : '<style>.sitr-switch{position:relative;display:inline-block;font-size:15px;line-height:1.3}.sitr-switch summary{display:flex;align-items:center;gap:7px;min-height:44px;padding:0 8px;cursor:pointer;list-style:none;font-weight:600;border-radius:8px;white-space:nowrap}.sitr-switch summary::-webkit-details-marker{display:none}.sitr-switch summary svg{flex:none}.sitr-switch summary .sitr-v{transition:transform .15s}.sitr-switch[open] summary .sitr-v{transform:rotate(180deg)}.sitr-switch ul{position:absolute;z-index:1000;top:calc(100% + 4px);right:0;margin:0;padding:6px;list-style:none;background:#fff;color:#1d2327;border:1px solid #d5dbe3;border-radius:12px;box-shadow:0 14px 40px #0b1f3333;max-height:min(70vh,520px);overflow:auto;min-width:180px}.sitr-switch ul.sitr-2{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;width:min(380px,calc(100vw - 24px))}.sitr-switch li{margin:0;padding:0}.sitr-switch li a,.sitr-switch li span{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:42px;padding:0 12px;border-radius:8px;color:inherit;text-decoration:none;font-weight:500}.sitr-switch li a:hover,.sitr-switch li a:focus-visible{background:#eef3f9}.sitr-switch li span{font-weight:700}@media(max-width:600px){.sitr-switch .sitr-n{display:none}}@media(min-width:601px){.sitr-switch .sitr-c{display:none}}</style>';
+    $h .= '<details class="sitr-switch" translate="no"><summary aria-label="' . esc_attr('Language: ' . $names[$cur]) . '"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span class="sitr-n">' . esc_html($names[$cur]) . '</span><span class="sitr-c">' . esc_html(strtoupper($cur)) . '</span><svg class="sitr-v" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></summary><ul' . (count($v) > 8 ? ' class="sitr-2" style="grid-template-rows:repeat(' . (int) ceil(count($v) / 2) . ',auto)"' : '') . '>';
+    foreach ([$first => $v[$first]] + $rest as $k => $u) $h .= '<li>' . ($k === $cur ? '<span aria-current="true">' . esc_html($names[$k]) . '<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M2 7.5l3.5 3.5L12 3.5"/></svg></span>' : '<a data-sitr-keep data-sitr-l="' . esc_attr($k) . '" hreflang="' . esc_attr(sitr_code($k)) . '" lang="' . esc_attr(sitr_code($k)) . '" href="' . esc_url($u) . '">' . esc_html($names[$k]) . '</a>') . '</li>';
+    $h .= '</ul></details>';
+    if ($n === 1) $h .= '<script>(function(d){d.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-sitr-l]");if(a)try{localStorage.setItem("sitr-lang",a.getAttribute("data-sitr-l"))}catch(x){}d.querySelectorAll(".sitr-switch[open]").forEach(function(s){if(!s.contains(e.target))s.open=false})});d.addEventListener("toggle",function(e){var s=e.target;if(!s.matches||!s.matches(".sitr-switch[open]"))return;var u=s.querySelector("ul"),w=d.documentElement.clientWidth;u.style.translate="";var b=u.getBoundingClientRect(),x=b.left<12?12-b.left:b.right>w-12?w-12-b.right:0;if(x)u.style.translate=x+"px"},true);d.addEventListener("keydown",function(e){if(e.key==="Escape")d.querySelectorAll(".sitr-switch[open]").forEach(function(s){s.open=false;s.querySelector("summary").focus()})})})(document)</script>';
+    return $h;
 }
+/**
+ * Opens the site in the language of the visitor (setting, off by default). The language of the browser is used and not the country: a German in Lithuania reads German, and search engines keep seeing every page.
+ * It works only for a visitor who comes to a page in the original language from outside. A language chosen in the menu always wins.
+ */
+add_action('wp_head', function () {
+    if (!get_option('sitr_detect') || sitr_lang() !== '' || sitr_can()) return;
+    $v = sitr_versions(); $to = []; foreach ($v as $k => $u) if ($k !== sitr_source()) $to[$k] = [sitr_code($k), $u]; if (!$to) return;
+    echo '<script>(function(s,v){try{if(document.referrer&&new URL(document.referrer).host===location.host)return;var c=null;try{c=localStorage.getItem("sitr-lang")}catch(x){}var go=function(k){location.replace(v[k][1]+location.search+location.hash)};if(c){if(v[c])go(c);return}var l=navigator.languages||[navigator.language||""];for(var i=0;i<l.length;i++){var x=l[i].toLowerCase(),b=x.split("-")[0];if(b==="nb"||b==="nn")b="no";if(b===s)return;for(var k in v)if(v[k][0]===x){go(k);return}for(k in v){var y=v[k][0].split("-")[0];if((y==="nb"?"no":y)===b){go(k);return}}}}catch(e){}})(' . wp_json_encode(sitr_source()) . ',' . wp_json_encode($to, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) . ")</script>\n";
+}, 1);
 add_shortcode('site_languages', 'sitr_switcher');
 
 /* ---------- Sitemap of WordPress ---------- */

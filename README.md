@@ -16,6 +16,7 @@ There is no paid version. You pay only the translation service, with your own ke
 - A translation checked by a person is never replaced by an automatic one.
 - New and changed pages are translated in the background, not while a visitor waits.
 - A new language is hidden until you show it. A page is shown in a language only when at least 90 % of its text is translated; until then visitors get the original. A page that is already open stays open while at least half of it is translated; new sentences are shown in the original until they are translated.
+- Can open the site in the language of the visitor's browser (off by default). Visitors can always choose another language, and search engines see every page.
 - Search engines: translated title, description, Open Graph, picture descriptions and structured data, canonical, `hreflang` with `x-default`, translated addresses with 301 redirects from the earlier ones, and a sitemap of the languages in the sitemap of WordPress, Yoast SEO or Rank Math (the last two are not tested with the real plugins yet).
 - **Moving from TranslatePress**: takes over its languages, addresses and translations, and remembers which were checked by a person. The tables of TranslatePress are only read. While TranslatePress is active, your visitors go on seeing it.
 
@@ -31,7 +32,7 @@ WordPress 6.0 or later, PHP 7.4 or later, pretty permalinks.
 4. Enter a Claude or DeepL key and press **Translate automatically**, or translate by hand.
 5. Check the pages and press **Show to everyone**.
 
-Language switcher: the shortcode `[site_languages]`, or `<?php echo sitr_switcher(); ?>` in a theme.
+Language switcher (a drop-down menu, also fit for twenty languages): the shortcode `[site_languages]`, or `<?php echo sitr_switcher(); ?>` in a theme.
 
 Keys can also be set in `wp-config.php`:
 

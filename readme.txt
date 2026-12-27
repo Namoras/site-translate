@@ -2,13 +2,18 @@
 Tags: translation, multilingual, deepl, claude, language
 Requires at least: 6.0
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Translates the whole site: click a text to edit it, or translate automatically with Claude or DeepL. Free.
 
 == Changelog ==
+
+= 1.3.0 =
+* The language switcher is a drop-down menu.
+* New setting: open the site in the language of the visitor's browser.
+* WooCommerce: customer e-mails in the language of the order.
 
 = 1.2.0 =
 * WooCommerce: product variations, mini cart, cart and checkout blocks; after the payment the customer comes back to the same language.

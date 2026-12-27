@@ -199,6 +199,15 @@ msgstr "Nauji tekstai"
 msgid "translate automatically when a page is published or changed"
 msgstr "versti automatiškai, kai puslapis paskelbiamas ar pakeičiamas"
 
+msgid "Visitors"
+msgstr "Lankytojai"
+
+msgid "open the site in the language of the visitor’s browser"
+msgstr "atidaryti svetainę lankytojo naršyklės kalba"
+
+msgid "A language that the visitor chooses in the menu always wins."
+msgstr "Lankytojo meniu pasirinkta kalba visada svarbesnė."
+
 msgid "About the site"
 msgstr "Apie svetainę"
 
