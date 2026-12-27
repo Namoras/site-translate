@@ -242,8 +242,8 @@ function sitr_recount($lang) {
 }
 
 require_once SITR_DIR . 'engine.php';
+require_once SITR_DIR . 'compat.php';
 require_once SITR_DIR . 'front.php';
 require_once SITR_DIR . 'auto.php';
 require_once SITR_DIR . 'translatepress.php';
-require_once SITR_DIR . 'compat.php';
 require_once SITR_DIR . 'admin.php';
