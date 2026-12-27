@@ -39,6 +39,12 @@ function sitr_trp_slugs($k, $loc) {
 }
 /** The same text the way we compare it: real characters instead of HTML codes, single spaces. */
 function sitr_trp_same($s) { return sitr_norm(str_replace(['{', '}'], ['(', ')'], html_entity_decode(html_entity_decode((string) $s, ENT_QUOTES | ENT_HTML5, 'UTF-8'), ENT_QUOTES | ENT_HTML5, 'UTF-8'))); }
+/** A plugin says “Add to cart”, a British site shows “Add to basket”: the text that the original language really shows, to be read together with the translation. */
+function sitr_trp_shown($t, $def) {
+    global $wpdb; $d = $wpdb->prefix . 'trp_gettext_' . $def; if ($d === $t || !sitr_trp_has($d)) return ['', ''];
+    foreach ([$t, $d] as $x) if (array_diff(['original_id', 'plural_form'], (array) $wpdb->get_col("SHOW COLUMNS FROM $x"))) return ['', ''];
+    return [', d.translated AS shown', " LEFT JOIN $d d ON d.original_id = t.original_id AND d.plural_form <=> t.plural_form AND d.translated <> ''"];
+}
 /**
  * Fills our missing texts from TranslatePress. It translates every piece between two tags alone, we translate whole sentences,
  * so a sentence is put together from its pieces, exactly as visitors see it now. A sentence is taken only when all its pieces are translated.
@@ -52,9 +58,10 @@ function sitr_trp_import($k) {
     $def = strtolower(sitr_trp_settings()['default-language']); $has = 0; $stuck = [];
     foreach ([$wpdb->prefix . 'trp_gettext_' . strtolower($loc), $wpdb->prefix . 'trp_dictionary_' . $def . '_' . strtolower($loc)] as $t) { /* texts of the pages win over texts of plugins */
         if (!sitr_trp_has($t)) continue;
-        for ($id = 0; $rows = $wpdb->get_results($wpdb->prepare("SELECT id, original, translated, status FROM $t WHERE id > %d ORDER BY id LIMIT 3000", $id)); ) foreach ($rows as $r) {
+        $mid = strpos($t, 'trp_gettext_') !== false ? sitr_trp_shown($t, $def) : ['', '']; $rows = [];
+        for ($id = 0; $rows = $wpdb->get_results($wpdb->prepare("SELECT t.id, t.original, t.translated, t.status$mid[0] FROM $t t$mid[1] WHERE t.id > %d ORDER BY t.id LIMIT 3000", $id)); ) foreach ($rows as $r) foreach (array_unique([$r->original, $r->shown ?? $r->original]) as $orig) {
             $id = (int) $r->id; if ((int) $r->status === 0 || trim((string) $r->translated) === '') continue;
-            $h = md5($o = sitr_trp_same($r->original)); if (!array_key_exists($h, $want)) continue;
+            $h = md5($o = sitr_trp_same($orig)); if (!array_key_exists($h, $want)) continue;
             if ((int) $r->status !== 2 && sitr_trp_same($r->translated) === $o) { $stuck[$h] = 1; continue; } /* an automatic “translation” equal to the original usually means that the service had failed */
             $st = (int) $r->status === 2 ? 2 : 1; if ($want[$h] && $want[$h][1] > $st) continue;
             $want[$h] = [sitr_trp_same($r->translated), $st]; $has++;
@@ -62,8 +69,8 @@ function sitr_trp_import($k) {
     }
     /* "Showing all %d results": the number or name is put back into the translation */
     $miss = []; foreach ($mine as $r) if (empty($want[md5($r->src)])) $miss[$r->src] = 1;
-    if ($miss && sitr_trp_has($t = $wpdb->prefix . 'trp_gettext_' . strtolower($loc))) foreach ($wpdb->get_results("SELECT original, translated, status FROM $t WHERE status <> 0 AND translated <> '' AND original LIKE '%\\%%'") as $r) {
-        $x = preg_split('~%(?:(\d+)\$)?[sd]~', $o = sitr_trp_same($r->original)); if (count($x) < 2 || count($x) > 4 || !sitr_has_words(implode(' ', $x)) || strlen(implode('', $x)) < 5) continue;
+    if ($miss && sitr_trp_has($t = $wpdb->prefix . 'trp_gettext_' . strtolower($loc))) { $mid = sitr_trp_shown($t, $def); foreach ($wpdb->get_results("SELECT t.original, t.translated, t.status$mid[0] FROM $t t$mid[1] WHERE t.status <> 0 AND t.translated <> '' AND t.original LIKE '%\\%%'") as $r) foreach (array_unique([$r->original, $r->shown ?? $r->original]) as $orig) {
+        $x = preg_split('~%(?:(\d+)\$)?[sd]~', $o = sitr_trp_same($orig)); if (count($x) < 2 || count($x) > 4 || !sitr_has_words(implode(' ', $x)) || strlen(implode('', $x)) < 5) continue;
         $re = '~^' . implode('(.{1,120}?)', array_map(function ($y) { return preg_quote($y, '~'); }, $x)) . '$~u'; preg_match_all('~%(?:(\d+)\$)?[sd]~', $o, $no); $first = ltrim($x[0]) !== '' ? strtok($x[0], ' ') : '';
         foreach ($miss as $src => $_) {
             if ($first !== '' && strpos($src, $first) !== 0 || !preg_match($re, $src, $m)) continue;
@@ -71,7 +78,7 @@ function sitr_trp_import($k) {
             $i = 0; $out = preg_replace_callback('~%(?:(\d+)\$)?[sd]~', function ($z) use (&$i, $v) { $i++; return $v[($z[1] ?? '') !== '' ? (int) $z[1] : $i] ?? $z[0]; }, sitr_trp_same($r->translated));
             if (strpos($out, '%') === false || strpos($src, '%') !== false) { $want[md5($src)] = [$out, 1]; unset($miss[$src]); }
         }
-    }
+    } }
     $n = 0;
     foreach ($mine as $r) {
         $w = $want[md5($r->src)] ?? null; $out = $w ? $w[0] : ''; $st = $w ? $w[1] : 2;
