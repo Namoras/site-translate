@@ -8,6 +8,11 @@ function sitr_scan_key() { $k = get_option('sitr_scan_key'); if (!$k) { $k = wp_
 add_action('template_redirect', function () {
     $L = sitr_lang();
     if (is_feed() || is_robots() || is_embed()) return;
+    /* A page that the site made by hand in a language: its own words stay, and what it shares with the other pages (menu, footer, forms, links) is in that language too. Nothing is collected here. */
+    if ($L === '' && !sitr_resting() && ($own = sitr_own_lang()) !== '' && sitr_open($own) && apply_filters('sitr_own_shared', true, $own)) {
+        if (!sitr_public($own)) { if (!defined('DONOTCACHEPAGE')) define('DONOTCACHEPAGE', true); nocache_headers(); }
+        ob_start(function ($h) use ($own) { return stripos(substr($h, 0, 2000), '<html') === false ? $h : sitr_html($h, $own); }); return;
+    }
     if ($L === '') { if (sitr_prefix() !== '' && !sitr_resting()) ob_start(function ($h) { if (stripos(substr($h, 0, 2000), '<html') === false) return $h; $P = new Sitr_Page($h, ''); return $P->html(); }); return; } /* only the links */
     $p = sitr_path(); $q = ($_SERVER['QUERY_STRING'] ?? '') !== '' ? '?' . $_SERVER['QUERY_STRING'] : '';
     $scan = !empty($GLOBALS['sitr_scan']) && !is_user_logged_in();

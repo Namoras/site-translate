@@ -820,8 +820,8 @@ msgstr "Administratoriai gali visada. Kiti gali keisti tekstus ir adresus, bet n
 msgid "Own pages of the site"
 msgstr "Svetainės pačios puslapiai"
 
-msgid "The site already has these pages under a language address. They are shown instead of a translation and are not changed."
-msgstr "Šie puslapiai kalbos adresu svetainėje jau yra. Jie rodomi vietoj vertimo ir nekeičiami."
+msgid "The site already has these pages under a language address. They are shown instead of a translation. Their own words stay; the menu, the footer, forms and links are in that language."
+msgstr "Šie puslapiai kalbos adresu svetainėje jau yra. Jie rodomi vietoj vertimo. Jų pačių tekstas nesikeičia, o meniu, poraštė, formos ir nuorodos rodomos ta kalba."
 
 msgid "Click the part of the page beside which the languages must be."
 msgstr "Spustelėkite puslapio vietą, prie kurios turi būti kalbos."
