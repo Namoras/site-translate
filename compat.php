@@ -45,6 +45,10 @@ add_filter('locale', function ($l) {
     return $l;
 }, 98);
 
+/* The address as the visitor typed it, /de/..., was seen on "init" with TranslatePress, and redirects from old addresses often work there. */
+add_action('init', function () { if (sitr_lang() !== '' && empty($GLOBALS['sitr_scan']) && isset($GLOBALS['sitr_uri'])) { $GLOBALS['sitr_uri_ours'] = $_SERVER['REQUEST_URI']; $_SERVER['REQUEST_URI'] = $GLOBALS['sitr_uri']; } }, PHP_INT_MIN);
+add_action('init', function () { if (isset($GLOBALS['sitr_uri_ours'])) { $_SERVER['REQUEST_URI'] = $GLOBALS['sitr_uri_ours']; unset($GLOBALS['sitr_uri_ours']); } }, PHP_INT_MAX);
+
 /* The class appears only when some code asks for it. On the Plugins screen and in WP-CLI it never does, so that TranslatePress can be activated again. */
 if (!(defined('WP_CLI') && WP_CLI) && !(is_admin() && in_array($GLOBALS['pagenow'] ?? '', ['plugins.php', 'plugin-install.php', 'update.php'], true)) && !wp_doing_ajax()) {
     spl_autoload_register(function ($c) { if (strcasecmp($c, 'TRP_Translate_Press') === 0) require_once SITR_DIR . 'compat-class.php'; });
