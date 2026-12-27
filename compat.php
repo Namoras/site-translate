@@ -1,0 +1,43 @@
+<?php
+/**
+ * For sites that move from TranslatePress and have their own code that talks to it.
+ * Off by default. Turn it on in wp-config.php: define('SITR_TRP_COMPAT', true);
+ * Does nothing while TranslatePress is active. It answers only the calls below; it is not a copy of TranslatePress.
+ */
+if (!defined('ABSPATH')) exit;
+if (!defined('SITR_TRP_COMPAT') || !SITR_TRP_COMPAT || sitr_resting()) return;
+
+/** Locale of this request, as TranslatePress gives it. */
+$GLOBALS['TRP_LANGUAGE'] = sitr_lang() !== '' ? sitr_langs()[sitr_lang()]['locale'] : sitr_source_locale();
+
+function sitr_trp_compat_settings() {
+    $src = sitr_source_locale(); $all = [$src]; $pub = [$src]; $slug = [$src => sitr_source()];
+    foreach (sitr_langs() as $k => $l) { $all[] = $l['locale']; $slug[$l['locale']] = $k; if (sitr_public($k)) $pub[] = $l['locale']; }
+    $s = get_option('trp_settings', []); /* the languages are ours, everything else as it was */
+    return array_merge(is_array($s) ? $s : [], ['default-language' => $src, 'translation-languages' => $all, 'publish-languages' => $pub, 'url-slugs' => $slug]);
+}
+/** Address of a page in a language given by its locale. A page that visitors cannot see in that language keeps the original address. */
+function sitr_trp_compat_url($locale = null, $url = null) {
+    if (!$locale) $locale = $GLOBALS['TRP_LANGUAGE'];
+    if (!$url) $url = home_url(sitr_path()) . (($_SERVER['QUERY_STRING'] ?? '') !== '' ? '?' . $_SERVER['QUERY_STRING'] : '');
+    $x = wp_parse_url($url); $home = wp_parse_url(home_url());
+    if (!$x || isset($x['host']) && strtolower($x['host']) !== strtolower($home['host'] ?? '')) return $url;
+    $p = $x['path'] ?? '/'; $b = sitr_base();
+    if ($b !== '' && strpos($p . '/', $b . '/') === 0) $p = substr($p, strlen($b));
+    if ($p === '') $p = '/';
+    if ($p[0] === '/' && preg_match('~^/(' . SITR_CODE . ')(/.*)?$~', $p, $m) && isset(sitr_langs()[$m[1]])) $p = sitr_slug_path(($m[2] ?? '') !== '' ? $m[2] : '/', $m[1], true);
+    $orig = home_url($p) . (isset($x['query']) ? '?' . $x['query'] : '') . (isset($x['fragment']) ? '#' . $x['fragment'] : '');
+    foreach (sitr_langs() as $k => $l) if ($l['locale'] === $locale) return sitr_url($orig, $k);
+    return $orig;
+}
+
+/* The class appears only when some code asks for it. On the Plugins screen and in WP-CLI it never does, so that TranslatePress can be activated again. */
+if (!(defined('WP_CLI') && WP_CLI) && !(is_admin() && in_array($GLOBALS['pagenow'] ?? '', ['plugins.php', 'plugin-install.php', 'update.php'], true)) && !wp_doing_ajax()) {
+    spl_autoload_register(function ($c) { if (strcasecmp($c, 'TRP_Translate_Press') === 0) require_once SITR_DIR . 'compat-class.php'; });
+}
+
+/* Code that corrects the finished page. This buffer is outside of ours, so it gets the translated page. */
+add_action('template_redirect', function () {
+    if (is_feed() || is_robots() || is_embed()) return;
+    ob_start(function ($html) { return apply_filters('trp_translated_html', $html, $GLOBALS['TRP_LANGUAGE'], $GLOBALS['TRP_LANGUAGE'], false); });
+}, -1);
