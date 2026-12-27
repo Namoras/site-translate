@@ -331,6 +331,9 @@ msgstr "Pašalinti"
 msgid "Remove this language? Its translations stay saved."
 msgstr "Pašalinti šią kalbą? Jos vertimai liks išsaugoti."
 
+msgid "Collect texts for all languages"
+msgstr "Surinkti tekstus visoms kalboms"
+
 msgid "Translate all languages, one after another"
 msgstr "Versti visas kalbas iš eilės"
 

@@ -11,15 +11,6 @@ function sitr_move_langs() { return array_intersect_key(sitr_trp_langs(), sitr_l
 /** Languages that TranslatePress shows to visitors. */
 function sitr_move_shown() { $s = sitr_trp_settings(); return array_keys(array_intersect(sitr_move_langs(), (array) ($s['publish-languages'] ?? []))); }
 
-/** The original of a page is the same for every language, so its texts are collected once and copied to the other languages. */
-function sitr_move_spread($from) {
-    global $wpdb; $n = 0;
-    foreach (sitr_move_langs() as $k => $_) if ($k !== $from) {
-        $wpdb->query($wpdb->prepare('INSERT IGNORE INTO ' . sitr_tbl() . " (lang,hash,src,dst,st,upd) SELECT %s, hash, src, '', 0, upd FROM " . sitr_tbl() . ' WHERE lang = %s AND st < 9', $k, $from));
-        $wpdb->query($wpdb->prepare('INSERT INTO ' . sitr_tbl('pages') . ' (lang,path,words,done,hashes,upd,idx) SELECT %s, path, words, 0, hashes, upd, idx FROM ' . sitr_tbl('pages') . ' AS x WHERE x.lang = %s ON DUPLICATE KEY UPDATE words = VALUES(words), hashes = VALUES(hashes), idx = VALUES(idx)', $k, $from)); $n++;
-    }
-    return $n;
-}
 function sitr_move_get($url) { return wp_remote_get($url, ['timeout' => 40, 'redirection' => 0, 'sslverify' => false, 'cookies' => [], 'headers' => ['Cache-Control' => 'no-cache']]); }
 function sitr_move_scan_url($k, $path) { return add_query_arg(['sitr_scan' => 1, 'sitr_key' => sitr_scan_key()], sitr_address($path, $k)); }
 
@@ -111,7 +102,7 @@ add_action('rest_api_init', function () {
     $lang = function ($q) { $k = (string) $q->get_param('lang'); return isset(sitr_move_langs()[$k]) ? $k : ''; };
     $no = new WP_Error('sitr', __('There is no such language.', 'site-translate'), ['status' => 400]);
     $r('start', function () { sitr_trp_add(); return ['langs' => array_keys(sitr_move_langs()), 'names' => array_map(function ($x) { return $x['name']; }, sitr_langs(true)), 'paths' => sitr_paths()]; });
-    $r('spread', function ($q) use ($lang, $no) { $k = $lang($q); return $k === '' ? $no : ['ok' => sitr_move_spread($k)]; });
+    $r('spread', function ($q) use ($lang, $no) { $k = $lang($q); return $k === '' ? $no : ['ok' => sitr_spread($k, array_keys(sitr_move_langs()))]; });
     $r('import', function ($q) use ($lang, $no) { $k = $lang($q); if ($k === '') return $no; $x = sitr_trp_import($k); if (is_wp_error($x)) return $x; $s = sitr_stats($k); return $x + ['texts' => $s[0], 'done' => $s[1], 'pages' => $s[2], 'ready' => $s[3]]; });
     $r('check', function ($q) use ($lang, $no) { $k = $lang($q); return $k === '' ? $no : sitr_move_check($k, sitr_path('/' . ltrim((string) $q->get_param('path'), '/'))); });
     $r('go', function () { return sitr_move_go(); });
@@ -134,7 +125,7 @@ if (defined('WP_CLI') && WP_CLI) WP_CLI::add_command('sitr-move', function ($a, 
     if ($do === 'prepare') {
         sitr_trp_add(); $ks = array_keys(sitr_move_langs()); if (!$ks) WP_CLI::error('no languages'); $k = $ks[0]; $q = sitr_paths(); if (isset($o['only'])) $q = array_slice($q, 0, (int) $o['only']); $bad = []; $t = microtime(true);
         for ($i = 0; $i < count($q); $i++) { $x = sitr_move_get(sitr_move_scan_url($k, $q[$i])); $c = is_wp_error($x) ? $x->get_error_message() : wp_remote_retrieve_response_code($x); if ($c !== 200) $bad[$q[$i]] = $c; elseif (($m = (int) wp_remote_retrieve_header($x, 'x-sitr-pages')) > 1) for ($j = 2; $j <= $m; $j++) $q[] = $q[$i] . 'page/' . $j . '/'; if ($i % 25 === 24) WP_CLI::log(($i + 1) . '/' . count($q) . ' ' . round(microtime(true) - $t) . 's'); if (!empty($o['pause'])) usleep((int) ($o['pause'] * 1000000)); }
-        sitr_move_spread($k); foreach ($bad as $p => $c) WP_CLI::log("did not open: $p $c");
+        sitr_spread($k, array_keys(sitr_move_langs())); foreach ($bad as $p => $c) WP_CLI::log("did not open: $p $c");
         foreach ($ks as $k) { $x = $say(sitr_trp_import($k)); $s = sitr_stats($k); WP_CLI::log("$k: texts $s[1]/$s[0], pages $s[3]/$s[2], taken $x[saved], same as original $x[same], addresses skipped " . count((array) get_option('sitr_slugs_skipped_' . $k, []))); }
     } elseif ($do === 'check') {
         $n = (int) ($o['n'] ?? 5); $all = $wpdb->get_col($wpdb->prepare('SELECT path FROM ' . sitr_tbl('pages') . ' WHERE lang = %s ORDER BY path', array_keys(sitr_move_langs())[0] ?? '')) ?: sitr_paths(); $ks = isset($o['lang']) ? explode(',', $o['lang']) : sitr_move_shown(); $sum = $c = $worse = 0;

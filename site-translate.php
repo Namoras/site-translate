@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Site Translate
  * Description: Translates the whole site. Every language has its own addresses (/de/...), texts are edited by clicking on them in the page, missing texts can be translated with Claude or DeepL. Free, and all translations stay in your site.
- * Version: 1.6.0
+ * Version: 1.6.1
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * License: GPL-2.0-or-later
@@ -11,7 +11,7 @@
  * Domain Path: /languages
  */
 if (!defined('ABSPATH')) exit;
-define('SITR_VER', '1.6.0');
+define('SITR_VER', '1.6.1');
 define('SITR_DIR', plugin_dir_path(__FILE__));
 define('SITR_URL', plugin_dir_url(__FILE__));
 const SITR_CODE = '[a-z]{2,3}(?:-[a-z]{2,4})?'; /* a language in an address: de, eng, pt-br */
@@ -302,6 +302,15 @@ function sitr_paths() {
 function sitr_prune() {
     global $wpdb; $on = array_flip(array_map(function ($p) { return substr($p, 0, 180); }, sitr_paths())); if (count($on) < 2) return 0;
     $n = 0; foreach ($wpdb->get_col('SELECT DISTINCT path FROM ' . sitr_tbl('pages')) as $p) if (!isset($on[$p]) && !isset($on[preg_replace('~page/\d+/$~', '', $p)])) $n += (int) $wpdb->delete(sitr_tbl('pages'), ['path' => $p]);
+    return $n;
+}
+/** The original of a page is the same for every language, so its texts are collected once and copied to the other languages. */
+function sitr_spread($from, array $to) {
+    global $wpdb; $n = 0;
+    foreach ($to as $k) if ($k !== $from) {
+        $wpdb->query($wpdb->prepare('INSERT IGNORE INTO ' . sitr_tbl() . " (lang,hash,src,dst,st,upd) SELECT %s, hash, src, '', 0, upd FROM " . sitr_tbl() . ' WHERE lang = %s AND st < 9', $k, $from));
+        $wpdb->query($wpdb->prepare('INSERT INTO ' . sitr_tbl('pages') . ' (lang,path,words,done,hashes,upd,idx) SELECT %s, path, words, 0, hashes, upd, idx FROM ' . sitr_tbl('pages') . ' AS x WHERE x.lang = %s ON DUPLICATE KEY UPDATE words = VALUES(words), hashes = VALUES(hashes), idx = VALUES(idx)', $k, $from)); $n++;
+    }
     return $n;
 }
 /** How much of every page is translated now, from the remembered lists of texts. */

@@ -331,6 +331,9 @@ msgstr ""
 msgid "Remove this language? Its translations stay saved."
 msgstr ""
 
+msgid "Collect texts for all languages"
+msgstr ""
+
 msgid "Translate all languages, one after another"
 msgstr ""
 

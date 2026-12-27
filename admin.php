@@ -104,6 +104,7 @@ add_action('rest_api_init', function () {
     $r = function ($p, $m, $f) use ($can, $lang) { register_rest_route('site-translate/v1', $p, ['methods' => $m, 'permission_callback' => $can, 'callback' => function ($q) use ($f, $lang) { $k = $lang($q); return $k === '' ? new WP_Error('sitr', __('There is no such language.', 'site-translate'), ['status' => 400]) : $f($q, $k); }]); };
     $r('/paths', 'GET', function () { return sitr_paths(); });
     $r('/addresses', 'GET', function ($q, $k) { return sitr_address_list($k); });
+    $r('/spread', 'POST', function ($q, $k) { delete_option('sitr_again'); sitr_prune(); $o = []; sitr_spread($k, array_keys(sitr_langs())); foreach (sitr_langs() as $x => $_) { sitr_recount($x); $s = sitr_stats($x); $o[$x] = ['texts' => $s[0], 'done' => $s[1], 'pages' => $s[2], 'ready' => $s[3]]; } return $o; });
     $r('/recount', 'POST', function ($q, $k) { if ($q->get_param('scanned')) { delete_option('sitr_again'); sitr_prune(); } sitr_recount($k); $s = sitr_stats($k); return ['texts' => $s[0], 'done' => $s[1], 'pages' => $s[2], 'ready' => $s[3]]; });
     $r('/trp', 'POST', function ($q, $k) { return sitr_trp_import($k); });
     $r('/auto', 'POST', function ($q, $k) { @set_time_limit(180); $x = sitr_auto($k); if (!is_wp_error($x) && !$x['left']) sitr_recount($k); return $x; });

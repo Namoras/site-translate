@@ -34,6 +34,7 @@ function sitr_page_main() {
                 . '<a class="button" href="' . esc_url(admin_url('admin.php?page=sitr-edit&path=/&lang=' . $k)) . '">' . esc_html__('Translate in the page', 'site-translate') . '</a> ' . sitr_form('remove', $k, __('Remove', 'site-translate'), 'button-link button-link-delete', __('Remove this language? Its translations stay saved.', 'site-translate')) . '<p class="sitr-say" role="status"></p></td></tr>';
         }
         echo '</tbody></table>';
+        if (count($l) > 1) echo '<p><button type="button" class="button" id="sitr-scan">' . esc_html__('Collect texts for all languages', 'site-translate') . '</button> <span id="sitr-scan-say" role="status"></span></p>';
         if (count($l) > 1 && sitr_key() !== '') echo '<p><button type="button" class="button" id="sitr-all">' . esc_html__('Translate all languages, one after another', 'site-translate') . '</button> <span class="description">' . esc_html__('Keep this page open.', 'site-translate') . '</span></p>';
     } else echo '<p>' . esc_html__('No languages yet.', 'site-translate') . '</p>';
     echo '<h2>' . esc_html__('Add a language', 'site-translate') . '</h2><form method="post" action="' . esc_url(admin_url('admin-post.php')) . '" class="sitr-add">' . sitr_hidden('add') . '<select name="lang" aria-label="' . esc_attr__('Language', 'site-translate') . '">';
