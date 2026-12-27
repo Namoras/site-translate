@@ -45,6 +45,14 @@ define('SITR_DEEPL_KEY', '...');
 
 Addresses (the HTML element `address`) and anything inside an element with `translate="no"`, `data-no-translation` or the class `notranslate`.
 
+## Switches and tools
+
+*Translations > Settings*: every part can be switched off separately - addresses, titles and descriptions, descriptions of pictures, structured data, e-mails to customers, hreflang, sitemap. Nothing is deleted: when addresses are switched off, the translated ones lead to the original ones (302). In code: `add_filter('sitr_on', fn($on, $part) => $part === 'alt' ? false : $on, 10, 2);`
+
+**Who may translate**: give editors or other roles the right to change texts and addresses. Languages, keys, settings and paid translation stay with administrators.
+
+*Translations > Tools*: a report for a support question (no keys in it), settings and glossaries in a file for another site, reset, and whether translations are deleted together with the plugin (by default they stay).
+
 ## Search engines
 
 *Translations > Check for search engines* (or `wp sitr-seo --lang=de --show=all`) lists titles and descriptions that are missing, too long or the same on several pages, addresses in the original language or cut in the middle of a word, and numbers that differ from the original. It reads saved data, so nothing is crawled. After an update press *Collect texts* once.

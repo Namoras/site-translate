@@ -98,7 +98,7 @@ add_action('wp_footer', function () {
 
 /* ---------- The page in the administration ---------- */
 add_action('rest_api_init', function () {
-    $r = function ($p, $f) { register_rest_route('site-translate/v1', '/move/' . $p, ['methods' => 'POST', 'permission_callback' => 'sitr_can', 'callback' => function ($q) use ($f) { @set_time_limit(300); return $f($q); }]); };
+    $r = function ($p, $f) { register_rest_route('site-translate/v1', '/move/' . $p, ['methods' => 'POST', 'permission_callback' => 'sitr_boss', 'callback' => function ($q) use ($f) { @set_time_limit(300); return $f($q); }]); };
     $lang = function ($q) { $k = (string) $q->get_param('lang'); return isset(sitr_move_langs()[$k]) ? $k : ''; };
     $no = new WP_Error('sitr', __('There is no such language.', 'site-translate'), ['status' => 400]);
     $r('start', function () { sitr_trp_add(); return ['langs' => array_keys(sitr_move_langs()), 'names' => array_map(function ($x) { return $x['name']; }, sitr_langs(true)), 'paths' => sitr_paths()]; });

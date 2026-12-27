@@ -1,5 +1,6 @@
 (()=>{
 const $=(s,r=document)=>r.querySelector(s),A=SITRA,_=(k,...a)=>a.reduce((t,x,i)=>t.split('%'+(i+1)).join(x),A.t[k]);
+{const c=document.getElementById('sitr-copy');if(c)c.onclick=async()=>{try{await navigator.clipboard.writeText(c.dataset.t)}catch(e){const t=document.createElement('textarea');t.value=c.dataset.t;document.body.append(t);t.select();document.execCommand('copy');t.remove()}document.getElementById('sitr-copied').textContent=A.t.copied}}
 document.querySelectorAll('form[data-ask]').forEach(f=>f.onsubmit=()=>confirm(f.dataset.ask));
 const api=async(p,o={})=>{const r=await fetch(A.rest+p,{method:o.body?'POST':'GET',headers:{'X-WP-Nonce':A.nonce,...(o.body?{'Content-Type':'application/json'}:{})},body:o.body?JSON.stringify(o.body):undefined});const j=await r.json().catch(()=>({message:_('noanswer',r.status)}));if(!r.ok)throw new Error(j.message||r.status);return j};
 const url=p=>A.rest.includes('?')?p.replace('?','&'):p;

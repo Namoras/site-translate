@@ -28,6 +28,9 @@ msgstr "Patikra paieškos sistemoms"
 msgid "Settings"
 msgstr "Nustatymai"
 
+msgid "Tools"
+msgstr "Įrankiai"
+
 msgid "Moving from TranslatePress"
 msgstr "Perėjimas iš „TranslatePress“"
 
@@ -96,6 +99,9 @@ msgstr "Užpildyta: %1. Peržiūrėkite ir spauskite „Išsaugoti“."
 
 msgid "Another page already has this address, so these were not saved: %1"
 msgstr "Tokį adresą jau turi kitas puslapis, todėl neišsaugota: %1"
+
+msgid "Copied."
+msgstr "Nukopijuota."
 
 msgid "Translated: %1 %"
 msgstr "Išversta: %1 %"
@@ -550,11 +556,14 @@ msgstr "Užpildyti tuščius pagal išverstus pavadinimus"
 msgid "Language of the site"
 msgstr "Svetainės kalba"
 
-msgid "translate the addresses of new pages"
-msgstr "versti naujų puslapių adresus"
+msgid "translate the addresses of new pages by itself"
+msgstr "naujų puslapių adresus versti automatiškai"
 
 msgid "Addresses that visitors and search engines already know do not change."
 msgstr "Adresai, kuriuos lankytojai ir paieškos sistemos jau žino, nesikeičia."
+
+msgid "What is translated"
+msgstr "Kas verčiama"
 
 msgid "Prices"
 msgstr "Kainos"
@@ -571,8 +580,8 @@ msgstr "atidaryti svetainę lankytojo naršyklės kalba"
 msgid "A language that the visitor chooses in the menu always wins."
 msgstr "Lankytojo meniu pasirinkta kalba visada svarbesnė."
 
-msgid "What to translate"
-msgstr "Ką versti"
+msgid "Kinds of content"
+msgstr "Turinio rūšys"
 
 msgid "Do not translate"
 msgstr "Neversti"
@@ -586,11 +595,116 @@ msgstr "Neverčiamos puslapio dalys"
 msgid "A class or an id in a line, for example .reviews or #map. The class “notranslate” always works."
 msgstr "Klasė arba id eilutėje, pavyzdžiui, .reviews arba #map. Klasė „notranslate“ veikia visada."
 
+msgid "Who may translate"
+msgstr "Kas gali versti"
+
+msgid "Administrators always may. The others can change texts and addresses, but not languages, keys and settings, and they cannot start paid translation."
+msgstr "Administratoriai gali visada. Kiti gali keisti tekstus ir adresus, bet ne kalbas, raktus ir nustatymus, ir negali paleisti mokamo vertimo."
+
 msgid "Own pages of the site"
 msgstr "Svetainės pačios puslapiai"
 
 msgid "The site already has these pages under a language address. They are shown instead of a translation and are not changed."
 msgstr "Šie puslapiai kalbos adresu svetainėje jau yra. Jie rodomi vietoj vertimo ir nekeičiami."
+
+msgid "/de/preise/ and not /de/prices/. When this is off, translated addresses lead to the original ones and nothing is lost."
+msgstr "/de/preise/, o ne /de/prices/. Išjungus išversti adresai veda į originalius, niekas nedingsta."
+
+msgid "Titles and descriptions for search engines"
+msgstr "Pavadinimai ir aprašymai paieškos sistemoms"
+
+msgid "Also what is shown when a page is shared."
+msgstr "Taip pat tai, kas rodoma pasidalijus puslapiu."
+
+msgid "Descriptions of pictures"
+msgstr "Nuotraukų aprašymai"
+
+msgid "Structured data"
+msgstr "Struktūriniai duomenys"
+
+msgid "Names and descriptions that search engines read from the code of a page."
+msgstr "Pavadinimai ir aprašymai, kuriuos paieškos sistemos skaito iš puslapio kodo."
+
+msgid "E-mails to customers"
+msgstr "Laiškai pirkėjams"
+
+msgid "In the language in which the order was made."
+msgstr "Ta kalba, kuria pateiktas užsakymas."
+
+msgid "Links between languages for search engines (hreflang)"
+msgstr "Kalbų nuorodos paieškos sistemoms (hreflang)"
+
+msgid "Switch it off only if another plugin adds them."
+msgstr "Išjunkite tik tada, jei jas prideda kitas įskiepis."
+
+msgid "Translated pages in the sitemap"
+msgstr "Išversti puslapiai svetainės žemėlapyje"
+
+msgid "This is not a settings file of Site Translate."
+msgstr "Tai ne „Site Translate“ nustatymų failas."
+
+msgid "plain: addresses such as /de/ do not work, choose another kind in Settings > Permalinks"
+msgstr "paprastosios: tokie adresai kaip /de/ neveikia, pasirinkite kitą rūšį skiltyje Nustatymai > Nuolatinės nuorodos"
+
+msgid "two such plugins at once disturb each other"
+msgstr "du tokie įskiepiai vienu metu trukdo vienas kitam"
+
+msgid "switched off in wp-config.php: new pages are translated only if the server runs them itself"
+msgstr "išjungtos wp-config.php faile: nauji puslapiai verčiami tik tada, jei jas paleidžia pats serveris"
+
+msgid "is missing: deactivate and activate the plugin"
+msgstr "nėra: išjunkite ir vėl įjunkite įskiepį"
+
+msgid "State"
+msgstr "Būsena"
+
+msgid "Copy the report"
+msgstr "Kopijuoti ataskaitą"
+
+msgid "Add it when you ask for help. There are no keys in it."
+msgstr "Pridėkite ją prašydami pagalbos. Raktų joje nėra."
+
+msgid "Settings in a file"
+msgstr "Nustatymai faile"
+
+msgid "To use the same settings and glossaries on another site. Keys and translations are not in the file; translations have their own file in “All texts”."
+msgstr "Kad tuos pačius nustatymus ir žodynėlius naudotumėte kitoje svetainėje. Raktų ir vertimų faile nėra; vertimų failas yra skirtuke „Visi tekstai“."
+
+msgid "Download settings"
+msgstr "Atsisiųsti nustatymus"
+
+msgid "Settings file"
+msgstr "Nustatymų failas"
+
+msgid "Upload settings"
+msgstr "Įkelti nustatymus"
+
+msgid "Start again"
+msgstr "Pradėti iš naujo"
+
+msgid "Reset the settings"
+msgstr "Atstatyti nustatymus"
+
+msgid "All settings and glossaries go back to the first state. Languages, translations, addresses, keys and monthly limits stay. Go on?"
+msgstr "Visi nustatymai ir žodynėliai grįš į pradinę būseną. Kalbos, vertimai, adresai, raktai ir mėnesio ribos liks. Tęsti?"
+
+msgid "Delete the automatic translations of this language? Those checked by a person stay. This cannot be undone."
+msgstr "Ištrinti šios kalbos automatinius vertimus? Žmogaus patikrinti liks. Atšaukti nebus galima."
+
+msgid "Delete automatic translations"
+msgstr "Ištrinti automatinius vertimus"
+
+msgid "For example, to translate again with a better glossary. Those checked by a person stay."
+msgstr "Pavyzdžiui, kad išverstumėte iš naujo su geresniu žodynėliu. Žmogaus patikrinti vertimai liks."
+
+msgid "When the plugin is deleted"
+msgstr "Kai įskiepis ištrinamas"
+
+msgid "delete all translations and settings too"
+msgstr "ištrinti ir visus vertimus bei nustatymus"
+
+msgid "When this is off, translations stay in the database and are there again after a new installation."
+msgstr "Išjungus vertimai lieka duomenų bazėje ir vėl atsiranda įdiegus įskiepį iš naujo."
 
 msgid "TranslatePress has no such language."
 msgstr "TranslatePress tokios kalbos neturi."

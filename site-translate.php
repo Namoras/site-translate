@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Site Translate
  * Description: Translates the whole site. Every language has its own addresses (/de/...), texts are edited by clicking on them in the page, missing texts can be translated with Claude or DeepL. Free, and all translations stay in your site.
- * Version: 1.7.2
+ * Version: 1.8.0
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * License: GPL-2.0-or-later
@@ -11,7 +11,7 @@
  * Domain Path: /languages
  */
 if (!defined('ABSPATH')) exit;
-define('SITR_VER', '1.7.2');
+define('SITR_VER', '1.8.0');
 define('SITR_DIR', plugin_dir_path(__FILE__));
 define('SITR_URL', plugin_dir_url(__FILE__));
 const SITR_CODE = '[a-z]{2,3}(?:-[a-z]{2,4})?'; /* a language in an address: de, eng, pt-br */
@@ -27,7 +27,11 @@ function sitr_code($k) { $x = sitr_langs()[$k]['locale'] ?? ''; if ($x !== '' &&
 /** Language of this request, '' for the original. */
 function sitr_lang() { return isset($GLOBALS['sitr_cur']) ? $GLOBALS['sitr_cur'] : ''; }
 function sitr_cap() { return (string) apply_filters('sitr_capability', 'manage_options'); }
-function sitr_can() { return current_user_can(sitr_cap()); }
+/** May this person translate? Settings, languages and spending on translation are only for sitr_boss(). */
+function sitr_can() { return current_user_can('sitr_translate'); }
+function sitr_boss() { return current_user_can(sitr_cap()); }
+/** Is this part of the site translated? Everything is, until it is switched off in the settings. */
+function sitr_on($part) { return (bool) apply_filters('sitr_on', !in_array($part, (array) get_option('sitr_off', []), true), $part); }
 /** While TranslatePress is active, visitors see its translations. */
 function sitr_resting() { static $r = null; if ($r === null) $r = in_array('translatepress-multilingual/index.php', array_merge((array) get_option('active_plugins', []), array_keys((array) (is_multisite() ? get_site_option('active_sitewide_plugins', []) : []))), true); return $r; }
 /** Can visitors see this language? */
@@ -100,7 +104,7 @@ function sitr_slugs($lang, $again = false) { static $m = []; if (!isset($m[$lang
 /** Two pages may have the same translated part: then one of them is kept with the part before it, "product-category/duck" => "canard". */
 function sitr_slug_path($path, $lang, $back = false) {
     $s = sitr_slugs($lang);
-    if (!$s && !$back) return $path;
+    if (!$back && (!$s || !sitr_on('slug'))) return $path;
     $free = $near = [];
     if ($back) { foreach ($s as $o => $t) if (($n = strrpos($o, '/')) === false) $free[$t] = (string) $o; else $near[substr($o, 0, $n)][$t] = substr($o, $n + 1); $free += (array) get_option('sitr_slugs_old_' . $lang, []); /* earlier translated addresses still lead to the page */ }
     $prev = ''; $out = [];
@@ -331,6 +335,7 @@ require_once SITR_DIR . 'compat.php';
 require_once SITR_DIR . 'front.php';
 require_once SITR_DIR . 'auto.php';
 require_once SITR_DIR . 'seo.php';
+require_once SITR_DIR . 'tools.php';
 require_once SITR_DIR . 'translatepress.php';
 require_once SITR_DIR . 'move.php';
 add_action('plugins_loaded', function () { if (class_exists('WooCommerce')) require_once SITR_DIR . 'woocommerce.php'; });

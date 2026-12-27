@@ -12,7 +12,7 @@ add_action('template_redirect', function () {
     $p = sitr_path(); $q = ($_SERVER['QUERY_STRING'] ?? '') !== '' ? '?' . $_SERVER['QUERY_STRING'] : '';
     $scan = !empty($GLOBALS['sitr_scan']) && !is_user_logged_in();
     if (!$scan && !sitr_can() && (!sitr_open($L) || is_404() || !sitr_is_ready($p, $L))) { nocache_headers(); wp_redirect(sitr_address($p, '') . $q, 302); exit; }
-    if ((!empty($GLOBALS['sitr_old']) || !empty($GLOBALS['sitr_noslash'])) && !$scan && !sitr_editing()) { wp_redirect(sitr_address($p, $L) . $q, 301); exit; }
+    if ((!empty($GLOBALS['sitr_old']) || !empty($GLOBALS['sitr_noslash'])) && !$scan && !sitr_editing()) { wp_redirect(sitr_address($p, $L) . $q, sitr_on('slug') ? 301 : 302); exit; } /* a browser remembers 301, and the switch may be turned on again */
     $GLOBALS['sitr_collect'] = $scan;
     if ($scan) { nocache_headers(); if (!is_paged() && ($n = (int) ($GLOBALS['wp_query']->max_num_pages ?? 0)) > 1) header('X-Sitr-Pages: ' . min($n, 50)); }
     if (!sitr_public($L)) { nocache_headers(); header('X-Robots-Tag: noindex, nofollow'); }
@@ -69,6 +69,7 @@ add_action('wp_head', function () {
     $v = sitr_versions(); if (!$v) return;
     foreach ($v as $k => $u) if ($k === sitr_source() || sitr_public($k)) $o[$k] = $u;
     if (count($o) < 2) return;
+    if (!sitr_on('hreflang')) return;
     foreach ($o as $k => $u) echo '<link rel="alternate" hreflang="' . esc_attr($k === sitr_source() ? $k : sitr_code($k)) . '" href="' . esc_url($u) . "\" data-sitr-keep>\n";
     echo '<link rel="alternate" hreflang="x-default" href="' . esc_url($o[sitr_source()]) . "\" data-sitr-keep>\n";
 }, 2);
@@ -105,7 +106,7 @@ add_shortcode('site_languages', 'sitr_switcher');
 /* ---------- Sitemap of WordPress ---------- */
 add_action('init', function () {
     $on = array_filter(array_keys(sitr_langs()), 'sitr_public');
-    if (!$on) return;
+    if (!$on || !sitr_on('sitemap')) return;
     require_once SITR_DIR . 'sitemap.php';
     if (class_exists('Sitr_Sitemap') && function_exists('wp_register_sitemap_provider')) wp_register_sitemap_provider('languages', new Sitr_Sitemap());
 }, 20);

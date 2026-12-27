@@ -14,7 +14,7 @@ function sitr_slug($s, $lang, $max = 60) {
 }
 /** Remembers a page that the scan sees for the first time in a language: nobody knows its address yet, so it may get a translated one. */
 function sitr_slug_wait($lang, $path) {
-    if (!get_option('sitr_slug_auto', 1) || sitr_resting() || $path === '/' || is_paged() || sitr_always($path)) return;
+    if (!get_option('sitr_slug_auto', 1) || !sitr_on('slug') || sitr_resting() || $path === '/' || is_paged() || sitr_always($path)) return;
     $q = get_queried_object(); $t = '';
     if ($q instanceof WP_Post && is_singular()) {
         $m = get_option('sitr_moved'); /* pages from the time of TranslatePress keep the addresses that search engines know */
@@ -63,16 +63,17 @@ function sitr_seo($lang) {
     foreach ($wpdb->get_results($wpdb->prepare('SELECT path, seo FROM ' . sitr_tbl('pages') . " WHERE lang = %s AND pub = 1 AND idx = 1 AND seo <> '' AND path NOT LIKE %s ORDER BY path", $lang, '%/page/%')) as $p) { if (sitr_always($p->path)) continue; $rows[$p->path] = $x = array_pad(explode('|', $p->seo), 3, ''); foreach ($x as $h) if ($h !== '') $need[$h] = 1; }
     $txt = []; foreach (array_chunk(array_keys($need), 400) as $c) foreach ($wpdb->get_results($wpdb->prepare('SELECT hash, src, dst FROM ' . sitr_tbl() . " WHERE lang = %s AND hash IN ('" . implode("','", array_map('esc_sql', $c)) . "')", $lang)) as $r) $txt[$r->hash] = [$r->src, $r->dst];
     foreach ($rows as $p => $x) {
+        if (!sitr_on('seo')) $x[0] = $x[1] = '';
         $r = $txt[$x[0]] ?? null;
         if ($r && $r[1] === '' && sitr_has_words($r[0])) $o[] = ['title', $p, $r[0]];
         elseif ($r) { $v = $r[1] !== '' ? $r[1] : $r[0]; $t[$v][] = $p; if (mb_strlen($v) > SITR_SEO['title'] + 5) $o[] = ['long', $p, mb_strlen($v) . ': ' . $v]; }
         $r = $txt[$x[1]] ?? null;
-        if ($x[1] === '') $o[] = ['nodesc', $p, ''];
+        if ($x[1] === '') { if (sitr_on('seo')) $o[] = ['nodesc', $p, '']; }
         elseif ($r && $r[1] === '') $o[] = ['desc', $p, $r[0]];
         elseif ($r) { $d[$r[1]][] = $p; if (mb_strlen($r[1]) > SITR_SEO['desc'] + 10) $o[] = ['dlong', $p, mb_strlen($r[1]) . ': ' . $r[1]]; }
         $s = rawurldecode(basename($p)); if ($p === '/' || $s === '') continue;
         $b = basename(dirname($p)); $to = $slugs[rawurldecode($b) . '/' . $s] ?? $slugs[$s] ?? '';
-        if ($to === '') { $h = $txt[$x[2]][1] ?? ''; if ($h !== '' && sitr_slug($h, $lang) !== $s) $o[] = ['slug', $p, $s]; }
+        if (!sitr_on('slug')) continue; if ($to === '') { $h = $txt[$x[2]][1] ?? ''; if ($h !== '' && sitr_slug($h, $lang) !== $s) $o[] = ['slug', $p, $s]; }
         elseif (strlen(rawurlencode($to)) > 180 && ($h = $txt[$x[2]][1] ?? '') !== '' && preg_match('~(?:^|-)' . preg_quote(mb_substr($to, (int) mb_strrpos('-' . $to, '-')), '~') . '[^-]~u', sitr_slug($h, $lang, 999))) $o[] = ['cut', $p, $to];
     }
     foreach (['twice' => $t, 'dtwice' => $d] as $k => $l) foreach ($l as $v => $ps) if (count($ps) > 1) foreach ($ps as $p) $o[] = [$k, $p, (string) $v];

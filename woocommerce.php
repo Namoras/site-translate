@@ -166,7 +166,7 @@ add_filter('woocommerce_order_shipping_method', function ($x) { $L = sitr_order_
 /* ---------- E-mails to the customer, in the language of the order ---------- */
 /** The language is needed before WooCommerce gives the order to the e-mail, so it is taken from what trigger() was called with. */
 function sitr_mail_lang($email) {
-    $o = null;
+    $o = null; if (!sitr_on('mail')) return '';
     foreach (debug_backtrace(0, 10) as $c) if (($c['function'] ?? '') === 'trigger' && !empty($c['args'])) {
         foreach ($c['args'] as $a) { if (is_array($a)) $a = $a['order_id'] ?? null; if ($a instanceof WC_Order) $o = $a; elseif (!$o && is_numeric($a) && $a > 0) $o = wc_get_order((int) $a) ?: null; }
         break;
