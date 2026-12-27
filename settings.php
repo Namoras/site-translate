@@ -123,13 +123,9 @@ function sitr_page_addresses() {
 function sitr_page_settings() {
     sitr_head('sitr-settings'); $row = 'sitr_row'; $sel = 'sitr_select'; sitr_form_open('settings');
     $row('s-src', __('Language of the site', 'site-translate'), $sel('s-src', 'source', array_map(function ($x) { return $x[0]; }, array_diff_key(SITR_ALL, ['us' => 1, 'gb' => 1])), sitr_source()));
-<<<<<<< HEAD
     $h = ''; foreach (sitr_parts() as $k => $x) $h .= '<p><label><input type="checkbox" name="parts[]" value="' . $k . '"' . checked(sitr_on($k), true, false) . '> ' . esc_html($x[0]) . '</label>' . ($x[1] !== '' ? '<br><span class="description">' . esc_html($x[1]) . '</span>' : '') . ($k === 'slug' ? '<br><label class="sitr-sub"><input type="checkbox" name="slug_auto" value="1"' . checked((bool) get_option('sitr_slug_auto', 1), true, false) . '> ' . esc_html__('translate the addresses of new pages by itself', 'site-translate') . '</label><br><span class="description sitr-sub">' . esc_html__('Addresses that visitors and search engines already know do not change.', 'site-translate') . '</span>' : '') . '</p>';
     $row('', __('What is translated', 'site-translate'), '<fieldset class="sitr-parts">' . $h . '</fieldset>');
-=======
-    $row('', __('Addresses', 'site-translate'), '<label><input type="checkbox" name="slug_auto" value="1"' . checked((bool) get_option('sitr_slug_auto', 1), true, false) . '> ' . esc_html__('translate the addresses of new pages', 'site-translate') . '</label><p class="description">' . esc_html__('Addresses that visitors and search engines already know do not change.', 'site-translate') . '</p>');
     if (sitr_source() === 'en') $row('', __('Prices', 'site-translate'), '<label><input type="checkbox" name="numbers" value="1"' . checked((bool) get_option('sitr_numbers', 1), true, false) . '> ' . esc_html__('write them the way each language does: €1,200 is 1.200 € in German', 'site-translate') . '</label>');
->>>>>>> origin/main
     $row('', __('Visitors', 'site-translate'), '<label><input type="checkbox" name="detect" value="1"' . checked((bool) get_option('sitr_detect'), true, false) . '> ' . esc_html__('open the site in the language of the visitor’s browser', 'site-translate') . '</label><p class="description">' . esc_html__('A language that the visitor chooses in the menu always wins.', 'site-translate') . '</p>');
     $off = (array) get_option('sitr_types_off', []); $h = ''; foreach (sitr_types() as $k => $n) $h .= '<label style="margin-right:16px"><input type="checkbox" name="types[]" value="' . esc_attr($k) . '"' . checked(!in_array($k, $off, true), true, false) . '> ' . esc_html($n) . '</label>';
     $row('', __('Kinds of content', 'site-translate'), $h);
