@@ -84,10 +84,10 @@ add_filter('sitr_missing', function ($o, $miss, $L) {
     $word = function ($y) use ($L) { if (strpos($y, '{') === false && ($t = sitr_shop_word(trim($y), $L)) !== trim($y)) return str_replace(trim($y), $t, $y); return preg_match('~^([\s"“”„«»\'‘’(]*(?:\{\d+\})?[\s"“”„«»\'‘’(]*)(.+?)([\s"“”„«»\'‘’):*]*(?:\{/\d+\})?[\s"“”„«»\'‘’):*]*)$~u', $y, $m) ? $m[1] . sitr_shop_word($m[2], $L) . $m[3] : $y; };
     $deep++; foreach ($miss as $h => $s) if (sitr_has_words($s)) foreach ($all[$L] as $r) if (($t = sitr_fit($s, $r->src, $r->dst, $word)) !== null) { $o[$h] = $t; break; }
     foreach ($miss as $h => $s) if (!isset($o[$h]) && strpos($s, '{') === false && sitr_has_words($s) && ($t = $word($s)) !== $s) $o[$h] = $t;
-    /* "Order notes {1}(optional){/1}": put together from its pieces when all of them are translated */
+    /* "Order notes {1}(optional){/1}": put together from its pieces when they are translated; a short word such as "optional" may be the same in both languages */
     foreach ($miss as $h => $s) if (!isset($o[$h]) && strpos($s, '{') !== false) {
-        $t = ''; foreach (preg_split('~(\{/?\d+/?\})~', $s, -1, PREG_SPLIT_DELIM_CAPTURE) as $x) { if ($x === '' || $x[0] === '{' || !sitr_has_words($x)) { $t .= $x; continue; } $y = $word($x); if ($y === $x) { $t = ''; break; } $t .= $y; }
-        if ($t !== '' && sitr_same_tags($s, $t)) $o[$h] = $t;
+        $t = ''; $yes = $no = 0; foreach (preg_split('~(\{/?\d+/?\})~', $s, -1, PREG_SPLIT_DELIM_CAPTURE) as $x) { if ($x === '' || $x[0] === '{' || !sitr_has_words($x)) { $t .= $x; continue; } $y = $word($x); if ($y === $x) $no += strlen($x); else $yes += strlen($x); $t .= $y; }
+        if ($yes > $no && ($no < 15 || $yes > 4 * $no) && sitr_same_tags($s, $t)) $o[$h] = $t;
     }
     $deep--; return $o;
 }, 10, 3);
