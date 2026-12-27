@@ -39,7 +39,10 @@ function sitr_move_check($k, $path) {
     foreach ([$a, $b] as $i => $x) if (is_wp_error($x)) { $r['diff']['error'] = [$x->get_error_message(), '']; return $r; }
     $ca = wp_remote_retrieve_response_code($a); $cb = wp_remote_retrieve_response_code($b);
     if ($ca !== 200 || $cb !== 200) { $r['diff']['status'] = [$ca . ' ' . wp_remote_retrieve_header($a, 'location'), $cb . ' ' . wp_remote_retrieve_header($b, 'location')]; if ($ca === $cb) $r['same'] = 100; return $r; }
-    $a = sitr_move_read(wp_remote_retrieve_body($a)); $b = sitr_move_read(wp_remote_retrieve_body($b));
+    return sitr_move_compare(sitr_move_read(wp_remote_retrieve_body($a)), sitr_move_read(wp_remote_retrieve_body($b)), $r);
+}
+/** Two readings of one page. */
+function sitr_move_compare($a, $b, $r) {
     foreach (['title', 'description', 'h1', 'canonical', 'og:title', 'data'] as $f) if ($a[$f] !== $b[$f]) $r['diff'][$f] = [$a[$f], $b[$f]];
     $w = function ($t) { return array_count_values(preg_split('~[^\p{L}\p{N}]+~u', mb_strtolower(implode(' ', $t)), -1, PREG_SPLIT_NO_EMPTY)); };
     $wa = $w($a['text']); $wb = $w($b['text']); $hit = 0; foreach ($wa as $x => $n) $hit += min($n, $wb[$x] ?? 0);
@@ -126,6 +129,20 @@ if (defined('WP_CLI') && WP_CLI) WP_CLI::add_command('sitr-move', function ($a, 
         $n = (int) ($o['n'] ?? 5); $all = $wpdb->get_col($wpdb->prepare('SELECT path FROM ' . sitr_tbl('pages') . ' WHERE lang = %s ORDER BY path', array_keys(sitr_move_langs())[0] ?? '')) ?: sitr_paths(); $ks = isset($o['lang']) ? explode(',', $o['lang']) : sitr_move_shown(); $sum = $c = $worse = 0;
         foreach ($ks as $k) for ($i = 0; $i < min($n, count($all)); $i++) { $x = sitr_move_check($k, $all[(int) floor($i * count($all) / min($n, count($all)))]); $c++; $sum += $x['same']; if ($x['diff'] || $x['same'] < 99) { $worse++; WP_CLI::log("$k $x[same]% $x[path]" . ($x['diff'] ? ' ' . wp_json_encode($x['diff'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) : '')); if (!empty($o['show'])) WP_CLI::log('   - ' . implode(' | ', $x['lost']) . "\n   + " . implode(' | ', $x['new'] ?? [])); } }
         WP_CLI::success("checked $c, differ $worse, average " . round($sum / max(1, $c), 2) . '%');
+    } elseif ($do === 'snap') { /* pages as visitors see them now, to compare them after the switch with "compare" */
+        $n = (int) ($o['n'] ?? 10); $all = $wpdb->get_col($wpdb->prepare('SELECT path FROM ' . sitr_tbl('pages') . ' WHERE lang = %s AND path NOT LIKE %s ORDER BY path', array_keys(sitr_move_langs())[0] ?? '', '%/page/%')); $ks = isset($o['lang']) ? explode(',', $o['lang']) : sitr_move_shown(); $out = [];
+        foreach ($ks as $z => $k) for ($i = 0; $i < min($n, count($all)); $i++) { $p = $i ? $all[($i * 37 + $z * 11) % count($all)] : '/'; $u = sitr_address($p, $k); $t = microtime(true); $x = sitr_move_get($u); $out[$u] = is_wp_error($x) ? ['code' => $x->get_error_message()] : ['code' => wp_remote_retrieve_response_code($x), 'to' => wp_remote_retrieve_header($x, 'location'), 'read' => sitr_move_read(wp_remote_retrieve_body($x)), 'time' => microtime(true) - $t]; usleep((int) (($o['pause'] ?? 0.5) * 1000000)); }
+        update_option('sitr_snap', $out, false); WP_CLI::success(count($out) . ' pages, ' . round(array_sum(array_column($out, 'time')) / max(1, count($out)), 2) . ' s each');
+    } elseif ($do === 'compare') {
+        $s = (array) get_option('sitr_snap', []); $bad = $sum = $time = $c = 0;
+        foreach ($s as $u => $a) {
+            $t = microtime(true); $x = sitr_move_get($u); $time += microtime(true) - $t; $c++; $code = is_wp_error($x) ? $x->get_error_message() : wp_remote_retrieve_response_code($x); $to = is_wp_error($x) ? '' : wp_remote_retrieve_header($x, 'location'); usleep((int) (($o['pause'] ?? 0.5) * 1000000));
+            if ($code !== $a['code'] || $to !== $a['to']) { $bad++; WP_CLI::log("$u: $a[code] $a[to] => $code $to"); continue; }
+            if ($code !== 200) { $sum += 100; continue; }
+            $r = sitr_move_compare($a['read'], sitr_move_read(wp_remote_retrieve_body($x)), ['diff' => [], 'same' => 0]); $sum += $r['same'];
+            if ($r['diff'] || $r['same'] < 97) { $bad++; WP_CLI::log("$r[same]% $u" . ($r['diff'] ? ' ' . wp_json_encode($r['diff'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) : '') . (empty($o['show']) ? '' : "\n   - " . implode(' | ', $r['lost']) . "\n   + " . implode(' | ', $r['new']))); }
+        }
+        WP_CLI::success("compared $c, differ $bad, average " . round($sum / max(1, $c), 2) . '%, ' . round($time / max(1, $c), 2) . ' s each');
     } elseif ($do === 'missing') { /* why a text has no translation: which piece TranslatePress lacks */
         $k = $o['lang'] ?? sitr_move_shown()[0]; $have = []; $t = $wpdb->prefix . 'trp_dictionary_' . strtolower(sitr_trp_settings()['default-language']) . '_' . strtolower(sitr_trp_langs()[$k]); $n = ['none' => 0, 'empty' => 0, 'same' => 0, 'has' => 0];
         foreach ($wpdb->get_results("SELECT original, translated, status FROM $t") as $r) { $x = sitr_trp_same($r->original); $y = !$r->status || trim((string) $r->translated) === '' ? 'empty' : (sitr_trp_same($r->translated) === $x ? 'same' : 'has'); if (($have[$x] ?? '') !== 'has') $have[$x] = $y; }
@@ -133,5 +150,5 @@ if (defined('WP_CLI') && WP_CLI) WP_CLI::add_command('sitr-move', function ($a, 
         WP_CLI::success(wp_json_encode($n));
     } elseif ($do === 'go') WP_CLI::success(wp_json_encode($say(sitr_move_go())));
     elseif ($do === 'back') WP_CLI::success(wp_json_encode($say(sitr_move_back())));
-    else WP_CLI::error('prepare | check | go | back');
+    else WP_CLI::error('prepare | check | missing | snap | go | compare | back');
 });
