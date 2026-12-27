@@ -8,6 +8,7 @@ if (!defined('ABSPATH')) exit;
 /** An address part from a text. Letters of the language stay (нашивка, σημαία); a long one ends with a whole word and is never cut in the middle. */
 function sitr_slug($s, $lang, $max = 60) {
     $s = remove_accents(html_entity_decode(wp_strip_all_tags((string) $s), ENT_QUOTES | ENT_HTML5, 'UTF-8'), sitr_langs()[$lang]['locale'] ?? '');
+    if (in_array(substr($lang, 0, 2), ['fr', 'it', 'ca'], true)) $s = preg_replace(['~(?<![\p{L}\p{N}])(?:\p{L}|qu)[\'’‘`´ʼ](?=\p{L})~iu', '~(?<=\p{L})[\'’‘`´ʼ](?=\p{L})~u'], ['', '-'], $s); /* "d’Undet" is undet, "dell’area" is dell-area */
     $s = trim(preg_replace(['~[\'’‘`´ʼ]~u', '~[^\p{L}\p{M}\p{N}_]+~u'], ['', '-'], mb_strtolower($s)), '-');
     if (mb_strlen($s) > $max) { $c = mb_substr($s, 0, $max); if (mb_substr($s, $max, 1) !== '-' && ($i = mb_strrpos($c, '-')) > 0) $c = mb_substr($c, 0, $i); $s = trim(preg_replace('~(?:-[\p{L}\p{M}]{1,3}){1,2}$~u', '', $c), '-'); } /* does not end with "and", "für" */
     return $s;
@@ -35,7 +36,7 @@ function sitr_slug_spread($from, $to) {
 function sitr_slug_new($lang) {
     $w = array_filter((array) get_option('sitr_slug_wait_' . $lang, [])); if (!$w || !isset(sitr_langs()[$lang])) return 0;
     $need = []; foreach ($w as $t) { $t = (string) $t; $need[md5($t)] = $t; } unset($GLOBALS['sitr_mem'][$lang]); sitr_load($need, $lang); $new = [];
-    foreach ($w as $slug => $t) if (($x = sitr_get((string) $t, $lang)) !== null) { unset($w[$slug]); if (($x = sitr_slug($x, $lang)) !== '') $new[$slug] = $x; }
+    foreach ($w as $slug => $t) if (($x = sitr_get((string) $t, $lang)) !== null) { unset($w[$slug]); if (($x = sitr_slug($x, $lang)) !== '' && array_diff(explode('-', $x), explode('-', (string) $slug))) $new[$slug] = $x; }
     if (!$new) return 0;
     $no = sitr_set_slugs($lang, $new); update_option('sitr_slug_wait_' . $lang, $w, false);
     if ($no) update_option('sitr_slugs_skipped_' . $lang, $no + (array) get_option('sitr_slugs_skipped_' . $lang, []), false); /* another page has the same one: the original address stays, nothing like "-2" is added */

@@ -2,13 +2,16 @@
 Tags: translation, multilingual, deepl, claude, language
 Requires at least: 6.0
 Requires PHP: 7.4
-Stable tag: 1.11.7
+Stable tag: 1.11.8
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Translates the whole site: click a text to edit it, or translate automatically with Claude or DeepL. Free.
 
 == Changelog ==
+
+= 1.11.8 =
+* Better translated addresses in French, Italian and Catalan (“d’Undet” gives “undet”, not “dundet”). An address that would only lose words is not suggested.
 
 = 1.11.7 =
 * An old address that the site redirects keeps the language: /de/old/ leads to /de/new/ and no longer to the original page.

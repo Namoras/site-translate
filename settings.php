@@ -90,7 +90,7 @@ function sitr_address_list($k) {
     $need = []; foreach ($all as $x) { $n = sitr_norm(html_entity_decode($x[1], ENT_QUOTES | ENT_HTML5, 'UTF-8')); $need[md5($n)] = $n; } sitr_load($need, $k);
     foreach ($all as list($slug, $title)) {
         if ($slug === '' || isset($o[$slug])) continue; $n = sitr_norm(html_entity_decode($title, ENT_QUOTES | ENT_HTML5, 'UTF-8')); $t = sitr_get($n, $k); $new = '';
-        if ($t !== null) { $new = sitr_slug(sitr_plain($t), $k); if ($new === rawurldecode($slug)) $new = ''; }
+        if ($t !== null) { $new = sitr_slug(sitr_plain($t), $k); if (!array_diff(explode('-', $new), explode('-', rawurldecode($slug)))) $new = ''; /* the same words, only fewer: nothing is translated */ }
         $o[$slug] = [rawurldecode($slug), $have[$slug] ?? '', $title, $new];
     }
     foreach ($have as $a => $b) if (!isset($o[$a])) $o[$a] = [(string) $a, $b, '', '']; /* parts such as "product" */
