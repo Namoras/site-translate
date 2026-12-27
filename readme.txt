@@ -14,6 +14,7 @@ Translates the whole site: click a text to edit it, or translate automatically w
 * Moving from TranslatePress: flags, short or no names, the corner on a computer and on a phone, the distance from the edge and the place in the menu of the site are taken over. Going back puts your own menu settings back too.
 * The floating button goes above a bar fixed to the bottom of the page, such as "Add to cart" on a phone.
 * The distance of the floating button from the side can be a part of the width.
+* Header: the menu of languages stays in the same line as the menu of the site, is never put inside the menu button on a phone, and moves by itself when the theme shows another header.
 
 = 1.9.0 =
 * The menu of languages can be shown in the header, in the footer, in the menu of the site, as a floating button, or in your own place: click a part of the page and save. For a computer and a phone separately.
