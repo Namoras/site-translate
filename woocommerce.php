@@ -83,6 +83,7 @@ add_filter('sitr_missing', function ($o, $miss, $L) {
     if (!isset($all[$L])) { global $wpdb; $all[$L] = $wpdb->get_results($wpdb->prepare('SELECT src, dst FROM ' . sitr_tbl() . " WHERE lang = %s AND dst <> '' AND src LIKE %s", $L, '%\\%%')); usort($all[$L], function ($a, $b) { return strlen($b->src) - strlen($a->src); }); /* the most exact one first */ }
     $word = function ($y) use ($L) { return preg_match('~^([\s"“”„«»\'‘’(]*(?:\{\d+\})?[\s"“”„«»\'‘’(]*)(.+?)([\s"“”„«»\'‘’):*]*(?:\{/\d+\})?[\s"“”„«»\'‘’):*]*)$~u', $y, $m) ? $m[1] . sitr_shop_word($m[2], $L) . $m[3] : $y; };
     $deep++; foreach ($miss as $h => $s) if (sitr_has_words($s)) foreach ($all[$L] as $r) if (($t = sitr_fit($s, $r->src, $r->dst, $word)) !== null) { $o[$h] = $t; break; }
+    foreach ($miss as $h => $s) if (!isset($o[$h]) && strpos($s, '{') === false && sitr_has_words($s) && ($t = $word($s)) !== $s) $o[$h] = $t;
     /* "Order notes {1}(optional){/1}": put together from its pieces when all of them are translated */
     foreach ($miss as $h => $s) if (!isset($o[$h]) && strpos($s, '{') !== false) {
         $t = ''; foreach (preg_split('~(\{/?\d+/?\})~', $s, -1, PREG_SPLIT_DELIM_CAPTURE) as $x) { if ($x === '' || $x[0] === '{' || !sitr_has_words($x)) { $t .= $x; continue; } $y = $word($x); if ($y === $x) { $t = ''; break; } $t .= $y; }
@@ -92,8 +93,9 @@ add_filter('sitr_missing', function ($o, $miss, $L) {
 }, 10, 3);
 /** A name inside a sentence; "Goose patch - Iron-on" is the name of the product and of the variation. */
 function sitr_shop_word($s, $L) {
-    $t = sitr_t($s, $L); if ($t !== $s) return $t;
-    foreach ([' - ', ' – '] as $d) if (($i = strrpos($s, $d)) !== false && ($a = sitr_t(substr($s, 0, $i), $L)) !== substr($s, 0, $i)) return $a . $d . implode(', ', array_map(function ($x) use ($L) { return sitr_t($x, $L); }, explode(', ', substr($s, $i + strlen($d)))));
+    $one = function ($x) use ($L) { $t = sitr_t($x, $L); if ($t !== $x) return $t; $y = html_entity_decode(wptexturize($x), ENT_QUOTES | ENT_HTML5, 'UTF-8'); /* pages show “I’m”, a cart shows "I'm" */ $t = $y !== $x ? sitr_t($y, $L) : $x; return $t !== $y ? $t : $x; };
+    $t = $one($s); if ($t !== $s) return $t;
+    foreach ([' - ', ' – '] as $d) if (($i = strrpos($s, $d)) !== false && ($a = $one(substr($s, 0, $i))) !== substr($s, 0, $i)) return $a . $d . implode(', ', array_map($one, explode(', ', substr($s, $i + strlen($d)))));
     return $s;
 }
 foreach (['error', 'success', 'notice'] as $f) add_filter('woocommerce_add_' . $f, function ($x) { $L = sitr_shop_lang(); if ($L === '' || !is_string($x)) return $x; $GLOBALS['sitr_notice'] = 1; $x = sitr_piece($x, $L); unset($GLOBALS['sitr_notice']); return $x; }, 99);

@@ -55,11 +55,19 @@ function sitr_move_flush() {
 /** Puts plugins into the list of active ones without starting them now: they start with the next request. */
 function sitr_move_on(array $p) { $a = (array) get_option('active_plugins', []); $a = array_values(array_unique(array_merge($a, $p))); sort($a); update_option('active_plugins', $a); }
 
+/** The floating switcher of TranslatePress: its place and colours, so that visitors find ours where the old one was. 0 when it is not used. */
+function sitr_move_float() {
+    $w = get_option('trp_language_switcher_settings'); $s = sitr_trp_settings(); $f = is_array($w) ? ($w['floater'] ?? null) : null;
+    if (!is_array($f)) return ($s['trp-ls-floater'] ?? '') === 'yes' ? ['pos' => [$s['floater-position'] ?? 'bottom-right', $s['floater-position'] ?? 'bottom-right'], 'bg' => ($s['floater-color'] ?? '') === 'dark' ? '#000000' : '#ffffff', 'text' => ($s['floater-color'] ?? '') === 'dark' ? '#ffffff' : '#222222', 'line' => '#cccccc', 'short' => [0, 0]] : 0;
+    if (empty($f['enabled'])) return 0;
+    $c = function ($k, $d) use ($f) { return preg_match('~^#[0-9a-f]{3,8}$~i', (string) ($f[$k] ?? '')) ? $f[$k] : $d; }; $l = $f['layoutCustomizer'] ?? [];
+    return ['pos' => [$l['desktop']['position'] ?? 'bottom-right', $l['mobile']['position'] ?? 'bottom-right'], 'bg' => $c('bgColor', '#ffffff'), 'text' => $c('textColor', '#222222'), 'line' => $c('borderColor', '#cccccc'), 'short' => [(int) in_array($l['desktop']['languageNames'] ?? '', ['none', 'short'], true), (int) in_array($l['mobile']['languageNames'] ?? '', ['none', 'short'], true)]];
+}
 /** Shows the languages and switches TranslatePress off. If a language does not open, everything goes back by itself. */
 function sitr_move_go() {
     if (is_multisite()) return new WP_Error('sitr', __('On a network of sites deactivate TranslatePress by hand.', 'site-translate'));
     $off = sitr_move_plugins(); $show = sitr_move_shown(); if (!$off || !$show) return new WP_Error('sitr', __('TranslatePress is not active or shows no languages.', 'site-translate'));
-    $home = sitr_move_get(home_url('/')); update_option('sitr_float', !is_wp_error($home) && preg_match('~trp-floating-switcher|trp-floater-ls~', wp_remote_retrieve_body($home)) ? 1 : 0);
+    update_option('sitr_float', sitr_move_float());
     $was = $l = sitr_langs(true); foreach ($show as $k) { $l[$k]['public'] = 1; $l[$k]['keep'] = 1; }
     update_option('sitr_langs', $l); sitr_langs(true); foreach ($show as $k) sitr_mark($k);
     update_option('sitr_moved', ['plugins' => $off, 'langs' => $was, 'time' => time()], false);
@@ -90,7 +98,11 @@ add_action('wp_footer', function () {
     $v = sitr_versions(); if (count($v) < 2) return; $cur = sitr_lang() ?: sitr_source(); $li = '';
     $name = function ($k) { return sitr_langs()[$k]['name'] ?? SITR_ALL[$k][0] ?? strtoupper($k); };
     foreach ($v as $k => $u) if ($k !== $cur) $li .= '<li><a data-sitr-keep hreflang="' . esc_attr(isset(sitr_langs()[$k]) ? sitr_code($k) : $k) . '" href="' . esc_url($u) . '">' . esc_html($name($k)) . '</a></li>';
-    echo '<details class="sitr-float" translate="no"><summary>' . esc_html($name($cur)) . '</summary><ul>' . $li . '</ul></details><style>.sitr-float{position:fixed;right:12px;bottom:0;z-index:9999;background:#fff;color:#222;border:1px solid #ccc;border-bottom:0;border-radius:8px 8px 0 0;font:14px/1.4 sans-serif;min-width:130px}.sitr-float summary{padding:9px 14px;cursor:pointer}.sitr-float ul{list-style:none;margin:0;padding:0 0 6px;max-height:50vh;overflow:auto}.sitr-float a{display:block;padding:7px 14px;color:inherit;text-decoration:none}.sitr-float a:hover,.sitr-float a:focus{background:#f0f0f0}</style>';
+    $f = get_option('sitr_float'); if (!is_array($f)) $f = ['pos' => ['bottom-right', 'bottom-right'], 'bg' => '#ffffff', 'text' => '#222222', 'line' => '#cccccc', 'short' => [0, 0]];
+    $css = function ($p, $short) { $up = strpos($p, 'top') === 0; $x = strpos($p, 'left') !== false ? 'left' : 'right'; $y = $x === 'left' ? 'right' : 'left';
+        return '.sitr-float{' . ($up ? 'top:0;bottom:auto;border-radius:0 0 8px 8px' : 'bottom:0;top:auto;border-radius:8px 8px 0 0') . ";$x:12px;$y:auto;min-width:" . ($short ? 0 : 130) . 'px}.sitr-float .sitr-fn{display:' . ($short ? 'none' : 'inline') . '}.sitr-float .sitr-fc{display:' . ($short ? 'inline' : 'none') . '}'; };
+    $code = strtoupper(isset(sitr_langs()[$cur]) ? sitr_code($cur) : $cur);
+    echo '<details class="sitr-float" translate="no"><summary aria-label="' . esc_attr('Language: ' . $name($cur)) . '"><span class="sitr-fn">' . esc_html($name($cur)) . '</span><span class="sitr-fc">' . esc_html($code) . '</span></summary><ul>' . $li . '</ul></details><style>.sitr-float{position:fixed;z-index:9999;background:' . esc_attr($f['bg']) . ';color:' . esc_attr($f['text']) . ';border:1px solid ' . esc_attr($f['line']) . ';font:14px/1.4 sans-serif}.sitr-float summary{padding:10px 14px;cursor:pointer}.sitr-float ul{list-style:none;margin:0;padding:0 0 6px;max-height:50vh;overflow:auto}.sitr-float a{display:block;padding:9px 14px;color:inherit;text-decoration:none}.sitr-float a:hover,.sitr-float a:focus{background:#0000000d}' . $css($f['pos'][0], $f['short'][0]) . '@media(max-width:768px){' . $css($f['pos'][1], $f['short'][1]) . '}</style>';
 });
 
 /* ---------- The page in the administration ---------- */
