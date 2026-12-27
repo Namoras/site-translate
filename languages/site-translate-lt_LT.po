@@ -898,9 +898,6 @@ msgstr "Kampas telefone"
 msgid "Distance from the top or bottom, pixels"
 msgstr "Atstumas nuo viršaus ar apačios, pikseliais"
 
-msgid "Distance from the side, pixels"
-msgstr "Atstumas nuo šono, pikseliais"
-
 msgid "short name on a computer"
 msgstr "kompiuteryje trumpas pavadinimas"
 
@@ -1078,3 +1075,11 @@ msgstr "Išjungus vertimai lieka duomenų bazėje ir vėl atsiranda įdiegus įs
 msgid "TranslatePress has no such language."
 msgstr "TranslatePress tokios kalbos neturi."
 
+msgid "Distance from the side"
+msgstr "Atstumas nuo šono"
+
+msgid "pixels"
+msgstr "pikselių"
+
+msgid "% of the width"
+msgstr "% pločio"
