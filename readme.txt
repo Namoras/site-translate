@@ -2,13 +2,17 @@
 Tags: translation, multilingual, deepl, claude, language
 Requires at least: 6.0
 Requires PHP: 7.4
-Stable tag: 1.11.8
+Stable tag: 1.11.9
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Translates the whole site: click a text to edit it, or translate automatically with Claude or DeepL. Free.
 
 == Changelog ==
+
+= 1.11.9 =
+* An invoice of PDF Invoices & Packing Slips opened from the administration is in the language of the order, the same as the one that the customer got. Orders older than the move from TranslatePress keep their language.
+* A page that does not exist answers 404 in its language, without a redirect to the original first.
 
 = 1.11.8 =
 * Better translated addresses in French, Italian and Catalan (“d’Undet” gives “undet”, not “dundet”). An address that would only lose words is not suggested.

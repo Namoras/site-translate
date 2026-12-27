@@ -235,10 +235,27 @@ function sitr_mail_lang($email) {
         foreach ($c['args'] as $a) { if (is_array($a)) $a = $a['order_id'] ?? null; if ($a instanceof WC_Order) $o = $a; elseif (!$o && is_numeric($a) && $a > 0) $o = wc_get_order((int) $a) ?: null; }
         break;
     }
-    if ($o instanceof WC_Order_Refund) $o = wc_get_order($o->get_parent_id());
-    $L = $o instanceof WC_Order ? (string) $o->get_meta('_sitr_lang') : '';
+    return sitr_lang_of($o);
+}
+/** The language in which an order was made; orders older than the move have the mark of TranslatePress. */
+function sitr_lang_of($o) {
+    if ($o instanceof WC_Order_Refund) $o = wc_get_order($o->get_parent_id()); if (!$o instanceof WC_Order) return '';
+    $L = (string) $o->get_meta('_sitr_lang'); if ($L === '' && ($x = (string) $o->get_meta('trp_language')) !== '') foreach (sitr_langs() as $k => $l) if ($l['locale'] === $x) $L = $k;
     return isset(sitr_langs()[$L]) && sitr_public($L) ? $L : '';
 }
+/* An invoice (PDF Invoices & Packing Slips) is made again every time somebody opens it: from the administration it must be the same as the one that the customer got. */
+add_action('wpo_wcpdf_before_html', function ($type, $doc = null) {
+    $L = !sitr_resting() && sitr_on('mail') && is_object($doc) && !empty($doc->order) ? sitr_lang_of($doc->order) : null; $in = $GLOBALS['sitr_mail'];
+    if ($L === null || $in && end($in) === $L) { $GLOBALS['sitr_doc'][] = null; return; }
+    $was = $GLOBALS['sitr_mail_site'] ?? null; $GLOBALS['sitr_mail'][] = $L; if ($L === '') $GLOBALS['sitr_mail_site'] = 1; else unset($GLOBALS['sitr_mail_site']);
+    $ok = switch_to_locale($L === '' ? sitr_source_locale() : sitr_langs()[$L]['locale']); if ($ok) { add_filter('plugin_locale', 'get_locale'); WC()->load_plugin_textdomain(); }
+    $GLOBALS['sitr_doc'][] = [$ok, $was];
+}, 1, 2);
+add_action('wpo_wcpdf_after_html', function () {
+    $x = array_pop($GLOBALS['sitr_doc']); if (!$x) return; array_pop($GLOBALS['sitr_mail']);
+    if ($x[0]) { restore_previous_locale(); if (!$GLOBALS['sitr_mail']) remove_filter('plugin_locale', 'get_locale'); WC()->load_plugin_textdomain(); }
+    if ($x[1] === null) unset($GLOBALS['sitr_mail_site']); else $GLOBALS['sitr_mail_site'] = $x[1];
+}, 99);
 add_filter('woocommerce_allow_switching_email_locale', function ($on, $email) {
     $L = $on && $email->is_customer_email() ? sitr_mail_lang($email) : '';
     $GLOBALS['sitr_mail'][] = $L; if ($L === '') { $GLOBALS['sitr_mail_site'] = 1; return $on; } /* in the language of the original, also when it is sent from the administration */
