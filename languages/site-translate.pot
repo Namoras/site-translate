@@ -190,6 +190,273 @@ msgstr ""
 msgid "Translate page"
 msgstr ""
 
+msgid "What is this?"
+msgstr ""
+
+msgid "Off"
+msgstr ""
+
+msgid "On"
+msgstr ""
+
+msgid "The order of the languages in this list and in “Translate all languages”. In the menu of the site the original language is first and the others follow by the alphabet."
+msgstr ""
+
+msgid "Texts: how many pieces of text are translated. Pages ready: how many pages visitors can open in this language. A page is ready when at least 90 % of its words are translated; until then a visitor is taken to the original page."
+msgstr ""
+
+msgid "“Only you”: the language exists, but visitors and search engines do not see it. You can check everything calmly. “Everyone”: the language appears in the menu, and its pages go into the sitemap."
+msgstr ""
+
+msgid "Only you"
+msgstr ""
+
+msgid "Everyone"
+msgstr ""
+
+msgid "Collects the texts of all pages and translates those that have no translation yet. Texts corrected by a person are not changed. This costs money at Claude or DeepL; the monthly limit is in the tab “Automatic translation”. Keep the page open until it ends."
+msgstr ""
+
+msgid "Opens every page once, as a visitor does, and writes down its texts. It translates nothing and costs nothing. Press it after changes in the settings or in the theme."
+msgstr ""
+
+msgid "Opens the site beside a text field: click any text in the page and write its translation."
+msgstr ""
+
+msgid "Copies the translations that TranslatePress has for this language. TranslatePress itself is not changed."
+msgstr ""
+
+msgid "The language disappears from the site at once. Its translations stay in the database: add the language again, and they are back."
+msgstr ""
+
+msgid "The same as “Collect texts”, but once for all languages. This is faster, because every page is opened only one time."
+msgstr ""
+
+msgid "Translates the languages one after another in the order of the list. Closing the page stops it; what is translated stays, and next time it goes on from there."
+msgstr ""
+
+msgid "A new language is seen only by you until you press “Show to everyone”. Its pages get their own addresses, for example /de/."
+msgstr ""
+
+msgid "Where visitors find the menu of languages. Every place is switched on separately, and for a computer and a phone separately."
+msgstr ""
+
+msgid "At the top of every page, beside the menu of the site. The place is found automatically. If it does not suit your theme, use “Your own place”."
+msgstr ""
+
+msgid "In the last line of every page. It takes no space at the top, but visitors have to scroll to find it."
+msgstr ""
+
+msgid "A button that stays in a corner of the screen while the page is scrolled. Choose a corner where there is no chat or cookie button."
+msgstr ""
+
+msgid "The last item of a menu made in Appearance > Menus. Choose which menu."
+msgstr ""
+
+msgid "Your site opens, you click any part of the page, and the menu of languages is put before it, after it or inside it. You see the result before you save it. On a page without this part the floating button is shown."
+msgstr ""
+
+msgid "The text on the button and in the list. On a narrow screen the button shows the short name."
+msgstr ""
+
+msgid "A small picture before the name. A globe is understood everywhere; a flag is noticed faster, but one language can be spoken in many countries."
+msgstr ""
+
+msgid "Your own text for a language, for example GER in place of Deutsch, and your own flag, for example the British or the American one for English."
+msgstr ""
+
+msgid "Colours of the floating button and of the open list. In the header and the footer the button takes the text colour of your site."
+msgstr ""
+
+msgid "The key connects this site with your own account at the translator. You pay the translator directly, by use; this plugin takes nothing. The key is not shown again after saving and is never put into an exported file."
+msgstr ""
+
+msgid "When this much is used in a month, automatic translation stops until the next month. Translations that are ready stay. Empty means no limit, so better write a number."
+msgstr ""
+
+msgid "The translator that is asked first. Claude takes into account your description, the glossary and the length of titles; DeepL is a classic translator. A language can have its own translator in the tab “Glossary”."
+msgstr ""
+
+msgid "If the main translator does not answer or its limit is reached, the other one goes on, when its key is entered too. Switch it off if you want all texts from one translator."
+msgstr ""
+
+msgid "Sonnet: good quality for most sites. Opus: for difficult texts, about two times more expensive. Haiku: the cheapest, for simple texts."
+msgstr ""
+
+msgid "On: a published or changed page is translated by itself in a few minutes, only its new texts. Off: new texts stay in the original language until you press “Translate automatically”."
+msgstr ""
+
+msgid "The translator reads this with every text, so words with several meanings are understood correctly. For example: “Software for land surveyors. Plan means a drawing of a building.”"
+msgstr ""
+
+msgid "Without it"
+msgstr ""
+
+msgid "With it"
+msgstr ""
+
+msgid "What automatic translation used, month by month, counted by this plugin from the answers of the translator. The exact bill is in your account at the translator."
+msgstr ""
+
+msgid "These words stay as they are in every language. Write names of products, brands and buttons of a program."
+msgstr ""
+
+msgid "How the site speaks to a visitor. In many languages this decides whether a text sounds polite or friendly."
+msgstr ""
+
+msgid "Formal"
+msgstr ""
+
+msgid "Informal"
+msgstr ""
+
+msgid "Your own translation of a word, so that it is the same in the whole site. It works for new translations. To use it for old ones, delete the automatic translations in the tab “Tools” and translate again."
+msgstr ""
+
+msgid "Another translator only for this language. Leave the main one if you have no reason to change it."
+msgstr ""
+
+msgid "The last part of the address of a page in this language. Visitors and search engines see it, so short and clear words are best. When you change it, the old address leads to the new one."
+msgstr ""
+
+msgid "Makes addresses from the translated titles for the pages that have none. Nothing changes on the site until you press “Save”."
+msgstr ""
+
+msgid "Automatic: translated by Claude or DeepL and not looked at. Checked by a person: written or corrected by hand; automatic translation never changes these."
+msgstr ""
+
+msgid "For a translator who works outside the site: download the file, give it to the translator and upload it back. Translations from the file replace the automatic ones; those checked by a person stay."
+msgstr ""
+
+msgid "A list of what is worth correcting so that search engines show the translated pages well. Click a page to correct it. Titles longer than about 60 characters are cut in search results."
+msgstr ""
+
+msgid "The language in which you write your pages. The plugin translates from it. Change it only if it is recognised wrongly."
+msgstr ""
+
+msgid "Translates the last part of the address of a page. A clear address helps readers and search engines."
+msgstr ""
+
+msgid "A new page gets a translated address as soon as its title is translated. Pages that already have an address in this language are not touched, so links do not break."
+msgstr ""
+
+msgid "The title and the description that search engines and social networks show."
+msgstr ""
+
+msgid "The text of a picture for blind visitors and for image search. It is not seen in the page."
+msgstr ""
+
+msgid "Data in the code of a page from which search engines make rich results: questions, reviews, products. Visitors do not see it."
+msgstr ""
+
+msgid "A buyer who ordered in German gets the letters about the order in German. Letters to you stay in the language of the site."
+msgstr ""
+
+msgid "Hidden links that tell search engines: this is the same page in another language. With them a German finds the German page and not the English one."
+msgstr ""
+
+msgid "Adds the ready pages of all public languages to the sitemap of WordPress, so that search engines find them faster."
+msgstr ""
+
+msgid "For a German 1,200 means one point two. With this setting prices and numbers that stand alone are written the way the reader understands them. The amount and the currency do not change."
+msgstr ""
+
+msgid "A visitor with a German browser who comes from outside to an English page is taken to the German one. Those who move inside the site or have chosen a language are never moved."
+msgstr ""
+
+msgid "Browser in German"
+msgstr ""
+
+msgid "Content without a tick is not translated: it stays only in the original language, and its links lead to the original page."
+msgstr ""
+
+msgid "For pages that must stay in one language, such as legal texts or news. /blog/ means that page and everything under it."
+msgstr ""
+
+msgid "A part of a page that stays in the original everywhere, for example reviews of customers or a list of names. The class or id is seen in the code of the page."
+msgstr ""
+
+msgid "Gives users with these roles the tabs “All texts”, “Addresses” and “Check for search engines” and lets them correct texts in the page."
+msgstr ""
+
+msgid "Pages that you made yourself under an address of a language, for example /de/. The plugin shows your page and does not put a translation in its place. To see the translation, make your page a draft."
+msgstr ""
+
+msgid "What the plugin found on this site. Red lines need your attention."
+msgstr ""
+
+msgid "A copy of the settings and glossaries, for another site or before a big change. New languages from the file are added hidden; languages of this site stay as they are."
+msgstr ""
+
+msgid "Returns the settings to how they were after the installation, with the glossaries. Translations are not touched."
+msgstr ""
+
+msgid "Deletes what Claude or DeepL translated into this language, so that you can translate again. Pages of this language are not shown until they are translated, and translating again costs money."
+msgstr ""
+
+msgid "Decides what happens when you delete the plugin in the list of plugins. Deactivating it never deletes anything."
+msgstr ""
+
+msgid "The languages of your site: how much is translated and who sees it."
+msgstr ""
+
+msgid "How visitors change the language: where the menu is and how it looks."
+msgstr ""
+
+msgid "Translation by Claude or DeepL with your own key and your own spending limit."
+msgstr ""
+
+msgid "Words that the translator must use, and words that it must leave alone."
+msgstr ""
+
+msgid "Every text of the site and its translation. Find a text, correct it, and it changes on all pages at once."
+msgstr ""
+
+msgid "What search engines see in the translated pages and what to correct."
+msgstr ""
+
+msgid "What is translated, what is not, and who may translate."
+msgstr ""
+
+msgid "State of the plugin, a copy of the settings and a fresh start."
+msgstr ""
+
+msgid "Add a language"
+msgstr ""
+
+msgid "At the bottom of this page. At first only you see it."
+msgstr ""
+
+msgid "Enter a key"
+msgstr ""
+
+msgid "From Claude or DeepL, with a monthly limit. Without a key you can translate by hand."
+msgstr ""
+
+msgid "Translate"
+msgstr ""
+
+msgid "Press “Translate automatically” beside the language and wait."
+msgstr ""
+
+msgid "Look through it"
+msgstr ""
+
+msgid "Open the site in the new language and click any text to correct it."
+msgstr ""
+
+msgid "Show it to everyone"
+msgstr ""
+
+msgid "Choose where the menu of languages is, then press “Show to everyone”."
+msgstr ""
+
+msgid "How to begin: five steps"
+msgstr ""
+
+msgid "done"
+msgstr ""
+
 msgid "On a network of sites deactivate TranslatePress by hand."
 msgstr ""
 
@@ -307,6 +574,9 @@ msgstr ""
 msgid "Number is written the English way"
 msgstr ""
 
+msgid "What does this list show?"
+msgstr ""
+
 msgid "Nothing to correct."
 msgstr ""
 
@@ -358,12 +628,6 @@ msgstr ""
 msgid "Pages ready: %1$s of %2$s"
 msgstr ""
 
-msgid "Everyone"
-msgstr ""
-
-msgid "Only you"
-msgstr ""
-
 msgid "Hide"
 msgstr ""
 
@@ -395,9 +659,6 @@ msgid "Keep this page open."
 msgstr ""
 
 msgid "No languages yet."
-msgstr ""
-
-msgid "Add a language"
 msgstr ""
 
 msgid "Add"

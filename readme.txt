@@ -2,13 +2,17 @@
 Tags: translation, multilingual, deepl, claude, language
 Requires at least: 6.0
 Requires PHP: 7.4
-Stable tag: 1.9.0
+Stable tag: 1.10.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Translates the whole site: click a text to edit it, or translate automatically with Claude or DeepL. Free.
 
 == Changelog ==
+
+= 1.10.0 =
+* Every setting is explained: put the mouse on it or press “?” to read what it does and to see how it looks on the site.
+* First steps in five points, with ticks.
 
 = 1.9.0 =
 * The menu of languages can be shown in the header, in the footer, in the menu of the site, as a floating button, or in your own place: click a part of the page and save. For a computer and a phone separately.
