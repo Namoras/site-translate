@@ -24,7 +24,7 @@ function sitr_roles() { $o = []; foreach (wp_roles()->roles as $k => $r) if (!em
 /* ---------- Settings in a file ---------- */
 /** Settings that may go to another site. Keys never do. */
 function sitr_setting_names() {
-    $o = ['source_locale', 'langs', 'off', 'roles', 'types_off', 'skip', 'skip_el', 'keep', 'formal', 'engine', 'engine_lang', 'fallback', 'model', 'auto', 'about', 'limits', 'menu', 'float', 'detect', 'slug_auto', 'numbers', 'delete_all'];
+    $o = ['source_locale', 'langs', 'off', 'roles', 'types_off', 'skip', 'skip_el', 'keep', 'formal', 'engine', 'engine_lang', 'fallback', 'model', 'auto', 'about', 'limits', 'menu', 'places', 'float', 'detect', 'slug_auto', 'numbers', 'delete_all'];
     foreach (sitr_langs() as $k => $_) $o[] = 'terms_' . $k;
     return $o;
 }
@@ -35,7 +35,7 @@ function sitr_settings_in($j) {
     $s = $j['settings']; $clean = function ($v) use (&$clean) { if (is_array($v)) { $o = []; foreach ($v as $k => $x) $o[is_int($k) ? $k : sanitize_key($k)] = $clean($x); return $o; } return is_string($v) ? sanitize_textarea_field($v) : (is_int($v) || is_float($v) || is_bool($v) ? $v : ''); };
     $l = sitr_langs(); foreach ((array) ($s['langs'] ?? []) as $k => $x) if (!isset($l[$k]) && is_array($x) && preg_match('~^' . SITR_CODE . '$~', (string) $k) && preg_match('~^[a-z]{2,3}(_[A-Za-z_]+)?$~', (string) ($x['locale'] ?? ''))) $l[$k] = ['name' => sanitize_text_field((string) ($x['name'] ?? $k)), 'locale' => $x['locale'], 'public' => 0];
     unset($s['langs']); update_option('sitr_langs', $l); sitr_langs(true);
-    $lists = ['off', 'roles', 'types_off', 'formal', 'engine_lang', 'limits', 'menu']; $late = ['keep', 'formal', 'about', 'limits', 'engine_lang', 'types_off'];
+    $lists = ['off', 'roles', 'types_off', 'formal', 'engine_lang', 'limits', 'menu', 'places']; $late = ['keep', 'formal', 'about', 'limits', 'engine_lang', 'types_off'];
     foreach (sitr_setting_names() as $n) if (array_key_exists($n, $s) && $n !== 'langs') {
         $v = $clean($s[$n]); if (in_array($n, $lists, true) !== is_array($v) && $n !== 'float') continue;
         if ($n === 'engine' && !isset(SITR_ENGINES[$v]) || $n === 'model' && !isset(SITR_MODELS[$v]) || $n === 'source_locale' && !in_array($v, array_column(SITR_ALL, 1), true)) continue;

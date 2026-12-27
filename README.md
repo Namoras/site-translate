@@ -32,7 +32,7 @@ WordPress 6.0 or later, PHP 7.4 or later, pretty permalinks.
 4. Enter a Claude or DeepL key and press **Translate automatically**, or translate by hand.
 5. Check the pages and press **Show to everyone**.
 
-Language switcher (a drop-down menu, also fit for twenty languages): the shortcode `[site_languages]`, or `<?php echo sitr_switcher(); ?>` in a theme.
+Language switcher (a drop-down menu, also fit for twenty languages): choose the place in the tab “Language menu” – header, footer, menu of the site, floating button, or your own place by clicking in the page – with names, flags or a globe. Or use the shortcode `[site_languages]`, or `<?php echo sitr_switcher(); ?>` in a theme.
 
 Keys can also be set in `wp-config.php`:
 

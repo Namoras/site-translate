@@ -43,23 +43,6 @@ function sitr_page_main() {
     echo '</select> <button class="button">' . esc_html__('Add', 'site-translate') . '</button></form></div>';
 }
 
-/* ---------- The menu of languages ---------- */
-function sitr_page_switcher() {
-    $m = sitr_menu(); $f = get_option('sitr_float'); $on = is_array($f) || $f; if (!is_array($f)) $f = []; sitr_head('sitr-switcher');
-    $all = [sitr_source() => SITR_ALL[sitr_source()][0] ?? strtoupper(sitr_source())]; foreach (sitr_langs() as $k => $x) $all[$k] = $x['name'];
-    sitr_form_open('switcher');
-    sitr_row('', __('Languages are shown as', 'site-translate'), '<label><input type="radio" name="label" value="name"' . checked($m['label'], 'name', false) . '> ' . esc_html__('Full names: Deutsch, Français', 'site-translate') . '</label><br><label><input type="radio" name="label" value="code"' . checked($m['label'], 'code', false) . '> ' . esc_html__('Short: DE, FR', 'site-translate') . '</label>');
-    $h = '<div class="sitr-names">'; foreach ($all as $k => $n) $h .= '<label><span>' . esc_html($n) . '</span><input type="text" name="names[' . esc_attr($k) . ']" maxlength="40" value="' . esc_attr($m['names'][$k] ?? '') . '" placeholder="' . esc_attr($m['label'] === 'code' ? sitr_short($k) : $n) . '"></label>';
-    sitr_row('', __('Your own names', 'site-translate'), $h . '</div><p class="description">' . esc_html__('Leave empty to use the choice above.', 'site-translate') . '</p>');
-    $loc = ['' => __('Do not add', 'site-translate')] + get_registered_nav_menus();
-    sitr_row('m-place', __('Add to the menu of the site', 'site-translate'), sitr_select('m-place', 'place', $loc, $m['place']) . '<p class="description">' . wp_kses(__('Or put the shortcode <code>[site_languages]</code> anywhere: into a page, a widget or a template.', 'site-translate'), ['code' => []]) . '</p>');
-    sitr_row('', __('Floating menu', 'site-translate'), '<label><input type="checkbox" name="float" value="1"' . checked((bool) $on, true, false) . '> ' . esc_html__('show it in a corner of every page', 'site-translate') . '</label>');
-    sitr_row('m-pos', __('Corner', 'site-translate'), sitr_select('m-pos', 'pos', ['bottom-right' => __('Bottom right', 'site-translate'), 'bottom-left' => __('Bottom left', 'site-translate'), 'top-right' => __('Top right', 'site-translate'), 'top-left' => __('Top left', 'site-translate')], $f['pos'][0] ?? 'bottom-right') . ' <label><input type="checkbox" name="short" value="1"' . checked(!empty($f['short'][1]), true, false) . '> ' . esc_html__('short on a phone', 'site-translate') . '</label>');
-    $col = function ($n, $l, $v) { return '<label class="sitr-col">' . esc_html($l) . ' <input type="color" name="' . $n . '" value="' . esc_attr($v) . '"></label> '; };
-    sitr_row('', __('Colours', 'site-translate'), $col('bg', __('Background', 'site-translate'), $f['bg'] ?? '#ffffff') . $col('text', __('Text', 'site-translate'), $f['text'] ?? '#222222') . $col('line', __('Border', 'site-translate'), $f['line'] ?? '#cccccc'));
-    sitr_form_close(); echo '</div>';
-}
-
 /* ---------- Automatic translation ---------- */
 function sitr_page_auto() {
     sitr_head('sitr-auto'); $row = 'sitr_row'; $sel = 'sitr_select'; sitr_form_open('auto');

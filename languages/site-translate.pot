@@ -403,63 +403,6 @@ msgstr ""
 msgid "Add"
 msgstr ""
 
-msgid "Languages are shown as"
-msgstr ""
-
-msgid "Full names: Deutsch, Français"
-msgstr ""
-
-msgid "Short: DE, FR"
-msgstr ""
-
-msgid "Your own names"
-msgstr ""
-
-msgid "Leave empty to use the choice above."
-msgstr ""
-
-msgid "Do not add"
-msgstr ""
-
-msgid "Add to the menu of the site"
-msgstr ""
-
-msgid "Or put the shortcode <code>[site_languages]</code> anywhere: into a page, a widget or a template."
-msgstr ""
-
-msgid "Floating menu"
-msgstr ""
-
-msgid "show it in a corner of every page"
-msgstr ""
-
-msgid "Corner"
-msgstr ""
-
-msgid "Bottom right"
-msgstr ""
-
-msgid "Bottom left"
-msgstr ""
-
-msgid "Top right"
-msgstr ""
-
-msgid "Top left"
-msgstr ""
-
-msgid "short on a phone"
-msgstr ""
-
-msgid "Colours"
-msgstr ""
-
-msgid "Background"
-msgstr ""
-
-msgid "Border"
-msgstr ""
-
 msgid "The key is set in wp-config.php."
 msgstr ""
 
@@ -605,6 +548,171 @@ msgid "Own pages of the site"
 msgstr ""
 
 msgid "The site already has these pages under a language address. They are shown instead of a translation and are not changed."
+msgstr ""
+
+msgid "Click the part of the page beside which the languages must be."
+msgstr ""
+
+msgid "Before it"
+msgstr ""
+
+msgid "After it"
+msgstr ""
+
+msgid "Inside, at the start"
+msgstr ""
+
+msgid "Inside, at the end"
+msgstr ""
+
+msgid "Take a bigger part"
+msgstr ""
+
+msgid "Cancel"
+msgstr ""
+
+msgid "It was not saved. Reload the page and try again."
+msgstr ""
+
+msgid "Not shown"
+msgstr ""
+
+msgid "On all devices"
+msgstr ""
+
+msgid "Only on a computer"
+msgstr ""
+
+msgid "Only on a phone"
+msgstr ""
+
+msgid "Bottom right"
+msgstr ""
+
+msgid "Bottom left"
+msgstr ""
+
+msgid "Top right"
+msgstr ""
+
+msgid "Top left"
+msgstr ""
+
+msgid "Header"
+msgstr ""
+
+msgid "Position"
+msgstr ""
+
+msgid "After the menu"
+msgstr ""
+
+msgid "Before the menu"
+msgstr ""
+
+msgid "At the end of the line"
+msgstr ""
+
+msgid "Footer"
+msgstr ""
+
+msgid "Left"
+msgstr ""
+
+msgid "Centre"
+msgstr ""
+
+msgid "Right"
+msgstr ""
+
+msgid "Floating button"
+msgstr ""
+
+msgid "Corner on a computer"
+msgstr ""
+
+msgid "Corner on a phone"
+msgstr ""
+
+msgid "Distance from the top or bottom, pixels"
+msgstr ""
+
+msgid "Distance from the side, pixels"
+msgstr ""
+
+msgid "short name on a computer"
+msgstr ""
+
+msgid "short on a phone"
+msgstr ""
+
+msgid "Menu of the site"
+msgstr ""
+
+msgid "Your own place"
+msgstr ""
+
+msgid "Show the place in the page"
+msgstr ""
+
+msgid "Chosen:"
+msgstr ""
+
+msgid "Click any part of the page, and the languages are put beside it."
+msgstr ""
+
+msgid "Where to show"
+msgstr ""
+
+msgid "Several places may be used at once. Or put the shortcode <code>[site_languages]</code> into a page, a widget or a template."
+msgstr ""
+
+msgid "See the site"
+msgstr ""
+
+msgid "Languages are shown as"
+msgstr ""
+
+msgid "Full names: Deutsch, Français"
+msgstr ""
+
+msgid "Short: DE, FR"
+msgstr ""
+
+msgid "Only the flag or the globe on the button, names in the list"
+msgstr ""
+
+msgid "Before the name"
+msgstr ""
+
+msgid "Globe"
+msgstr ""
+
+msgid "Flag"
+msgstr ""
+
+msgid "Nothing"
+msgstr ""
+
+msgid "Country of the flag"
+msgstr ""
+
+msgid "Your own names and flags"
+msgstr ""
+
+msgid "Leave empty to use the choice above. A flag is two letters of a country: AT for Austria, BR for Brazil."
+msgstr ""
+
+msgid "Colours"
+msgstr ""
+
+msgid "Background"
+msgstr ""
+
+msgid "Border"
+msgstr ""
+
+msgid "Of the floating button and of the open list. In the header and the footer the button takes the colour of the site."
 msgstr ""
 
 msgid "/de/preise/ and not /de/prices/. When this is off, translated addresses lead to the original ones and nothing is lost."

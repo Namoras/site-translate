@@ -74,11 +74,7 @@ add_action('admin_post_sitr', function () {
         $fo = (array) get_option('sitr_formal', []); unset($fo[$k]); if (in_array($_POST['formal'] ?? '', ['formal', 'informal'], true)) $fo[$k] = $_POST['formal'];
         update_option('sitr_engine_lang', $by, false); update_option('sitr_formal', $fo, false); update_option('sitr_terms_' . $k, sanitize_textarea_field(wp_unslash($_POST['terms'] ?? '')), false); $to = 'sitr-glossary&lang=' . $k;
     } elseif ($do === 'switcher') {
-        $n = []; foreach ((array) wp_unslash($_POST['names'] ?? []) as $x => $v) { $v = sanitize_text_field((string) $v); if ($v !== '') $n[sanitize_key($x)] = mb_substr($v, 0, 40); }
-        $loc = sanitize_key($_POST['place'] ?? '');
-        update_option('sitr_menu', ['label' => ($_POST['label'] ?? '') === 'code' ? 'code' : 'name', 'names' => $n, 'place' => isset(get_registered_nav_menus()[$loc]) ? $loc : '']);
-        $c = function ($f, $d) { $v = sanitize_hex_color((string) ($_POST[$f] ?? '')); return $v ?: $d; }; $p = in_array($_POST['pos'] ?? '', ['bottom-right', 'bottom-left', 'top-right', 'top-left'], true) ? $_POST['pos'] : 'bottom-right';
-        update_option('sitr_float', empty($_POST['float']) ? 0 : ['pos' => [$p, $p], 'bg' => $c('bg', '#ffffff'), 'text' => $c('text', '#222222'), 'line' => $c('line', '#cccccc'), 'short' => [0, (int) !empty($_POST['short'])]]); $to = 'sitr-switcher';
+        sitr_switcher_save(); $to = 'sitr-switcher';
     }
     wp_safe_redirect(admin_url('admin.php?page=' . ($to ?? 'sitr') . '&ok=1')); exit;
 });
@@ -108,6 +104,7 @@ add_action('rest_api_init', function () {
     $can = function () { return sitr_can(); };
     $lang = function ($q) { $k = (string) $q->get_param('lang'); return isset(sitr_langs()[$k]) ? $k : ''; };
     $r = function ($p, $m, $f, $boss = false) use ($can, $lang) { register_rest_route('site-translate/v1', $p, ['methods' => $m, 'permission_callback' => $boss ? 'sitr_boss' : $can, 'callback' => function ($q) use ($f, $lang) { $k = $lang($q); return $k === '' ? new WP_Error('sitr', __('There is no such language.', 'site-translate'), ['status' => 400]) : $f($q, $k); }]); };
+    register_rest_route('site-translate/v1', '/place', ['methods' => 'POST', 'permission_callback' => 'sitr_boss', 'callback' => function ($q) { return ['ok' => sitr_place_own((string) $q->get_param('sel'), (string) $q->get_param('pos'))]; }]);
     $r('/paths', 'GET', function () { return sitr_paths(); });
     $r('/addresses', 'GET', function ($q, $k) { return sitr_address_list($k); });
     $r('/spread', 'POST', function ($q, $k) { delete_option('sitr_again'); sitr_prune(); $o = []; sitr_spread($k, array_keys(sitr_langs())); foreach (sitr_langs() as $x => $_) { sitr_recount($x); $s = sitr_stats($x); $o[$x] = ['texts' => $s[0], 'done' => $s[1], 'pages' => $s[2], 'ready' => $s[3]]; } return $o; }, true);

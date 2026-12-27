@@ -83,19 +83,6 @@ add_action('init', function () {
     if (!shortcode_exists('language-switcher')) add_shortcode('language-switcher', 'sitr_switcher');
     if (!shortcode_exists('trp_language')) add_shortcode('trp_language', function ($a, $c = '') { $L = sitr_lang() !== '' ? sitr_langs()[sitr_lang()]['locale'] : sitr_source_locale(); return ($a['language'] ?? '') === $L ? do_shortcode($c) : ''; });
 }, 99);
-/* The floating switcher */
-add_action('wp_footer', function () {
-    if (!get_option('sitr_float') || sitr_resting()) return;
-    $v = sitr_versions(); if (count($v) < 2) return; $cur = sitr_lang() ?: sitr_source(); $li = '';
-    $name = 'sitr_label';
-    foreach ($v as $k => $u) if ($k !== $cur) $li .= '<li><a data-sitr-keep hreflang="' . esc_attr(isset(sitr_langs()[$k]) ? sitr_code($k) : $k) . '" href="' . esc_url($u) . '">' . esc_html($name($k)) . '</a></li>';
-    $f = get_option('sitr_float'); if (!is_array($f)) $f = ['pos' => ['bottom-right', 'bottom-right'], 'bg' => '#ffffff', 'text' => '#222222', 'line' => '#cccccc', 'short' => [0, 0]];
-    $css = function ($p, $short) { $up = strpos($p, 'top') === 0; $x = strpos($p, 'left') !== false ? 'left' : 'right'; $y = $x === 'left' ? 'right' : 'left';
-        return '.sitr-float{' . ($up ? 'top:0;bottom:auto;border-radius:0 0 8px 8px' : 'bottom:0;top:auto;border-radius:8px 8px 0 0') . ";$x:12px;$y:auto;min-width:" . ($short ? 0 : 130) . 'px}.sitr-float .sitr-fn{display:' . ($short ? 'none' : 'inline') . '}.sitr-float .sitr-fc{display:' . ($short ? 'inline' : 'none') . '}'; };
-    $code = sitr_short($cur);
-    echo '<details class="sitr-float" translate="no"><summary aria-label="' . esc_attr('Language: ' . $name($cur)) . '"><span class="sitr-fn">' . esc_html($name($cur)) . '</span><span class="sitr-fc">' . esc_html($code) . '</span></summary><ul>' . $li . '</ul></details><style>.sitr-float{position:fixed;z-index:9999;background:' . esc_attr($f['bg']) . ';color:' . esc_attr($f['text']) . ';border:1px solid ' . esc_attr($f['line']) . ';font:14px/1.4 sans-serif}.sitr-float summary{padding:10px 14px;cursor:pointer}.sitr-float ul{list-style:none;margin:0;padding:0 0 6px;max-height:50vh;overflow:auto}.sitr-float a{display:block;padding:9px 14px;color:inherit;text-decoration:none}.sitr-float a:hover,.sitr-float a:focus{background:#0000000d}' . $css($f['pos'][0], $f['short'][0]) . '@media(max-width:768px){' . $css($f['pos'][1], $f['short'][1]) . '}</style>';
-});
-
 /* ---------- The page in the administration ---------- */
 add_action('rest_api_init', function () {
     $r = function ($p, $f) { register_rest_route('site-translate/v1', '/move/' . $p, ['methods' => 'POST', 'permission_callback' => 'sitr_boss', 'callback' => function ($q) use ($f) { @set_time_limit(300); return $f($q); }]); };

@@ -403,63 +403,6 @@ msgstr "Pridėti kalbą"
 msgid "Add"
 msgstr "Pridėti"
 
-msgid "Languages are shown as"
-msgstr "Kaip rodyti kalbas"
-
-msgid "Full names: Deutsch, Français"
-msgstr "Visi pavadinimai: Deutsch, Français"
-
-msgid "Short: DE, FR"
-msgstr "Trumpai: DE, FR"
-
-msgid "Your own names"
-msgstr "Jūsų pavadinimai"
-
-msgid "Leave empty to use the choice above."
-msgstr "Palikite tuščią, jei tinka pasirinkimas viršuje."
-
-msgid "Do not add"
-msgstr "Nepridėti"
-
-msgid "Add to the menu of the site"
-msgstr "Pridėti prie svetainės meniu"
-
-msgid "Or put the shortcode <code>[site_languages]</code> anywhere: into a page, a widget or a template."
-msgstr "Arba bet kur įdėkite trumpąjį kodą <code>[site_languages]</code>: į puslapį, valdiklį ar šabloną."
-
-msgid "Floating menu"
-msgstr "Plaukiojantis meniu"
-
-msgid "show it in a corner of every page"
-msgstr "rodyti kiekvieno puslapio kampe"
-
-msgid "Corner"
-msgstr "Kampas"
-
-msgid "Bottom right"
-msgstr "Apačioje dešinėje"
-
-msgid "Bottom left"
-msgstr "Apačioje kairėje"
-
-msgid "Top right"
-msgstr "Viršuje dešinėje"
-
-msgid "Top left"
-msgstr "Viršuje kairėje"
-
-msgid "short on a phone"
-msgstr "telefone trumpai"
-
-msgid "Colours"
-msgstr "Spalvos"
-
-msgid "Background"
-msgstr "Fonas"
-
-msgid "Border"
-msgstr "Rėmelis"
-
 msgid "The key is set in wp-config.php."
 msgstr "Raktas įrašytas faile wp-config.php."
 
@@ -606,6 +549,171 @@ msgstr "Svetainės pačios puslapiai"
 
 msgid "The site already has these pages under a language address. They are shown instead of a translation and are not changed."
 msgstr "Šie puslapiai kalbos adresu svetainėje jau yra. Jie rodomi vietoj vertimo ir nekeičiami."
+
+msgid "Click the part of the page beside which the languages must be."
+msgstr "Spustelėkite puslapio vietą, prie kurios turi būti kalbos."
+
+msgid "Before it"
+msgstr "Prieš ją"
+
+msgid "After it"
+msgstr "Po jos"
+
+msgid "Inside, at the start"
+msgstr "Viduje, pradžioje"
+
+msgid "Inside, at the end"
+msgstr "Viduje, pabaigoje"
+
+msgid "Take a bigger part"
+msgstr "Paimti didesnę dalį"
+
+msgid "Cancel"
+msgstr "Atšaukti"
+
+msgid "It was not saved. Reload the page and try again."
+msgstr "Neišsaugota. Įkelkite puslapį iš naujo ir bandykite dar kartą."
+
+msgid "Not shown"
+msgstr "Nerodyti"
+
+msgid "On all devices"
+msgstr "Visuose įrenginiuose"
+
+msgid "Only on a computer"
+msgstr "Tik kompiuteryje"
+
+msgid "Only on a phone"
+msgstr "Tik telefone"
+
+msgid "Bottom right"
+msgstr "Apačioje dešinėje"
+
+msgid "Bottom left"
+msgstr "Apačioje kairėje"
+
+msgid "Top right"
+msgstr "Viršuje dešinėje"
+
+msgid "Top left"
+msgstr "Viršuje kairėje"
+
+msgid "Header"
+msgstr "Antraštė"
+
+msgid "Position"
+msgstr "Padėtis"
+
+msgid "After the menu"
+msgstr "Po meniu"
+
+msgid "Before the menu"
+msgstr "Prieš meniu"
+
+msgid "At the end of the line"
+msgstr "Eilutės gale"
+
+msgid "Footer"
+msgstr "Poraštė"
+
+msgid "Left"
+msgstr "Kairėje"
+
+msgid "Centre"
+msgstr "Viduryje"
+
+msgid "Right"
+msgstr "Dešinėje"
+
+msgid "Floating button"
+msgstr "Plaukiojantis mygtukas"
+
+msgid "Corner on a computer"
+msgstr "Kampas kompiuteryje"
+
+msgid "Corner on a phone"
+msgstr "Kampas telefone"
+
+msgid "Distance from the top or bottom, pixels"
+msgstr "Atstumas nuo viršaus ar apačios, pikseliais"
+
+msgid "Distance from the side, pixels"
+msgstr "Atstumas nuo šono, pikseliais"
+
+msgid "short name on a computer"
+msgstr "kompiuteryje trumpas pavadinimas"
+
+msgid "short on a phone"
+msgstr "telefone trumpai"
+
+msgid "Menu of the site"
+msgstr "Svetainės meniu"
+
+msgid "Your own place"
+msgstr "Sava vieta"
+
+msgid "Show the place in the page"
+msgstr "Parodyti vietą puslapyje"
+
+msgid "Chosen:"
+msgstr "Pasirinkta:"
+
+msgid "Click any part of the page, and the languages are put beside it."
+msgstr "Spustelėkite bet kurią puslapio vietą, ir kalbos atsiras prie jos."
+
+msgid "Where to show"
+msgstr "Kur rodyti"
+
+msgid "Several places may be used at once. Or put the shortcode <code>[site_languages]</code> into a page, a widget or a template."
+msgstr "Galima pasirinkti kelias vietas iškart. Arba įdėkite trumpąjį kodą <code>[site_languages]</code> į puslapį, valdiklį ar šabloną."
+
+msgid "See the site"
+msgstr "Pažiūrėti svetainę"
+
+msgid "Languages are shown as"
+msgstr "Kaip rodyti kalbas"
+
+msgid "Full names: Deutsch, Français"
+msgstr "Visi pavadinimai: Deutsch, Français"
+
+msgid "Short: DE, FR"
+msgstr "Trumpai: DE, FR"
+
+msgid "Only the flag or the globe on the button, names in the list"
+msgstr "Mygtuke tik vėliava arba gaublys, sąraše – pavadinimai"
+
+msgid "Before the name"
+msgstr "Prieš pavadinimą"
+
+msgid "Globe"
+msgstr "Gaublys"
+
+msgid "Flag"
+msgstr "Vėliava"
+
+msgid "Nothing"
+msgstr "Nieko"
+
+msgid "Country of the flag"
+msgstr "Vėliavos šalis"
+
+msgid "Your own names and flags"
+msgstr "Savi pavadinimai ir vėliavos"
+
+msgid "Leave empty to use the choice above. A flag is two letters of a country: AT for Austria, BR for Brazil."
+msgstr "Palikite tuščia, jei tinka pasirinkimas viršuje. Vėliava nurodoma dviem šalies raidėmis: AT – Austrija, BR – Brazilija."
+
+msgid "Colours"
+msgstr "Spalvos"
+
+msgid "Background"
+msgstr "Fonas"
+
+msgid "Border"
+msgstr "Rėmelis"
+
+msgid "Of the floating button and of the open list. In the header and the footer the button takes the colour of the site."
+msgstr "Plaukiojančio mygtuko ir atidaryto sąrašo. Antraštėje ir poraštėje mygtukas perima svetainės spalvą."
 
 msgid "/de/preise/ and not /de/prices/. When this is off, translated addresses lead to the original ones and nothing is lost."
 msgstr "/de/preise/, o ne /de/prices/. Išjungus išversti adresai veda į originalius, niekas nedingsta."
