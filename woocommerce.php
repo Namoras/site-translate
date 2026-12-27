@@ -5,26 +5,6 @@
  */
 if (!defined('ABSPATH')) exit;
 
-/** Language of a request made by a script of the page: the page it came from tells it. */
-function sitr_from_page() {
-    static $r = null; if ($r !== null) return $r;
-    $r = ''; $x = wp_parse_url((string) ($_SERVER['HTTP_REFERER'] ?? ''));
-    if (!$x || strtolower($x['host'] ?? '') !== strtolower((string) wp_parse_url(home_url(), PHP_URL_HOST))) return $r;
-    $p = $x['path'] ?? '/'; $b = sitr_base(); if ($b !== '' && strpos($p . '/', $b . '/') === 0) $p = substr($p, strlen($b));
-    if (preg_match('~^/(' . SITR_CODE . ')(?:/|$)~', $p, $m) && isset(sitr_langs()[$m[1]]) && (sitr_public($m[1]) || sitr_can())) $r = $m[1];
-    return $r;
-}
-/** A piece of HTML or a plain text in a language. During the scan its texts are collected. */
-function sitr_piece($s, $lang) {
-    if (!is_string($s) || $lang === '' || trim($s) === '') return $s;
-    if (strpos($s, '<') === false) { /* the answer is coded in the same way as the original was, and without a translation nothing changes */
-        $plain = html_entity_decode($s, ENT_QUOTES | ENT_HTML5, 'UTF-8'); $t = sitr_t($plain, $lang);
-        return $t === $plain ? $s : ($plain !== $s || strpbrk($t, '<>') !== false ? htmlspecialchars($t, ENT_NOQUOTES | ENT_HTML5, 'UTF-8') : $t);
-    }
-    if (sitr_collecting()) { $p = new Sitr_Page($s, $lang); sitr_load($p->need, $lang); sitr_remember($p->need, $lang); $GLOBALS['sitr_extra'] = $p->need + ($GLOBALS['sitr_extra'] ?? []); return $s; }
-    return sitr_html($s, $lang);
-}
-
 /* ---------- Variations: they are kept in an attribute of the form, or are loaded when there are many ---------- */
 add_filter('woocommerce_available_variation', function ($v) {
     $L = sitr_lang() ?: (wp_doing_ajax() || isset($_GET['wc-ajax']) ? sitr_from_page() : '');
