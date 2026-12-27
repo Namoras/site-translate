@@ -310,3 +310,56 @@ msgstr "Versti puslapį"
 msgid "TranslatePress has no such language."
 msgstr "TranslatePress tokios kalbos neturi."
 
+msgid "Title is not translated"
+msgstr "Pavadinimas neišverstas"
+
+msgid "Title is too long"
+msgstr "Pavadinimas per ilgas"
+
+msgid "Several pages have the same title"
+msgstr "Keli puslapiai turi tą patį pavadinimą"
+
+msgid "Description is not translated"
+msgstr "Aprašymas neišverstas"
+
+msgid "Description is too long"
+msgstr "Aprašymas per ilgas"
+
+msgid "Several pages have the same description"
+msgstr "Keli puslapiai turi tą patį aprašymą"
+
+msgid "The original page has no description"
+msgstr "Originalus puslapis neturi aprašymo"
+
+msgid "Address is in the original language"
+msgstr "Adresas originalo kalba"
+
+msgid "Address is cut in the middle of a word"
+msgstr "Adresas nukirptas žodžio viduryje"
+
+msgid "Numbers differ from the original"
+msgstr "Skaičiai skiriasi nuo originalo"
+
+msgid "Check for search engines"
+msgstr "Patikra paieškos sistemoms"
+
+msgid "Nothing to correct."
+msgstr "Taisyti nėra ko."
+
+msgid "If the list has never been filled, press “Collect texts” once."
+msgstr "Jei sąrašas dar nebuvo pildytas, vieną kartą paspauskite „Surinkti tekstus“."
+
+msgid "What"
+msgstr "Kas"
+
+msgid "Text"
+msgstr "Tekstas"
+
+msgid "Addresses"
+msgstr "Adresai"
+
+msgid "translate the addresses of new pages"
+msgstr "versti naujų puslapių adresus"
+
+msgid "Addresses that visitors and search engines already know do not change."
+msgstr "Adresai, kuriuos lankytojai ir paieškos sistemos jau žino, nesikeičia."

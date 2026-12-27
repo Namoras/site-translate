@@ -310,3 +310,56 @@ msgstr ""
 msgid "TranslatePress has no such language."
 msgstr ""
 
+msgid "Title is not translated"
+msgstr ""
+
+msgid "Title is too long"
+msgstr ""
+
+msgid "Several pages have the same title"
+msgstr ""
+
+msgid "Description is not translated"
+msgstr ""
+
+msgid "Description is too long"
+msgstr ""
+
+msgid "Several pages have the same description"
+msgstr ""
+
+msgid "The original page has no description"
+msgstr ""
+
+msgid "Address is in the original language"
+msgstr ""
+
+msgid "Address is cut in the middle of a word"
+msgstr ""
+
+msgid "Numbers differ from the original"
+msgstr ""
+
+msgid "Check for search engines"
+msgstr ""
+
+msgid "Nothing to correct."
+msgstr ""
+
+msgid "If the list has never been filled, press “Collect texts” once."
+msgstr ""
+
+msgid "What"
+msgstr ""
+
+msgid "Text"
+msgstr ""
+
+msgid "Addresses"
+msgstr ""
+
+msgid "translate the addresses of new pages"
+msgstr ""
+
+msgid "Addresses that visitors and search engines already know do not change."
+msgstr ""

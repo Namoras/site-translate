@@ -16,7 +16,7 @@ function sitr_move_spread($from) {
     global $wpdb; $n = 0;
     foreach (sitr_move_langs() as $k => $_) if ($k !== $from) {
         $wpdb->query($wpdb->prepare('INSERT IGNORE INTO ' . sitr_tbl() . " (lang,hash,src,dst,st,upd) SELECT %s, hash, src, '', 0, upd FROM " . sitr_tbl() . ' WHERE lang = %s AND st < 9', $k, $from));
-        $wpdb->query($wpdb->prepare('INSERT INTO ' . sitr_tbl('pages') . ' (lang,path,words,done,hashes,upd,idx) SELECT %s, path, words, 0, hashes, upd, idx FROM ' . sitr_tbl('pages') . ' AS x WHERE x.lang = %s ON DUPLICATE KEY UPDATE words = VALUES(words), hashes = VALUES(hashes), idx = VALUES(idx)', $k, $from)); $n++;
+        $wpdb->query($wpdb->prepare('INSERT INTO ' . sitr_tbl('pages') . ' (lang,path,words,done,hashes,upd,idx,seo) SELECT %s, path, words, 0, hashes, upd, idx, seo FROM ' . sitr_tbl('pages') . ' AS x WHERE x.lang = %s ON DUPLICATE KEY UPDATE words = VALUES(words), hashes = VALUES(hashes), idx = VALUES(idx), seo = VALUES(seo)', $k, $from)); $n++;
     }
     return $n;
 }

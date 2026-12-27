@@ -50,7 +50,8 @@ function sitr_buffer($html) {
             $wpdb->query($wpdb->prepare('INSERT INTO ' . sitr_tbl('pages') . ' (lang,path,words,done,hashes,upd) VALUES (%s,%s,%d,%d,%s,%s) ON DUPLICATE KEY UPDATE words = VALUES(words), done = VALUES(done), hashes = VALUES(hashes), upd = VALUES(upd)', $L, $path, $w, $d, $j, current_time('mysql', true)));
             sitr_mark($L);
         } /* the date is the date of a real change */
-        $wpdb->query($wpdb->prepare('UPDATE ' . sitr_tbl('pages') . ' SET idx = %d WHERE lang = %s AND path = %s', sitr_indexable($html, $path, $L), $L, $path));
+        $wpdb->query($wpdb->prepare('UPDATE ' . sitr_tbl('pages') . ' SET idx = %d, seo = %s WHERE lang = %s AND path = %s', sitr_indexable($html, $path, $L), sitr_seo_marks($html, $need), $L, $path));
+        if (!$was) sitr_slug_wait($L, $path);
     }
     return $P->html();
 }
