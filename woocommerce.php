@@ -124,7 +124,7 @@ add_action('template_redirect', function () {
 }, 1);
 /* Sentences that a visitor sees only after buying or pressing something: the page "Order received" and the messages. The scan of the checkout writes them down. */
 function sitr_shop_sentences() {
-    $o = []; foreach (['Order received', 'Thank you. Your order has been received.', 'Order number:', 'Date:', 'Total:', 'Email:', 'Payment method:', 'Order details', 'Product', 'Total', 'Subtotal:', 'Subtotal', 'Shipping:', 'Discount:', 'Tax:', 'Note:', 'Billing address', 'Shipping address', 'Order again', 'View cart', 'Checkout', 'Undo?', 'Cart updated.', 'Coupon code applied successfully.', 'Coupon has been removed.', 'Your cart is currently empty.', 'Return to shop', 'Please choose product options…',
+    $o = []; foreach (['Order received', 'Thank you. Your order has been received.', 'Order number:', 'Date:', 'Total:', 'Email:', 'Payment method:', 'Order details', 'Product', 'Total', 'Subtotal:', 'Subtotal', 'Shipping:', 'Discount:', 'Tax:', 'Note:', 'Billing address', 'Shipping address', 'Order again', 'View cart', 'Checkout', 'Undo?', 'Cart updated.', 'Coupon code applied successfully.', 'Coupon has been removed.', 'Your cart is currently empty.', 'Return to shop', 'Shipping to %s.', 'Remove %s from cart', '%s quantity', 'Please choose product options…',
         '%s removed.', '%s is a required field.', '%s has been added to your cart.', 'Sorry, this product cannot be purchased.', 'You cannot add another "%s" to your cart.', 'Please read and accept the terms and conditions to proceed with your order.', 'Invalid payment method.', 'Unfortunately your order cannot be processed as the originating bank/merchant has declined your transaction. Please attempt your purchase again.', 'Pay'] as $s) $o[] = translate($s, 'woocommerce'); // phpcs:ignore WordPress.WP.I18n
     $o[] = _n('%s has been added to your cart.', '%s have been added to your cart.', 2, 'woocommerce'); foreach (['Billing %s', 'Shipping %s'] as $s) $o[] = _x($s, 'checkout-validation', 'woocommerce'); // phpcs:ignore WordPress.WP.I18n
     if (WC()->payment_gateways()) foreach (WC()->payment_gateways()->payment_gateways() as $g) if ($g->enabled === 'yes' && !empty($g->instructions) && is_string($g->instructions)) $o[] = wp_strip_all_tags($g->instructions);
@@ -234,7 +234,9 @@ add_action('wpo_wcpdf_after_html', function () { $x = array_pop($GLOBALS['sitr_d
 function sitr_speak($L) {
     $was = $GLOBALS['sitr_mail_site'] ?? null; unset($GLOBALS['sitr_mail_site']);
     /* the words of WooCommerce come from its official language pack; when it is not installed, they stay in the original language */
-    $ok = switch_to_locale($L === '' ? sitr_source_locale() : sitr_langs()[$L]['locale']); /* before the mark: with it WordPress would think that nothing has to be switched */
+    $loc = $L === '' ? sitr_source_locale() : sitr_langs()[$L]['locale']; $ok = switch_to_locale($loc);
+    if (!$ok && $L !== '' && determine_locale() !== $loc) $ok = switch_to_locale(sitr_source_locale()); /* no language pack: the words of the original are translated afterwards, those of the administration would not be */
+    /* before the mark: with it WordPress would think that nothing has to be switched */
     $GLOBALS['sitr_mail'][] = $L; if ($L === '') $GLOBALS['sitr_mail_site'] = 1;
     if ($ok) { add_filter('plugin_locale', 'get_locale'); WC()->load_plugin_textdomain(); }
     return [$ok, $was];

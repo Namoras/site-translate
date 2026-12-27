@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Site Translate
  * Description: Translates the whole site. Every language has its own addresses (/de/...), texts are edited by clicking on them in the page, missing texts can be translated with Claude or DeepL. Free, and all translations stay in your site.
- * Version: 1.16.0
+ * Version: 1.16.1
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * License: GPL-2.0-or-later
@@ -11,7 +11,7 @@
  * Domain Path: /languages
  */
 if (!defined('ABSPATH')) exit;
-define('SITR_VER', '1.16.0');
+define('SITR_VER', '1.16.1');
 define('SITR_DIR', plugin_dir_path(__FILE__));
 define('SITR_URL', plugin_dir_url(__FILE__));
 const SITR_CODE = '[a-z]{2,3}(?:-[a-z]{2,4})?'; /* a language in an address: de, eng, pt-br */
@@ -23,7 +23,7 @@ function sitr_langs($again = false) { static $l = null; if ($l === null || $agai
 function sitr_source_locale() { return (string) get_option('sitr_source_locale', '') ?: (get_option('WPLANG') ?: 'en_US'); }
 /* The original may be written in another language than WordPress is set to: Lithuanian pages, English administration. Visitors then get the buttons and messages of the original language; the administration keeps its own. Runs before switch_to_locale(). */
 add_filter('locale', function ($l) {
-    $x = (string) get_option('sitr_source_locale', ''); if ($x === '' || $x === $l || sitr_resting()) return $l;
+    $x = (string) get_option('sitr_source_locale', ''); if ($x === '' || $x === $l || sitr_resting() || ($GLOBALS['pagenow'] ?? '') === 'wp-login.php') return $l;
     if (empty($GLOBALS['sitr_mail_site']) && (is_admin() && !wp_doing_ajax() || wp_doing_ajax() && strpos((string) wp_get_raw_referer(), '/wp-admin/') !== false)) return $l;
     return $x;
 }, 1);

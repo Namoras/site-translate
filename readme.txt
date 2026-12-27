@@ -2,13 +2,18 @@
 Tags: translation, multilingual, deepl, claude, language
 Requires at least: 6.0
 Requires PHP: 7.4
-Stable tag: 1.16.0
+Stable tag: 1.16.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Translates the whole site: click a text to edit it, or translate automatically with Claude or DeepL. Free.
 
 == Changelog ==
+
+= 1.16.1 =
+* An e-mail about an order in a language without a language pack of WooCommerce no longer keeps words of the administration.
+* The page for logging in stays in the language of WordPress.
+* “Shipping to …” in the cart is translated as a whole sentence.
 
 = 1.16.0 =
 * Contact Form 7: the messages under the fields and after sending, and the page that opens after it, are in the language of the page.
