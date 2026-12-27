@@ -56,7 +56,7 @@ It provides `$TRP_LANGUAGE`, the filter `trp_translated_html` and `TRP_Translate
 
 ## Not supported yet
 
-- WooCommerce: product variations, the mini cart, the cart and checkout blocks work, but e-mails stay in the original language, and payment gateways and the classic checkout are not tested. Try it on a copy of your shop first.
+- WooCommerce: product variations, the mini cart, the cart and checkout blocks and customer e-mails work. Payment gateways, the classic checkout and the official language packs are not tested. Try it on a copy of your shop first.
 - Language packs of WordPress and plugins are not switched on for the translated pages.
 - Texts that a page loads later with JavaScript.
 - A language prefix for the original language (for example `/en/`).
@@ -76,6 +76,7 @@ Without a key nothing leaves your site. With a key, the texts of your pages, the
 | `sitr_js` | texts of your scripts, they arrive in `window.SITR.t` |
 | `sitr_fragment` | the part of a link after `#` |
 | `sitr_always` | paths that are always open in every language, such as the WooCommerce cart, checkout and account |
+| `sitr_sitemap_urls` | addresses in the sitemap of a language |
 | `sitr_changed` | runs when the translations of a language changed |
 
 ## License
