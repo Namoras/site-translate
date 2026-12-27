@@ -1,6 +1,18 @@
 (()=>{
 const $=(s,r=document)=>r.querySelector(s),A=SITRA,_=(k,...a)=>a.reduce((t,x,i)=>t.split('%'+(i+1)).join(x),A.t[k]);
 {const c=document.getElementById('sitr-copy');if(c)c.onclick=async()=>{try{await navigator.clipboard.writeText(c.dataset.t)}catch(e){const t=document.createElement('textarea');t.value=c.dataset.t;document.body.append(t);t.select();document.execCommand('copy');t.remove()}document.getElementById('sitr-copied').textContent=A.t.copied}}
+/* Explanations: the mouse on a setting, the keyboard or a press on "?" */
+{const b=document.createElement('div');b.id='sitr-tip';b.setAttribute('role','tooltip');b.hidden=true;document.body.append(b);let on=null,t=0,pin=false;
+const hide=()=>{clearTimeout(t);b.hidden=true;pin=false;if(on)on.removeAttribute('aria-describedby');on=null},
+show=(e,k)=>{clearTimeout(t);const x=A.tips&&A.tips[k];if(!x)return;if(on&&on!==e)hide();on=e;b.replaceChildren();if(x[0]){const p=document.createElement('p');p.textContent=x[0];b.append(p)}if(x[1]){const d=document.createElement('div');d.className='sp';d.innerHTML=x[1];b.append(d)}b.hidden=false;e.setAttribute('aria-describedby','sitr-tip');const r=e.getBoundingClientRect(),w=b.offsetWidth,h=b.offsetHeight,W=document.documentElement.clientWidth,H=innerHeight;b.style.left=Math.max(8,Math.min(r.left-12,W-w-8))+'px';b.style.top=(r.bottom+8+h>H&&r.top-8-h>0?r.top-8-h:Math.min(r.bottom+8,Math.max(8,H-h-8)))+'px'},
+later=()=>{clearTimeout(t);if(!pin)t=setTimeout(hide,180)};
+b.onmouseenter=()=>clearTimeout(t);b.onmouseleave=later;
+document.querySelectorAll('[data-tip]').forEach(e=>{const k=e.dataset.tip,q=e.classList.contains('sitr-q');
+/* the name of the setting shows the explanation too */
+const near=[e];if(q){const p=e.parentElement,v=e.previousElementSibling;if(/^(TH|H2|H3)$/.test(p.tagName))near.push(p);else if(v&&/^(LABEL|FORM|BUTTON|SELECT)$/.test(v.tagName))near.push(v)}
+near.forEach(n=>{n.addEventListener('mouseenter',()=>{if(pin)return;clearTimeout(t);t=setTimeout(()=>show(e,k),on?0:350)});n.addEventListener('mouseleave',later)});
+if(q){e.onclick=v=>{v.preventDefault();if(on===e&&pin)hide();else{show(e,k);pin=true}};e.onfocus=()=>{if(e.matches(':focus-visible'))show(e,k)};e.onblur=()=>{if(on===e)hide()}}else e.addEventListener('click',hide)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&on)hide()});document.addEventListener('click',e=>{if(pin&&!e.target.closest('.sitr-q,#sitr-tip'))hide()});addEventListener('scroll',()=>{if(on)hide()},{passive:true})}
 document.querySelectorAll('form[data-ask]').forEach(f=>f.onsubmit=()=>confirm(f.dataset.ask));
 const api=async(p,o={})=>{const r=await fetch(A.rest+p,{method:o.body?'POST':'GET',headers:{'X-WP-Nonce':A.nonce,...(o.body?{'Content-Type':'application/json'}:{})},body:o.body?JSON.stringify(o.body):undefined});const j=await r.json().catch(()=>({message:_('noanswer',r.status)}));if(!r.ok)throw new Error(j.message||r.status);return j};
 const url=p=>A.rest.includes('?')?p.replace('?','&'):p;

@@ -90,7 +90,7 @@ function sitr_page_seo() {
     if (!sitr_langs()) { sitr_first('sitr-seo'); return; }
     $k = sitr_lang_now(); $types = sitr_seo_types(); $only = sanitize_key($_GET['type'] ?? ''); $all = sitr_seo($k); $by = array_count_values(array_column($all, 0));
     $u = function ($a) use ($k) { return esc_url(add_query_arg($a + ['page' => 'sitr-seo', 'lang' => $k], admin_url('admin.php'))); };
-    sitr_head('sitr-seo'); sitr_lang_links('sitr-seo', $k);
+    sitr_head('sitr-seo'); echo '<p>' . esc_html__('What does this list show?', 'site-translate') . sitr_tip('seo_tab') . '</p>'; sitr_lang_links('sitr-seo', $k);
     if (!$all) { echo '<p><strong>' . esc_html__('Nothing to correct.', 'site-translate') . '</strong> ' . esc_html__('If the list has never been filled, press “Collect texts” once.', 'site-translate') . '</p></div>'; return; }
     echo '<ul class="subsubsub" style="float:none">'; foreach ($types as $x => $n) if (!empty($by[$x])) echo '<li><a href="' . $u(['type' => $x]) . '"' . ($x === $only ? ' class="current"' : '') . '>' . esc_html($n) . ' <span class="count">(' . (int) $by[$x] . ')</span></a>&nbsp; </li>'; echo '</ul>';
     echo '<table class="widefat striped"><thead><tr><th>' . esc_html__('What', 'site-translate') . '</th><th>' . esc_html__('Page', 'site-translate') . '</th><th>' . esc_html__('Text', 'site-translate') . '</th></tr></thead><tbody>'; $i = 0;

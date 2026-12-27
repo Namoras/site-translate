@@ -1,1159 +1,1085 @@
 msgid ""
 msgstr ""
-"Content-Transfer-Encoding: 8bit\n"
+"Project-Id-Version: Site Translate\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language: lt_LT\n"
-"Language-Team: \n"
-"Last-Translator: \n"
-"MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-27T18:29:39+00:00\n"
-"POT-Creation-Date: 2026-12-27T18:29:39+00:00\n"
-"Project-Id-Version: Site Translate\n"
-"Report-Msgid-Bugs-To: \n"
 
-#. Plugin Name of the plugin
-#: site-translate.php:3
-msgid "Site Translate"
-msgstr ""
-
-#. Description of the plugin
-#: site-translate.php:4
-msgid "Translates the whole site. Every language has its own addresses (/de/...), texts are edited by clicking on them in the page, missing texts can be translated with Claude or DeepL. Free, and all translations stay in your site."
-msgstr ""
-
-#: admin.php:9
-#: settings.php:10
 msgid "Languages"
 msgstr "Kalbos"
 
-#: admin.php:9
 msgid "Language menu"
 msgstr "Kalbų meniu"
 
-#: admin.php:9
 msgid "Automatic translation"
 msgstr "Automatinis vertimas"
 
-#: admin.php:9
-#: settings.php:78
 msgid "Glossary"
 msgstr "Žodynėlis"
 
-#: admin.php:9
-#: tools.php:7
 msgid "Addresses"
 msgstr "Adresai"
 
-#: admin.php:9
 msgid "All texts"
 msgstr "Visi tekstai"
 
-#: admin.php:9
 msgid "Check for search engines"
 msgstr "Patikra paieškos sistemoms"
 
-#: admin.php:9
-#: tools.php:91
 msgid "Settings"
 msgstr "Nustatymai"
 
-#: admin.php:9
 msgid "Tools"
 msgstr "Įrankiai"
 
-#: admin.php:10
 msgid "Moving from TranslatePress"
 msgstr "Perėjimas iš „TranslatePress“"
 
-#: admin.php:17
-#: settings.php:6
 msgid "Translations"
 msgstr "Vertimai"
 
-#: admin.php:20
-#: settings.php:6
-#: settings.php:35
 msgid "Translate in the page"
 msgstr "Versti puslapyje"
 
-#: admin.php:27
 msgid "The server did not answer (%1)."
 msgstr "Serveris neatsakė (%1)."
 
-#: admin.php:27
-#: move.php:123
 msgid "Pages read: %1 of %2"
 msgstr "Peržiūrėta puslapių: %1 iš %2"
 
-#: admin.php:28
 msgid "Texts: %1, translated: %2. Pages ready: %3 of %4."
 msgstr "Tekstų: %1, išversta: %2. Paruošta puslapių: %3 iš %4."
 
-#: admin.php:28
-#: move.php:123
 msgid "Did not open: %1."
 msgstr "Neatsidarė: %1."
 
-#: admin.php:29
 msgid "Translated %1, %2 left…"
 msgstr "Išversta %1, liko %2…"
 
-#: admin.php:29
 msgid "Done. Translated: %1 of %2 texts."
 msgstr "Baigta. Išversta tekstų: %1 iš %2."
 
-#: admin.php:30
 msgid "Taken from TranslatePress: %1. Still not translated: %2."
 msgstr "Perimta iš TranslatePress: %1. Dar neišversta: %2."
 
-#: admin.php:31
 msgid "Left untranslated, because the translation was the same as the original: %1."
 msgstr "Palikta neišversta, nes vertimas sutapo su originalu: %1."
 
-#: admin.php:32
-#: admin.php:99
-#: settings.php:102
 msgid "Translation"
 msgstr "Vertimas"
 
-#: admin.php:32
-#: admin.php:99
-#: settings.php:14
-#: settings.php:75
-#: settings.php:102
-#: switcher.php:87
-#: tools.php:80
 msgid "Save"
 msgstr "Išsaugoti"
 
-#: admin.php:32
 msgid "Saved"
 msgstr "Išsaugota"
 
-#: admin.php:32
 msgid "No texts found."
 msgstr "Tekstų nerasta."
 
-#: admin.php:33
 msgid "Uploaded: %1"
 msgstr "Įkelta: %1"
 
-#: admin.php:33
 msgid "not suitable: %1"
 msgstr "netiko: %1"
 
-#: admin.php:33
 msgid "left as checked by a person: %1"
 msgstr "palikta žmogaus patikrintų: %1"
 
-#: admin.php:33
 msgid "This file is not suitable: %1"
 msgstr "Failas netinka: %1"
 
-#: admin.php:34
 msgid "The translation is not saved. Go on without it?"
 msgstr "Vertimas neišsaugotas. Tęsti be jo?"
 
-#: admin.php:34
 msgid "Keep the marks {1} {/1}: they stand for bold text, a link or an icon."
 msgstr "Ženklus {1} {/1} palikite: jie žymi paryškinimą, nuorodą ar piktogramą."
 
-#: admin.php:35
 msgid "Filled: %1. Look through them and press Save."
 msgstr "Užpildyta: %1. Peržiūrėkite ir spauskite „Išsaugoti“."
 
-#: admin.php:35
 msgid "Another page already has this address, so these were not saved: %1"
 msgstr "Tokį adresą jau turi kitas puslapis, todėl neišsaugota: %1"
 
-#: admin.php:36
 msgid "Copied."
 msgstr "Nukopijuota."
 
-#: admin.php:37
 msgid "Translated: %1 %"
 msgstr "Išversta: %1 %"
 
-#: admin.php:37
 msgid "Everything on this page is translated."
 msgstr "Šiame puslapyje viskas išversta."
 
-#: admin.php:42
 msgid "You are not allowed to do this."
 msgstr "Neturite teisės to daryti."
 
-#: admin.php:88
-#: move.php:125
-#: settings.php:28
-#: settings.php:41
-#: tools.php:79
 msgid "Language"
 msgstr "Kalba"
 
-#: admin.php:92
 msgid "Show"
 msgstr "Rodyti"
 
-#: admin.php:92
 msgid "All"
 msgstr "Visi"
 
-#: admin.php:92
 msgid "Not translated"
 msgstr "Neišversti"
 
-#: admin.php:92
 msgid "Automatic"
 msgstr "Automatiniai"
 
-#: admin.php:92
 msgid "Checked by a person"
 msgstr "Patikrinti žmogaus"
 
-#: admin.php:92
 msgid "Search in originals and translations"
 msgstr "Ieškoti originaluose ir vertimuose"
 
-#: admin.php:92
 msgid "Show more"
 msgstr "Rodyti daugiau"
 
-#: admin.php:92
 msgid "File"
 msgstr "Failas"
 
-#: admin.php:92
 msgid "Download translations"
 msgstr "Atsisiųsti vertimus"
 
-#: admin.php:92
 msgid "Download untranslated texts"
 msgstr "Atsisiųsti neišverstus tekstus"
 
-#: admin.php:92
 msgid "Upload translations"
 msgstr "Įkelti vertimus"
 
-#: admin.php:99
 msgid "Click a text in the page and change its translation here."
 msgstr "Spustelėkite tekstą puslapyje ir pataisykite jo vertimą čia."
 
-#: admin.php:99
-#: settings.php:102
 msgid "Original"
 msgstr "Originalas"
 
-#: admin.php:99
 msgid "Next untranslated"
 msgstr "Kitas neišverstas"
 
-#: admin.php:99
 msgid "Hidden texts of this page"
 msgstr "Nematomi šio puslapio tekstai"
 
-#: admin.php:99
 msgid "Title and description for Google, picture descriptions."
 msgstr "Pavadinimas ir aprašymas „Google“ paieškai, paveikslėlių aprašai."
 
-#: admin.php:99
-#: seo.php:96
-#: settings.php:102
 msgid "Page"
 msgstr "Puslapis"
 
-#: admin.php:106
-#: move.php:113
 msgid "There is no such language."
 msgstr "Tokios kalbos nėra."
 
-#: admin.php:114
 msgid "Keep the marks {1} {/1} exactly as in the original."
 msgstr "Ženklai {1} {/1} turi likti tokie pat kaip originale."
 
-#: auto.php:59
 msgid "Claude: the monthly limit is reached."
 msgstr "Claude: pasiekta mėnesio riba."
 
-#: auto.php:73
 msgid "Claude: the answer is not complete."
 msgstr "Claude: gautas nepilnas atsakymas."
 
-#: auto.php:93
 msgid "DeepL: the character limit of the account is reached."
 msgstr "DeepL: pasiekta paskyros ženklų riba."
 
-#: auto.php:117
 msgid "DeepL: the monthly limit is reached."
 msgstr "DeepL: pasiekta mėnesio riba."
 
-#: auto.php:143
-#: settings.php:33
 msgid "Enter a Claude or DeepL key first."
 msgstr "Pirma įveskite Claude arba DeepL raktą."
 
-#: front.php:119
 msgid "Translate page"
 msgstr "Versti puslapį"
 
-#: move.php:79
-msgid "On a network of sites deactivate TranslatePress by hand."
-msgstr "Svetainių tinkle „TranslatePress“ išjunkite rankomis."
+msgid "What is this?"
+msgstr "Kas tai?"
 
-#: move.php:80
-msgid "TranslatePress is not active or shows no languages."
-msgstr "„TranslatePress“ neįjungtas arba nerodo jokių kalbų."
+msgid "Off"
+msgstr "Išjungta"
 
-#. translators: %s: languages
-#: move.php:89
-#, php-format
-msgid "These languages did not open, so TranslatePress was switched on again: %s"
-msgstr "Šios kalbos neatsidarė, todėl „TranslatePress“ vėl įjungtas: %s"
+msgid "On"
+msgstr "Įjungta"
 
-#: move.php:95
-msgid "There is nothing to go back to."
-msgstr "Nėra prie ko grįžti."
+msgid "The order of the languages in this list and in “Translate all languages”. In the menu of the site the original language is first and the others follow by the alphabet."
+msgstr "Kalbų eilė šiame sąraše ir verčiant visas kalbas iš eilės. Svetainės kalbų meniu pirma rodoma originalo kalba, kitos – pagal abėcėlę."
 
-#: move.php:96
-msgid "TranslatePress was deleted from this site."
-msgstr "„TranslatePress“ iš šios svetainės ištrintas."
+msgid "Texts: how many pieces of text are translated. Pages ready: how many pages visitors can open in this language. A page is ready when at least 90 % of its words are translated; until then a visitor is taken to the original page."
+msgstr "Tekstai: kiek teksto dalių išversta. Paruošti puslapiai: kiek puslapių lankytojai gali atidaryti šia kalba. Puslapis paruoštas, kai išversta bent 90 % jo žodžių; iki tol lankytojas nukreipiamas į originalų puslapį."
 
-#: move.php:123
-msgid "Taking translations: %1"
-msgstr "Perimami vertimai: %1"
+msgid "“Only you”: the language exists, but visitors and search engines do not see it. You can check everything calmly. “Everyone”: the language appears in the menu, and its pages go into the sitemap."
+msgstr "„Tik jūs“: kalba yra, bet lankytojai ir paieškos sistemos jos nemato, todėl galite ramiai viską patikrinti. „Visi“: kalba atsiranda meniu, o jos puslapiai – svetainės žemėlapyje."
 
-#: move.php:123
-msgid "Prepared. Now check the pages."
-msgstr "Paruošta. Dabar patikrinkite puslapius."
-
-#: move.php:123
-msgid "%1 of %2 texts"
-msgstr "%1 iš %2 tekstų"
-
-#: move.php:123
-msgid "Checked: %1 of %2"
-msgstr "Patikrinta: %1 iš %2"
-
-#: move.php:123
-msgid "All checked pages look the same."
-msgstr "Visi patikrinti puslapiai vienodi."
-
-#: move.php:123
-msgid "Pages that differ: %1 of %2. The first value is TranslatePress, the second is this plugin."
-msgstr "Skiriasi puslapių: %1 iš %2. Pirma reikšmė – „TranslatePress“, antra – šio įskiepio."
-
-#: move.php:123
-msgid "Switch all languages from TranslatePress to Site Translate now?"
-msgstr "Perjungti visas kalbas iš „TranslatePress“ į „Site Translate“ dabar?"
-
-#: move.php:123
-msgid "Switching…"
-msgstr "Perjungiama…"
-
-#: move.php:123
-msgid "Done. Visitors now see Site Translate."
-msgstr "Atlikta. Lankytojai dabar mato „Site Translate“."
-
-#: move.php:123
-msgid "Done. Visitors see TranslatePress again."
-msgstr "Atlikta. Lankytojai vėl mato „TranslatePress“."
-
-#: move.php:124
-msgid "Your translations and addresses stay the same. Until the last step visitors see TranslatePress, and you can go back with one click."
-msgstr "Vertimai ir adresai lieka tie patys. Iki paskutinio žingsnio lankytojai mato „TranslatePress“, o grįžti galima vienu paspaudimu."
-
-#: move.php:125
-msgid "Prepare"
-msgstr "Paruošti"
-
-#: move.php:125
-msgid "Reads every page once and takes over the languages, addresses and translations. Keep this page open."
-msgstr "Kartą perskaito kiekvieną puslapį ir perima kalbas, adresus bei vertimus. Neuždarykite šio puslapio."
-
-#: move.php:125
-msgid "Texts translated"
-msgstr "Išversta tekstų"
-
-#: move.php:125
-msgid "Pages ready"
-msgstr "Paruošta puslapių"
-
-#: move.php:126
-msgid "Check"
-msgstr "Patikrinti"
-
-#: move.php:126
-msgid "Compares pages of TranslatePress with the same pages after the switch: address, title, description, headings, texts and data for Google."
-msgstr "Palygina „TranslatePress“ puslapius su tais pačiais puslapiais po perjungimo: adresą, pavadinimą, aprašymą, antraštes, tekstus ir duomenis „Google“."
-
-#: move.php:126
-msgid "Pages in every language"
-msgstr "Puslapių kiekvienai kalbai"
-
-#: move.php:127
-msgid "Switch"
-msgstr "Perjungti"
-
-#: move.php:127
-msgid "Switch to Site Translate"
-msgstr "Perjungti į „Site Translate“"
-
-#: move.php:128
-msgid "Visitors see Site Translate."
-msgstr "Lankytojai mato „Site Translate“."
-
-#: move.php:128
-msgid "Do not delete TranslatePress for some weeks, so that you can go back."
-msgstr "Kelias savaites neištrinkite „TranslatePress“, kad galėtumėte grįžti."
-
-#: move.php:128
-msgid "Go back to TranslatePress"
-msgstr "Grįžti prie „TranslatePress“"
-
-#: seo.php:58
-msgid "Title is not translated"
-msgstr "Pavadinimas neišverstas"
-
-#: seo.php:58
-msgid "Title is too long"
-msgstr "Pavadinimas per ilgas"
-
-#: seo.php:58
-msgid "Several pages have the same title"
-msgstr "Keli puslapiai turi tą patį pavadinimą"
-
-#: seo.php:58
-msgid "Description is not translated"
-msgstr "Aprašymas neišverstas"
-
-#: seo.php:58
-msgid "Description is too long"
-msgstr "Aprašymas per ilgas"
-
-#: seo.php:58
-msgid "Several pages have the same description"
-msgstr "Keli puslapiai turi tą patį aprašymą"
-
-#: seo.php:58
-msgid "The original page has no description"
-msgstr "Originalus puslapis neturi aprašymo"
-
-#: seo.php:58
-msgid "Address is in the original language"
-msgstr "Adresas originalo kalba"
-
-#: seo.php:58
-msgid "Address is cut in the middle of a word"
-msgstr "Adresas nukirptas žodžio viduryje"
-
-#: seo.php:58
-msgid "Numbers differ from the original"
-msgstr "Skaičiai skiriasi nuo originalo"
-
-#: seo.php:58
-msgid "Number is written the English way"
-msgstr "Skaičius parašytas angliškai"
-
-#: seo.php:94
-msgid "Nothing to correct."
-msgstr "Taisyti nėra ko."
-
-#: seo.php:94
-msgid "If the list has never been filled, press “Collect texts” once."
-msgstr "Jei sąrašas dar nebuvo pildytas, vieną kartą paspauskite „Surinkti tekstus“."
-
-#: seo.php:96
-msgid "What"
-msgstr "Kas"
-
-#: seo.php:96
-#: switcher.php:122
-msgid "Text"
-msgstr "Tekstas"
-
-#: settings.php:8
-msgid "Saved."
-msgstr "Išsaugota."
-
-#: settings.php:10
-msgid "Add a language first."
-msgstr "Pirma pridėkite kalbą."
-
-#: settings.php:23
-msgid "Press “Collect texts” once more for every language: from this version texts are collected only the way a visitor sees them."
-msgstr "Dar kartą paspauskite „Surinkti tekstus“ prie kiekvienos kalbos: nuo šios versijos renkami tik tie tekstai, kuriuos mato neprisijungęs lankytojas."
-
-#. translators: 1: language, 2: list
-#: settings.php:24
-#, php-format
-msgid "%1$s: these addresses could not be taken over, because another page already has the same one: %2$s"
-msgstr "%1$s: šių adresų perimti nepavyko, nes tokį patį jau turi kitas puslapis: %2$s"
-
-#. translators: 1: language, 2: list
-#: settings.php:25
-msgid "TranslatePress is active, so visitors still see its translations. Collect the texts, take over the translations and check the pages here. When everything is good, deactivate TranslatePress and show the languages."
-msgstr "„TranslatePress“ įjungtas, todėl lankytojai tebemato jo vertimus. Surinkite tekstus, perimkite vertimus ir čia patikrinkite puslapius. Kai viskas bus gerai, išjunkite „TranslatePress“ ir paskelbkite kalbas."
-
-#: settings.php:26
-msgid "This site has translations of TranslatePress."
-msgstr "Šioje svetainėje yra „TranslatePress“ vertimų."
-
-#: settings.php:26
-msgid "Add its languages and addresses"
-msgstr "Pridėti jo kalbas ir adresus"
-
-#: settings.php:28
-msgid "Order"
-msgstr "Tvarka"
-
-#: settings.php:28
-msgid "Translated"
-msgstr "Išversta"
-
-#: settings.php:28
-msgid "Seen by"
-msgstr "Mato"
-
-#: settings.php:28
-msgid "Actions"
-msgstr "Veiksmai"
-
-#. translators: 1: number, 2: bigger number
-#: settings.php:33
-#, php-format
-msgid "Texts: %1$s of %2$s"
-msgstr "Tekstai: %1$s iš %2$s"
-
-#. translators: 1: number, 2: bigger number
-#: settings.php:33
-#, php-format
-msgid "Pages ready: %1$s of %2$s"
-msgstr "Paruošti puslapiai: %1$s iš %2$s"
-
-#. translators: 1: number, 2: bigger number
-#: settings.php:33
-msgid "Everyone"
-msgstr "Visi"
-
-#: settings.php:33
 msgid "Only you"
 msgstr "Tik jūs"
 
-#: settings.php:33
-msgid "Hide"
-msgstr "Paslėpti"
+msgid "Everyone"
+msgstr "Visi"
 
-#: settings.php:33
-msgid "Show to everyone"
-msgstr "Rodyti visiems"
+msgid "Collects the texts of all pages and translates those that have no translation yet. Texts corrected by a person are not changed. This costs money at Claude or DeepL; the monthly limit is in the tab “Automatic translation”. Keep the page open until it ends."
+msgstr "Surenka visų puslapių tekstus ir išverčia tuos, kurie dar neišversti. Žmogaus pataisyti tekstai nekeičiami. Už vertimą moka jūsų „Claude“ arba „DeepL“ paskyra; mėnesio riba nustatoma skirtuke „Automatinis vertimas“. Kol verčiama, neuždarykite puslapio."
 
-#: settings.php:33
-msgid "Translate automatically"
-msgstr "Versti automatiškai"
+msgid "Opens every page once, as a visitor does, and writes down its texts. It translates nothing and costs nothing. Press it after changes in the settings or in the theme."
+msgstr "Vieną kartą atidaro kiekvieną puslapį kaip lankytojas ir užsirašo jo tekstus. Nieko neverčia ir nieko nekainuoja. Paspauskite pakeitę nustatymus arba svetainės temą."
 
-#: settings.php:33
-msgid "Collect texts"
-msgstr "Surinkti tekstus"
+msgid "Opens the site beside a text field: click any text in the page and write its translation."
+msgstr "Atidaro svetainę šalia teksto lauko: spustelėkite bet kurį puslapio tekstą ir įrašykite jo vertimą."
 
-#: settings.php:34
-msgid "Take from TranslatePress"
-msgstr "Perimti iš TranslatePress"
+msgid "Copies the translations that TranslatePress has for this language. TranslatePress itself is not changed."
+msgstr "Nukopijuoja šios kalbos vertimus iš „TranslatePress“. Pats „TranslatePress“ nekeičiamas."
 
-#: settings.php:35
-msgid "Remove"
-msgstr "Pašalinti"
+msgid "The language disappears from the site at once. Its translations stay in the database: add the language again, and they are back."
+msgstr "Kalba iškart dingsta iš svetainės. Vertimai lieka duomenų bazėje: vėl pridėjus kalbą, jie sugrįžta."
 
-#: settings.php:35
-msgid "Remove this language? Its translations stay saved."
-msgstr "Pašalinti šią kalbą? Jos vertimai liks išsaugoti."
+msgid "The same as “Collect texts”, but once for all languages. This is faster, because every page is opened only one time."
+msgstr "Tas pats, kas „Surinkti tekstus“, tik iš karto visoms kalboms. Taip greičiau, nes kiekvienas puslapis atidaromas tik vieną kartą."
 
-#: settings.php:38
-msgid "Collect texts for all languages"
-msgstr "Surinkti tekstus visoms kalboms"
+msgid "Translates the languages one after another in the order of the list. Closing the page stops it; what is translated stays, and next time it goes on from there."
+msgstr "Verčia kalbas vieną po kitos pagal sąrašo eilę. Uždarius puslapį vertimas sustoja; kas išversta, lieka, o kitą kartą tęsiama nuo tos vietos."
 
-#: settings.php:39
-msgid "Translate all languages, one after another"
-msgstr "Versti visas kalbas iš eilės"
+msgid "A new language is seen only by you until you press “Show to everyone”. Its pages get their own addresses, for example /de/."
+msgstr "Naują kalbą matote tik jūs, kol nepaspaudžiate „Rodyti visiems“. Jos puslapiai gauna savo adresus, pavyzdžiui, /de/."
 
-#: settings.php:39
-msgid "Keep this page open."
-msgstr "Neuždarykite šio puslapio."
+msgid "Where visitors find the menu of languages. Every place is switched on separately, and for a computer and a phone separately."
+msgstr "Kur lankytojai ras kalbų meniu. Kiekviena vieta įjungiama atskirai, taip pat atskirai kompiuteriui ir telefonui."
 
-#: settings.php:40
-msgid "No languages yet."
-msgstr "Kalbų dar nėra."
+msgid "At the top of every page, beside the menu of the site. The place is found automatically. If it does not suit your theme, use “Your own place”."
+msgstr "Kiekvieno puslapio viršuje, šalia svetainės meniu. Vieta parenkama automatiškai. Jei jūsų temai ji netinka, naudokite „Sava vieta“."
 
-#: settings.php:41
+msgid "In the last line of every page. It takes no space at the top, but visitors have to scroll to find it."
+msgstr "Kiekvieno puslapio apačioje. Viršuje vietos neužima, bet lankytojas turi nuslinkti iki galo."
+
+msgid "A button that stays in a corner of the screen while the page is scrolled. Choose a corner where there is no chat or cookie button."
+msgstr "Mygtukas, kuris slenkant puslapį lieka ekrano kampe. Pasirinkite kampą, kuriame nėra pokalbių ar slapukų mygtuko."
+
+msgid "The last item of a menu made in Appearance > Menus. Choose which menu."
+msgstr "Paskutinis punktas meniu, sukurtame skiltyje „Išvaizda“ > „Meniu“. Pasirinkite, kuriame meniu."
+
+msgid "Your site opens, you click any part of the page, and the menu of languages is put before it, after it or inside it. You see the result before you save it. On a page without this part the floating button is shown."
+msgstr "Atsidaro jūsų svetainė, spustelite bet kurią puslapio vietą, ir kalbų meniu atsiranda prieš ją, po jos arba jos viduje. Rezultatą matote dar neišsaugoję. Jei kuriame nors puslapyje tos vietos nėra, ten rodomas plaukiojantis mygtukas."
+
+msgid "The text on the button and in the list. On a narrow screen the button shows the short name."
+msgstr "Tekstas mygtuke ir sąraše. Siaurame ekrane mygtukas rodo trumpą pavadinimą."
+
+msgid "A small picture before the name. A globe is understood everywhere; a flag is noticed faster, but one language can be spoken in many countries."
+msgstr "Paveikslėlis prieš pavadinimą. Gaublys suprantamas visur; vėliava greičiau pastebima, bet viena kalba gali būti vartojama daugelyje šalių."
+
+msgid "Your own text for a language, for example GER in place of Deutsch, and your own flag, for example the British or the American one for English."
+msgstr "Jūsų pačių parinktas kalbos pavadinimas, pavyzdžiui, GER vietoj Deutsch, ir vėliava, pavyzdžiui, anglų kalbai – britų arba amerikiečių."
+
+msgid "Colours of the floating button and of the open list. In the header and the footer the button takes the text colour of your site."
+msgstr "Plaukiojančio mygtuko ir atidaryto sąrašo spalvos. Antraštėje ir poraštėje mygtukas perima svetainės teksto spalvą."
+
+msgid "The key connects this site with your own account at the translator. You pay the translator directly, by use; this plugin takes nothing. The key is not shown again after saving and is never put into an exported file."
+msgstr "Raktas susieja svetainę su jūsų paskyra pas vertėją. Vertėjui mokate tiesiogiai pagal sunaudojimą, įskiepis neima nieko. Išsaugotas raktas daugiau nerodomas ir į eksportuojamą failą nepatenka."
+
+msgid "When this much is used in a month, automatic translation stops until the next month. Translations that are ready stay. Empty means no limit, so better write a number."
+msgstr "Kai per mėnesį išnaudojama tiek, automatinis vertimas sustoja iki kito mėnesio. Jau išversti tekstai lieka. Tuščias laukas reiškia, kad ribos nėra, todėl geriau įrašykite skaičių."
+
+msgid "The translator that is asked first. Claude takes into account your description, the glossary and the length of titles; DeepL is a classic translator. A language can have its own translator in the tab “Glossary”."
+msgstr "Vertėjas, į kurį kreipiamasi pirmiausia. „Claude“ atsižvelgia į jūsų aprašymą, žodynėlį ir pavadinimų ilgį; „DeepL“ yra įprastas vertėjas. Atskirai kalbai kitą vertėją galima parinkti skirtuke „Žodynėlis“."
+
+msgid "If the main translator does not answer or its limit is reached, the other one goes on, when its key is entered too. Switch it off if you want all texts from one translator."
+msgstr "Jei pagrindinis vertėjas neatsako arba pasiekta jo riba, darbą tęsia kitas, jei įvestas ir jo raktas. Išjunkite, jei norite, kad visus tekstus verstų vienas vertėjas."
+
+msgid "Sonnet: good quality for most sites. Opus: for difficult texts, about two times more expensive. Haiku: the cheapest, for simple texts."
+msgstr "Sonnet: gera kokybė daugumai svetainių. Opus: sudėtingiems tekstams, maždaug dvigubai brangesnis. Haiku: pigiausias, paprastiems tekstams."
+
+msgid "On: a published or changed page is translated by itself in a few minutes, only its new texts. Off: new texts stay in the original language until you press “Translate automatically”."
+msgstr "Įjungta: paskelbtas ar pakeistas puslapis po kelių minučių išverčiamas pats, tik nauji jo tekstai. Išjungta: nauji tekstai lieka originalo kalba, kol nepaspaudžiate „Versti automatiškai“."
+
+msgid "The translator reads this with every text, so words with several meanings are understood correctly. For example: “Software for land surveyors. Plan means a drawing of a building.”"
+msgstr "Vertėjas tai perskaito su kiekvienu tekstu, todėl teisingai supranta kelias reikšmes turinčius žodžius. Pavyzdžiui: „Programinė įranga matininkams. Plan reiškia pastato brėžinį.“"
+
+msgid "Without it"
+msgstr "Be aprašymo"
+
+msgid "With it"
+msgstr "Su aprašymu"
+
+msgid "What automatic translation used, month by month, counted by this plugin from the answers of the translator. The exact bill is in your account at the translator."
+msgstr "Kiek automatinis vertimas sunaudojo kiekvieną mėnesį. Skaičiuoja įskiepis pagal vertėjo atsakymus; tikslią sąskaitą rasite savo paskyroje pas vertėją."
+
+msgid "These words stay as they are in every language. Write names of products, brands and buttons of a program."
+msgstr "Šie žodžiai visomis kalbomis lieka tokie, kokie yra. Įrašykite prekių, prekės ženklų ir programos mygtukų pavadinimus."
+
+msgid "How the site speaks to a visitor. In many languages this decides whether a text sounds polite or friendly."
+msgstr "Kaip svetainė kreipiasi į lankytoją. Daugelyje kalbų nuo to priklauso, ar tekstas skamba mandagiai, ar draugiškai."
+
+msgid "Formal"
+msgstr "Mandagiai"
+
+msgid "Informal"
+msgstr "Draugiškai"
+
+msgid "Your own translation of a word, so that it is the same in the whole site. It works for new translations. To use it for old ones, delete the automatic translations in the tab “Tools” and translate again."
+msgstr "Jūsų parinktas žodžio vertimas, kad visoje svetainėje jis būtų vienodas. Galioja naujiems vertimams. Kad galiotų ir seniems, skirtuke „Įrankiai“ ištrinkite automatinius vertimus ir verskite iš naujo."
+
+msgid "Another translator only for this language. Leave the main one if you have no reason to change it."
+msgstr "Kitas vertėjas tik šiai kalbai. Jei nėra priežasties keisti, palikite pagrindinį."
+
+msgid "The last part of the address of a page in this language. Visitors and search engines see it, so short and clear words are best. When you change it, the old address leads to the new one."
+msgstr "Paskutinė puslapio adreso dalis šia kalba. Ją mato lankytojai ir paieškos sistemos, todėl geriausia rinktis trumpus ir aiškius žodžius. Pakeitus adresą, senasis nukreipia į naująjį."
+
+msgid "Makes addresses from the translated titles for the pages that have none. Nothing changes on the site until you press “Save”."
+msgstr "Iš išverstų pavadinimų sudaro adresus puslapiams, kurie jų dar neturi. Svetainėje niekas nepasikeičia, kol nepaspaudžiate „Išsaugoti“."
+
+msgid "Automatic: translated by Claude or DeepL and not looked at. Checked by a person: written or corrected by hand; automatic translation never changes these."
+msgstr "Automatiniai: išversti „Claude“ arba „DeepL“ ir neperžiūrėti. Patikrinti žmogaus: parašyti ar pataisyti ranka; automatinis vertimas jų niekada nekeičia."
+
+msgid "For a translator who works outside the site: download the file, give it to the translator and upload it back. Translations from the file replace the automatic ones; those checked by a person stay."
+msgstr "Vertėjui, kuris dirba ne svetainėje: atsisiųskite failą, perduokite vertėjui ir įkelkite atgal. Vertimai iš failo pakeičia automatinius; žmogaus patikrinti lieka."
+
+msgid "A list of what is worth correcting so that search engines show the translated pages well. Click a page to correct it. Titles longer than about 60 characters are cut in search results."
+msgstr "Sąrašas, ką verta pataisyti, kad paieškos sistemos gerai rodytų išverstus puslapius. Spustelėkite puslapį ir pataisykite. Ilgesni nei maždaug 60 ženklų pavadinimai paieškos rezultatuose nukerpami."
+
+msgid "The language in which you write your pages. The plugin translates from it. Change it only if it is recognised wrongly."
+msgstr "Kalba, kuria rašote puslapius. Iš jos verčiama. Keiskite tik tada, jei ji atpažinta neteisingai."
+
+msgid "Translates the last part of the address of a page. A clear address helps readers and search engines."
+msgstr "Išverčia paskutinę puslapio adreso dalį. Aiškus adresas padeda skaitytojams ir paieškos sistemoms."
+
+msgid "A new page gets a translated address as soon as its title is translated. Pages that already have an address in this language are not touched, so links do not break."
+msgstr "Naujas puslapis gauna išverstą adresą, kai tik išverčiamas jo pavadinimas. Puslapiai, kurie šia kalba jau turi adresą, neliečiami, todėl nuorodos nenustoja veikti."
+
+msgid "The title and the description that search engines and social networks show."
+msgstr "Pavadinimas ir aprašymas, kuriuos rodo paieškos sistemos ir socialiniai tinklai."
+
+msgid "The text of a picture for blind visitors and for image search. It is not seen in the page."
+msgstr "Paveikslėlio tekstas nematantiems lankytojams ir vaizdų paieškai. Puslapyje jo nesimato."
+
+msgid "Data in the code of a page from which search engines make rich results: questions, reviews, products. Visitors do not see it."
+msgstr "Duomenys puslapio kode, iš kurių paieškos sistemos sudaro išsamesnius rezultatus: klausimus, atsiliepimus, prekes. Lankytojai jų nemato."
+
+msgid "A buyer who ordered in German gets the letters about the order in German. Letters to you stay in the language of the site."
+msgstr "Vokiškai užsisakęs pirkėjas laiškus apie užsakymą gauna vokiškai. Laiškai jums lieka svetainės kalba."
+
+msgid "Hidden links that tell search engines: this is the same page in another language. With them a German finds the German page and not the English one."
+msgstr "Nematomos nuorodos, kurios paieškos sistemoms pasako, kad tai tas pats puslapis kita kalba. Taip vokietis paieškoje randa vokišką, o ne anglišką puslapį."
+
+msgid "Adds the ready pages of all public languages to the sitemap of WordPress, so that search engines find them faster."
+msgstr "Visų viešų kalbų paruoštus puslapius įtraukia į „WordPress“ svetainės žemėlapį, kad paieškos sistemos juos greičiau rastų."
+
+msgid "For a German 1,200 means one point two. With this setting prices and numbers that stand alone are written the way the reader understands them. The amount and the currency do not change."
+msgstr "Vokiečiui 1,200 reiškia vieną ir dvi dešimtąsias. Su šiuo nustatymu atskirai stovinčios kainos ir skaičiai rašomi taip, kaip supranta skaitytojas. Suma ir valiuta nesikeičia."
+
+msgid "A visitor with a German browser who comes from outside to an English page is taken to the German one. Those who move inside the site or have chosen a language are never moved."
+msgstr "Lankytojas, kurio naršyklė vokiška, atėjęs iš kitur į anglišką puslapį nukreipiamas į vokišką. Kas naršo svetainės viduje arba jau pasirinko kalbą, nenukreipiamas."
+
+msgid "Browser in German"
+msgstr "Naršyklė vokiška"
+
+msgid "Content without a tick is not translated: it stays only in the original language, and its links lead to the original page."
+msgstr "Nepažymėtas turinys neverčiamas: jis lieka tik originalo kalba, o nuorodos į jį veda į originalų puslapį."
+
+msgid "For pages that must stay in one language, such as legal texts or news. /blog/ means that page and everything under it."
+msgstr "Puslapiams, kurie turi likti viena kalba, pavyzdžiui, teisiniams tekstams ar naujienoms. /blog/ reiškia tą puslapį ir viską, kas po juo."
+
+msgid "A part of a page that stays in the original everywhere, for example reviews of customers or a list of names. The class or id is seen in the code of the page."
+msgstr "Puslapio dalis, kuri visur lieka originalo kalba, pavyzdžiui, klientų atsiliepimai ar vardų sąrašas. Klasę arba „id“ rasite puslapio kode."
+
+msgid "Gives users with these roles the tabs “All texts”, “Addresses” and “Check for search engines” and lets them correct texts in the page."
+msgstr "Šiuos vaidmenis turintys naudotojai mato skirtukus „Visi tekstai“, „Adresai“ ir „Patikra paieškos sistemoms“ ir gali taisyti tekstus puslapyje."
+
+msgid "Pages that you made yourself under an address of a language, for example /de/. The plugin shows your page and does not put a translation in its place. To see the translation, make your page a draft."
+msgstr "Puslapiai, kuriuos patys sukūrėte kalbos adresu, pavyzdžiui, /de/. Įskiepis rodo jūsų puslapį, o ne vertimą. Kad matytumėte vertimą, savo puslapį paverskite juodraščiu."
+
+msgid "What the plugin found on this site. Red lines need your attention."
+msgstr "Ką įskiepis rado šioje svetainėje. Raudonoms eilutėms reikia jūsų dėmesio."
+
+msgid "A copy of the settings and glossaries, for another site or before a big change. New languages from the file are added hidden; languages of this site stay as they are."
+msgstr "Nustatymų ir žodynėlių kopija kitai svetainei arba prieš didelį pakeitimą. Naujos kalbos iš failo pridedamos paslėptos; šios svetainės kalbos lieka tokios, kokios yra."
+
+msgid "Returns the settings to how they were after the installation, with the glossaries. Translations are not touched."
+msgstr "Grąžina nustatymus ir žodynėlius į tokią būseną, kokia buvo įdiegus. Vertimai neliečiami."
+
+msgid "Deletes what Claude or DeepL translated into this language, so that you can translate again. Pages of this language are not shown until they are translated, and translating again costs money."
+msgstr "Ištrina tai, ką į šią kalbą išvertė „Claude“ arba „DeepL“, kad galėtumėte versti iš naujo. Kol neišversta, šios kalbos puslapiai nerodomi, o pakartotinis vertimas vėl kainuoja."
+
+msgid "Decides what happens when you delete the plugin in the list of plugins. Deactivating it never deletes anything."
+msgstr "Nustato, kas nutinka ištrynus įskiepį įskiepių sąraše. Įskiepį tik išjungus, niekas neištrinama."
+
+msgid "The languages of your site: how much is translated and who sees it."
+msgstr "Jūsų svetainės kalbos: kiek išversta ir kas jas mato."
+
+msgid "How visitors change the language: where the menu is and how it looks."
+msgstr "Kaip lankytojai keičia kalbą: kur yra meniu ir kaip jis atrodo."
+
+msgid "Translation by Claude or DeepL with your own key and your own spending limit."
+msgstr "Vertimas su „Claude“ arba „DeepL“: jūsų raktas ir jūsų išlaidų riba."
+
+msgid "Words that the translator must use, and words that it must leave alone."
+msgstr "Žodžiai, kuriuos vertėjas turi vartoti, ir žodžiai, kurių neturi versti."
+
+msgid "Every text of the site and its translation. Find a text, correct it, and it changes on all pages at once."
+msgstr "Visi svetainės tekstai ir jų vertimai. Suraskite tekstą, pataisykite, ir jis iškart pasikeis visuose puslapiuose."
+
+msgid "What search engines see in the translated pages and what to correct."
+msgstr "Ką paieškos sistemos mato išverstuose puslapiuose ir ką pataisyti."
+
+msgid "What is translated, what is not, and who may translate."
+msgstr "Kas verčiama, kas ne ir kas gali versti."
+
+msgid "State of the plugin, a copy of the settings and a fresh start."
+msgstr "Įskiepio būsena, nustatymų kopija ir pradžia iš naujo."
+
 msgid "Add a language"
 msgstr "Pridėti kalbą"
 
-#: settings.php:43
+msgid "At the bottom of this page. At first only you see it."
+msgstr "Šio puslapio apačioje. Iš pradžių ją matote tik jūs."
+
+msgid "Enter a key"
+msgstr "Įveskite raktą"
+
+msgid "From Claude or DeepL, with a monthly limit. Without a key you can translate by hand."
+msgstr "„Claude“ arba „DeepL“, su mėnesio riba. Be rakto galite versti ranka."
+
+msgid "Translate"
+msgstr "Išverskite"
+
+msgid "Press “Translate automatically” beside the language and wait."
+msgstr "Prie kalbos paspauskite „Versti automatiškai“ ir palaukite."
+
+msgid "Look through it"
+msgstr "Peržiūrėkite"
+
+msgid "Open the site in the new language and click any text to correct it."
+msgstr "Atidarykite svetainę nauja kalba ir spustelėkite tekstą, kurį norite pataisyti."
+
+msgid "Show it to everyone"
+msgstr "Parodykite visiems"
+
+msgid "Choose where the menu of languages is, then press “Show to everyone”."
+msgstr "Pasirinkite, kur bus kalbų meniu, tada paspauskite „Rodyti visiems“."
+
+msgid "How to begin: five steps"
+msgstr "Kaip pradėti: penki žingsniai"
+
+msgid "done"
+msgstr "atlikta"
+
+msgid "On a network of sites deactivate TranslatePress by hand."
+msgstr "Svetainių tinkle „TranslatePress“ išjunkite rankomis."
+
+msgid "TranslatePress is not active or shows no languages."
+msgstr "„TranslatePress“ neįjungtas arba nerodo jokių kalbų."
+
+msgid "These languages did not open, so TranslatePress was switched on again: %s"
+msgstr "Šios kalbos neatsidarė, todėl „TranslatePress“ vėl įjungtas: %s"
+
+msgid "There is nothing to go back to."
+msgstr "Nėra prie ko grįžti."
+
+msgid "TranslatePress was deleted from this site."
+msgstr "„TranslatePress“ iš šios svetainės ištrintas."
+
+msgid "Taking translations: %1"
+msgstr "Perimami vertimai: %1"
+
+msgid "Prepared. Now check the pages."
+msgstr "Paruošta. Dabar patikrinkite puslapius."
+
+msgid "%1 of %2 texts"
+msgstr "%1 iš %2 tekstų"
+
+msgid "Checked: %1 of %2"
+msgstr "Patikrinta: %1 iš %2"
+
+msgid "All checked pages look the same."
+msgstr "Visi patikrinti puslapiai vienodi."
+
+msgid "Pages that differ: %1 of %2. The first value is TranslatePress, the second is this plugin."
+msgstr "Skiriasi puslapių: %1 iš %2. Pirma reikšmė – „TranslatePress“, antra – šio įskiepio."
+
+msgid "Switch all languages from TranslatePress to Site Translate now?"
+msgstr "Perjungti visas kalbas iš „TranslatePress“ į „Site Translate“ dabar?"
+
+msgid "Switching…"
+msgstr "Perjungiama…"
+
+msgid "Done. Visitors now see Site Translate."
+msgstr "Atlikta. Lankytojai dabar mato „Site Translate“."
+
+msgid "Done. Visitors see TranslatePress again."
+msgstr "Atlikta. Lankytojai vėl mato „TranslatePress“."
+
+msgid "Your translations and addresses stay the same. Until the last step visitors see TranslatePress, and you can go back with one click."
+msgstr "Vertimai ir adresai lieka tie patys. Iki paskutinio žingsnio lankytojai mato „TranslatePress“, o grįžti galima vienu paspaudimu."
+
+msgid "Prepare"
+msgstr "Paruošti"
+
+msgid "Reads every page once and takes over the languages, addresses and translations. Keep this page open."
+msgstr "Kartą perskaito kiekvieną puslapį ir perima kalbas, adresus bei vertimus. Neuždarykite šio puslapio."
+
+msgid "Texts translated"
+msgstr "Išversta tekstų"
+
+msgid "Pages ready"
+msgstr "Paruošta puslapių"
+
+msgid "Check"
+msgstr "Patikrinti"
+
+msgid "Compares pages of TranslatePress with the same pages after the switch: address, title, description, headings, texts and data for Google."
+msgstr "Palygina „TranslatePress“ puslapius su tais pačiais puslapiais po perjungimo: adresą, pavadinimą, aprašymą, antraštes, tekstus ir duomenis „Google“."
+
+msgid "Pages in every language"
+msgstr "Puslapių kiekvienai kalbai"
+
+msgid "Switch"
+msgstr "Perjungti"
+
+msgid "Switch to Site Translate"
+msgstr "Perjungti į „Site Translate“"
+
+msgid "Visitors see Site Translate."
+msgstr "Lankytojai mato „Site Translate“."
+
+msgid "Do not delete TranslatePress for some weeks, so that you can go back."
+msgstr "Kelias savaites neištrinkite „TranslatePress“, kad galėtumėte grįžti."
+
+msgid "Go back to TranslatePress"
+msgstr "Grįžti prie „TranslatePress“"
+
+msgid "Title is not translated"
+msgstr "Pavadinimas neišverstas"
+
+msgid "Title is too long"
+msgstr "Pavadinimas per ilgas"
+
+msgid "Several pages have the same title"
+msgstr "Keli puslapiai turi tą patį pavadinimą"
+
+msgid "Description is not translated"
+msgstr "Aprašymas neišverstas"
+
+msgid "Description is too long"
+msgstr "Aprašymas per ilgas"
+
+msgid "Several pages have the same description"
+msgstr "Keli puslapiai turi tą patį aprašymą"
+
+msgid "The original page has no description"
+msgstr "Originalus puslapis neturi aprašymo"
+
+msgid "Address is in the original language"
+msgstr "Adresas originalo kalba"
+
+msgid "Address is cut in the middle of a word"
+msgstr "Adresas nukirptas žodžio viduryje"
+
+msgid "Numbers differ from the original"
+msgstr "Skaičiai skiriasi nuo originalo"
+
+msgid "Number is written the English way"
+msgstr "Skaičius parašytas angliškai"
+
+msgid "What does this list show?"
+msgstr "Ką rodo šis sąrašas?"
+
+msgid "Nothing to correct."
+msgstr "Taisyti nėra ko."
+
+msgid "If the list has never been filled, press “Collect texts” once."
+msgstr "Jei sąrašas dar nebuvo pildytas, vieną kartą paspauskite „Surinkti tekstus“."
+
+msgid "What"
+msgstr "Kas"
+
+msgid "Text"
+msgstr "Tekstas"
+
+msgid "Saved."
+msgstr "Išsaugota."
+
+msgid "Add a language first."
+msgstr "Pirma pridėkite kalbą."
+
+msgid "Press “Collect texts” once more for every language: from this version texts are collected only the way a visitor sees them."
+msgstr "Dar kartą paspauskite „Surinkti tekstus“ prie kiekvienos kalbos: nuo šios versijos renkami tik tie tekstai, kuriuos mato neprisijungęs lankytojas."
+
+msgid "%1$s: these addresses could not be taken over, because another page already has the same one: %2$s"
+msgstr "%1$s: šių adresų perimti nepavyko, nes tokį patį jau turi kitas puslapis: %2$s"
+
+msgid "TranslatePress is active, so visitors still see its translations. Collect the texts, take over the translations and check the pages here. When everything is good, deactivate TranslatePress and show the languages."
+msgstr "„TranslatePress“ įjungtas, todėl lankytojai tebemato jo vertimus. Surinkite tekstus, perimkite vertimus ir čia patikrinkite puslapius. Kai viskas bus gerai, išjunkite „TranslatePress“ ir paskelbkite kalbas."
+
+msgid "This site has translations of TranslatePress."
+msgstr "Šioje svetainėje yra „TranslatePress“ vertimų."
+
+msgid "Add its languages and addresses"
+msgstr "Pridėti jo kalbas ir adresus"
+
+msgid "Order"
+msgstr "Tvarka"
+
+msgid "Translated"
+msgstr "Išversta"
+
+msgid "Seen by"
+msgstr "Mato"
+
+msgid "Actions"
+msgstr "Veiksmai"
+
+msgid "Texts: %1$s of %2$s"
+msgstr "Tekstai: %1$s iš %2$s"
+
+msgid "Pages ready: %1$s of %2$s"
+msgstr "Paruošti puslapiai: %1$s iš %2$s"
+
+msgid "Hide"
+msgstr "Paslėpti"
+
+msgid "Show to everyone"
+msgstr "Rodyti visiems"
+
+msgid "Translate automatically"
+msgstr "Versti automatiškai"
+
+msgid "Collect texts"
+msgstr "Surinkti tekstus"
+
+msgid "Take from TranslatePress"
+msgstr "Perimti iš TranslatePress"
+
+msgid "Remove"
+msgstr "Pašalinti"
+
+msgid "Remove this language? Its translations stay saved."
+msgstr "Pašalinti šią kalbą? Jos vertimai liks išsaugoti."
+
+msgid "Collect texts for all languages"
+msgstr "Surinkti tekstus visoms kalboms"
+
+msgid "Translate all languages, one after another"
+msgstr "Versti visas kalbas iš eilės"
+
+msgid "Keep this page open."
+msgstr "Neuždarykite šio puslapio."
+
+msgid "No languages yet."
+msgstr "Kalbų dar nėra."
+
 msgid "Add"
 msgstr "Pridėti"
 
-#: settings.php:51
 msgid "The key is set in wp-config.php."
 msgstr "Raktas įrašytas faile wp-config.php."
 
-#: settings.php:51
 msgid "The key is saved"
 msgstr "Raktas įrašytas"
 
-#: settings.php:51
 msgid "delete the key"
 msgstr "ištrinti raktą"
 
-#: settings.php:52
 msgid "Monthly limit, USD"
 msgstr "Mėnesio riba, USD"
 
-#: settings.php:52
 msgid "Monthly limit, characters"
 msgstr "Mėnesio riba, ženklais"
 
-#. translators: %s: amount
-#: settings.php:54
-#, php-format
 msgid "Used this month: %s"
 msgstr "Sunaudota šį mėnesį: %s"
 
-#: settings.php:54
 msgid "Get a key at platform.claude.com."
 msgstr "Raktą gausite platform.claude.com."
 
-#: settings.php:54
 msgid "Get a key at deepl.com (API Free or API Pro)."
 msgstr "Raktą gausite deepl.com (API Free arba API Pro)."
 
-#. translators: %s: Claude or DeepL
-#: settings.php:56
-#, php-format
 msgid "%s key"
 msgstr "%s raktas"
 
-#: settings.php:58
-#: settings.php:79
 msgid "Main translator"
 msgstr "Pagrindinis vertėjas"
 
-#: settings.php:58
 msgid "use the other one when this one cannot work"
 msgstr "naudoti kitą, kai šis negali dirbti"
 
-#: settings.php:59
 msgid "Claude model"
 msgstr "Claude modelis"
 
-#: settings.php:60
 msgid "New texts"
 msgstr "Nauji tekstai"
 
-#: settings.php:60
 msgid "translate automatically when a page is published or changed"
 msgstr "versti automatiškai, kai puslapis paskelbiamas ar pakeičiamas"
 
-#: settings.php:61
 msgid "About the site"
 msgstr "Apie svetainę"
 
-#: settings.php:61
 msgid "One or two sentences, so that the translator knows the subject."
 msgstr "Vienas ar du sakiniai, kad vertėjas suprastų temą."
 
-#: settings.php:64
 msgid "Used every month"
 msgstr "Panaudota per mėnesį"
 
-#: settings.php:64
 msgid "Month"
 msgstr "Mėnuo"
 
-#: settings.php:64
 msgid "DeepL, characters"
 msgstr "DeepL, ženklai"
 
-#: settings.php:75
 msgid "Words that are never translated"
 msgstr "Niekada neverčiami žodžiai"
 
-#: settings.php:75
 msgid "The same for all languages: names of products, buttons and brands. One in a line."
 msgstr "Bendri visoms kalboms: gaminių, mygtukų ir prekės ženklų pavadinimai. Po vieną eilutėje."
 
-#: settings.php:76
 msgid "Every language"
 msgstr "Kiekviena kalba"
 
-#: settings.php:77
 msgid "Form of address"
 msgstr "Kreipinys"
 
-#: settings.php:77
 msgid "As is usual in this language"
 msgstr "Kaip įprasta šia kalba"
 
-#: settings.php:77
 msgid "Formal: Sie, vous"
 msgstr "Mandagus: Sie, vous"
 
-#: settings.php:77
 msgid "Informal: du, tu"
 msgstr "Neformalus: du, tu"
 
-#: settings.php:78
 msgid "Glossary, one term in a line: original = translation"
 msgstr "Žodynėlis, po vieną terminą eilutėje: originalas = vertimas"
 
-#: settings.php:78
 msgid "It is used for new translations; texts that are translated already do not change."
 msgstr "Naudojamas naujiems vertimams; jau išversti tekstai nesikeičia."
 
-#: settings.php:79
 msgid "Translator"
 msgstr "Vertėjas"
 
-#: settings.php:101
 msgid "A page may have its own address in every language, for example /de/preise/ and not /de/prices/. Earlier translated addresses keep working and lead to the new one."
 msgstr "Puslapis kiekviena kalba gali turėti savo adresą, pavyzdžiui, /de/preise/, o ne /de/prices/. Ankstesni išversti adresai veikia toliau ir nukreipia į naują."
 
-#: settings.php:102
 msgid "Fill the empty ones from translated titles"
 msgstr "Užpildyti tuščius pagal išverstus pavadinimus"
 
-#: settings.php:108
 msgid "Language of the site"
 msgstr "Svetainės kalba"
 
-#: settings.php:109
 msgid "translate the addresses of new pages by itself"
 msgstr "naujų puslapių adresus versti automatiškai"
 
-#: settings.php:109
 msgid "Addresses that visitors and search engines already know do not change."
 msgstr "Adresai, kuriuos lankytojai ir paieškos sistemos jau žino, nesikeičia."
 
-#: settings.php:110
 msgid "What is translated"
 msgstr "Kas verčiama"
 
-#: settings.php:111
 msgid "Prices"
 msgstr "Kainos"
 
-#: settings.php:111
 msgid "write them the way each language does: €1,200 is 1.200 € in German"
 msgstr "rašyti taip, kaip įprasta kiekviena kalba: €1,200 vokiškai yra 1.200 €"
 
-#: settings.php:112
 msgid "Visitors"
 msgstr "Lankytojai"
 
-#: settings.php:112
 msgid "open the site in the language of the visitor’s browser"
 msgstr "atidaryti svetainę lankytojo naršyklės kalba"
 
-#: settings.php:112
 msgid "A language that the visitor chooses in the menu always wins."
 msgstr "Lankytojo meniu pasirinkta kalba visada svarbesnė."
 
-#: settings.php:114
 msgid "Kinds of content"
 msgstr "Turinio rūšys"
 
-#: settings.php:115
 msgid "Do not translate"
 msgstr "Neversti"
 
-#: settings.php:115
 msgid "One address in a line. The page and everything under it stay in the original language. Press “Collect texts” after a change."
 msgstr "Po vieną adresą eilutėje. Puslapis ir viskas po juo lieka originalo kalba. Pakeitus paspauskite „Surinkti tekstus“."
 
-#: settings.php:116
 msgid "Parts of a page that are not translated"
 msgstr "Neverčiamos puslapio dalys"
 
-#: settings.php:116
 msgid "A class or an id in a line, for example .reviews or #map. The class “notranslate” always works."
 msgstr "Klasė arba id eilutėje, pavyzdžiui, .reviews arba #map. Klasė „notranslate“ veikia visada."
 
-#: settings.php:118
 msgid "Who may translate"
 msgstr "Kas gali versti"
 
-#: settings.php:118
 msgid "Administrators always may. The others can change texts and addresses, but not languages, keys and settings, and they cannot start paid translation."
 msgstr "Administratoriai gali visada. Kiti gali keisti tekstus ir adresus, bet ne kalbas, raktus ir nustatymus, ir negali paleisti mokamo vertimo."
 
-#: settings.php:119
 msgid "Own pages of the site"
 msgstr "Svetainės pačios puslapiai"
 
-#: settings.php:119
 msgid "The site already has these pages under a language address. They are shown instead of a translation and are not changed."
 msgstr "Šie puslapiai kalbos adresu svetainėje jau yra. Jie rodomi vietoj vertimo ir nekeičiami."
 
-#: switcher.php:86
 msgid "Click the part of the page beside which the languages must be."
 msgstr "Spustelėkite puslapio vietą, prie kurios turi būti kalbos."
 
-#: switcher.php:86
 msgid "Before it"
 msgstr "Prieš ją"
 
-#: switcher.php:86
 msgid "After it"
 msgstr "Po jos"
 
-#: switcher.php:86
 msgid "Inside, at the start"
 msgstr "Viduje, pradžioje"
 
-#: switcher.php:86
 msgid "Inside, at the end"
 msgstr "Viduje, pabaigoje"
 
-#: switcher.php:87
 msgid "Take a bigger part"
 msgstr "Paimti didesnę dalį"
 
-#: switcher.php:87
 msgid "Cancel"
 msgstr "Atšaukti"
 
-#: switcher.php:87
 msgid "It was not saved. Reload the page and try again."
 msgstr "Neišsaugota. Įkelkite puslapį iš naujo ir bandykite dar kartą."
 
-#: switcher.php:104
-#: switcher.php:113
 msgid "Not shown"
 msgstr "Nerodyti"
 
-#: switcher.php:104
 msgid "On all devices"
 msgstr "Visuose įrenginiuose"
 
-#: switcher.php:104
 msgid "Only on a computer"
 msgstr "Tik kompiuteryje"
 
-#: switcher.php:104
 msgid "Only on a phone"
 msgstr "Tik telefone"
 
-#: switcher.php:105
 msgid "Bottom right"
 msgstr "Apačioje dešinėje"
 
-#: switcher.php:105
 msgid "Bottom left"
 msgstr "Apačioje kairėje"
 
-#: switcher.php:105
 msgid "Top right"
 msgstr "Viršuje dešinėje"
 
-#: switcher.php:105
 msgid "Top left"
 msgstr "Viršuje kairėje"
 
-#: switcher.php:109
 msgid "Header"
 msgstr "Antraštė"
 
-#: switcher.php:109
-#: switcher.php:110
 msgid "Position"
 msgstr "Padėtis"
 
-#: switcher.php:109
 msgid "After the menu"
 msgstr "Po meniu"
 
-#: switcher.php:109
 msgid "Before the menu"
 msgstr "Prieš meniu"
 
-#: switcher.php:109
 msgid "At the end of the line"
 msgstr "Eilutės gale"
 
-#: switcher.php:110
 msgid "Footer"
 msgstr "Poraštė"
 
-#: switcher.php:110
 msgid "Left"
 msgstr "Kairėje"
 
-#: switcher.php:110
 msgid "Centre"
 msgstr "Viduryje"
 
-#: switcher.php:110
 msgid "Right"
 msgstr "Dešinėje"
 
-#: switcher.php:111
 msgid "Floating button"
 msgstr "Plaukiojantis mygtukas"
 
-#: switcher.php:111
 msgid "Corner on a computer"
 msgstr "Kampas kompiuteryje"
 
-#: switcher.php:111
 msgid "Corner on a phone"
 msgstr "Kampas telefone"
 
-#: switcher.php:111
 msgid "Distance from the top or bottom, pixels"
 msgstr "Atstumas nuo viršaus ar apačios, pikseliais"
 
-#: switcher.php:111
-msgid "Distance from the side"
-msgstr "Atstumas nuo šono"
-
-#: switcher.php:111
-msgid "pixels"
-msgstr "pikselių"
-
-#: switcher.php:111
-msgid "% of the width"
-msgstr "% pločio"
-
-#: switcher.php:112
 msgid "short name on a computer"
 msgstr "kompiuteryje trumpas pavadinimas"
 
-#: switcher.php:112
 msgid "short on a phone"
 msgstr "telefone trumpai"
 
-#: switcher.php:113
 msgid "Menu of the site"
 msgstr "Svetainės meniu"
 
-#: switcher.php:114
 msgid "Your own place"
 msgstr "Sava vieta"
 
-#: switcher.php:114
 msgid "Show the place in the page"
 msgstr "Parodyti vietą puslapyje"
 
-#: switcher.php:114
 msgid "Chosen:"
 msgstr "Pasirinkta:"
 
-#: switcher.php:114
 msgid "Click any part of the page, and the languages are put beside it."
 msgstr "Spustelėkite bet kurią puslapio vietą, ir kalbos atsiras prie jos."
 
-#: switcher.php:115
 msgid "Where to show"
 msgstr "Kur rodyti"
 
-#: switcher.php:115
 msgid "Several places may be used at once. Or put the shortcode <code>[site_languages]</code> into a page, a widget or a template."
 msgstr "Galima pasirinkti kelias vietas iškart. Arba įdėkite trumpąjį kodą <code>[site_languages]</code> į puslapį, valdiklį ar šabloną."
 
-#: switcher.php:115
 msgid "See the site"
 msgstr "Pažiūrėti svetainę"
 
-#: switcher.php:117
 msgid "Languages are shown as"
 msgstr "Kaip rodyti kalbas"
 
-#: switcher.php:117
 msgid "Full names: Deutsch, Français"
 msgstr "Visi pavadinimai: Deutsch, Français"
 
-#: switcher.php:117
 msgid "Short: DE, FR"
 msgstr "Trumpai: DE, FR"
 
-#: switcher.php:117
 msgid "Only the flag or the globe on the button, names in the list"
 msgstr "Mygtuke tik vėliava arba gaublys, sąraše – pavadinimai"
 
-#: switcher.php:118
 msgid "Before the name"
 msgstr "Prieš pavadinimą"
 
-#: switcher.php:118
 msgid "Globe"
 msgstr "Gaublys"
 
-#: switcher.php:118
 msgid "Flag"
 msgstr "Vėliava"
 
-#: switcher.php:118
 msgid "Nothing"
 msgstr "Nieko"
 
-#: switcher.php:119
 msgid "Country of the flag"
 msgstr "Vėliavos šalis"
 
-#: switcher.php:120
 msgid "Your own names and flags"
 msgstr "Savi pavadinimai ir vėliavos"
 
-#: switcher.php:120
 msgid "Leave empty to use the choice above. A flag is two letters of a country: AT for Austria, BR for Brazil."
 msgstr "Palikite tuščia, jei tinka pasirinkimas viršuje. Vėliava nurodoma dviem šalies raidėmis: AT – Austrija, BR – Brazilija."
 
-#: switcher.php:122
 msgid "Colours"
 msgstr "Spalvos"
 
-#: switcher.php:122
 msgid "Background"
 msgstr "Fonas"
 
-#: switcher.php:122
 msgid "Border"
 msgstr "Rėmelis"
 
-#: switcher.php:122
 msgid "Of the floating button and of the open list. In the header and the footer the button takes the colour of the site."
 msgstr "Plaukiojančio mygtuko ir atidaryto sąrašo. Antraštėje ir poraštėje mygtukas perima svetainės spalvą."
 
-#: tools.php:7
 msgid "/de/preise/ and not /de/prices/. When this is off, translated addresses lead to the original ones and nothing is lost."
 msgstr "/de/preise/, o ne /de/prices/. Išjungus išversti adresai veda į originalius, niekas nedingsta."
 
-#: tools.php:8
 msgid "Titles and descriptions for search engines"
 msgstr "Pavadinimai ir aprašymai paieškos sistemoms"
 
-#: tools.php:8
 msgid "Also what is shown when a page is shared."
 msgstr "Taip pat tai, kas rodoma pasidalijus puslapiu."
 
-#: tools.php:9
 msgid "Descriptions of pictures"
 msgstr "Nuotraukų aprašymai"
 
-#: tools.php:10
 msgid "Structured data"
 msgstr "Struktūriniai duomenys"
 
-#: tools.php:10
 msgid "Names and descriptions that search engines read from the code of a page."
 msgstr "Pavadinimai ir aprašymai, kuriuos paieškos sistemos skaito iš puslapio kodo."
 
-#: tools.php:11
 msgid "E-mails to customers"
 msgstr "Laiškai pirkėjams"
 
-#: tools.php:11
 msgid "In the language in which the order was made."
 msgstr "Ta kalba, kuria pateiktas užsakymas."
 
-#: tools.php:12
 msgid "Links between languages for search engines (hreflang)"
 msgstr "Kalbų nuorodos paieškos sistemoms (hreflang)"
 
-#: tools.php:12
 msgid "Switch it off only if another plugin adds them."
 msgstr "Išjunkite tik tada, jei jas prideda kitas įskiepis."
 
-#: tools.php:13
 msgid "Translated pages in the sitemap"
 msgstr "Išversti puslapiai svetainės žemėlapyje"
 
-#: tools.php:34
-#: tools.php:72
 msgid "This is not a settings file of Site Translate."
 msgstr "Tai ne „Site Translate“ nustatymų failas."
 
-#: tools.php:57
 msgid "plain: addresses such as /de/ do not work, choose another kind in Settings > Permalinks"
 msgstr "paprastosios: tokie adresai kaip /de/ neveikia, pasirinkite kitą rūšį skiltyje Nustatymai > Nuolatinės nuorodos"
 
-#: tools.php:59
 msgid "two such plugins at once disturb each other"
 msgstr "du tokie įskiepiai vienu metu trukdo vienas kitam"
 
-#: tools.php:61
 msgid "switched off in wp-config.php: new pages are translated only if the server runs them itself"
 msgstr "išjungtos wp-config.php faile: nauji puslapiai verčiami tik tada, jei jas paleidžia pats serveris"
 
-#: tools.php:65
 msgid "is missing: deactivate and activate the plugin"
 msgstr "nėra: išjunkite ir vėl įjunkite įskiepį"
 
-#: tools.php:73
 msgid "State"
 msgstr "Būsena"
 
-#: tools.php:75
 msgid "Copy the report"
 msgstr "Kopijuoti ataskaitą"
 
-#: tools.php:75
 msgid "Add it when you ask for help. There are no keys in it."
 msgstr "Pridėkite ją prašydami pagalbos. Raktų joje nėra."
 
-#: tools.php:76
 msgid "Settings in a file"
 msgstr "Nustatymai faile"
 
-#: tools.php:76
 msgid "To use the same settings and glossaries on another site. Keys and translations are not in the file; translations have their own file in “All texts”."
 msgstr "Kad tuos pačius nustatymus ir žodynėlius naudotumėte kitoje svetainėje. Raktų ir vertimų faile nėra; vertimų failas yra skirtuke „Visi tekstai“."
 
-#: tools.php:76
 msgid "Download settings"
 msgstr "Atsisiųsti nustatymus"
 
-#: tools.php:77
 msgid "Settings file"
 msgstr "Nustatymų failas"
 
-#: tools.php:77
 msgid "Upload settings"
 msgstr "Įkelti nustatymus"
 
-#: tools.php:78
 msgid "Start again"
 msgstr "Pradėti iš naujo"
 
-#: tools.php:78
 msgid "Reset the settings"
 msgstr "Atstatyti nustatymus"
 
-#: tools.php:78
 msgid "All settings and glossaries go back to the first state. Languages, translations, addresses, keys and monthly limits stay. Go on?"
 msgstr "Visi nustatymai ir žodynėliai grįš į pradinę būseną. Kalbos, vertimai, adresai, raktai ir mėnesio ribos liks. Tęsti?"
 
-#: tools.php:79
 msgid "Delete the automatic translations of this language? Those checked by a person stay. This cannot be undone."
 msgstr "Ištrinti šios kalbos automatinius vertimus? Žmogaus patikrinti liks. Atšaukti nebus galima."
 
-#: tools.php:79
 msgid "Delete automatic translations"
 msgstr "Ištrinti automatinius vertimus"
 
-#: tools.php:79
 msgid "For example, to translate again with a better glossary. Those checked by a person stay."
 msgstr "Pavyzdžiui, kad išverstumėte iš naujo su geresniu žodynėliu. Žmogaus patikrinti vertimai liks."
 
-#: tools.php:80
 msgid "When the plugin is deleted"
 msgstr "Kai įskiepis ištrinamas"
 
-#: tools.php:80
 msgid "delete all translations and settings too"
 msgstr "ištrinti ir visus vertimus bei nustatymus"
 
-#: tools.php:80
 msgid "When this is off, translations stay in the database and are there again after a new installation."
 msgstr "Išjungus vertimai lieka duomenų bazėje ir vėl atsiranda įdiegus įskiepį iš naujo."
 
-#: translatepress.php:87
 msgid "TranslatePress has no such language."
 msgstr "TranslatePress tokios kalbos neturi."
+
+msgid "Distance from the side"
+msgstr "Atstumas nuo šono"
+
+msgid "pixels"
+msgstr "pikselių"
+
+msgid "% of the width"
+msgstr "% pločio"
