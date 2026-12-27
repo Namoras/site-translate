@@ -46,22 +46,43 @@ function sitr_move_flush() {
 /** Puts plugins into the list of active ones without starting them now: they start with the next request. */
 function sitr_move_on(array $p) { $a = (array) get_option('active_plugins', []); $a = array_values(array_unique(array_merge($a, $p))); sort($a); update_option('active_plugins', $a); }
 
-/** The floating switcher of TranslatePress: its place and colours, so that visitors find ours where the old one was. 0 when it is not used. */
+/** The floating switcher of TranslatePress: its place, distance and colours, so that visitors find ours where the old one was. 0 when it is not used. */
 function sitr_move_float() {
     $w = get_option('trp_language_switcher_settings'); $s = sitr_trp_settings(); $f = is_array($w) ? ($w['floater'] ?? null) : null;
-    if (!is_array($f)) return ($s['trp-ls-floater'] ?? '') === 'yes' ? ['pos' => [$s['floater-position'] ?? 'bottom-right', $s['floater-position'] ?? 'bottom-right'], 'bg' => ($s['floater-color'] ?? '') === 'dark' ? '#000000' : '#ffffff', 'text' => ($s['floater-color'] ?? '') === 'dark' ? '#ffffff' : '#222222', 'line' => '#cccccc', 'short' => [0, 0]] : 0;
+    $o = ['on' => 'all', 'gap' => 0, 'side' => 10, 'unit' => '%']; /* TranslatePress: at the very edge, a tenth of the window from the side */
+    if (!is_array($f)) return ($s['trp-ls-floater'] ?? '') === 'yes' ? $o + ['pos' => [$s['floater-position'] ?? 'bottom-right', $s['floater-position'] ?? 'bottom-right'], 'bg' => ($s['floater-color'] ?? '') === 'dark' ? '#000000' : '#ffffff', 'text' => ($s['floater-color'] ?? '') === 'dark' ? '#ffffff' : '#222222', 'line' => '#cccccc', 'short' => [0, 0]] : 0;
     if (empty($f['enabled'])) return 0;
-    $c = function ($k, $d) use ($f) { return preg_match('~^#[0-9a-f]{3,8}$~i', (string) ($f[$k] ?? '')) ? $f[$k] : $d; }; $l = $f['layoutCustomizer'] ?? [];
-    return ['pos' => [$l['desktop']['position'] ?? 'bottom-right', $l['mobile']['position'] ?? 'bottom-right'], 'bg' => $c('bgColor', '#ffffff'), 'text' => $c('textColor', '#222222'), 'line' => $c('borderColor', '#cccccc'), 'short' => [(int) in_array($l['desktop']['languageNames'] ?? '', ['none', 'short'], true), (int) in_array($l['mobile']['languageNames'] ?? '', ['none', 'short'], true)]];
+    $l = $f['layoutCustomizer'] ?? []; $bg = sitr_solid($f['bgColor'] ?? '', '#ffffff'); $n = sitr_move_names($l);
+    return $o + ['pos' => [$l['desktop']['position'] ?? 'bottom-right', $l['mobile']['position'] ?? 'bottom-right'], 'bg' => $bg, 'text' => sitr_solid($f['textColor'] ?? '', '#222222', $bg), 'line' => sitr_solid($f['borderColor'] ?? '', '#cccccc', $bg), 'short' => [(int) ($n[0] !== 'full'), (int) ($n[1] !== 'full')]];
+}
+/** A colour without transparency, as it is seen on $under: the colour fields of a browser know only six digits. */
+function sitr_solid($c, $d, $under = '#ffffff') {
+    if (!preg_match('~^#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$~i', (string) $c)) return $d;
+    $x = substr($c, 1); if (strlen($x) < 5) $x = preg_replace('~(.)~', '$1$1', $x); $a = strlen($x) === 8 ? hexdec(substr($x, 6)) / 255 : 1; $r = '#';
+    for ($i = 0; $i < 6; $i += 2) $r .= sprintf('%02x', (int) round($a * hexdec(substr($x, $i, 2)) + (1 - $a) * hexdec(substr($under, $i + 1, 2))));
+    return $r;
+}
+/** Names in TranslatePress on a computer and on a phone: full, short or none. */
+function sitr_move_names($l) { $r = []; foreach (['desktop', 'mobile'] as $d) $r[] = in_array($x = $l[$d]['languageNames'] ?? 'full', ['short', 'none'], true) ? $x : 'full'; return $r; }
+/** Flags, names and the menu of the site where TranslatePress showed the languages. */
+function sitr_move_menu() {
+    $w = get_option('trp_language_switcher_settings'); $s = sitr_trp_settings(); $m = sitr_menu(); $f = is_array($w) ? ($w['floater'] ?? null) : null;
+    if (is_array($f)) {
+        $l = $f['layoutCustomizer'] ?? []; $n = sitr_move_names($l); $m['icon'] = ($l['desktop']['flagIconPosition'] ?? 'before') === 'hide' ? 'none' : 'flag';
+        $m['label'] = $n === ['none', 'none'] && $m['icon'] === 'flag' ? 'none' : ($n === ['short', 'short'] ? 'code' : 'name');
+    } elseif (isset($s['floater-options'])) { $m['icon'] = strpos($s['floater-options'], 'flags') === 0 ? 'flag' : 'none'; $m['label'] = strpos($s['floater-options'], 'short') !== false ? 'code' : ($s['floater-options'] === 'only-flags' ? 'none' : 'name'); if ($m['label'] === 'none') $m['icon'] = 'flag'; }
+    foreach (get_nav_menu_locations() as $loc => $id) foreach ((array) ($id ? wp_get_nav_menu_items($id) : []) as $i) if (($i->object ?? '') === 'language_switcher') { $m['place'] = $loc; break 2; }
+    return $m;
 }
 /** Shows the languages and switches TranslatePress off. If a language does not open, everything goes back by itself. */
 function sitr_move_go() {
     if (is_multisite()) return new WP_Error('sitr', __('On a network of sites deactivate TranslatePress by hand.', 'site-translate'));
     $off = sitr_move_plugins(); $show = sitr_move_shown(); if (!$off || !$show) return new WP_Error('sitr', __('TranslatePress is not active or shows no languages.', 'site-translate'));
-    update_option('sitr_float', sitr_move_float());
+    $look = ['float' => get_option('sitr_float'), 'menu' => get_option('sitr_menu')]; /* a menu that the owner has already placed is left as it is */
+    if (sitr_float()['on'] === '' && sitr_menu()['place'] === '' && !array_filter(array_column(sitr_places(), 'on'))) { update_option('sitr_menu', sitr_move_menu()); update_option('sitr_float', sitr_move_float()); }
     $was = $l = sitr_langs(true); foreach ($show as $k) { $l[$k]['public'] = 1; $l[$k]['keep'] = 1; }
     update_option('sitr_langs', $l); sitr_langs(true); foreach ($show as $k) sitr_mark($k);
-    update_option('sitr_moved', ['plugins' => $off, 'langs' => $was, 'time' => time()], false);
+    update_option('sitr_moved', ['plugins' => $off, 'langs' => $was, 'time' => time(), 'look' => $look], false);
     update_option('active_plugins', array_values(array_diff((array) get_option('active_plugins', []), $off))); /* its own clean-up is not started, so everything stays as it was for the way back */
     sitr_move_flush(); $bad = [];
     foreach ($show as $k) { $x = sitr_move_get(sitr_address('/', $k)); if (is_wp_error($x) || wp_remote_retrieve_response_code($x) !== 200) $bad[] = $k; }
@@ -73,7 +94,9 @@ function sitr_move_go() {
 function sitr_move_back() {
     $m = get_option('sitr_moved'); if (empty($m['plugins'])) return new WP_Error('sitr', __('There is nothing to go back to.', 'site-translate'));
     $there = array_filter($m['plugins'], function ($p) { return is_file(WP_PLUGIN_DIR . '/' . $p); }); if (!$there) return new WP_Error('sitr', __('TranslatePress was deleted from this site.', 'site-translate'));
-    sitr_move_on($there); update_option('sitr_langs', $m['langs']); sitr_langs(true); delete_option('sitr_moved'); delete_option('sitr_float'); sitr_move_flush();
+    sitr_move_on($there); update_option('sitr_langs', $m['langs']); sitr_langs(true); delete_option('sitr_moved');
+    foreach (($m['look'] ?? []) + ['float' => false] as $k => $v) $v === false ? delete_option('sitr_' . $k) : update_option('sitr_' . $k, $v);
+    sitr_move_flush();
     return ['plugins' => array_values($there)];
 }
 
