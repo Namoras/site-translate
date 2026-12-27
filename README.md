@@ -99,6 +99,7 @@ Without a key nothing leaves your site. With a key, the texts of your pages, the
 | `sitr_capability` | who may translate, `manage_options` by default |
 | `sitr_paths` | the list of addresses that are collected |
 | `sitr_js` | texts of your scripts, they arrive in `window.SITR.t` |
+| `sitr_data_attributes` | names of `data-` attributes with texts for people (`text`, `label`…) |
 | `sitr_fragment` | the part of a link after `#` |
 | `sitr_always` | paths that are always open in every language, such as the WooCommerce cart, checkout and account |
 | `sitr_sitemap_urls` | addresses in the sitemap of a language |

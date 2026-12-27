@@ -68,6 +68,8 @@ function sitr_text_attrs($tag, $name) {
     if ($name === 'meta') { $k = strtolower((string) (sitr_attr($tag, 'name') ?: sitr_attr($tag, 'property'))); return in_array($k, ['description', 'og:title', 'og:description', 'og:image:alt', 'twitter:title', 'twitter:description'], true) ? ['content'] : []; }
     if ($name === 'link' || $name === 'iframe') return $r;
     foreach (['alt', 'title', 'placeholder', 'aria-label', 'data-title'] as $a) if (stripos($tag, $a . '=') !== false && ($a !== 'alt' || sitr_on('alt'))) $r[] = $a;
+    /* texts that wait in the tag until a script shows them: <button data-text="All prices">. A single word may be a key for the script, so only two words and more are taken. */
+    if (stripos($tag, ' data-') !== false) foreach (apply_filters('sitr_data_attributes', ['text', 'label', 'subtitle', 'heading', 'caption', 'tooltip', 'tip', 'note', 'word', 'name', 'link', 'description', 'desc', 'message']) as $a) if (stripos($tag, ' data-' . $a . '=') !== false && preg_match('~^[^{\[<#./][^{}<>=]*\p{L}{2}[^{}<>=]* [^{}<>=]*$~u', (string) sitr_attr($tag, 'data-' . $a))) $r[] = 'data-' . $a;
     if (strpos($tag, 'data-order_button_text=') !== false) $r[] = 'data-order_button_text'; /* WooCommerce puts these on the order button by a script */
     if (strpos($tag, 'place_order') !== false) $r[] = 'data-value';
     if ($name === 'input' && preg_match('/^(submit|button|reset)$/i', (string) sitr_attr($tag, 'type'))) $r[] = 'value';
@@ -119,7 +121,7 @@ class Sitr_Page {
         $a = 0; $cut[] = $n;
         foreach ($cut as $c) { $this->seg($r, $pair, $a, $c - 1); if ($c < $n) $this->raw($r[$c]); $a = $c + 1; }
     }
-    private function letters($r, $a, $b) { for ($i = $a; $i <= $b; $i++) if ($r[$i][0] === 't' && preg_match('/\p{L}/u', html_entity_decode($r[$i][1], ENT_QUOTES | ENT_HTML5, 'UTF-8'))) return true; return false; }
+    private function letters($r, $a, $b) { for ($i = $a; $i <= $b; $i++) if ($r[$i][0] === 't' && preg_match('/\p{L}/u', $x = html_entity_decode($r[$i][1], ENT_QUOTES | ENT_HTML5, 'UTF-8')) && !preg_match('~^\s*\{+[\w.-]+\}+\s*$~', $x)) return true; /* {title}: a script or another plugin puts something in its place */ return false; }
     private function seg($r, $pair, $a, $b) {
         $end = [];
         while ($a <= $b) { /* take off what is not a part of the text */
@@ -162,6 +164,7 @@ class Sitr_Page {
         list(, $s, $name, $no) = $g; $L = $this->lang;
         if (!$no) foreach (sitr_text_attrs($s, $name) as $a) { $t = $this->word(sitr_norm((string) sitr_attr($s, $a))); if ($t !== null) $s = sitr_set_attr($s, $a, $t); }
         if (strpos($s, 'data-sitr-keep') !== false) return $s;
+        if (strpos($s, ' data-href=') !== false && ($u = (string) sitr_attr($s, 'data-href')) !== '' && ($v = sitr_url($u, $L)) !== $u) $s = sitr_set_attr($s, 'data-href', $v);
         if ($name === 'a' || $name === 'area' || $name === 'form') { $k = $name === 'form' ? 'action' : 'href'; $u = sitr_attr($s, $k); if ($u) { $v = sitr_url($u, $L); if ($v !== $u) $s = sitr_set_attr($s, $k, $v); } }
         elseif ($name === 'html') { if ($L === '') return $s; $loc = sitr_langs()[$L]['locale'] ?? $L; $s = preg_match('~\slang\s*=~i', $s) ? sitr_set_attr($s, 'lang', str_replace('_', '-', $loc)) : str_replace('<html', '<html lang="' . esc_attr(str_replace('_', '-', $loc)) . '"', $s); }
         elseif ($name === 'link' && preg_match('~rel=["\']?(canonical|next|prev)~i', $s)) { $u = (string) sitr_attr($s, 'href'); $v = sitr_no_lang($u); if ($v !== $u && stripos($s, 'canonical') !== false && sitr_path($v) !== sitr_path()) $v = sitr_bare($u); /* the owner may point to another page on purpose */ $s = sitr_set_attr($s, 'href', sitr_url($v, $L)); }

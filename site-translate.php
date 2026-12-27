@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Site Translate
  * Description: Translates the whole site. Every language has its own addresses (/de/...), texts are edited by clicking on them in the page, missing texts can be translated with Claude or DeepL. Free, and all translations stay in your site.
- * Version: 1.12.0
+ * Version: 1.13.0
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * License: GPL-2.0-or-later
@@ -11,7 +11,7 @@
  * Domain Path: /languages
  */
 if (!defined('ABSPATH')) exit;
-define('SITR_VER', '1.12.0');
+define('SITR_VER', '1.13.0');
 define('SITR_DIR', plugin_dir_path(__FILE__));
 define('SITR_URL', plugin_dir_url(__FILE__));
 const SITR_CODE = '[a-z]{2,3}(?:-[a-z]{2,4})?'; /* a language in an address: de, eng, pt-br */
@@ -240,7 +240,7 @@ function sitr_url($u, $lang = null) {
 
 /* ---------- Dictionary ---------- */
 function sitr_norm($s) { return trim(preg_replace('/[\s\x{00A0}]+/u', ' ', (string) $s)); }
-function sitr_has_words($s) { return (bool) preg_match('/\p{L}{2}/u', preg_replace('~\{/?\d+/?\}|https?://\S+|\S+@\S+\.\w+|\b[\w-]+(?:\.[\w-]+)+/\S*|\d\s?(?:cm|mm|km|px)\b~u', ' ', $s)); }
+function sitr_has_words($s) { return !preg_match('~^\{+[\w.-]+\}+$~', $s) && (bool) preg_match('/\p{L}{2}/u', preg_replace('~\{/?\d+/?\}|https?://\S+|\S+@\S+\.\w+|\b[\w-]+(?:\.[\w-]+)+/\S*|\d\s?(?:cm|mm|km|px)\b~u', ' ', $s)); }
 /** Loads translations for [hash => original] into memory. */
 function sitr_load(array $need, $lang) {
     global $wpdb; $mem = &$GLOBALS['sitr_mem'][$lang]; if (!is_array($mem)) $mem = [];

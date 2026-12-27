@@ -54,7 +54,7 @@ add_action('admin_post_sitr', function () {
         if (isset($_POST['source'], SITR_ALL[$_POST['source']])) { $s = SITR_ALL[$_POST['source']]; if (sitr_source() !== $_POST['source']) update_option('sitr_source_locale', $s[1]); }
         update_option('sitr_detect', empty($_POST['detect']) ? 0 : 1); update_option('sitr_slug_auto', empty($_POST['slug_auto']) ? 0 : 1); if (isset($_POST['numbers_on'])) update_option('sitr_numbers', empty($_POST['numbers']) ? 0 : 1);
         $all = array_keys(sitr_types()); update_option('sitr_types_off', array_values(array_diff($all, array_map('sanitize_key', (array) ($_POST['types'] ?? [])))), false);
-        foreach (['skip', 'skip_el'] as $f) update_option('sitr_' . $f, sanitize_textarea_field(wp_unslash($_POST[$f] ?? '')), true);
+        foreach (['skip', 'skip_el', 'js_text'] as $f) update_option('sitr_' . $f, sanitize_textarea_field(wp_unslash($_POST[$f] ?? '')), true);
         sitr_own(true); $to = 'sitr-settings';
     } elseif ($do === 'auto') {
         $lim = [];

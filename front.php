@@ -76,7 +76,7 @@ function sitr_versions() {
 }
 add_action('wp_head', function () {
     if (sitr_editing()) echo '<meta name="sitr-path" content="' . esc_attr(sitr_path()) . '" data-sitr-keep>';
-    if (sitr_lang() !== '' && ($js = apply_filters('sitr_js', []))) { $t = []; foreach ($js as $s) $t[$s] = sitr_t($s); echo '<script>window.SITR=' . wp_json_encode(['lang' => sitr_lang(), 't' => $t], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) . "</script>\n"; }
+    if (sitr_lang() !== '' && ($js = apply_filters('sitr_js', sitr_js_list()))) { $t = $need = []; foreach ($js as $s) { $n = sitr_norm($s); $need[md5($n)] = $n; } sitr_load($need, sitr_lang()); foreach ($js as $s) $t[$s] = sitr_t($s); echo '<script>window.SITR=' . wp_json_encode(['lang' => sitr_lang(), 't' => $t], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) . "</script>\n"; if (get_option('sitr_js_text')) echo sitr_js_watch(); }
     $v = sitr_versions(); if (!$v) return;
     foreach ($v as $k => $u) if ($k === sitr_source() || sitr_public($k)) $o[$k] = $u;
     if (count($o) < 2) return;
@@ -93,6 +93,17 @@ add_action('wp_head', function () {
     $v = sitr_versions(); $to = []; foreach ($v as $k => $u) if ($k !== sitr_source()) $to[$k] = [sitr_code($k), $u]; if (!$to) return;
     echo '<script>(function(s,v){try{if(document.referrer&&new URL(document.referrer).host===location.host)return;var c=null;try{c=localStorage.getItem("sitr-lang")}catch(x){}var go=function(k){location.replace(v[k][1]+location.search+location.hash)};if(c){if(v[c])go(c);return}var l=navigator.languages||[navigator.language||""];for(var i=0;i<l.length;i++){var x=l[i].toLowerCase(),b=x.split("-")[0];if(b==="nb"||b==="nn")b="no";if(b===s){for(var q in v)if(i===0&&v[q][0]===x){go(q);return}return}for(var k in v)if(v[k][0]===x){go(k);return}for(k in v){var y=v[k][0].split("-")[0];if((y==="nb"?"no":y)===b){go(k);return}}}}catch(e){}})(' . wp_json_encode(sitr_source()) . ',' . wp_json_encode($to, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) . ")</script>\n";
 }, 1);
+
+/** Texts that scripts write into the page; the owner lists them in the settings, one in a line. */
+function sitr_js_list() { return array_values(array_unique(array_filter(array_map('sitr_norm', preg_split('/\R/', (string) get_option('sitr_js_text', ''))), 'strlen'))); }
+/** Puts the translation in place as soon as a script writes one of these texts. */
+function sitr_js_watch() {
+    return '<script>(function(d){var T=(window.SITR||{}).t||{},A=["title","aria-label","placeholder","alt"];function n(s){return s.replace(/[\\s\\u00a0]+/g," ").trim()}function x(e){var k=n(e.data),v=k.length>1&&Object.prototype.hasOwnProperty.call(T,k)&&T[k];if(v&&v!==k)e.data=e.data.replace(/^(\\s*)[\\s\\S]*?(\\s*)$/,function(m,a,b){return a+v+b})}'
+        . 'function go(e){if(e.nodeType===3)return x(e);if(e.nodeType!==1||/^(SCRIPT|STYLE)$/.test(e.tagName))return;var w=d.createTreeWalker(e,5,{acceptNode:function(q){return q.nodeType===1&&/^(SCRIPT|STYLE)$/.test(q.tagName)?2:1}}),q=e;do{if(q.nodeType===3)x(q);else A.forEach(function(a){var s=q.getAttribute(a),v=s&&Object.prototype.hasOwnProperty.call(T,n(s))&&T[n(s)];if(v&&v!==s)q.setAttribute(a,v)})}while(q=w.nextNode())}'
+        . 'new MutationObserver(function(m){m.forEach(function(r){if(r.type==="characterData")x(r.target);else if(r.type==="attributes")go(r.target);else r.addedNodes.forEach(go)})}).observe(d.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:A})})(document)</script>' . "\n";
+}
+/* They are collected with the page of the site that is read first */
+add_action('template_redirect', function () { if (sitr_collecting() && sitr_path() === '/') foreach (sitr_js_list() as $n) if (sitr_has_words($n)) $GLOBALS['sitr_extra'][md5($n)] = $n; }, 2);
 
 /* A translation is often longer than the original: "Punktwolkenwerkzeuge" in a narrow table. On a phone long words are divided, so that the page does not become wider than the screen. */
 add_action('wp_head', function () { if (sitr_lang() !== '' && apply_filters('sitr_divide_words', true)) echo "<style>@media(max-width:600px){h1,h2,h3,h4,h5,h6,p,li,dt,dd,th,td{hyphens:auto;overflow-wrap:break-word}th,td{overflow-wrap:anywhere}}</style>\n"; }, 3);

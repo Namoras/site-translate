@@ -2,13 +2,18 @@
 Tags: translation, multilingual, deepl, claude, language
 Requires at least: 6.0
 Requires PHP: 7.4
-Stable tag: 1.12.0
+Stable tag: 1.13.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Translates the whole site: click a text to edit it, or translate automatically with Claude or DeepL. Free.
 
 == Changelog ==
+
+= 1.13.0 =
+* Texts that a script writes into the page (tabs, calculators) are translated: list them in Settings.
+* Texts that wait in the code of a tag until a script shows them (data-text, data-label and the like) are translated.
+* A mark such as {title}, which another plugin fills in later, is left as it is.
 
 = 1.12.0 =
 * The language menu can show only two languages: the original and the language of the visitor (the browser, or the one read last). The footer then has all of them.
