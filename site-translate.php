@@ -146,7 +146,7 @@ function sitr_skipped($p) {
     if (!isset(sitr_langs()[$m[1]])) return;
     $path = isset($m[2]) && $m[2] !== '' ? $m[2] : '/';
     if (preg_match('~^/(?:wp-admin|wp-json|wp-content|wp-includes|wp-login\.php)~', $path)) return;
-    if (isset(sitr_own()[sitr_path($b . '/' . $m[1] . $path)])) return; /* the site has its own page here */
+    if (isset(sitr_own()[sitr_path($b . '/' . $m[1] . $path)]) && !(isset($_GET['sitr_scan'], $_GET['sitr_key']) && is_string($_GET['sitr_key']) && hash_equals((string) get_option('sitr_scan_key', ''), $_GET['sitr_key']) && $_GET['sitr_key'] !== '')) return; /* the site has its own page here; only the scan reads the original behind it */
     $q = isset($m[3]) ? $m[3] : '';
     if (sitr_resting() && !isset($_GET['sitr_edit']) && !isset($_GET['sitr_scan'])) return;
     foreach (['sitr_edit', 'sitr_scan', 'sitr_key'] as $k) if (isset($_GET[$k])) { $GLOBALS[$k] = is_string($_GET[$k]) ? $_GET[$k] : '1'; unset($_GET[$k], $_REQUEST[$k]); }
