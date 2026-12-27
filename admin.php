@@ -23,7 +23,7 @@ add_action('admin_enqueue_scripts', function () {
     if (strpos((string) ($_GET['page'] ?? ''), 'sitr') !== 0) return;
     wp_enqueue_style('sitr', SITR_URL . 'assets/admin.css', [], SITR_VER);
     wp_enqueue_script('sitr', SITR_URL . 'assets/admin.js', [], SITR_VER, true);
-    wp_localize_script('sitr', 'SITRA', ['rest' => rest_url('site-translate/v1/'), 'nonce' => wp_create_nonce('wp_rest'), 'home' => home_url('/'), 'key' => sitr_scan_key(), 'tips' => sitr_tips(), 't' => [
+    wp_localize_script('sitr', 'SITRA', ['rest' => rest_url('site-translate/v1/'), 'nonce' => wp_create_nonce('wp_rest'), 'home' => sitr_site('/'), 'key' => sitr_scan_key(), 'tips' => sitr_tips(), 't' => [
         'noanswer' => __('The server did not answer (%1).', 'site-translate'), 'seen' => __('Pages read: %1 of %2', 'site-translate'),
         'scan' => __('Texts: %1, translated: %2. Pages ready: %3 of %4.', 'site-translate'), 'failed' => __('Did not open: %1.', 'site-translate'),
         'going' => __('Translated %1, %2 left…', 'site-translate'), 'end' => __('Done. Translated: %1 of %2 texts.', 'site-translate'),

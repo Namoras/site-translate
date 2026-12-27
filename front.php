@@ -14,6 +14,9 @@ add_action('template_redirect', function () {
     if (!$scan && !sitr_can() && (!sitr_open($L) || is_404() || !sitr_is_ready($p, $L))) { nocache_headers(); wp_redirect(sitr_address($p, '') . $q, 302); exit; }
     if ((!empty($GLOBALS['sitr_old']) || !empty($GLOBALS['sitr_noslash'])) && !$scan && !sitr_editing()) { wp_redirect(sitr_address($p, $L) . $q, sitr_on('slug') ? 301 : 302); exit; } /* a browser remembers 301, and the switch may be turned on again */
     $GLOBALS['sitr_collect'] = $scan;
+    if ($scan || !sitr_public($L) || sitr_editing()) { /* a cache of pages must neither keep these pages nor answer in place of a scan */
+        if (!defined('DONOTCACHEPAGE')) define('DONOTCACHEPAGE', true); do_action('litespeed_control_set_nocache', 'site-translate'); if (!headers_sent()) header('X-LiteSpeed-Cache-Control: no-cache');
+    }
     if ($scan) { nocache_headers(); if (!is_paged() && ($n = (int) ($GLOBALS['wp_query']->max_num_pages ?? 0)) > 1) header('X-Sitr-Pages: ' . min($n, 50)); }
     if (!sitr_public($L)) { nocache_headers(); header('X-Robots-Tag: noindex, nofollow'); }
     ob_start('sitr_buffer');

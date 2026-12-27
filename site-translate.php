@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Site Translate
  * Description: Translates the whole site. Every language has its own addresses (/de/...), texts are edited by clicking on them in the page, missing texts can be translated with Claude or DeepL. Free, and all translations stay in your site.
- * Version: 1.11.4
+ * Version: 1.11.5
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * License: GPL-2.0-or-later
@@ -11,7 +11,7 @@
  * Domain Path: /languages
  */
 if (!defined('ABSPATH')) exit;
-define('SITR_VER', '1.11.4');
+define('SITR_VER', '1.11.5');
 define('SITR_DIR', plugin_dir_path(__FILE__));
 define('SITR_URL', plugin_dir_url(__FILE__));
 const SITR_CODE = '[a-z]{2,3}(?:-[a-z]{2,4})?'; /* a language in an address: de, eng, pt-br */
@@ -21,6 +21,21 @@ function sitr_tbl($t = '') { global $wpdb; return $wpdb->prefix . 'sitr' . ($t ?
 function sitr_langs($again = false) { static $l = null; if ($l === null || $again) { $l = get_option('sitr_langs', []); if (!is_array($l)) $l = []; } return $l; }
 /** Language in which the site is written. */
 function sitr_source_locale() { return (string) get_option('sitr_source_locale', '') ?: (get_option('WPLANG') ?: 'en_US'); }
+/* The original may be written in another language than WordPress is set to: Lithuanian pages, English administration. Visitors then get the buttons and messages of the original language; the administration keeps its own. Runs before switch_to_locale(). */
+add_filter('locale', function ($l) {
+    $x = (string) get_option('sitr_source_locale', ''); if ($x === '' || $x === $l || sitr_resting()) return $l;
+    if (empty($GLOBALS['sitr_mail_site']) && (is_admin() && !wp_doing_ajax() || wp_doing_ajax() && strpos((string) wp_get_raw_referer(), '/wp-admin/') !== false)) return $l;
+    return $x;
+}, 1);
+/* Texts of plugins in the original language that no language pack has; they came from TranslatePress. */
+add_action('plugins_loaded', function () {
+    if (sitr_resting() || !($w = get_option('sitr_words')) || !is_array($w)) return;
+    $on = function () { if (empty($GLOBALS['sitr_mail_site']) && is_admin() && !wp_doing_ajax()) return false; $s = $GLOBALS['wp_locale_switcher'] ?? null; $x = $s && is_callable([$s, 'get_switched_locale']) ? $s->get_switched_locale() : false; return !$x || $x === sitr_source_locale(); };
+    $f = function ($t, $o, $d) use ($w, $on) { $x = $w[$d][$o] ?? null; return $x && ($t === $o || $x[1]) && $on() ? $x[0] : $t; };
+    add_filter('gettext', $f, 5, 3); add_filter('gettext_with_context', function ($t, $o, $c, $d) use ($f) { return $f($t, $o, $d); }, 5, 4);
+    $n = function ($t, $one, $many, $n, $d) use ($w, $on) { $x = $w[$d][$one . "\0" . sitr_plural((int) $n, sitr_source_locale())] ?? null; return $x && ($t === $one || $t === $many || $x[1]) && $on() ? $x[0] : $t; };
+    add_filter('ngettext', $n, 5, 5); add_filter('ngettext_with_context', function ($t, $one, $many, $k, $c, $d) use ($n) { return $n($t, $one, $many, $k, $d); }, 5, 6);
+}, 1);
 function sitr_source() { return strtolower(substr(sitr_source_locale(), 0, 2)); }
 /** Language code for search engines. An address such as /eng/ is allowed, but hreflang must be a real code. */
 function sitr_code($k) { $x = sitr_langs()[$k]['locale'] ?? ''; if ($x !== '' && $k !== sitr_source() && strtolower(substr($x, 0, 2)) === sitr_source()) return strtolower(str_replace('_', '-', $x)); /* American English beside English */ return preg_match('~^[a-z]{2}(-[a-z]{2})?$~', $k) ? $k : strtolower(substr(sitr_langs()[$k]['locale'] ?? $k, 0, 2)); }
@@ -86,6 +101,13 @@ add_action('init', function () { if (get_option('sitr_db') !== '6') sitr_install
 function sitr_prefix() { return (string) get_option('sitr_prefix', ''); }
 /** An address of this site without that part. */
 function sitr_bare($u) { $x = sitr_prefix(); return $x === '' ? $u : preg_replace('~^((?:https?:)?//' . preg_quote((string) wp_parse_url((string) get_option('home'), PHP_URL_HOST), '~') . '(?::\d+)?)?(' . preg_quote(sitr_base(), '~') . ')/' . preg_quote($x, '~') . '(?=[/?#]|$)~i', '$1$2', (string) $u); }
+/** The same without the part of any language and with the original address parts: other plugins may have remembered /eng/x/ as the address of a page. */
+function sitr_no_lang($u) {
+    $v = sitr_bare($u); if ($v !== $u) return $v;
+    if (!preg_match('~^((?:https?:)?//' . preg_quote((string) wp_parse_url((string) get_option('home'), PHP_URL_HOST), '~') . '(?::\d+)?)?' . preg_quote(sitr_base(), '~') . '/(' . SITR_CODE . ')(/[^?#]*)?([?#].*)?$~i', (string) $u, $m)) return $u;
+    $p = ($m[3] ?? '') !== '' ? $m[3] : '/'; if (!isset(sitr_langs()[$m[2]]) || isset(sitr_own()[sitr_base() . '/' . $m[2] . $p])) return $u;
+    return $m[1] . sitr_base() . sitr_slug_path($p, $m[2], true) . ($m[4] ?? '');
+}
 function sitr_site($path) { $h = rtrim((string) get_option('home'), '/') . $path; return is_ssl() ? set_url_scheme($h, 'https') : $h; }
 /* As in TranslatePress: while the original is shown, the address of the site itself ends with /lt, so WordPress finds the pages and makes the links by itself. */
 add_filter('home_url', function ($u) {
@@ -166,7 +188,7 @@ function sitr_skipped($p) {
     $orig = sitr_slug_path($path, $m[1], true);
     $GLOBALS['sitr_cur'] = $m[1]; $GLOBALS['sitr_old'] = sitr_slug_path($orig, $m[1]) !== $path; /* came by the original or an earlier address */
     $GLOBALS['sitr_noslash'] = !isset($m[2]) || $m[2] === '';
-    $_SERVER['REQUEST_URI'] = $b . $orig . $q;
+    $_SERVER['REQUEST_URI'] = $b . (sitr_resting() && sitr_prefix() !== '' ? '/' . sitr_prefix() : '') . $orig . $q; /* TranslatePress, while it works, shows the original only under its own part: /lt/ */
     if (isset($_SERVER['PATH_INFO'])) $_SERVER['PATH_INFO'] = $orig;
     $_SERVER['QUERY_STRING'] = ltrim($q, '?');
 })();
@@ -175,6 +197,8 @@ function sitr_path($uri = null) {
     $p = (string) wp_parse_url($uri === null ? $_SERVER['REQUEST_URI'] : $uri, PHP_URL_PATH); $b = sitr_base();
     $p = (string) wp_parse_url(sitr_bare($p !== '' ? $p : '/'), PHP_URL_PATH);
     if ($b !== '' && strpos($p, $b . '/') === 0) $p = substr($p, strlen($b));
+    /* while TranslatePress works and the original has its own part too, WordPress gives links in its first language: /eng/shop/ */
+    if ($uri !== null && sitr_prefix() !== '' && sitr_resting() && preg_match('~^/(' . SITR_CODE . ')(?=/|$)~', $p, $m) && isset(sitr_langs()[$m[1]])) $p = substr($p, strlen($m[0]));
     return '/' . trim($p, '/') . (trim($p, '/') === '' ? '' : '/');
 }
 /** Paths that are ready in a language: [path => 1]. */
