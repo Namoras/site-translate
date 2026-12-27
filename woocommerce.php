@@ -182,7 +182,7 @@ foreach (['woocommerce_get_checkout_order_received_url', 'woocommerce_get_return
 
 /* ---------- Names of the products in an order: on the page of the order and in e-mails ---------- */
 /** Language of the e-mail that is being sent now, otherwise of the page. */
-function sitr_order_lang() { return end($GLOBALS['sitr_mail']) ?: sitr_lang(); }
+function sitr_order_lang() { return $GLOBALS['sitr_mail'] ? end($GLOBALS['sitr_mail']) : sitr_lang(); } /* the letter to the shop itself is in the original, also when the order came from /de/ */
 $GLOBALS['sitr_mail'] = [];
 add_filter('woocommerce_order_item_name', function ($h, $item) {
     $L = sitr_order_lang(); if ($L === '' || !is_string($h) || !$item instanceof WC_Order_Item_Product) return $h;
@@ -235,23 +235,44 @@ function sitr_mail_lang($email) {
         foreach ($c['args'] as $a) { if (is_array($a)) $a = $a['order_id'] ?? null; if ($a instanceof WC_Order) $o = $a; elseif (!$o && is_numeric($a) && $a > 0) $o = wc_get_order((int) $a) ?: null; }
         break;
     }
-    if ($o instanceof WC_Order_Refund) $o = wc_get_order($o->get_parent_id());
-    $L = $o instanceof WC_Order ? (string) $o->get_meta('_sitr_lang') : '';
+    return sitr_lang_of($o);
+}
+/** The language in which an order was made; orders older than the move have the mark of TranslatePress. */
+function sitr_lang_of($o) {
+    if ($o instanceof WC_Order_Refund) $o = wc_get_order($o->get_parent_id()); if (!$o instanceof WC_Order) return '';
+    $L = (string) $o->get_meta('_sitr_lang'); if ($L === '' && ($x = (string) $o->get_meta('trp_language')) !== '') foreach (sitr_langs() as $k => $l) if ($l['locale'] === $x) $L = $k;
     return isset(sitr_langs()[$L]) && sitr_public($L) ? $L : '';
+}
+/* An invoice (PDF Invoices & Packing Slips) is made again every time somebody opens it: from the administration it must be the same as the one that the customer got. */
+add_action('wpo_wcpdf_before_html', function ($type, $doc = null) {
+    $L = !sitr_resting() && sitr_on('mail') && is_object($doc) && !empty($doc->order) ? sitr_lang_of($doc->order) : null; $in = $GLOBALS['sitr_mail'];
+    if ($L === null || $in && end($in) === $L || !$in && $L === '' && in_array((string) get_option('sitr_source_locale', ''), ['', get_locale()], true)) { $GLOBALS['sitr_doc'][] = null; return; }
+    $GLOBALS['sitr_doc'][] = sitr_speak($L);
+}, 1, 2);
+add_action('wpo_wcpdf_after_html', function () { $x = array_pop($GLOBALS['sitr_doc']); if ($x) sitr_speak_end($x); }, 99);
+/** Everything that is written now is in this language, '' is the original, until sitr_speak_end(). The original may be another language than the one of the administration. Gives what the end needs. */
+function sitr_speak($L) {
+    $was = $GLOBALS['sitr_mail_site'] ?? null; unset($GLOBALS['sitr_mail_site']);
+    /* the words of WooCommerce come from its official language pack; when it is not installed, they stay in the original language */
+    $ok = switch_to_locale($L === '' ? sitr_source_locale() : sitr_langs()[$L]['locale']); /* before the mark: with it WordPress would think that nothing has to be switched */
+    $GLOBALS['sitr_mail'][] = $L; if ($L === '') $GLOBALS['sitr_mail_site'] = 1;
+    if ($ok) { add_filter('plugin_locale', 'get_locale'); WC()->load_plugin_textdomain(); }
+    return [$ok, $was];
+}
+function sitr_speak_end($x) {
+    array_pop($GLOBALS['sitr_mail']); unset($GLOBALS['sitr_mail_site']);
+    if ($x[0]) { restore_previous_locale(); if (!$GLOBALS['sitr_mail']) remove_filter('plugin_locale', 'get_locale'); WC()->load_plugin_textdomain(); }
+    if ($x[1] !== null) $GLOBALS['sitr_mail_site'] = $x[1];
 }
 add_filter('woocommerce_allow_switching_email_locale', function ($on, $email) {
     $L = $on && $email->is_customer_email() ? sitr_mail_lang($email) : '';
-    $GLOBALS['sitr_mail'][] = $L; if ($L === '') { $GLOBALS['sitr_mail_site'] = 1; return $on; } /* in the language of the original, also when it is sent from the administration */
-    $GLOBALS['sitr_mail_set'][] = $email->settings; /* WooCommerce keeps the default subject and heading in them after the first use, and the next customer would get them in this language */
-    /* the words of WooCommerce come from its official language pack; when it is not installed, they stay in the original language */
-    $GLOBALS['sitr_mail_locale'][] = $ok = switch_to_locale(sitr_langs()[$L]['locale']);
-    if ($ok) { add_filter('plugin_locale', 'get_locale'); WC()->load_plugin_textdomain(); }
+    if (!$on || sitr_resting() || $L === '' && in_array((string) get_option('sitr_source_locale', ''), ['', get_locale()], true) && !$GLOBALS['sitr_mail'] && sitr_shop_lang() === '') { $GLOBALS['sitr_mail_set'][] = null; return $on; }
+    $GLOBALS['sitr_mail_set'][] = [$email->settings, sitr_speak($L)]; /* WooCommerce keeps the default subject and heading in them after the first use, and the next customer would get them in this language */
     return false;
 }, 50, 2);
 add_filter('woocommerce_allow_restoring_email_locale', function ($on, $email) {
-    if (!$GLOBALS['sitr_mail'] || array_pop($GLOBALS['sitr_mail']) === '') { unset($GLOBALS['sitr_mail_site']); return $on; }
-    $email->settings = array_pop($GLOBALS['sitr_mail_set']);
-    if (array_pop($GLOBALS['sitr_mail_locale'])) { restore_previous_locale(); remove_filter('plugin_locale', 'get_locale'); WC()->load_plugin_textdomain(); }
+    $x = array_pop($GLOBALS['sitr_mail_set']); if (!$x) return $on;
+    $email->settings = $x[0]; sitr_speak_end($x[1]);
     return false;
 }, 50, 2);
 /** A text that the shop wrote in the settings of an e-mail. A translation that lost {order_number} or a like mark is not used. */

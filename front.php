@@ -11,7 +11,7 @@ add_action('template_redirect', function () {
     if ($L === '') { if (sitr_prefix() !== '' && !sitr_resting()) ob_start(function ($h) { if (stripos(substr($h, 0, 2000), '<html') === false) return $h; $P = new Sitr_Page($h, ''); return $P->html(); }); return; } /* only the links */
     $p = sitr_path(); $q = ($_SERVER['QUERY_STRING'] ?? '') !== '' ? '?' . $_SERVER['QUERY_STRING'] : '';
     $scan = !empty($GLOBALS['sitr_scan']) && !is_user_logged_in();
-    if (!$scan && !sitr_can() && (!sitr_open($L) || is_404() || !sitr_is_ready($p, $L))) { /* nothing to show in this language: the original. A bit later, because an old address may first be sent to a new one, which has a translation. */
+    if (!$scan && !sitr_can() && (!sitr_open($L) || !is_404() && !sitr_is_ready($p, $L))) { /* nothing to show in this language: the original. A bit later, because an old address may first be sent to a new one, which has a translation. */
         add_action('template_redirect', function () use ($p, $q) { $GLOBALS['sitr_leave'] = 1; nocache_headers(); wp_redirect(sitr_address($p, '') . $q, 302); exit; }, 98); return;
     }
     if ((!empty($GLOBALS['sitr_old']) || !empty($GLOBALS['sitr_noslash'])) && !$scan && !sitr_editing()) { wp_redirect(sitr_address($p, $L) . $q, sitr_on('slug') ? 301 : 302); exit; } /* a browser remembers 301, and the switch may be turned on again */
