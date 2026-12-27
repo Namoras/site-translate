@@ -216,7 +216,7 @@ function sitr_mail_lang($email) {
 }
 add_filter('woocommerce_allow_switching_email_locale', function ($on, $email) {
     $L = $on && $email->is_customer_email() ? sitr_mail_lang($email) : '';
-    $GLOBALS['sitr_mail'][] = $L; if ($L === '') return $on;
+    $GLOBALS['sitr_mail'][] = $L; if ($L === '') { $GLOBALS['sitr_mail_site'] = 1; return $on; } /* in the language of the original, also when it is sent from the administration */
     $GLOBALS['sitr_mail_set'][] = $email->settings; /* WooCommerce keeps the default subject and heading in them after the first use, and the next customer would get them in this language */
     /* the words of WooCommerce come from its official language pack; when it is not installed, they stay in the original language */
     $GLOBALS['sitr_mail_locale'][] = $ok = switch_to_locale(sitr_langs()[$L]['locale']);
@@ -224,7 +224,7 @@ add_filter('woocommerce_allow_switching_email_locale', function ($on, $email) {
     return false;
 }, 50, 2);
 add_filter('woocommerce_allow_restoring_email_locale', function ($on, $email) {
-    if (!$GLOBALS['sitr_mail'] || array_pop($GLOBALS['sitr_mail']) === '') return $on;
+    if (!$GLOBALS['sitr_mail'] || array_pop($GLOBALS['sitr_mail']) === '') { unset($GLOBALS['sitr_mail_site']); return $on; }
     $email->settings = array_pop($GLOBALS['sitr_mail_set']);
     if (array_pop($GLOBALS['sitr_mail_locale'])) { restore_previous_locale(); remove_filter('plugin_locale', 'get_locale'); WC()->load_plugin_textdomain(); }
     return false;

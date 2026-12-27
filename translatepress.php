@@ -18,6 +18,7 @@ function sitr_trp_add() {
     update_option('sitr_langs', $l); sitr_langs(true);
     $s = sitr_trp_settings(); $own = ($s['add-subdirectory-to-default-language'] ?? '') === 'yes' ? strtolower($s['url-slugs'][$s['default-language']] ?? '') : ''; $f = (array) ($s['publish-languages'] ?? []);
     update_option('sitr_prefix', preg_match('~^' . SITR_CODE . '$~', $own) && !isset($l[$own]) ? $own : ''); update_option('sitr_first', (string) array_search(reset($f), sitr_trp_langs(), true));
+    $d = (string) ($s['default-language'] ?? ''); if ($d !== '' && $d !== sitr_source_locale()) update_option('sitr_source_locale', $d); /* TranslatePress shows the original in this language even when WordPress is set to another one */
     foreach (sitr_trp_langs() as $k => $x) sitr_trp_slugs($k, $x);
 }
 function sitr_trp_has($t) { global $wpdb; return $wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $wpdb->esc_like($t))) === $t; }

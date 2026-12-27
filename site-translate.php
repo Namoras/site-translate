@@ -21,6 +21,12 @@ function sitr_tbl($t = '') { global $wpdb; return $wpdb->prefix . 'sitr' . ($t ?
 function sitr_langs($again = false) { static $l = null; if ($l === null || $again) { $l = get_option('sitr_langs', []); if (!is_array($l)) $l = []; } return $l; }
 /** Language in which the site is written. */
 function sitr_source_locale() { return (string) get_option('sitr_source_locale', '') ?: (get_option('WPLANG') ?: 'en_US'); }
+/* The original may be written in another language than WordPress is set to: Lithuanian pages, English administration. Visitors then get the buttons and messages of the original language; the administration keeps its own. Runs before switch_to_locale(). */
+add_filter('locale', function ($l) {
+    $x = (string) get_option('sitr_source_locale', ''); if ($x === '' || $x === $l || sitr_resting()) return $l;
+    if (empty($GLOBALS['sitr_mail_site']) && (is_admin() && !wp_doing_ajax() || wp_doing_ajax() && strpos((string) wp_get_raw_referer(), '/wp-admin/') !== false)) return $l;
+    return $x;
+}, 1);
 function sitr_source() { return strtolower(substr(sitr_source_locale(), 0, 2)); }
 /** Language code for search engines. An address such as /eng/ is allowed, but hreflang must be a real code. */
 function sitr_code($k) { $x = sitr_langs()[$k]['locale'] ?? ''; if ($x !== '' && $k !== sitr_source() && strtolower(substr($x, 0, 2)) === sitr_source()) return strtolower(str_replace('_', '-', $x)); /* American English beside English */ return preg_match('~^[a-z]{2}(-[a-z]{2})?$~', $k) ? $k : strtolower(substr(sitr_langs()[$k]['locale'] ?? $k, 0, 2)); }
