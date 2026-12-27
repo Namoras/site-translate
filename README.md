@@ -44,6 +44,16 @@ define('SITR_DEEPL_KEY', '...');
 
 Anything inside an element with `translate="no"`, `data-no-translation` or the class `notranslate`.
 
+## Own code that talks to TranslatePress
+
+If your site has snippets that use TranslatePress, turn on the compatibility layer in `wp-config.php`:
+
+```php
+define('SITR_TRP_COMPAT', true);
+```
+
+It provides `$TRP_LANGUAGE`, the filter `trp_translated_html` and `TRP_Translate_Press::get_trp_instance()` with `settings` (`get_settings`), `url_converter` (`get_url_for_language`, `get_abs_home`) and `query` (`get_table_name`). Nothing else of TranslatePress is provided. It does nothing while TranslatePress is active.
+
 ## Not supported yet
 
 - WooCommerce: texts of the cart and checkout blocks, product variations, AJAX answers and e-mails stay in the original language. Do not use it for a shop yet.
