@@ -2,13 +2,16 @@
 Tags: translation, multilingual, deepl, claude, language
 Requires at least: 6.0
 Requires PHP: 7.4
-Stable tag: 1.7.0
+Stable tag: 1.7.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Translates the whole site: click a text to edit it, or translate automatically with Claude or DeepL. Free.
 
 == Changelog ==
+
+= 1.7.1 =
+* Prices and numbers that stand alone are written the way each language does: €1,200 becomes 1.200 € in German.
 
 = 1.7.0 =
 * New pages get a translated address by themselves. Long addresses end with a whole word, also in Cyrillic and Greek.

@@ -29,6 +29,18 @@ function sitr_tokens($html) {
 }
 function sitr_attr($tag, $a) { return preg_match('~\s' . $a . '\s*=\s*(?:"([^"]*)"|\'([^\']*)\'|([^\s>"\']+))~i', $tag, $m) ? html_entity_decode($m[1] !== '' ? $m[1] : (isset($m[2]) && $m[2] !== '' ? $m[2] : (isset($m[3]) ? $m[3] : '')), ENT_QUOTES | ENT_HTML5, 'UTF-8') : null; }
 function sitr_set_attr($tag, $a, $v) { return preg_replace_callback('~(\s' . $a . '\s*=\s*)(?:"[^"]*"|\'[^\']*\'|[^\s>"\']+)~i', function ($m) use ($v) { return $m[1] . '"' . htmlspecialchars($v, ENT_COMPAT | ENT_HTML5, 'UTF-8', true) . '"'; }, $tag, 1); }
+/** A price or a number alone, written the way the language does: "€1,200" is one euro twenty for a German, so it becomes "1.200 €". Only from English, and only when nothing but the number stands there. */
+function sitr_number($s, $lang) {
+    static $on = null; if ($on === null) $on = get_option('sitr_numbers', 1) && sitr_source() === 'en';
+    if (!$on || $lang === '' || strpbrk($s, '0123456789') === false) return $s;
+    $l = strtolower(substr(sitr_langs()[$lang]['locale'] ?? '', 0, 2)); $dot = ['de', 'it', 'es', 'nl', 'da', 'pt', 'ro', 'el', 'tr', 'sl', 'hr']; $gap = ['fr', 'pl', 'cs', 'sk', 'hu', 'fi', 'sv', 'no', 'nb', 'bg', 'uk', 'lt', 'lv', 'et'];
+    if (!in_array($l, $dot, true) && !in_array($l, $gap, true)) return $s;
+    $x = html_entity_decode($s, ENT_QUOTES | ENT_HTML5, 'UTF-8'); $nb = "\u{A0}";
+    if (!preg_match('~^(\s*[+–-]?)([€$£]?)([\s\x{A0}]?)(\d{1,3}(?:,\d{3})+|\d+)(\.\d{1,2})?([\s\x{A0}]?)([€$£]?)([*+]?\s*)$~u', $x, $m)) return $s;
+    $c = $m[2] ?: $m[7]; if ($c === '' && strpos($m[4], ',') === false) return $s; /* a plain number or a version, 7.4, stays */
+    $n = str_replace(',', in_array($l, $dot, true) ? '.' : $nb, $m[4]) . ($m[5] !== '' ? ',' . substr($m[5], 1) : '');
+    return $m[1] . ($c === '' ? $n : ($l === 'nl' || $c !== '€' ? $c . ($l === 'nl' ? $nb : '') . $n : $n . $nb . $c)) . $m[8];
+}
 /** Does the owner want this element to stay in the original? ".class" or "#id" in the settings. */
 function sitr_skip_el($tag) {
     static $l = null; if ($l === null) { $l = []; foreach (preg_split('/[\s,]+/', (string) get_option('sitr_skip_el', '')) as $x) if (preg_match('~^([.#])([\w-]+)$~', $x, $m)) $l[$m[1]][$m[2]] = 1; }
@@ -78,7 +90,7 @@ class Sitr_Page {
     }
     private function want($s, $count = false) { $s = sitr_norm($s); if (!sitr_has_words($s)) return ''; $h = md5($s); $this->need[$h] = $s; if ($count) $this->words[$h] = $this->side ? ($this->words[$h] ?? 0) : max(1, count(preg_split('/\s+/u', trim(preg_replace('~\{/?\d+/?\}~', ' ', $s))))); if ($count && $this->title) $this->tt = $h; return $s; }
     private function tag($t) { foreach (sitr_text_attrs($t[1], $t[2]) as $a) $this->want((string) sitr_attr($t[1], $a), $t[2] === 'meta' && $a === 'content' && sitr_attr($t[1], 'name') === 'description'); return ['g', $t[1], $t[2], 0]; }
-    private function raw($t) { $this->p[] = $t[0] === 'o' || $t[0] === 'v' ? $this->tag($t) : $t[1]; }
+    private function raw($t) { $this->p[] = $t[0] === 'o' || $t[0] === 'v' ? $this->tag($t) : ($t[0] === 't' ? sitr_number($t[1], $this->lang) : $t[1]); }
     /** Splits a piece between two block tags into texts. */
     private function run(array $r) {
         $n = count($r);

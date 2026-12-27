@@ -44,7 +44,7 @@ function sitr_prompt($lang) {
     $l = sitr_langs()[$lang]; $g = trim((string) get_option('sitr_terms_' . $lang, '')); $about = trim((string) get_option('sitr_about', ''));
     $same = strtolower(substr($l['locale'], 0, 2)) === sitr_source(); $formal = get_option('sitr_formal', [])[$lang] ?? ''; $keep = sitr_keep_words();
     return 'You translate the texts of the website "' . get_bloginfo('name') . '" into ' . $l['name'] . ' (' . $l['locale'] . "). Rules:\n"
-        . "- Write the way a native specialist of this field writes. Keep the meaning exactly: add nothing, leave nothing out, never change numbers, units, prices or conditions.\n"
+        . "- Write the way a native specialist of this field writes. Keep the meaning exactly: add nothing, leave nothing out, never change numbers, units, prices or conditions; write numbers and prices the way this language does (€1,200 is 1.200 € in German).\n"
         . "- Marks such as {1}, {/1}, {2/} stand for formatting, links and icons. Keep every mark exactly once and put it around the matching words.\n"
         . "- Do not translate product names, file formats, commands, keyboard keys and names of buttons that a program shows in the original language.\n"
         . "- Short texts are menu items, headings or picture descriptions: keep them short.\n"

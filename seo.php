@@ -55,7 +55,7 @@ function sitr_seo_max($lang) {
     return $o;
 }
 function sitr_seo_types() {
-    return ['title' => __('Title is not translated', 'site-translate'), 'long' => __('Title is too long', 'site-translate'), 'twice' => __('Several pages have the same title', 'site-translate'), 'desc' => __('Description is not translated', 'site-translate'), 'dlong' => __('Description is too long', 'site-translate'), 'dtwice' => __('Several pages have the same description', 'site-translate'), 'nodesc' => __('The original page has no description', 'site-translate'), 'slug' => __('Address is in the original language', 'site-translate'), 'cut' => __('Address is cut in the middle of a word', 'site-translate'), 'num' => __('Numbers differ from the original', 'site-translate')];
+    return ['title' => __('Title is not translated', 'site-translate'), 'long' => __('Title is too long', 'site-translate'), 'twice' => __('Several pages have the same title', 'site-translate'), 'desc' => __('Description is not translated', 'site-translate'), 'dlong' => __('Description is too long', 'site-translate'), 'dtwice' => __('Several pages have the same description', 'site-translate'), 'nodesc' => __('The original page has no description', 'site-translate'), 'slug' => __('Address is in the original language', 'site-translate'), 'cut' => __('Address is cut in the middle of a word', 'site-translate'), 'num' => __('Numbers differ from the original', 'site-translate'), 'price' => __('Number is written the English way', 'site-translate')];
 }
 /** [[type, path, text]] */
 function sitr_seo($lang) {
@@ -76,8 +76,12 @@ function sitr_seo($lang) {
         elseif (strlen(rawurlencode($to)) > 180 && ($h = $txt[$x[2]][1] ?? '') !== '' && preg_match('~(?:^|-)' . preg_quote(mb_substr($to, (int) mb_strrpos('-' . $to, '-')), '~') . '[^-]~u', sitr_slug($h, $lang, 999))) $o[] = ['cut', $p, $to];
     }
     foreach (['twice' => $t, 'dtwice' => $d] as $k => $l) foreach ($l as $v => $ps) if (count($ps) > 1) foreach ($ps as $p) $o[] = [$k, $p, (string) $v];
+    $eng = sitr_source() === 'en' && sitr_number('1,200', $lang) !== '1,200'; /* a comma means something else in this language */
     $n = function ($s) { preg_match_all('~\d+~', preg_replace('~\{/?\d+/?\}|%\d\$[sd]~', ' ', $s), $m); $m = array_map(function ($x) { return ltrim($x, '0'); }, $m[0]); sort($m); return $m; };
-    foreach ($wpdb->get_results($wpdb->prepare('SELECT src, dst FROM ' . sitr_tbl() . " WHERE lang = %s AND dst <> '' AND st = 1 AND (src REGEXP '[0-9]' OR dst REGEXP '[0-9]') ORDER BY hash", $lang)) as $r) if ($n($r->src) !== $n($r->dst)) $o[] = ['num', '', $r->src . ' → ' . $r->dst];
+    foreach ($wpdb->get_results($wpdb->prepare('SELECT src, dst FROM ' . sitr_tbl() . " WHERE lang = %s AND dst <> '' AND st = 1 AND (src REGEXP '[0-9]' OR dst REGEXP '[0-9]') ORDER BY hash", $lang)) as $r) {
+        if ($n($r->src) !== $n($r->dst)) $o[] = ['num', '', $r->src . ' → ' . $r->dst];
+        elseif ($eng && preg_match('~(?<![\d,.])\d{1,3}(?:,\d{3})+(?![\d,])~', $r->dst)) $o[] = ['price', '', $r->src . ' → ' . $r->dst];
+    }
     return $o;
 }
 
