@@ -17,7 +17,10 @@ function sitr_from_page() {
 /** A piece of HTML or a plain text in a language. During the scan its texts are collected. */
 function sitr_piece($s, $lang) {
     if (!is_string($s) || $lang === '' || trim($s) === '') return $s;
-    if (strpos($s, '<') === false) return sitr_t(html_entity_decode($s, ENT_QUOTES | ENT_HTML5, 'UTF-8'), $lang);
+    if (strpos($s, '<') === false) { /* the answer is coded in the same way as the original was, and without a translation nothing changes */
+        $plain = html_entity_decode($s, ENT_QUOTES | ENT_HTML5, 'UTF-8'); $t = sitr_t($plain, $lang);
+        return $t === $plain ? $s : ($plain !== $s || strpbrk($t, '<>') !== false ? htmlspecialchars($t, ENT_NOQUOTES | ENT_HTML5, 'UTF-8') : $t);
+    }
     if (sitr_collecting()) { $p = new Sitr_Page($s, $lang); sitr_load($p->need, $lang); sitr_remember($p->need, $lang); $GLOBALS['sitr_extra'] = $p->need + ($GLOBALS['sitr_extra'] ?? []); }
     return sitr_html($s, $lang);
 }

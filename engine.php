@@ -48,7 +48,7 @@ class Sitr_Page {
                 if ($t[2] === $skip) { if ($t[0] === 'o') $deep++; elseif ($t[0] === 'c' && --$deep === 0) $skip = ''; }
                 $this->p[] = in_array($t[0], ['o', 'v'], true) ? ['g', $t[1], $t[2], 1] : $t[1]; continue;
             }
-            if ($t[0] === 'o' && preg_match('~\stranslate\s*=\s*["\']?no|\sdata-no-translation\b|\sclass\s*=\s*["\'][^"\']*\bnotranslate\b|\sid\s*=\s*["\']wpadminbar~i', $t[1])) { $this->run($run); $run = []; $skip = $t[2]; $deep = 1; $this->p[] = ['g', $t[1], $t[2], 1]; continue; }
+            if ($t[0] === 'o' && ($t[2] === 'address' || preg_match('~\stranslate\s*=\s*["\']?no|\sdata-no-translation\b|\sclass\s*=\s*["\'][^"\']*\bnotranslate\b|\sid\s*=\s*["\']wpadminbar~i', $t[1]))) { /* an address is a name and a street, also of a customer: words of the dictionary must not change it */ $this->run($run); $run = []; $skip = $t[2]; $deep = 1; $this->p[] = ['g', $t[1], $t[2], 1]; continue; }
             if ($t[0] === 't' || (in_array($t[2], SITR_INLINE, true) && $t[0] !== 'x')) { $run[] = $t; continue; }
             $this->run($run); $run = [];
             if ($t[0] === 'o' && $t[2] === 'body') $this->body = true;

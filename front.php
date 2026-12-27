@@ -68,11 +68,10 @@ add_shortcode('site_languages', 'sitr_switcher');
 
 /* ---------- Sitemap of WordPress ---------- */
 add_action('init', function () {
-    if (!class_exists('WP_Sitemaps_Provider') || !function_exists('wp_register_sitemap_provider')) return;
     $on = array_filter(array_keys(sitr_langs()), 'sitr_public');
     if (!$on) return;
     require_once SITR_DIR . 'sitemap.php';
-    wp_register_sitemap_provider('languages', new Sitr_Sitemap());
+    if (class_exists('Sitr_Sitemap') && function_exists('wp_register_sitemap_provider')) wp_register_sitemap_provider('languages', new Sitr_Sitemap());
 }, 20);
 
 /* ---------- New and changed pages ---------- */

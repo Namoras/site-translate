@@ -4,7 +4,7 @@ A free WordPress plugin that translates the whole site. Every language has its o
 
 There is no paid version. You pay only the translation service, with your own key. All translations stay in your database.
 
-> **Early version.** Used on one live site so far. Automatic translation was tested only against simulated answers of Claude and DeepL, not yet with real keys. Make a backup and try it on a copy of your site first.
+> **Early version.** Used on one live site so far. Automatic translation was tested with real keys of Claude and DeepL. Make a backup and try it on a copy of your site first.
 
 ## What it does
 
@@ -16,7 +16,7 @@ There is no paid version. You pay only the translation service, with your own ke
 - A translation checked by a person is never replaced by an automatic one.
 - New and changed pages are translated in the background, not while a visitor waits.
 - A new language is hidden until you show it. A page is shown in a language only when at least 90 % of its text is translated; until then visitors get the original. A page that is already open stays open while at least half of it is translated; new sentences are shown in the original until they are translated.
-- Search engines: translated title, description, Open Graph, picture descriptions and structured data, canonical, `hreflang` with `x-default`, translated addresses with 301 redirects from the earlier ones, and a language sitemap in the WordPress sitemap.
+- Search engines: translated title, description, Open Graph, picture descriptions and structured data, canonical, `hreflang` with `x-default`, translated addresses with 301 redirects from the earlier ones, and a sitemap of the languages in the sitemap of WordPress, Yoast SEO or Rank Math (the last two are not tested with the real plugins yet).
 - **Moving from TranslatePress**: takes over its languages, addresses and translations, and remembers which were checked by a person. The tables of TranslatePress are only read. While TranslatePress is active, your visitors go on seeing it.
 
 ## Requirements
@@ -42,7 +42,7 @@ define('SITR_DEEPL_KEY', '...');
 
 ## What is not translated
 
-Anything inside an element with `translate="no"`, `data-no-translation` or the class `notranslate`.
+Addresses (the HTML element `address`) and anything inside an element with `translate="no"`, `data-no-translation` or the class `notranslate`.
 
 ## Own code that talks to TranslatePress
 
@@ -52,14 +52,13 @@ If your site has snippets that use TranslatePress, turn on the compatibility lay
 define('SITR_TRP_COMPAT', true);
 ```
 
-It provides `$TRP_LANGUAGE`, the filter `trp_translated_html` and `TRP_Translate_Press::get_trp_instance()` with `settings` (`get_settings`), `url_converter` (`get_url_for_language`, `get_abs_home`) and `query` (`get_table_name`). Nothing else of TranslatePress is provided. It does nothing while TranslatePress is active.
+It provides `$TRP_LANGUAGE`, the filter `trp_translated_html` and `TRP_Translate_Press::get_trp_instance()` with `settings` (`get_settings`), `url_converter` (`get_url_for_language`, `get_abs_home`) and `query` (`get_table_name`). Nothing else of TranslatePress is provided. It is not available in AJAX requests, and it does nothing while TranslatePress is active.
 
 ## Not supported yet
 
-- WooCommerce: texts of the cart and checkout blocks, product variations, AJAX answers and e-mails stay in the original language. Do not use it for a shop yet.
+- WooCommerce: product variations, the mini cart, the cart and checkout blocks work, but e-mails stay in the original language, and payment gateways and the classic checkout are not tested. Try it on a copy of your shop first.
 - Language packs of WordPress and plugins are not switched on for the translated pages.
 - Texts that a page loads later with JavaScript.
-- Sitemaps of Yoast SEO and Rank Math (the WordPress sitemap is supported).
 - A language prefix for the original language (for example `/en/`).
 
 ## Privacy

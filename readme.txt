@@ -2,13 +2,19 @@
 Tags: translation, multilingual, deepl, claude, language
 Requires at least: 6.0
 Requires PHP: 7.4
-Stable tag: 1.1.1
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Translates the whole site: click a text to edit it, or translate automatically with Claude or DeepL. Free.
 
 == Changelog ==
+
+= 1.2.0 =
+* WooCommerce: product variations, mini cart, cart and checkout blocks; after the payment the customer comes back to the same language.
+* Optional compatibility for code written for TranslatePress (SITR_TRP_COMPAT).
+* Sitemap of the languages for Yoast SEO and Rank Math.
+* Texts inside the HTML element "address" are never translated.
 
 = 1.1.1 =
 * Privacy: texts are collected only the way a visitor without an account sees the site. Earlier versions could remember personal data that a signed-in administrator saw. Untranslated texts of earlier versions are deleted: press "Collect texts" once more.
