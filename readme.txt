@@ -2,13 +2,20 @@
 Tags: translation, multilingual, deepl, claude, language
 Requires at least: 6.0
 Requires PHP: 7.4
-Stable tag: 1.11.1
+Stable tag: 1.11.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Translates the whole site: click a text to edit it, or translate automatically with Claude or DeepL. Free.
 
 == Changelog ==
+
+= 1.11.2 =
+* A site whose original language has its own part in the address (/lt/), or is another one than the language of WordPress, moves from TranslatePress correctly: pages are found, buttons and messages stay in the original language, English texts come from the plugins themselves.
+* Big dictionaries of TranslatePress no longer fill the memory. Texts of plugins that TranslatePress translated into the original language are kept.
+* Canonical, og:url and structured data no longer show an address in another language that Yoast had remembered.
+* A page cache (LiteSpeed) no longer answers in place of a scan.
+* E-mails: words typed by the customer stay as they are; the name of the shop is put into translated subjects.
 
 = 1.11.1 =
 * Collecting texts of a shop a second time no longer writes down translations as new texts.

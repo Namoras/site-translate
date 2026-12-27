@@ -190,8 +190,15 @@ add_filter('woocommerce_order_item_display_meta_value', function ($x, $meta = nu
     $L = sitr_order_lang(); if ($L === '' || !is_string($x)) return $x; $k = is_object($meta) ? (string) $meta->key : '';
     $p = $item instanceof WC_Order_Item_Product ? $item->get_product() : null;
     $own = strpos($k, 'pa_') === 0 || $p instanceof WC_Product_Variation && isset($p->get_attributes()[sanitize_title($k)]);
-    return apply_filters('sitr_translate_item_value', $own, $k, $x) ? sitr_piece($x, $L) : '<span class="notranslate">' . $x . '</span>';
+    if (apply_filters('sitr_translate_item_value', $own, $k, $x)) return sitr_piece($x, $L);
+    if (end($GLOBALS['sitr_mail'])) foreach (preg_split('~\R~u', wp_strip_all_tags($x)) as $y) if (trim($y) !== '') $GLOBALS['sitr_typed'][trim($y)] = 1; /* templates of e-mails take the mark below away, see sitr_mail_typed() */
+    return '<span class="notranslate">' . $x . '</span>';
 }, 20, 3);
+/** Marks again what the customer typed, "Name: Rose", before the whole e-mail is translated. */
+function sitr_mail_typed($h) {
+    foreach (array_keys($GLOBALS['sitr_typed'] ?? []) as $x) foreach (array_unique([(string) $x, esc_html((string) $x)]) as $y) $h = preg_replace('~((?::|<br\s*/?>)(?:\s|&nbsp;|<(?!span class="notranslate")[^>]*>)*)' . preg_quote($y, '~') . '(?=\s*<)~u', '$1<span class="notranslate">' . strtr($y, ['\\' => '\\\\', '$' => '\\$']) . '</span>', $h) ?? $h;
+    return $h;
+}
 $sitr_own_values = [];
 add_filter('woocommerce_get_item_data', function ($d) use (&$sitr_own_values) { $sitr_own_values = is_array($d) ? $d : []; return $d; }, PHP_INT_MIN);
 add_filter('woocommerce_get_item_data', function ($d) use (&$sitr_own_values) {
@@ -232,7 +239,9 @@ add_filter('woocommerce_allow_restoring_email_locale', function ($on, $email) {
 /** A text that the shop wrote in the settings of an e-mail. A translation that lost {order_number} or a like mark is not used. */
 function sitr_mail_text($s, $lang) {
     if (!is_string($s) || trim($s) === '') return $s;
-    $t = sitr_piece($s, $lang); $m = function ($x) { preg_match_all('~\{[a-z_]+\}~', $x, $r); sort($r[0]); return $r[0]; };
+    $t = sitr_piece($s, $lang); if ($t === $s && strpos($s, '{') !== false) { $x = preg_replace('~\{([a-z_]+)\}~', '($1)', $s); $t = sitr_piece($x, $lang); if ($t === $x) return $s; } /* translations taken from TranslatePress have (order_number) */
+    $t = preg_replace('~\(((?:site|store|order)_[a-z_]+)\)~', '{$1}', $t);
+    $m = function ($x) { preg_match_all('~\{(?!site_)[a-z_]+\}~', $x, $r); sort($r[0]); return $r[0]; }; /* the name of the shop may be in one language and not in another */
     return $m($s) === $m($t) ? $t : $s;
 }
 add_filter('woocommerce_email_get_option', function ($v, $email, $x, $key) {
@@ -242,7 +251,7 @@ add_filter('woocommerce_email_get_option', function ($v, $email, $x, $key) {
 /* The rest of the shop's own texts: ways of delivery and payment, the footer. Addresses are left as they are. */
 add_filter('woocommerce_mail_callback_params', function ($p) {
     $L = end($GLOBALS['sitr_mail']);
-    if ($L && isset($p[2]) && is_string($p[2]) && strpos($p[2], '<') !== false) $p[2] = sitr_html($p[2], $L);
+    if ($L && isset($p[2]) && is_string($p[2]) && strpos($p[2], '<') !== false) $p[2] = sitr_html(sitr_mail_typed($p[2]), $L);
     return $p;
 }, 20);
 /* Texts from the settings are collected when the scan opens the page of the account, so nothing of a customer is among them */
