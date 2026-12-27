@@ -2,7 +2,7 @@
 Tags: translation, multilingual, deepl, claude, language
 Requires at least: 6.0
 Requires PHP: 7.4
-Stable tag: 1.4.0
+Stable tag: 1.4.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -10,7 +10,7 @@ Translates the whole site: click a text to edit it, or translate automatically w
 
 == Changelog ==
 
-= 1.4.0 =
+= 1.4.1 =
 * Pages that the site already has under a language address (a hand-made /de/) stay as they are and take the place of the translation.
 * New settings: what kinds of content to translate and which addresses to leave in the original language.
 
