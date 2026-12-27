@@ -166,7 +166,7 @@ function sitr_skipped($p) {
     $orig = sitr_slug_path($path, $m[1], true);
     $GLOBALS['sitr_cur'] = $m[1]; $GLOBALS['sitr_old'] = sitr_slug_path($orig, $m[1]) !== $path; /* came by the original or an earlier address */
     $GLOBALS['sitr_noslash'] = !isset($m[2]) || $m[2] === '';
-    $_SERVER['REQUEST_URI'] = $b . $orig . $q;
+    $_SERVER['REQUEST_URI'] = $b . (sitr_resting() && sitr_prefix() !== '' ? '/' . sitr_prefix() : '') . $orig . $q; /* TranslatePress, while it works, shows the original only under its own part: /lt/ */
     if (isset($_SERVER['PATH_INFO'])) $_SERVER['PATH_INFO'] = $orig;
     $_SERVER['QUERY_STRING'] = ltrim($q, '?');
 })();
