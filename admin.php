@@ -6,13 +6,13 @@ const SITR_ALL = ['de' => ['Deutsch', 'de_DE'], 'fr' => ['Français', 'fr_FR'], 
 
 /** The pages of the plugin: every subject has its own tab. */
 function sitr_tabs() {
-    $t = ['sitr' => __('Languages', 'site-translate'), 'sitr-switcher' => __('Language menu', 'site-translate'), 'sitr-auto' => __('Automatic translation', 'site-translate'), 'sitr-glossary' => __('Glossary', 'site-translate'), 'sitr-addresses' => __('Addresses', 'site-translate'), 'sitr-texts' => __('All texts', 'site-translate'), 'sitr-settings' => __('Settings', 'site-translate')];
+    $t = ['sitr' => __('Languages', 'site-translate'), 'sitr-switcher' => __('Language menu', 'site-translate'), 'sitr-auto' => __('Automatic translation', 'site-translate'), 'sitr-glossary' => __('Glossary', 'site-translate'), 'sitr-addresses' => __('Addresses', 'site-translate'), 'sitr-texts' => __('All texts', 'site-translate'), 'sitr-seo' => __('Check for search engines', 'site-translate'), 'sitr-settings' => __('Settings', 'site-translate')];
     if (function_exists('sitr_page_move') && sitr_trp_settings() && (sitr_resting() || get_option('sitr_moved'))) $t['sitr-move'] = __('Moving from TranslatePress', 'site-translate');
     return $t;
 }
 add_action('admin_menu', function () {
     add_menu_page(__('Translations', 'site-translate'), __('Translations', 'site-translate'), sitr_cap(), 'sitr', 'sitr_page_main', 'dashicons-translation', 58);
-    $f = ['sitr' => 'main', 'sitr-switcher' => 'switcher', 'sitr-auto' => 'auto', 'sitr-glossary' => 'glossary', 'sitr-addresses' => 'addresses', 'sitr-texts' => 'texts', 'sitr-settings' => 'settings', 'sitr-move' => 'move'];
+    $f = ['sitr' => 'main', 'sitr-switcher' => 'switcher', 'sitr-auto' => 'auto', 'sitr-glossary' => 'glossary', 'sitr-addresses' => 'addresses', 'sitr-texts' => 'texts', 'sitr-seo' => 'seo', 'sitr-settings' => 'settings', 'sitr-move' => 'move'];
     foreach (sitr_tabs() as $k => $n) add_submenu_page('sitr', $n, $n, sitr_cap(), $k, 'sitr_page_' . $f[$k]);
     add_submenu_page('sitr', __('Translate in the page', 'site-translate'), __('Translate in the page', 'site-translate'), sitr_cap(), 'sitr-edit', 'sitr_page_edit');
 }, 9);
@@ -46,7 +46,7 @@ add_action('admin_post_sitr', function () {
         if (isset($o[$j])) { $o[$i] = $o[$j]; $o[$j] = $k; update_option('sitr_langs', array_replace(array_flip($o), $l)); }
     } elseif ($do === 'settings') {
         if (isset($_POST['source'], SITR_ALL[$_POST['source']])) { $s = SITR_ALL[$_POST['source']]; if (sitr_source() !== $_POST['source']) update_option('sitr_source_locale', $s[1]); }
-        update_option('sitr_detect', empty($_POST['detect']) ? 0 : 1);
+        update_option('sitr_detect', empty($_POST['detect']) ? 0 : 1); update_option('sitr_slug_auto', empty($_POST['slug_auto']) ? 0 : 1);
         $all = array_keys(sitr_types()); update_option('sitr_types_off', array_values(array_diff($all, array_map('sanitize_key', (array) ($_POST['types'] ?? [])))), false);
         foreach (['skip', 'skip_el'] as $f) update_option('sitr_' . $f, sanitize_textarea_field(wp_unslash($_POST[$f] ?? '')), true);
         sitr_own(true); $to = 'sitr-settings';

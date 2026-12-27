@@ -105,7 +105,7 @@ function sitr_address_list($k) {
     $need = []; foreach ($all as $x) { $n = sitr_norm(html_entity_decode($x[1], ENT_QUOTES | ENT_HTML5, 'UTF-8')); $need[md5($n)] = $n; } sitr_load($need, $k);
     foreach ($all as list($slug, $title)) {
         if ($slug === '' || isset($o[$slug])) continue; $n = sitr_norm(html_entity_decode($title, ENT_QUOTES | ENT_HTML5, 'UTF-8')); $t = sitr_get($n, $k); $new = '';
-        if ($t !== null) { $new = sanitize_title(sitr_plain($t)); if (strlen($new) > 70) $new = preg_replace('~-[^-]*$~', '', substr($new, 0, 70)); if ($new === $slug || strpos($new, '%') !== false) $new = ''; }
+        if ($t !== null) { $new = sitr_slug(sitr_plain($t), $k); if ($new === rawurldecode($slug)) $new = ''; }
         $o[$slug] = [rawurldecode($slug), $have[$slug] ?? '', $title, $new];
     }
     foreach ($have as $a => $b) if (!isset($o[$a])) $o[$a] = [(string) $a, $b, '', '']; /* parts such as "product" */
@@ -122,6 +122,7 @@ function sitr_page_addresses() {
 function sitr_page_settings() {
     sitr_head('sitr-settings'); $row = 'sitr_row'; $sel = 'sitr_select'; sitr_form_open('settings');
     $row('s-src', __('Language of the site', 'site-translate'), $sel('s-src', 'source', array_map(function ($x) { return $x[0]; }, array_diff_key(SITR_ALL, ['us' => 1, 'gb' => 1])), sitr_source()));
+    $row('', __('Addresses', 'site-translate'), '<label><input type="checkbox" name="slug_auto" value="1"' . checked((bool) get_option('sitr_slug_auto', 1), true, false) . '> ' . esc_html__('translate the addresses of new pages', 'site-translate') . '</label><p class="description">' . esc_html__('Addresses that visitors and search engines already know do not change.', 'site-translate') . '</p>');
     $row('', __('Visitors', 'site-translate'), '<label><input type="checkbox" name="detect" value="1"' . checked((bool) get_option('sitr_detect'), true, false) . '> ' . esc_html__('open the site in the language of the visitor’s browser', 'site-translate') . '</label><p class="description">' . esc_html__('A language that the visitor chooses in the menu always wins.', 'site-translate') . '</p>');
     $off = (array) get_option('sitr_types_off', []); $h = ''; foreach (sitr_types() as $k => $n) $h .= '<label style="margin-right:16px"><input type="checkbox" name="types[]" value="' . esc_attr($k) . '"' . checked(!in_array($k, $off, true), true, false) . '> ' . esc_html($n) . '</label>';
     $row('', __('What to translate', 'site-translate'), $h);

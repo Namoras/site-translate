@@ -45,6 +45,12 @@ define('SITR_DEEPL_KEY', '...');
 
 Addresses (the HTML element `address`) and anything inside an element with `translate="no"`, `data-no-translation` or the class `notranslate`.
 
+## Search engines
+
+*Translations > Check for search engines* (or `wp sitr-seo --lang=de --show=all`) lists titles and descriptions that are missing, too long or the same on several pages, addresses in the original language or cut in the middle of a word, and numbers that differ from the original. It reads saved data, so nothing is crawled. After an update press *Collect texts* once.
+
+New pages get a translated address as soon as their name is translated; addresses that search engines already know do not change by themselves. If another page has the same address, the original one stays and nothing like `-2` is added. Letters such as Cyrillic and Greek are kept.
+
 ## Moving from TranslatePress
 
 *Translations > Moving from TranslatePress*, or the command line. Visitors see TranslatePress until the third step.

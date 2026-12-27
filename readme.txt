@@ -2,13 +2,18 @@
 Tags: translation, multilingual, deepl, claude, language
 Requires at least: 6.0
 Requires PHP: 7.4
-Stable tag: 1.6.1
+Stable tag: 1.7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Translates the whole site: click a text to edit it, or translate automatically with Claude or DeepL. Free.
 
 == Changelog ==
+
+= 1.7.0 =
+* New pages get a translated address by themselves. Long addresses end with a whole word, also in Cyrillic and Greek.
+* Check for search engines: titles, descriptions, addresses and numbers of every language in one list.
+* Claude keeps titles and descriptions as short as Google shows them.
 
 = 1.6.1 =
 * The settings are divided into tabs: languages, language menu, automatic translation, glossary, addresses, all texts, settings.

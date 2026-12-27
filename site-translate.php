@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Site Translate
  * Description: Translates the whole site. Every language has its own addresses (/de/...), texts are edited by clicking on them in the page, missing texts can be translated with Claude or DeepL. Free, and all translations stay in your site.
- * Version: 1.6.1
+ * Version: 1.7.0
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * License: GPL-2.0-or-later
@@ -11,7 +11,7 @@
  * Domain Path: /languages
  */
 if (!defined('ABSPATH')) exit;
-define('SITR_VER', '1.6.1');
+define('SITR_VER', '1.7.0');
 define('SITR_DIR', plugin_dir_path(__FILE__));
 define('SITR_URL', plugin_dir_url(__FILE__));
 const SITR_CODE = '[a-z]{2,3}(?:-[a-z]{2,4})?'; /* a language in an address: de, eng, pt-br */
@@ -58,6 +58,7 @@ done int(10) unsigned NOT NULL DEFAULT 0,
 pub tinyint(1) unsigned NOT NULL DEFAULT 0,
 idx tinyint(1) unsigned NOT NULL DEFAULT 1,
 hashes longtext NOT NULL,
+seo varchar(100) NOT NULL DEFAULT '',
 upd datetime NOT NULL,
 PRIMARY KEY  (lang,path)
 ) $c;");
@@ -65,12 +66,12 @@ PRIMARY KEY  (lang,path)
         $wpdb->query('DELETE FROM ' . sitr_tbl() . " WHERE dst = ''"); update_option('sitr_again', 1, false);
         foreach (array_keys(sitr_langs()) as $k) sitr_mark($k);
     }
-    update_option('sitr_db', '4');
+    update_option('sitr_db', '5');
 }
 /** A page opens for visitors when 90 % of its words are translated and stays open while at least half of them are: new sentences are shown in the original until they are translated. */
 function sitr_mark($lang) { global $wpdb; $wpdb->query($wpdb->prepare('UPDATE ' . sitr_tbl('pages') . ' SET pub = CASE WHEN words > 0 AND done >= words * %f THEN 1 WHEN done < words * 0.5 THEN 0 ELSE pub END WHERE lang = %s', SITR_READY, $lang)); if (!empty(sitr_langs()[$lang]['keep'])) $wpdb->query($wpdb->prepare('UPDATE ' . sitr_tbl('pages') . ' SET pub = 1 WHERE lang = %s AND words > 0', $lang)); }
 register_activation_hook(__FILE__, 'sitr_install');
-add_action('init', function () { if (get_option('sitr_db') !== '4') sitr_install(); }, 1);
+add_action('init', function () { if (get_option('sitr_db') !== '5') sitr_install(); }, 1);
 
 /* ---------- Addresses ---------- */
 /** On some sites the original has its own part in the address too: /lt/shop/. The option is taken over from TranslatePress; '' when there is no such part. */
@@ -274,7 +275,7 @@ function sitr_set_slugs($lang, array $new) {
     $m = sitr_slugs($lang); $old = (array) get_option('sitr_slugs_old_' . $lang, []);
     $no = [];
     foreach ($new as $a => $b) {
-        $a = (string) $a; $b = trim((string) $b); $b = $b === '' ? '' : rawurldecode(sanitize_title($b)); if (($m[$a] ?? '') === $b) continue;
+        $a = (string) $a; $b = trim((string) $b); $b = $b === '' ? '' : sitr_slug($b, $lang, 150); if (($m[$a] ?? '') === $b) continue;
         if ($b !== '' && $b !== $a && in_array($b, array_diff_key($m, [$a => 1]), true)) { $no[$a] = $b; continue; } /* taken by another page */
         if (isset($m[$a])) $old[$m[$a]] = $a;
         if ($b === '' || $b === $a) unset($m[$a]); else { $m[$a] = $b; unset($old[$b]); }
@@ -308,14 +309,15 @@ function sitr_prune() {
 function sitr_spread($from, array $to) {
     global $wpdb; $n = 0;
     foreach ($to as $k) if ($k !== $from) {
+        sitr_slug_spread($from, $k);
         $wpdb->query($wpdb->prepare('INSERT IGNORE INTO ' . sitr_tbl() . " (lang,hash,src,dst,st,upd) SELECT %s, hash, src, '', 0, upd FROM " . sitr_tbl() . ' WHERE lang = %s AND st < 9', $k, $from));
-        $wpdb->query($wpdb->prepare('INSERT INTO ' . sitr_tbl('pages') . ' (lang,path,words,done,hashes,upd,idx) SELECT %s, path, words, 0, hashes, upd, idx FROM ' . sitr_tbl('pages') . ' AS x WHERE x.lang = %s ON DUPLICATE KEY UPDATE words = VALUES(words), hashes = VALUES(hashes), idx = VALUES(idx)', $k, $from)); $n++;
+        $wpdb->query($wpdb->prepare('INSERT INTO ' . sitr_tbl('pages') . ' (lang,path,words,done,hashes,upd,idx,seo) SELECT %s, path, words, 0, hashes, upd, idx, seo FROM ' . sitr_tbl('pages') . ' AS x WHERE x.lang = %s ON DUPLICATE KEY UPDATE words = VALUES(words), hashes = VALUES(hashes), idx = VALUES(idx), seo = VALUES(seo)', $k, $from)); $n++;
     }
     return $n;
 }
 /** How much of every page is translated now, from the remembered lists of texts. */
 function sitr_recount($lang) {
-    global $wpdb; $done = array_flip($wpdb->get_col($wpdb->prepare('SELECT hash FROM ' . sitr_tbl() . " WHERE lang = %s AND dst <> ''", $lang))); $n = 0;
+    sitr_slug_new($lang); global $wpdb; $done = array_flip($wpdb->get_col($wpdb->prepare('SELECT hash FROM ' . sitr_tbl() . " WHERE lang = %s AND dst <> ''", $lang))); $n = 0;
     foreach ($wpdb->get_results($wpdb->prepare('SELECT path, hashes, done FROM ' . sitr_tbl('pages') . ' WHERE lang = %s', $lang)) as $p) {
         $d = 0; foreach ((array) json_decode($p->hashes, true) as $h => $w) if (isset($done[$h])) $d += $w;
         if ($d !== (int) $p->done) { $wpdb->update(sitr_tbl('pages'), ['done' => $d, 'upd' => current_time('mysql', true)], ['lang' => $lang, 'path' => $p->path]); $n++; }
@@ -328,6 +330,7 @@ require_once SITR_DIR . 'engine.php';
 require_once SITR_DIR . 'compat.php';
 require_once SITR_DIR . 'front.php';
 require_once SITR_DIR . 'auto.php';
+require_once SITR_DIR . 'seo.php';
 require_once SITR_DIR . 'translatepress.php';
 require_once SITR_DIR . 'move.php';
 add_action('plugins_loaded', function () { if (class_exists('WooCommerce')) require_once SITR_DIR . 'woocommerce.php'; });
