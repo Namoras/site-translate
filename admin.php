@@ -114,18 +114,20 @@ function sitr_page_edit() {
     echo '<span id="se-pc"></span></header><p class="se-tip">' . esc_html__('Click a text in the page and change its translation here.', 'site-translate') . '</p><div id="se-box" hidden><label>' . esc_html__('Original', 'site-translate') . '</label><div id="se-src"></div><label for="se-dst">' . esc_html__('Translation', 'site-translate') . '</label><textarea id="se-dst" rows="6"></textarea><p id="se-marks" class="description"></p><p><button type="button" class="button button-primary" id="se-save">' . esc_html__('Save', 'site-translate') . '</button> <button type="button" class="button" id="se-next">' . esc_html__('Next untranslated', 'site-translate') . '</button></p><p id="se-say" role="status"></p></div><details><summary>' . esc_html__('Hidden texts of this page', 'site-translate') . '</summary><p class="description">' . esc_html__('Title and description for Google, picture descriptions.', 'site-translate') . '</p><div id="se-rest"></div></details></aside><iframe id="se-fr" title="' . esc_attr__('Page', 'site-translate') . '"></iframe></div>';
 }
 
+/** Every address of the site that can be translated. */
+function sitr_paths() {
+    $o = ['/' => 1];
+    foreach (get_posts(['post_type' => array_diff(array_keys(array_filter(get_post_types([], 'objects'), 'is_post_type_viewable')), ['attachment', 'elementor_library', 'e-floating-buttons']), 'post_status' => 'publish', 'numberposts' => -1, 'fields' => 'ids', 'has_password' => false]) as $i) $o[sitr_path(get_permalink($i))] = 1;
+    foreach (get_taxonomies(['public' => true]) as $t) if (!in_array($t, ['post_tag', 'category', 'post_format'], true) || get_option('show_on_front') !== 'page') { $x = get_terms(['taxonomy' => $t, 'hide_empty' => true]); if (!is_wp_error($x)) foreach ($x as $y) $o[sitr_path(get_term_link($y))] = 1; }
+    return array_values(array_filter(apply_filters('sitr_paths', array_map('strval', array_keys($o))), function ($p) { return strpos($p, '?') === false; }));
+}
+
 /* ---------- REST ---------- */
 add_action('rest_api_init', function () {
     $can = function () { return sitr_can(); };
     $lang = function ($q) { $k = (string) $q->get_param('lang'); return isset(sitr_langs()[$k]) ? $k : ''; };
     $r = function ($p, $m, $f) use ($can, $lang) { register_rest_route('site-translate/v1', $p, ['methods' => $m, 'permission_callback' => $can, 'callback' => function ($q) use ($f, $lang) { $k = $lang($q); return $k === '' ? new WP_Error('sitr', __('There is no such language.', 'site-translate'), ['status' => 400]) : $f($q, $k); }]); };
-    /* every address of the site that can be translated */
-    $r('/paths', 'GET', function () {
-        $o = ['/' => 1];
-        foreach (get_posts(['post_type' => array_diff(array_keys(array_filter(get_post_types([], 'objects'), 'is_post_type_viewable')), ['attachment', 'elementor_library', 'e-floating-buttons']), 'post_status' => 'publish', 'numberposts' => -1, 'fields' => 'ids', 'has_password' => false]) as $i) $o[sitr_path(get_permalink($i))] = 1;
-        foreach (get_taxonomies(['public' => true]) as $t) if (!in_array($t, ['post_tag', 'category', 'post_format'], true) || get_option('show_on_front') !== 'page') { $x = get_terms(['taxonomy' => $t, 'hide_empty' => true]); if (!is_wp_error($x)) foreach ($x as $y) $o[sitr_path(get_term_link($y))] = 1; }
-        return array_values(array_filter(apply_filters('sitr_paths', array_map('strval', array_keys($o))), function ($p) { return strpos($p, '?') === false; }));
-    });
+    $r('/paths', 'GET', 'sitr_paths');
     $r('/recount', 'POST', function ($q, $k) { if ($q->get_param('scanned')) delete_option('sitr_again'); sitr_recount($k); $s = sitr_stats($k); return ['texts' => $s[0], 'done' => $s[1], 'pages' => $s[2], 'ready' => $s[3]]; });
     $r('/trp', 'POST', function ($q, $k) { return sitr_trp_import($k); });
     $r('/auto', 'POST', function ($q, $k) { @set_time_limit(180); $x = sitr_auto($k); if (!is_wp_error($x) && !$x['left']) sitr_recount($k); return $x; });

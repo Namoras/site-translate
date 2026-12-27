@@ -60,6 +60,18 @@ function sitr_trp_import($k) {
             $want[$h] = [sitr_trp_same($r->translated), $st]; $has++;
         }
     }
+    /* "Showing all %d results": the number or name is put back into the translation */
+    $miss = []; foreach ($mine as $r) if (empty($want[md5($r->src)])) $miss[$r->src] = 1;
+    if ($miss && sitr_trp_has($t = $wpdb->prefix . 'trp_gettext_' . strtolower($loc))) foreach ($wpdb->get_results("SELECT original, translated, status FROM $t WHERE status <> 0 AND translated <> '' AND original LIKE '%\\%%'") as $r) {
+        $x = preg_split('~%(?:(\d+)\$)?[sd]~', $o = sitr_trp_same($r->original)); if (count($x) < 2 || count($x) > 4 || !sitr_has_words(implode(' ', $x)) || strlen(implode('', $x)) < 5) continue;
+        $re = '~^' . implode('(.{1,120}?)', array_map(function ($y) { return preg_quote($y, '~'); }, $x)) . '$~u'; preg_match_all('~%(?:(\d+)\$)?[sd]~', $o, $no); $first = ltrim($x[0]) !== '' ? strtok($x[0], ' ') : '';
+        foreach ($miss as $src => $_) {
+            if ($first !== '' && strpos($src, $first) !== 0 || !preg_match($re, $src, $m)) continue;
+            $v = []; foreach ($no[1] as $i => $n) { $y = $m[$i + 1]; $q = $want[md5(trim($y))] ?? null; $v[$n !== '' ? (int) $n : $i + 1] = $q ? $q[0] : $y; }
+            $i = 0; $out = preg_replace_callback('~%(?:(\d+)\$)?[sd]~', function ($z) use (&$i, $v) { $i++; return $v[($z[1] ?? '') !== '' ? (int) $z[1] : $i] ?? $z[0]; }, sitr_trp_same($r->translated));
+            if (strpos($out, '%') === false || strpos($src, '%') !== false) { $want[md5($src)] = [$out, 1]; unset($miss[$src]); }
+        }
+    }
     $n = 0;
     foreach ($mine as $r) {
         $w = $want[md5($r->src)] ?? null; $out = $w ? $w[0] : ''; $st = $w ? $w[1] : 2;

@@ -67,7 +67,7 @@ PRIMARY KEY  (lang,path)
     update_option('sitr_db', '3');
 }
 /** A page opens for visitors when 90 % of its words are translated and stays open while at least half of them are: new sentences are shown in the original until they are translated. */
-function sitr_mark($lang) { global $wpdb; $wpdb->query($wpdb->prepare('UPDATE ' . sitr_tbl('pages') . ' SET pub = CASE WHEN words > 0 AND done >= words * %f THEN 1 WHEN done < words * 0.5 THEN 0 ELSE pub END WHERE lang = %s', SITR_READY, $lang)); }
+function sitr_mark($lang) { global $wpdb; $wpdb->query($wpdb->prepare('UPDATE ' . sitr_tbl('pages') . ' SET pub = CASE WHEN words > 0 AND done >= words * %f THEN 1 WHEN done < words * 0.5 THEN 0 ELSE pub END WHERE lang = %s', SITR_READY, $lang)); if (!empty(sitr_langs()[$lang]['keep'])) $wpdb->query($wpdb->prepare('UPDATE ' . sitr_tbl('pages') . ' SET pub = 1 WHERE lang = %s AND words > 0', $lang)); }
 register_activation_hook(__FILE__, 'sitr_install');
 add_action('init', function () { if (get_option('sitr_db') !== '3') sitr_install(); }, 1);
 
@@ -143,7 +143,7 @@ function sitr_always($p) {
     foreach ($a as $x) if (strpos($p, $x) === 0) return true;
     return false;
 }
-function sitr_is_ready($p, $lang) { $r = sitr_ready($lang); return isset($r[$p]) || isset($r[sitr_first_page($p)]) || sitr_always($p); }
+function sitr_is_ready($p, $lang) { if (!empty(sitr_langs()[$lang]['keep'])) return true; /* taken over from TranslatePress, which showed every page */ $r = sitr_ready($lang); return isset($r[$p]) || isset($r[sitr_first_page($p)]) || sitr_always($p); }
 function sitr_address($path, $lang) { return $lang === '' ? home_url($path) : home_url('/' . $lang . sitr_slug_path($path, $lang)); }
 /** An address of this site in the current (or given) language; other addresses and pages without a translation stay as they are. */
 function sitr_url($u, $lang = null) {
@@ -246,5 +246,6 @@ require_once SITR_DIR . 'compat.php';
 require_once SITR_DIR . 'front.php';
 require_once SITR_DIR . 'auto.php';
 require_once SITR_DIR . 'translatepress.php';
+require_once SITR_DIR . 'move.php';
 add_action('plugins_loaded', function () { if (class_exists('WooCommerce')) require_once SITR_DIR . 'woocommerce.php'; });
 require_once SITR_DIR . 'admin.php';
