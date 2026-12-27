@@ -2,13 +2,17 @@
 Tags: translation, multilingual, deepl, claude, language
 Requires at least: 6.0
 Requires PHP: 7.4
-Stable tag: 1.11.0
+Stable tag: 1.11.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Translates the whole site: click a text to edit it, or translate automatically with Claude or DeepL. Free.
 
 == Changelog ==
+
+= 1.11.1 =
+* Collecting texts of a shop a second time no longer writes down translations as new texts.
+* A translation that lost %s or {name} is not accepted.
 
 = 1.11.0 =
 * WooCommerce: a name that the customer typed is never translated; the cart, the checkout and redirects stay in the language; all prices are written in one way; the page “Order received” and the messages can be translated.

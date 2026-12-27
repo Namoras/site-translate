@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Site Translate
  * Description: Translates the whole site. Every language has its own addresses (/de/...), texts are edited by clicking on them in the page, missing texts can be translated with Claude or DeepL. Free, and all translations stay in your site.
- * Version: 1.11.0
+ * Version: 1.11.1
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * License: GPL-2.0-or-later
@@ -11,7 +11,7 @@
  * Domain Path: /languages
  */
 if (!defined('ABSPATH')) exit;
-define('SITR_VER', '1.11.0');
+define('SITR_VER', '1.11.1');
 define('SITR_DIR', plugin_dir_path(__FILE__));
 define('SITR_URL', plugin_dir_url(__FILE__));
 const SITR_CODE = '[a-z]{2,3}(?:-[a-z]{2,4})?'; /* a language in an address: de, eng, pt-br */
@@ -262,7 +262,7 @@ function sitr_t($s, $lang = null) {
     $n = sitr_norm($s);
     if ($lang === '' || !sitr_has_words($n)) return $s;
     $need = [md5($n) => $n]; sitr_load($need, $lang);
-    if (sitr_collecting()) { sitr_remember($need, $lang); $GLOBALS['sitr_extra'][md5($n)] = $n; }
+    if (sitr_collecting()) { sitr_remember($need, $lang); $GLOBALS['sitr_extra'][md5($n)] = $n; return $s; } /* the scan sees the original: a translation in the page would be written down as a new text */
     $t = sitr_get($n, $lang);
     return $t === null ? $s : $t;
 }
@@ -299,8 +299,8 @@ function sitr_same_tags($a, $b) {
     foreach ($y[0] as $t) { if (substr($t, -2) === '/}') continue; if ($t[1] === '/') { if (array_pop($open) !== substr($t, 2, -1)) return false; } else $open[] = substr($t, 1, -1); }
     return !$open;
 }
-/** A sentence with %s keeps every %s. */
-function sitr_same_places($a, $b) { $re = '~%(?:\d+\$)?[sd](?![\p{L}\d])~u'; if (!preg_match_all($re, $a, $x)) return true; preg_match_all($re, $b, $y); $f = function ($z) { return array_map(function ($i) { return substr($i, -1); }, $z[0]); }; $p = $f($x); $q = $f($y); sort($p); sort($q); return $p === $q; }
+/** A sentence with %s or {name} keeps every one of them: a name or a number comes there. */
+function sitr_same_places($a, $b) { $re = '~%(?:\d+\$)?[sd](?![\p{L}\d])|\{[a-z_][\w.-]*\}~ui'; if (!preg_match_all($re, $a, $x)) return true; preg_match_all($re, $b, $y); $f = function ($z) { return array_map(function ($i) { return $i[0] === '%' ? substr($i, -1) : $i; }, $z[0]); }; $p = $f($x); $q = $f($y); sort($p); sort($q); return $p === $q; }
 /** Every address of the site that can be translated. */
 function sitr_paths() {
     $o = ['/' => 1];

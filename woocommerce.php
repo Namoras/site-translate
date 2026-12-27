@@ -21,7 +21,7 @@ function sitr_piece($s, $lang) {
         $plain = html_entity_decode($s, ENT_QUOTES | ENT_HTML5, 'UTF-8'); $t = sitr_t($plain, $lang);
         return $t === $plain ? $s : ($plain !== $s || strpbrk($t, '<>') !== false ? htmlspecialchars($t, ENT_NOQUOTES | ENT_HTML5, 'UTF-8') : $t);
     }
-    if (sitr_collecting()) { $p = new Sitr_Page($s, $lang); sitr_load($p->need, $lang); sitr_remember($p->need, $lang); $GLOBALS['sitr_extra'] = $p->need + ($GLOBALS['sitr_extra'] ?? []); }
+    if (sitr_collecting()) { $p = new Sitr_Page($s, $lang); sitr_load($p->need, $lang); sitr_remember($p->need, $lang); $GLOBALS['sitr_extra'] = $p->need + ($GLOBALS['sitr_extra'] ?? []); return $s; }
     return sitr_html($s, $lang);
 }
 
