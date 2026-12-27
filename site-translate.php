@@ -207,7 +207,7 @@ function sitr_url($u, $lang = null) {
 
 /* ---------- Dictionary ---------- */
 function sitr_norm($s) { return trim(preg_replace('/[\s\x{00A0}]+/u', ' ', (string) $s)); }
-function sitr_has_words($s) { return (bool) preg_match('/\p{L}{2}/u', preg_replace('~\{/?\d+/?\}|https?://\S+|\S+@\S+\.\w+|\b[\w-]+(?:\.[\w-]+)+/\S*|\d\s?(?:cm|mm|km|kg|ml|px)\b~u', ' ', $s)); }
+function sitr_has_words($s) { return (bool) preg_match('/\p{L}{2}/u', preg_replace('~\{/?\d+/?\}|https?://\S+|\S+@\S+\.\w+|\b[\w-]+(?:\.[\w-]+)+/\S*|\d\s?(?:cm|mm|km|px)\b~u', ' ', $s)); }
 /** Loads translations for [hash => original] into memory. */
 function sitr_load(array $need, $lang) {
     global $wpdb; $mem = &$GLOBALS['sitr_mem'][$lang]; if (!is_array($mem)) $mem = [];
