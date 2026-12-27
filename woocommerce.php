@@ -102,7 +102,7 @@ foreach (['error', 'success', 'notice'] as $f) add_filter('woocommerce_add_' . $
 add_filter('woocommerce_update_order_review_fragments', function ($f) { $L = sitr_shop_lang(); if ($L !== '' && is_array($f)) foreach ($f as $k => $h) $f[$k] = sitr_piece($h, $L); return $f; }, 99);
 add_filter('gettext_woocommerce', function ($t, $s) { return $s === 'The following problems were found:' && ($L = sitr_shop_lang()) !== '' ? sitr_t($t, $L) : $t; }, 99, 2);
 /* Names of the address fields: a script changes them for every country */
-add_filter('woocommerce_get_country_locale', function ($c) {
+foreach (['', '_default'] as $f) add_filter('woocommerce_get_country_locale' . $f, function ($c) {
     $L = sitr_lang(); if ($L === '' || !is_array($c)) return $c;
     $need = []; array_walk_recursive($c, function ($x, $k) use (&$need) { if (in_array($k, ['label', 'placeholder'], true) && is_string($x) && $x !== '') $need[md5(sitr_norm($x))] = sitr_norm($x); });
     sitr_load($need, $L); if (sitr_collecting()) sitr_remember($need, $L);
