@@ -29,6 +29,13 @@ function sitr_tokens($html) {
 }
 function sitr_attr($tag, $a) { return preg_match('~\s' . $a . '\s*=\s*(?:"([^"]*)"|\'([^\']*)\'|([^\s>"\']+))~i', $tag, $m) ? html_entity_decode($m[1] !== '' ? $m[1] : (isset($m[2]) && $m[2] !== '' ? $m[2] : (isset($m[3]) ? $m[3] : '')), ENT_QUOTES | ENT_HTML5, 'UTF-8') : null; }
 function sitr_set_attr($tag, $a, $v) { return preg_replace_callback('~(\s' . $a . '\s*=\s*)(?:"[^"]*"|\'[^\']*\'|[^\s>"\']+)~i', function ($m) use ($v) { return $m[1] . '"' . htmlspecialchars($v, ENT_COMPAT | ENT_HTML5, 'UTF-8', true) . '"'; }, $tag, 1); }
+/** Does the owner want this element to stay in the original? ".class" or "#id" in the settings. */
+function sitr_skip_el($tag) {
+    static $l = null; if ($l === null) { $l = []; foreach (preg_split('/[\s,]+/', (string) get_option('sitr_skip_el', '')) as $x) if (preg_match('~^([.#])([\w-]+)$~', $x, $m)) $l[$m[1]][$m[2]] = 1; }
+    if (!$l) return false;
+    if (isset($l['#']) && ($i = sitr_attr($tag, 'id')) !== null && isset($l['#'][trim($i)])) return true;
+    return isset($l['.']) && ($c = sitr_attr($tag, 'class')) !== null && array_intersect_key($l['.'], array_flip(preg_split('/\s+/', $c)));
+}
 /** Names of the attributes of a tag that hold text for people. */
 function sitr_text_attrs($tag, $name) {
     $r = [];
@@ -50,7 +57,7 @@ class Sitr_Page {
                 if ($t[2] === $skip) { if ($t[0] === 'o') $deep++; elseif ($t[0] === 'c' && --$deep === 0) $skip = ''; }
                 $this->p[] = in_array($t[0], ['o', 'v'], true) ? ['g', $t[1], $t[2], 1] : $t[1]; continue;
             }
-            if ($t[0] === 'o' && ($t[2] === 'address' || preg_match('~\stranslate\s*=\s*["\']?no|\sdata-no-translation\b|\sclass\s*=\s*["\'][^"\']*\bnotranslate\b|\sid\s*=\s*["\']wpadminbar~i', $t[1]))) { /* an address is a name and a street, also of a customer: words of the dictionary must not change it */ $this->run($run); $run = []; $skip = $t[2]; $deep = 1; $this->p[] = ['g', $t[1], $t[2], 1]; continue; }
+            if ($t[0] === 'o' && ($t[2] === 'address' || preg_match('~\stranslate\s*=\s*["\']?no|\sdata-no-translation\b|\sclass\s*=\s*["\'][^"\']*\bnotranslate\b|\sid\s*=\s*["\']wpadminbar~i', $t[1]) || sitr_skip_el($t[1]))) { /* an address is a name and a street, also of a customer: words of the dictionary must not change it */ $this->run($run); $run = []; $skip = $t[2]; $deep = 1; $this->p[] = ['g', $t[1], $t[2], 1]; continue; }
             if ($t[0] === 't' || (in_array($t[2], SITR_INLINE, true) && $t[0] !== 'x')) { $run[] = $t; continue; }
             $this->run($run); $run = [];
             if ($t[0] === 'o' && $t[2] === 'body') $this->body = true;

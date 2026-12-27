@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Site Translate
  * Description: Translates the whole site. Every language has its own addresses (/de/...), texts are edited by clicking on them in the page, missing texts can be translated with Claude or DeepL. Free, and all translations stay in your site.
- * Version: 1.5.0
+ * Version: 1.6.0
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * License: GPL-2.0-or-later
@@ -11,7 +11,7 @@
  * Domain Path: /languages
  */
 if (!defined('ABSPATH')) exit;
-define('SITR_VER', '1.5.0');
+define('SITR_VER', '1.6.0');
 define('SITR_DIR', plugin_dir_path(__FILE__));
 define('SITR_URL', plugin_dir_url(__FILE__));
 const SITR_CODE = '[a-z]{2,3}(?:-[a-z]{2,4})?'; /* a language in an address: de, eng, pt-br */
@@ -23,7 +23,7 @@ function sitr_langs($again = false) { static $l = null; if ($l === null || $agai
 function sitr_source_locale() { return (string) get_option('sitr_source_locale', '') ?: (get_option('WPLANG') ?: 'en_US'); }
 function sitr_source() { return strtolower(substr(sitr_source_locale(), 0, 2)); }
 /** Language code for search engines. An address such as /eng/ is allowed, but hreflang must be a real code. */
-function sitr_code($k) { return preg_match('~^[a-z]{2}(-[a-z]{2})?$~', $k) ? $k : strtolower(substr(sitr_langs()[$k]['locale'] ?? $k, 0, 2)); }
+function sitr_code($k) { $x = sitr_langs()[$k]['locale'] ?? ''; if ($x !== '' && $k !== sitr_source() && strtolower(substr($x, 0, 2)) === sitr_source()) return strtolower(str_replace('_', '-', $x)); /* American English beside English */ return preg_match('~^[a-z]{2}(-[a-z]{2})?$~', $k) ? $k : strtolower(substr(sitr_langs()[$k]['locale'] ?? $k, 0, 2)); }
 /** Language of this request, '' for the original. */
 function sitr_lang() { return isset($GLOBALS['sitr_cur']) ? $GLOBALS['sitr_cur'] : ''; }
 function sitr_cap() { return (string) apply_filters('sitr_capability', 'manage_options'); }
@@ -323,3 +323,4 @@ require_once SITR_DIR . 'translatepress.php';
 require_once SITR_DIR . 'move.php';
 add_action('plugins_loaded', function () { if (class_exists('WooCommerce')) require_once SITR_DIR . 'woocommerce.php'; });
 require_once SITR_DIR . 'admin.php';
+require_once SITR_DIR . 'settings.php';

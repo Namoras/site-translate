@@ -4,16 +4,34 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Language:\n"
 
-msgid "Translations"
-msgstr ""
-
 msgid "Languages"
 msgstr ""
 
-msgid "Translate in the page"
+msgid "Language menu"
+msgstr ""
+
+msgid "Automatic translation"
+msgstr ""
+
+msgid "Glossary"
+msgstr ""
+
+msgid "Addresses"
 msgstr ""
 
 msgid "All texts"
+msgstr ""
+
+msgid "Settings"
+msgstr ""
+
+msgid "Moving from TranslatePress"
+msgstr ""
+
+msgid "Translations"
+msgstr ""
+
+msgid "Translate in the page"
 msgstr ""
 
 msgid "The server did not answer (%1)."
@@ -70,6 +88,12 @@ msgstr ""
 msgid "Keep the marks {1} {/1}: they stand for bold text, a link or an icon."
 msgstr ""
 
+msgid "Filled: %1. Look through them and press Save."
+msgstr ""
+
+msgid "Another page already has this address, so these were not saved: %1"
+msgstr ""
+
 msgid "Translated: %1 %"
 msgstr ""
 
@@ -79,160 +103,7 @@ msgstr ""
 msgid "You are not allowed to do this."
 msgstr ""
 
-msgid "%1$d of %2$d"
-msgstr ""
-
-msgid "Saved."
-msgstr ""
-
-msgid "Press “Collect texts” once more for every language: from this version texts are collected only the way a visitor sees them."
-msgstr ""
-
-msgid "%1$s: these addresses could not be taken over, because another page already has the same one: %2$s"
-msgstr ""
-
-msgid "TranslatePress is active, so visitors still see its translations. Collect the texts, take over the translations and check the pages here. When everything is good, deactivate TranslatePress and show the languages."
-msgstr ""
-
-msgid "This site has translations of TranslatePress."
-msgstr ""
-
-msgid "Add its languages and addresses"
-msgstr ""
-
 msgid "Language"
-msgstr ""
-
-msgid "Texts translated"
-msgstr ""
-
-msgid "Pages ready"
-msgstr ""
-
-msgid "Seen by"
-msgstr ""
-
-msgid "Everyone"
-msgstr ""
-
-msgid "Only you"
-msgstr ""
-
-msgid "Hide"
-msgstr ""
-
-msgid "Show to everyone"
-msgstr ""
-
-msgid "Collect texts"
-msgstr ""
-
-msgid "Take from TranslatePress"
-msgstr ""
-
-msgid "Enter a Claude or DeepL key first."
-msgstr ""
-
-msgid "Translate automatically"
-msgstr ""
-
-msgid "Remove"
-msgstr ""
-
-msgid "Remove this language? Its translations stay saved."
-msgstr ""
-
-msgid "No languages yet."
-msgstr ""
-
-msgid "Add a language"
-msgstr ""
-
-msgid "Add"
-msgstr ""
-
-msgid "Settings"
-msgstr ""
-
-msgid "Language of the site"
-msgstr ""
-
-msgid "The key is set in wp-config.php."
-msgstr ""
-
-msgid "The key is saved"
-msgstr ""
-
-msgid "delete the key"
-msgstr ""
-
-msgid "Monthly limit, USD"
-msgstr ""
-
-msgid "Monthly limit, characters"
-msgstr ""
-
-msgid "Used this month: %s"
-msgstr ""
-
-msgid "Get a key at platform.claude.com."
-msgstr ""
-
-msgid "Get a key at deepl.com (API Free or API Pro)."
-msgstr ""
-
-msgid "%s key"
-msgstr ""
-
-msgid "Main translator"
-msgstr ""
-
-msgid "use the other one when this one cannot work"
-msgstr ""
-
-msgid "Claude model"
-msgstr ""
-
-msgid "New texts"
-msgstr ""
-
-msgid "translate automatically when a page is published or changed"
-msgstr ""
-
-msgid "Visitors"
-msgstr ""
-
-msgid "open the site in the language of the visitor’s browser"
-msgstr ""
-
-msgid "A language that the visitor chooses in the menu always wins."
-msgstr ""
-
-msgid "What to translate"
-msgstr ""
-
-msgid "Do not translate"
-msgstr ""
-
-msgid "One address in a line. The page and everything under it stay in the original language. Press “Collect texts” after a change."
-msgstr ""
-
-msgid "Own pages of the site"
-msgstr ""
-
-msgid "The site already has these pages under a language address. They are shown instead of a translation and are not changed."
-msgstr ""
-
-msgid "About the site"
-msgstr ""
-
-msgid "One or two sentences, so that the translator knows the subject."
-msgstr ""
-
-msgid "Glossary, one term in a line: original = translation"
-msgstr ""
-
-msgid "Add a language first."
 msgstr ""
 
 msgid "Show"
@@ -304,7 +175,361 @@ msgstr ""
 msgid "DeepL: the monthly limit is reached."
 msgstr ""
 
+msgid "Enter a Claude or DeepL key first."
+msgstr ""
+
 msgid "Translate page"
+msgstr ""
+
+msgid "On a network of sites deactivate TranslatePress by hand."
+msgstr ""
+
+msgid "TranslatePress is not active or shows no languages."
+msgstr ""
+
+msgid "These languages did not open, so TranslatePress was switched on again: %s"
+msgstr ""
+
+msgid "There is nothing to go back to."
+msgstr ""
+
+msgid "TranslatePress was deleted from this site."
+msgstr ""
+
+msgid "Taking translations: %1"
+msgstr ""
+
+msgid "Prepared. Now check the pages."
+msgstr ""
+
+msgid "%1 of %2 texts"
+msgstr ""
+
+msgid "Checked: %1 of %2"
+msgstr ""
+
+msgid "All checked pages look the same."
+msgstr ""
+
+msgid "Pages that differ: %1 of %2. The first value is TranslatePress, the second is this plugin."
+msgstr ""
+
+msgid "Switch all languages from TranslatePress to Site Translate now?"
+msgstr ""
+
+msgid "Switching…"
+msgstr ""
+
+msgid "Done. Visitors now see Site Translate."
+msgstr ""
+
+msgid "Done. Visitors see TranslatePress again."
+msgstr ""
+
+msgid "Your translations and addresses stay the same. Until the last step visitors see TranslatePress, and you can go back with one click."
+msgstr ""
+
+msgid "Prepare"
+msgstr ""
+
+msgid "Reads every page once and takes over the languages, addresses and translations. Keep this page open."
+msgstr ""
+
+msgid "Texts translated"
+msgstr ""
+
+msgid "Pages ready"
+msgstr ""
+
+msgid "Check"
+msgstr ""
+
+msgid "Compares pages of TranslatePress with the same pages after the switch: address, title, description, headings, texts and data for Google."
+msgstr ""
+
+msgid "Pages in every language"
+msgstr ""
+
+msgid "Switch"
+msgstr ""
+
+msgid "Switch to Site Translate"
+msgstr ""
+
+msgid "Visitors see Site Translate."
+msgstr ""
+
+msgid "Do not delete TranslatePress for some weeks, so that you can go back."
+msgstr ""
+
+msgid "Go back to TranslatePress"
+msgstr ""
+
+msgid "Saved."
+msgstr ""
+
+msgid "Add a language first."
+msgstr ""
+
+msgid "Press “Collect texts” once more for every language: from this version texts are collected only the way a visitor sees them."
+msgstr ""
+
+msgid "%1$s: these addresses could not be taken over, because another page already has the same one: %2$s"
+msgstr ""
+
+msgid "TranslatePress is active, so visitors still see its translations. Collect the texts, take over the translations and check the pages here. When everything is good, deactivate TranslatePress and show the languages."
+msgstr ""
+
+msgid "This site has translations of TranslatePress."
+msgstr ""
+
+msgid "Add its languages and addresses"
+msgstr ""
+
+msgid "Order"
+msgstr ""
+
+msgid "Translated"
+msgstr ""
+
+msgid "Seen by"
+msgstr ""
+
+msgid "Actions"
+msgstr ""
+
+msgid "Texts: %1$s of %2$s"
+msgstr ""
+
+msgid "Pages ready: %1$s of %2$s"
+msgstr ""
+
+msgid "Everyone"
+msgstr ""
+
+msgid "Only you"
+msgstr ""
+
+msgid "Hide"
+msgstr ""
+
+msgid "Show to everyone"
+msgstr ""
+
+msgid "Translate automatically"
+msgstr ""
+
+msgid "Collect texts"
+msgstr ""
+
+msgid "Take from TranslatePress"
+msgstr ""
+
+msgid "Remove"
+msgstr ""
+
+msgid "Remove this language? Its translations stay saved."
+msgstr ""
+
+msgid "Translate all languages, one after another"
+msgstr ""
+
+msgid "Keep this page open."
+msgstr ""
+
+msgid "No languages yet."
+msgstr ""
+
+msgid "Add a language"
+msgstr ""
+
+msgid "Add"
+msgstr ""
+
+msgid "Languages are shown as"
+msgstr ""
+
+msgid "Full names: Deutsch, Français"
+msgstr ""
+
+msgid "Short: DE, FR"
+msgstr ""
+
+msgid "Your own names"
+msgstr ""
+
+msgid "Leave empty to use the choice above."
+msgstr ""
+
+msgid "Do not add"
+msgstr ""
+
+msgid "Add to the menu of the site"
+msgstr ""
+
+msgid "Or put the shortcode <code>[site_languages]</code> anywhere: into a page, a widget or a template."
+msgstr ""
+
+msgid "Floating menu"
+msgstr ""
+
+msgid "show it in a corner of every page"
+msgstr ""
+
+msgid "Corner"
+msgstr ""
+
+msgid "Bottom right"
+msgstr ""
+
+msgid "Bottom left"
+msgstr ""
+
+msgid "Top right"
+msgstr ""
+
+msgid "Top left"
+msgstr ""
+
+msgid "short on a phone"
+msgstr ""
+
+msgid "Colours"
+msgstr ""
+
+msgid "Background"
+msgstr ""
+
+msgid "Text"
+msgstr ""
+
+msgid "Border"
+msgstr ""
+
+msgid "The key is set in wp-config.php."
+msgstr ""
+
+msgid "The key is saved"
+msgstr ""
+
+msgid "delete the key"
+msgstr ""
+
+msgid "Monthly limit, USD"
+msgstr ""
+
+msgid "Monthly limit, characters"
+msgstr ""
+
+msgid "Used this month: %s"
+msgstr ""
+
+msgid "Get a key at platform.claude.com."
+msgstr ""
+
+msgid "Get a key at deepl.com (API Free or API Pro)."
+msgstr ""
+
+msgid "%s key"
+msgstr ""
+
+msgid "Main translator"
+msgstr ""
+
+msgid "use the other one when this one cannot work"
+msgstr ""
+
+msgid "Claude model"
+msgstr ""
+
+msgid "New texts"
+msgstr ""
+
+msgid "translate automatically when a page is published or changed"
+msgstr ""
+
+msgid "About the site"
+msgstr ""
+
+msgid "One or two sentences, so that the translator knows the subject."
+msgstr ""
+
+msgid "Used every month"
+msgstr ""
+
+msgid "Month"
+msgstr ""
+
+msgid "DeepL, characters"
+msgstr ""
+
+msgid "Words that are never translated"
+msgstr ""
+
+msgid "The same for all languages: names of products, buttons and brands. One in a line."
+msgstr ""
+
+msgid "Every language"
+msgstr ""
+
+msgid "Form of address"
+msgstr ""
+
+msgid "As is usual in this language"
+msgstr ""
+
+msgid "Formal: Sie, vous"
+msgstr ""
+
+msgid "Informal: du, tu"
+msgstr ""
+
+msgid "Glossary, one term in a line: original = translation"
+msgstr ""
+
+msgid "It is used for new translations; texts that are translated already do not change."
+msgstr ""
+
+msgid "Translator"
+msgstr ""
+
+msgid "A page may have its own address in every language, for example /de/preise/ and not /de/prices/. Earlier translated addresses keep working and lead to the new one."
+msgstr ""
+
+msgid "Fill the empty ones from translated titles"
+msgstr ""
+
+msgid "Language of the site"
+msgstr ""
+
+msgid "Visitors"
+msgstr ""
+
+msgid "open the site in the language of the visitor’s browser"
+msgstr ""
+
+msgid "A language that the visitor chooses in the menu always wins."
+msgstr ""
+
+msgid "What to translate"
+msgstr ""
+
+msgid "Do not translate"
+msgstr ""
+
+msgid "One address in a line. The page and everything under it stay in the original language. Press “Collect texts” after a change."
+msgstr ""
+
+msgid "Parts of a page that are not translated"
+msgstr ""
+
+msgid "A class or an id in a line, for example .reviews or #map. The class “notranslate” always works."
+msgstr ""
+
+msgid "Own pages of the site"
+msgstr ""
+
+msgid "The site already has these pages under a language address. They are shown instead of a translation and are not changed."
 msgstr ""
 
 msgid "TranslatePress has no such language."
