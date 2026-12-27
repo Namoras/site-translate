@@ -175,6 +175,8 @@ function sitr_path($uri = null) {
     $p = (string) wp_parse_url($uri === null ? $_SERVER['REQUEST_URI'] : $uri, PHP_URL_PATH); $b = sitr_base();
     $p = (string) wp_parse_url(sitr_bare($p !== '' ? $p : '/'), PHP_URL_PATH);
     if ($b !== '' && strpos($p, $b . '/') === 0) $p = substr($p, strlen($b));
+    /* while TranslatePress works and the original has its own part too, WordPress gives links in its first language: /eng/shop/ */
+    if ($uri !== null && sitr_prefix() !== '' && sitr_resting() && preg_match('~^/(' . SITR_CODE . ')(?=/|$)~', $p, $m) && isset(sitr_langs()[$m[1]])) $p = substr($p, strlen($m[0]));
     return '/' . trim($p, '/') . (trim($p, '/') === '' ? '' : '/');
 }
 /** Paths that are ready in a language: [path => 1]. */

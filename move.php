@@ -135,6 +135,7 @@ if (defined('WP_CLI') && WP_CLI) WP_CLI::add_command('sitr-move', function ($a, 
     if ($do === 'prepare') {
         sitr_trp_add(); $ks = array_keys(sitr_move_langs()); if (!$ks) WP_CLI::error('no languages'); $k = $ks[0]; $q = sitr_paths(); if (isset($o['only'])) $q = array_slice($q, 0, (int) $o['only']); $bad = []; $t = microtime(true);
         for ($i = 0; $i < count($q); $i++) { $x = sitr_move_get(sitr_move_scan_url($k, $q[$i])); $c = is_wp_error($x) ? $x->get_error_message() : wp_remote_retrieve_response_code($x); if ($c !== 200) $bad[$q[$i]] = $c; elseif (($m = (int) wp_remote_retrieve_header($x, 'x-sitr-pages')) > 1) for ($j = 2; $j <= $m; $j++) $q[] = $q[$i] . 'page/' . $j . '/'; if ($i % 25 === 24) WP_CLI::log(($i + 1) . '/' . count($q) . ' ' . round(microtime(true) - $t) . 's'); if (!empty($o['pause'])) usleep((int) ($o['pause'] * 1000000)); }
+        if ($q && count($bad) === count($q)) WP_CLI::error('no page opened, nothing was read: ' . key($bad) . ' ' . reset($bad));
         sitr_spread($k, array_keys(sitr_move_langs())); foreach ($bad as $p => $c) WP_CLI::log("did not open: $p $c");
         foreach ($ks as $k) { $x = $say(sitr_trp_import($k)); $s = sitr_stats($k); WP_CLI::log("$k: texts $s[1]/$s[0], pages $s[3]/$s[2], taken $x[saved], same as original $x[same], addresses skipped " . count((array) get_option('sitr_slugs_skipped_' . $k, []))); }
     } elseif ($do === 'check') {
