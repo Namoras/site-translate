@@ -4,7 +4,7 @@ if (!defined('ABSPATH')) exit;
 function sitr_sitemap_urls($lang, $page) {
     global $wpdb; $o = []; if (!sitr_public($lang)) return $o;
     foreach ($wpdb->get_results($wpdb->prepare('SELECT path, upd FROM ' . sitr_tbl('pages') . ' WHERE lang = %s AND pub = 1 AND path NOT LIKE %s ORDER BY path LIMIT %d, 2000', $lang, '%/page/%', (max(1, $page) - 1) * 2000)) as $p) $o[] = ['loc' => sitr_address($p->path, $lang), 'lastmod' => gmdate(DATE_W3C, strtotime($p->upd . ' UTC'))];
-    return $o;
+    return apply_filters('sitr_sitemap_urls', $o, $lang);
 }
 function sitr_sitemap_pages($lang) { return (int) ceil(count(sitr_ready($lang)) / 2000); }
 /* Yoast SEO and Rank Math switch off the sitemap of WordPress. Then the languages are added to their list, with files of our own: /site-languages-de-1.xml */

@@ -81,3 +81,77 @@ foreach (['woocommerce_get_checkout_order_received_url', 'woocommerce_get_return
     $L = $o instanceof WC_Order ? (string) $o->get_meta('_sitr_lang') : '';
     return $L !== '' && is_string($u) && isset(sitr_langs()[$L]) && sitr_public($L) ? sitr_url($u, $L) : $u;
 }, 50, 2);
+
+/* ---------- Names of the products in an order: on the page of the order and in e-mails ---------- */
+/** Language of the e-mail that is being sent now, otherwise of the page. */
+function sitr_order_lang() { return end($GLOBALS['sitr_mail']) ?: sitr_lang(); }
+$GLOBALS['sitr_mail'] = [];
+add_filter('woocommerce_order_item_name', function ($h, $item) {
+    $L = sitr_order_lang(); if ($L === '' || !is_string($h) || !$item instanceof WC_Order_Item_Product) return $h;
+    $name = $item->get_name(); $p = $item->get_product(); $t = sitr_t($name, $L);
+    if ($t === $name && $p instanceof WC_Product_Variation) { /* "Goose patch - Iron-on" is put together from two texts */
+        $title = $p->get_title(); if ($title === '' || strpos($name, $title) !== 0) return $h;
+        $rest = substr($name, strlen($title)); $t = sitr_t($title, $L);
+        foreach (array_filter($p->get_variation_attributes()) as $a) $rest = str_replace((string) $a, sitr_t((string) $a, $L), $rest);
+        $t .= $rest;
+    }
+    return $t === $name ? $h : str_replace([$name, esc_html($name)], esc_html($t), $h);
+}, 20, 2);
+foreach (['woocommerce_order_item_display_meta_key', 'woocommerce_order_item_display_meta_value'] as $f) add_filter($f, function ($x) { $L = sitr_order_lang(); return $L === '' ? $x : sitr_piece($x, $L); }, 20);
+
+add_filter('woocommerce_order_shipping_method', function ($x) { $L = sitr_order_lang(); return $L === '' || !is_string($x) ? $x : implode(', ', array_map(function ($n) use ($L) { return sitr_piece($n, $L); }, explode(', ', $x))); }, 20);
+
+/* ---------- E-mails to the customer, in the language of the order ---------- */
+/** The language is needed before WooCommerce gives the order to the e-mail, so it is taken from what trigger() was called with. */
+function sitr_mail_lang($email) {
+    $o = null;
+    foreach (debug_backtrace(0, 10) as $c) if (($c['function'] ?? '') === 'trigger' && !empty($c['args'])) {
+        foreach ($c['args'] as $a) { if (is_array($a)) $a = $a['order_id'] ?? null; if ($a instanceof WC_Order) $o = $a; elseif (!$o && is_numeric($a) && $a > 0) $o = wc_get_order((int) $a) ?: null; }
+        break;
+    }
+    if ($o instanceof WC_Order_Refund) $o = wc_get_order($o->get_parent_id());
+    $L = $o instanceof WC_Order ? (string) $o->get_meta('_sitr_lang') : '';
+    return isset(sitr_langs()[$L]) && sitr_public($L) ? $L : '';
+}
+add_filter('woocommerce_allow_switching_email_locale', function ($on, $email) {
+    $L = $on && $email->is_customer_email() ? sitr_mail_lang($email) : '';
+    $GLOBALS['sitr_mail'][] = $L; if ($L === '') return $on;
+    $GLOBALS['sitr_mail_set'][] = $email->settings; /* WooCommerce keeps the default subject and heading in them after the first use, and the next customer would get them in this language */
+    /* the words of WooCommerce come from its official language pack; when it is not installed, they stay in the original language */
+    $GLOBALS['sitr_mail_locale'][] = $ok = switch_to_locale(sitr_langs()[$L]['locale']);
+    if ($ok) { add_filter('plugin_locale', 'get_locale'); WC()->load_plugin_textdomain(); }
+    return false;
+}, 50, 2);
+add_filter('woocommerce_allow_restoring_email_locale', function ($on, $email) {
+    if (!$GLOBALS['sitr_mail'] || array_pop($GLOBALS['sitr_mail']) === '') return $on;
+    $email->settings = array_pop($GLOBALS['sitr_mail_set']);
+    if (array_pop($GLOBALS['sitr_mail_locale'])) { restore_previous_locale(); remove_filter('plugin_locale', 'get_locale'); WC()->load_plugin_textdomain(); }
+    return false;
+}, 50, 2);
+/** A text that the shop wrote in the settings of an e-mail. A translation that lost {order_number} or a like mark is not used. */
+function sitr_mail_text($s, $lang) {
+    if (!is_string($s) || trim($s) === '') return $s;
+    $t = sitr_piece($s, $lang); $m = function ($x) { preg_match_all('~\{[a-z_]+\}~', $x, $r); sort($r[0]); return $r[0]; };
+    return $m($s) === $m($t) ? $t : $s;
+}
+add_filter('woocommerce_email_get_option', function ($v, $email, $x, $key) {
+    $L = end($GLOBALS['sitr_mail']);
+    return $L && preg_match('~^(subject|heading|additional_content)~', (string) $key) ? sitr_mail_text($v, $L) : $v;
+}, 20, 4);
+/* The rest of the shop's own texts: ways of delivery and payment, the footer. Addresses are left as they are. */
+add_filter('woocommerce_mail_callback_params', function ($p) {
+    $L = end($GLOBALS['sitr_mail']);
+    if ($L && isset($p[2]) && is_string($p[2]) && strpos($p[2], '<') !== false) $p[2] = sitr_html($p[2], $L);
+    return $p;
+}, 20);
+/* Texts from the settings are collected when the scan opens the page of the account, so nothing of a customer is among them */
+add_action('template_redirect', function () {
+    if (!sitr_collecting() || sitr_lang() === '' || !function_exists('is_account_page') || !is_account_page()) return;
+    foreach (WC()->mailer()->get_emails() as $e) if ($e->is_customer_email()) foreach (['subject', 'heading', 'additional_content'] as $k) if (is_string($t = $e->get_option($k)) && trim($t) !== '') sitr_piece($t, sitr_lang());
+}, 20);
+
+/* WooCommerce asks search engines not to list these pages, so they are not in the sitemap either */
+add_filter('sitr_sitemap_urls', function ($o, $lang) {
+    $no = []; foreach (['cart', 'checkout', 'myaccount'] as $x) if (($i = wc_get_page_id($x)) > 0) $no[] = sitr_url(get_permalink($i), $lang);
+    return array_values(array_filter($o, function ($x) use ($no) { return !in_array($x['loc'], $no, true); }));
+}, 10, 2);
