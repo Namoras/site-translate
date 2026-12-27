@@ -20,6 +20,19 @@ add_action('template_redirect', function () {
 /* WordPress corrects addresses: keep the language */
 foreach (['redirect_canonical', 'old_slug_redirect_url'] as $f) add_filter($f, function ($to) { return $to && sitr_lang() !== '' ? sitr_url($to) : $to; }, 99);
 
+/** Does the original page want to be in search results? Pages with "noindex" and copies that name another main page (canonical) stay out of the sitemap. */
+function sitr_indexable($html, $path, $lang) {
+    $h = substr($html, 0, stripos($html, '</head') ?: strlen($html)); preg_match_all('~<(?:meta|link)\s[^>]*>~i', $h, $m);
+    foreach ($m[0] as $t) {
+        if (strcasecmp((string) sitr_attr($t, 'name'), 'robots') === 0 && get_option('blog_public') && preg_match('~\b(noindex|none)\b~i', (string) sitr_attr($t, 'content'))) return 0;
+        if (strcasecmp((string) sitr_attr($t, 'rel'), 'canonical') === 0 && ($u = (string) sitr_attr($t, 'href')) !== '') {
+            $x = function ($u) { return untrailingslashit(rawurldecode(preg_replace('~^https?:~i', '', $u))); };
+            if (!in_array($x($u), [$x(home_url($path)), $x(sitr_address($path, $lang))], true)) return 0;
+        }
+    }
+    return 1;
+}
+
 function sitr_buffer($html) {
     $L = sitr_lang();
     if (stripos(substr($html, 0, 2000), '<html') === false) return $html;
@@ -36,6 +49,7 @@ function sitr_buffer($html) {
             $wpdb->query($wpdb->prepare('INSERT INTO ' . sitr_tbl('pages') . ' (lang,path,words,done,hashes,upd) VALUES (%s,%s,%d,%d,%s,%s) ON DUPLICATE KEY UPDATE words = VALUES(words), done = VALUES(done), hashes = VALUES(hashes), upd = VALUES(upd)', $L, $path, $w, $d, $j, current_time('mysql', true)));
             sitr_mark($L);
         } /* the date is the date of a real change */
+        $wpdb->query($wpdb->prepare('UPDATE ' . sitr_tbl('pages') . ' SET idx = %d WHERE lang = %s AND path = %s', sitr_indexable($html, $path, $L), $L, $path));
     }
     return $P->html();
 }
@@ -94,10 +108,14 @@ add_action('save_post', function ($id, $p) {
     $q = get_option('sitr_queue', []); $q[$id] = 1; update_option('sitr_queue', $q, false);
     if (!wp_next_scheduled('sitr_work')) wp_schedule_single_event(time() + 60, 'sitr_work');
 }, 20, 2);
+/* A page is no longer published or is deleted */
+$sitr_gone = function () { if (sitr_langs() && !wp_next_scheduled('sitr_work')) wp_schedule_single_event(time() + 60, 'sitr_work'); };
+add_action('transition_post_status', function ($new, $old, $p) use ($sitr_gone) { if ($old === 'publish' && $new !== 'publish' && is_post_type_viewable($p->post_type)) $sitr_gone(); }, 20, 3);
+add_action('deleted_post', function ($id, $p) use ($sitr_gone) { if ($p->post_status === 'publish' && is_post_type_viewable($p->post_type)) $sitr_gone(); }, 20, 2);
 /** Opens the changed pages in every language, so that new texts are found, and translates them when there is a key. */
 add_action('sitr_work', function () {
     if (get_transient('sitr_busy')) { wp_schedule_single_event(time() + 180, 'sitr_work'); return; }
-    set_transient('sitr_busy', 1, 600); @set_time_limit(300);
+    set_transient('sitr_busy', 1, 600); @set_time_limit(300); sitr_prune();
     $q = get_option('sitr_queue', []); delete_option('sitr_queue');
     foreach (array_slice(array_keys($q), 0, 30) as $id) { $u = get_permalink($id); if (!$u) continue; foreach (sitr_langs() as $k => $l) wp_remote_get(add_query_arg(['sitr_scan' => 1, 'sitr_key' => sitr_scan_key()], sitr_address(sitr_path($u), $k)), ['timeout' => 20, 'redirection' => 0]); }
     if (sitr_key() !== '' && get_option('sitr_auto', 1)) foreach (sitr_langs() as $k => $l) { $end = time() + 100; while (time() < $end) { $r = sitr_auto($k); if (is_wp_error($r) || !$r['left'] || !$r['done'] && !$r['bad']) break; } }

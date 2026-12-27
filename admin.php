@@ -119,14 +119,8 @@ add_action('rest_api_init', function () {
     $can = function () { return sitr_can(); };
     $lang = function ($q) { $k = (string) $q->get_param('lang'); return isset(sitr_langs()[$k]) ? $k : ''; };
     $r = function ($p, $m, $f) use ($can, $lang) { register_rest_route('site-translate/v1', $p, ['methods' => $m, 'permission_callback' => $can, 'callback' => function ($q) use ($f, $lang) { $k = $lang($q); return $k === '' ? new WP_Error('sitr', __('There is no such language.', 'site-translate'), ['status' => 400]) : $f($q, $k); }]); };
-    /* every address of the site that can be translated */
-    $r('/paths', 'GET', function () {
-        $o = ['/' => 1];
-        foreach (get_posts(['post_type' => array_diff(array_keys(array_filter(get_post_types([], 'objects'), 'is_post_type_viewable')), ['attachment', 'elementor_library', 'e-floating-buttons']), 'post_status' => 'publish', 'numberposts' => -1, 'fields' => 'ids', 'has_password' => false]) as $i) $o[sitr_path(get_permalink($i))] = 1;
-        foreach (get_taxonomies(['public' => true]) as $t) if (!in_array($t, ['post_tag', 'category', 'post_format'], true) || get_option('show_on_front') !== 'page') { $x = get_terms(['taxonomy' => $t, 'hide_empty' => true]); if (!is_wp_error($x)) foreach ($x as $y) $o[sitr_path(get_term_link($y))] = 1; }
-        return array_values(array_filter(apply_filters('sitr_paths', array_map('strval', array_keys($o))), function ($p) { return strpos($p, '?') === false; }));
-    });
-    $r('/recount', 'POST', function ($q, $k) { if ($q->get_param('scanned')) delete_option('sitr_again'); sitr_recount($k); $s = sitr_stats($k); return ['texts' => $s[0], 'done' => $s[1], 'pages' => $s[2], 'ready' => $s[3]]; });
+    $r('/paths', 'GET', function () { return sitr_paths(); });
+    $r('/recount', 'POST', function ($q, $k) { if ($q->get_param('scanned')) { delete_option('sitr_again'); sitr_prune(); } sitr_recount($k); $s = sitr_stats($k); return ['texts' => $s[0], 'done' => $s[1], 'pages' => $s[2], 'ready' => $s[3]]; });
     $r('/trp', 'POST', function ($q, $k) { return sitr_trp_import($k); });
     $r('/auto', 'POST', function ($q, $k) { @set_time_limit(180); $x = sitr_auto($k); if (!is_wp_error($x) && !$x['left']) sitr_recount($k); return $x; });
     $r('/save', 'POST', function ($q, $k) { $x = sitr_save($k, (string) $q->get_param('src'), (string) $q->get_param('dst'), 2); if ($x !== true) return new WP_Error('sitr', $x === 'no language' ? $x : __('Keep the marks {1} {/1} exactly as in the original.', 'site-translate'), ['status' => 400]); sitr_recount($k); return ['ok' => 1]; });
