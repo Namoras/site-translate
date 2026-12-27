@@ -148,7 +148,7 @@ function sitr_shop_sentences() {
         '%s removed.', '%s is a required field.', '%s has been added to your cart.', 'Sorry, this product cannot be purchased.', 'You cannot add another "%s" to your cart.', 'Please read and accept the terms and conditions to proceed with your order.', 'Invalid payment method.', 'Unfortunately your order cannot be processed as the originating bank/merchant has declined your transaction. Please attempt your purchase again.', 'Pay'] as $s) $o[] = translate($s, 'woocommerce'); // phpcs:ignore WordPress.WP.I18n
     $o[] = _n('%s has been added to your cart.', '%s have been added to your cart.', 2, 'woocommerce'); foreach (['Billing %s', 'Shipping %s'] as $s) $o[] = _x($s, 'checkout-validation', 'woocommerce'); // phpcs:ignore WordPress.WP.I18n
     if (WC()->payment_gateways()) foreach (WC()->payment_gateways()->payment_gateways() as $g) if ($g->enabled === 'yes' && !empty($g->instructions) && is_string($g->instructions)) $o[] = wp_strip_all_tags($g->instructions);
-    return (array) apply_filters('sitr_shop_sentences', array_unique($o));
+    return (array) apply_filters('sitr_shop_sentences', array_unique(array_merge($o, (array) get_option('sitr_labels', []))));
 }
 add_action('template_redirect', function () { if (sitr_collecting() && function_exists('is_checkout') && is_checkout()) foreach (sitr_shop_sentences() as $s) { $n = sitr_norm($s); if (sitr_has_words($n)) $GLOBALS['sitr_extra'][md5($n)] = $n; } }, 2);
 
@@ -210,10 +210,17 @@ function sitr_mail_typed($h) {
     foreach (array_keys($GLOBALS['sitr_typed'] ?? []) as $x) foreach (array_unique([(string) $x, esc_html((string) $x)]) as $y) $h = preg_replace('~((?::|<br\s*/?>)(?:\s|&nbsp;|<(?!span class="notranslate")[^>]*>)*)' . preg_quote($y, '~') . '(?=\s*<)~u', '$1<span class="notranslate">' . strtr($y, ['\\' => '\\\\', '$' => '\\$']) . '</span>', $h) ?? $h;
     return $h;
 }
+/** "Name on the patch", "Uploaded file": a field that another plugin adds to a product is seen only in a cart with that product, which a scan does not have. Only the name of the field is remembered, never what the customer typed; it is collected with the next "Collect texts". */
+function sitr_field($k, $v) {
+    $k = sitr_norm(wp_strip_all_tags($k)); if (!sitr_has_words($k) || mb_strlen($k) > 60 || preg_match('~[\d@{}]|://~', $k) || $k === sitr_norm(wp_strip_all_tags($v))) return;
+    $l = (array) get_option('sitr_labels', []); if (in_array($k, $l, true) || count($l) >= 100) return;
+    $l[] = $k; update_option('sitr_labels', $l);
+}
 $sitr_own_values = [];
 add_filter('woocommerce_get_item_data', function ($d) use (&$sitr_own_values) { $sitr_own_values = is_array($d) ? $d : []; return $d; }, PHP_INT_MIN);
 add_filter('woocommerce_get_item_data', function ($d) use (&$sitr_own_values) {
-    if (!is_array($d) || sitr_shop_lang() === '') return $d;
+    if (!is_array($d)) return $d; foreach ($d as $x) if (is_array($x) && !in_array($x, $sitr_own_values, true)) sitr_field((string) ($x['key'] ?? $x['name'] ?? ''), (string) (is_scalar($x['value'] ?? '') ? $x['value'] ?? '' : ''));
+    if (sitr_shop_lang() === '') return $d;
     foreach ($d as $i => $x) if (is_array($x) && !in_array($x, $sitr_own_values, true)) { $v = !empty($x['display']) ? $x['display'] : ($x['value'] ?? ''); $k = (string) ($x['key'] ?? $x['name'] ?? ''); if (is_scalar($v) && (string) $v !== '' && !apply_filters('sitr_translate_item_value', false, $k, (string) $v)) $d[$i]['display'] = '<span class="notranslate">' . $v . '</span>'; }
     return $d;
 }, PHP_INT_MAX);

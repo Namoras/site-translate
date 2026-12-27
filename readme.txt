@@ -2,13 +2,16 @@
 Tags: translation, multilingual, deepl, claude, language
 Requires at least: 6.0
 Requires PHP: 7.4
-Stable tag: 1.11.5
+Stable tag: 1.11.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Translates the whole site: click a text to edit it, or translate automatically with Claude or DeepL. Free.
 
 == Changelog ==
+
+= 1.11.6 =
+* Names of the fields that other plugins add to a product (“Name on the patch”) are remembered when a customer opens the cart, and collected with the other texts. What the customer types is never remembered.
 
 = 1.11.5 =
 * A site whose original language has its own part in the address (/lt/), or is another one than the language of WordPress, moves from TranslatePress correctly: pages are found, buttons and messages stay in the original language, English texts come from the plugins themselves.
