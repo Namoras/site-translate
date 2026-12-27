@@ -26,7 +26,14 @@ function sitr_trp_slugs($k, $loc) {
     if (sitr_trp_has($a) && sitr_trp_has($b)) $rows = array_merge($rows, $wpdb->get_results($wpdb->prepare("SELECT o.original o, t.translated t FROM $a o JOIN $b t ON t.original_id = o.id WHERE t.language = %s AND t.translated <> ''", $loc)));
     $new = [];
     foreach ($rows as $r) { $o = rawurldecode($r->o); $t = rawurldecode($r->t); if ($o === '' || $t === '' || strpbrk($o . $t, '/?#') !== false) continue; if ($t === $o) unset($new[$o]); else $new[$o] = $t; }
-    foreach ($new as $o => $t) if (!isset($m[$o]) && !in_array($t, $m, true)) { $m[$o] = $t; $n++; }
+    $no = [];
+    foreach ($new as $o => $t) {
+        if (isset($m[$o])) continue;
+        if (!in_array($t, $m, true)) { $m[$o] = $t; $n++; continue; }
+        $ok = false; foreach (sitr_slug_before($o) as $b) if (!in_array($t, array_filter($m, function ($k) use ($b) { return strpos($k, $b . '/') === 0; }, ARRAY_FILTER_USE_KEY), true)) { $m[$b . '/' . $o] = $t; $ok = true; }
+        if ($ok) $n++; else $no[$o] = $t;
+    }
+    update_option('sitr_slugs_skipped_' . $k, $no, false);
     update_option('sitr_slugs_' . $k, $m); sitr_slugs($k, true);
     return $n;
 }
@@ -42,12 +49,13 @@ function sitr_trp_import($k) {
     $cut = function ($s) { return preg_split('~(\{/?\d+/?\})~', $s, -1, PREG_SPLIT_DELIM_CAPTURE); };
     $mine = $wpdb->get_results($wpdb->prepare('SELECT src FROM ' . sitr_tbl() . " WHERE lang = %s AND dst = ''", $k)); $want = [];
     foreach ($mine as $r) foreach (array_merge([$r->src], $cut($r->src)) as $x) { $x = trim($x); if (sitr_has_words($x)) $want[md5($x)] = null; }
-    $def = strtolower(sitr_trp_settings()['default-language']); $has = 0;
+    $def = strtolower(sitr_trp_settings()['default-language']); $has = 0; $stuck = [];
     foreach ([$wpdb->prefix . 'trp_gettext_' . strtolower($loc), $wpdb->prefix . 'trp_dictionary_' . $def . '_' . strtolower($loc)] as $t) { /* texts of the pages win over texts of plugins */
         if (!sitr_trp_has($t)) continue;
         for ($id = 0; $rows = $wpdb->get_results($wpdb->prepare("SELECT id, original, translated, status FROM $t WHERE id > %d ORDER BY id LIMIT 3000", $id)); ) foreach ($rows as $r) {
             $id = (int) $r->id; if ((int) $r->status === 0 || trim((string) $r->translated) === '') continue;
-            $h = md5(sitr_trp_same($r->original)); if (!array_key_exists($h, $want)) continue;
+            $h = md5($o = sitr_trp_same($r->original)); if (!array_key_exists($h, $want)) continue;
+            if ((int) $r->status !== 2 && sitr_trp_same($r->translated) === $o) { $stuck[$h] = 1; continue; } /* an automatic “translation” equal to the original usually means that the service had failed */
             $st = (int) $r->status === 2 ? 2 : 1; if ($want[$h] && $want[$h][1] > $st) continue;
             $want[$h] = [sitr_trp_same($r->translated), $st]; $has++;
         }
@@ -63,5 +71,5 @@ function sitr_trp_import($k) {
         if ($out !== '' && sitr_save($k, $r->src, $out, $st) === true) $n++;
     }
     sitr_recount($k);
-    return ['found' => $has, 'saved' => $n, 'left' => sitr_left($k)];
+    return ['found' => $has, 'saved' => $n, 'same' => count($stuck), 'left' => sitr_left($k)];
 }

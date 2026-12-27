@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Site Translate
  * Description: Translates the whole site. Every language has its own addresses (/de/...), texts are edited by clicking on them in the page, missing texts can be translated with Claude or DeepL. Free, and all translations stay in your site.
- * Version: 1.1.0
+ * Version: 1.1.1
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * License: GPL-2.0-or-later
@@ -11,7 +11,7 @@
  * Domain Path: /languages
  */
 if (!defined('ABSPATH')) exit;
-define('SITR_VER', '1.1.0');
+define('SITR_VER', '1.1.1');
 define('SITR_DIR', plugin_dir_path(__FILE__));
 define('SITR_URL', plugin_dir_url(__FILE__));
 const SITR_CODE = '[a-z]{2,3}(?:-[a-z]{2,4})?'; /* a language in an address: de, eng, pt-br */
@@ -55,24 +55,48 @@ lang varchar(10) NOT NULL,
 path varchar(180) NOT NULL,
 words int(10) unsigned NOT NULL DEFAULT 0,
 done int(10) unsigned NOT NULL DEFAULT 0,
+pub tinyint(1) unsigned NOT NULL DEFAULT 0,
 hashes longtext NOT NULL,
 upd datetime NOT NULL,
 PRIMARY KEY  (lang,path)
 ) $c;");
-    update_option('sitr_db', '2');
+    if (in_array(get_option('sitr_db'), ['1', '2'], true)) { /* 1.1.0 and older also remembered what a signed-in administrator saw. Those texts must not go anywhere: untranslated ones are deleted and collected again. */
+        $wpdb->query('DELETE FROM ' . sitr_tbl() . " WHERE dst = ''"); update_option('sitr_again', 1, false);
+        foreach (array_keys(sitr_langs()) as $k) sitr_mark($k);
+    }
+    update_option('sitr_db', '3');
 }
+/** A page opens for visitors when 90 % of its words are translated and stays open while at least half of them are: new sentences are shown in the original until they are translated. */
+function sitr_mark($lang) { global $wpdb; $wpdb->query($wpdb->prepare('UPDATE ' . sitr_tbl('pages') . ' SET pub = CASE WHEN words > 0 AND done >= words * %f THEN 1 WHEN done < words * 0.5 THEN 0 ELSE pub END WHERE lang = %s', SITR_READY, $lang)); }
 register_activation_hook(__FILE__, 'sitr_install');
-add_action('admin_init', function () { if (get_option('sitr_db') !== '2') sitr_install(); });
+add_action('init', function () { if (get_option('sitr_db') !== '3') sitr_install(); }, 1);
 
 /* ---------- Addresses ---------- */
 function sitr_base() { static $b = null; if ($b === null) $b = rtrim((string) wp_parse_url(get_option('home'), PHP_URL_PATH), '/'); return $b; }
 /** Translated address parts: [original => translated]. */
 function sitr_slugs($lang, $again = false) { static $m = []; if (!isset($m[$lang]) || $again) { $m[$lang] = get_option('sitr_slugs_' . $lang, []); if (!is_array($m[$lang])) $m[$lang] = []; } return $m[$lang]; }
+/** Two pages may have the same translated part: then one of them is kept with the part before it, "product-category/duck" => "canard". */
 function sitr_slug_path($path, $lang, $back = false) {
     $s = sitr_slugs($lang);
-    if (!$s) return $path;
-    if ($back) $s = array_flip($s) + (array) get_option('sitr_slugs_old_' . $lang, []); /* earlier translated addresses still lead to the page */
-    return implode('/', array_map(function ($x) use ($s) { $k = rawurldecode($x); return $x !== '' && isset($s[$k]) ? rawurlencode($s[$k]) : $x; }, explode('/', $path)));
+    if (!$s && !$back) return $path;
+    $free = $near = [];
+    if ($back) { foreach ($s as $o => $t) if (($n = strrpos($o, '/')) === false) $free[$t] = (string) $o; else $near[substr($o, 0, $n)][$t] = substr($o, $n + 1); $free += (array) get_option('sitr_slugs_old_' . $lang, []); /* earlier translated addresses still lead to the page */ }
+    $prev = ''; $out = [];
+    foreach (explode('/', $path) as $x) {
+        if ($x === '') { $out[] = $x; continue; }
+        $k = rawurldecode($x); $to = $back ? ($near[$prev][$k] ?? $free[$k] ?? $k) : ($s[$prev . '/' . $k] ?? $s[$k] ?? $k);
+        $out[] = $to === $k ? $x : rawurlencode($to); $prev = $back ? $to : $k;
+    }
+    return implode('/', $out);
+}
+/** The original address part that stands before the part of a post or a term. */
+function sitr_slug_before($slug) {
+    global $wpdb; $u = [];
+    foreach ($wpdb->get_col($wpdb->prepare("SELECT ID FROM $wpdb->posts WHERE post_name = %s AND post_status = 'publish' LIMIT 3", $slug)) as $id) $u[] = get_permalink($id);
+    foreach ((array) get_terms(['slug' => $slug, 'hide_empty' => false, 'number' => 3]) as $t) if ($t instanceof WP_Term && is_taxonomy_viewable($t->taxonomy)) $u[] = get_term_link($t);
+    $o = [];
+    foreach ($u as $x) { $p = is_string($x) ? array_map('rawurldecode', explode('/', trim(sitr_path($x), '/'))) : []; $n = count($p); if ($n && $p[$n - 1] === $slug) $o[$n > 1 ? $p[$n - 2] : ''] = 1; }
+    return array_map('strval', array_keys($o));
 }
 (function () { /* /de/something/ is served by WordPress as /something/ */
     if (is_admin() || (defined('WP_CLI') && WP_CLI) || empty($_SERVER['REQUEST_URI'])) return;
@@ -85,6 +109,9 @@ function sitr_slug_path($path, $lang, $back = false) {
     $q = isset($m[3]) ? $m[3] : '';
     if (sitr_resting() && !isset($_GET['sitr_edit']) && !isset($_GET['sitr_scan'])) return;
     foreach (['sitr_edit', 'sitr_scan', 'sitr_key'] as $k) if (isset($_GET[$k])) { $GLOBALS[$k] = is_string($_GET[$k]) ? $_GET[$k] : '1'; unset($_GET[$k], $_REQUEST[$k]); }
+    if (!empty($GLOBALS['sitr_scan'])) { /* texts are collected exactly as a visitor without an account and without a cart sees them */
+        if (!hash_equals((string) get_option('sitr_scan_key', ''), (string) ($GLOBALS['sitr_key'] ?? '')) || empty($GLOBALS['sitr_key'])) unset($GLOBALS['sitr_scan']); else $_COOKIE = [];
+    }
     $q = preg_replace('~(?<=[?&])sitr_(?:edit|scan|key)=[^&]*&?~', '', $q); $q = $q === '?' ? '' : rtrim($q, '&');
     $orig = sitr_slug_path($path, $m[1], true);
     $GLOBALS['sitr_cur'] = $m[1]; $GLOBALS['sitr_old'] = sitr_slug_path($orig, $m[1]) !== $path; /* came by the original or an earlier address */
@@ -104,9 +131,19 @@ function sitr_ready($lang) {
     static $m = [];
     if (isset($m[$lang])) return $m[$lang];
     global $wpdb; $m[$lang] = [];
-    foreach ($wpdb->get_col($wpdb->prepare('SELECT path FROM ' . sitr_tbl('pages') . ' WHERE lang = %s AND words > 0 AND done >= words * %f', $lang, SITR_READY)) as $p) $m[$lang][$p] = 1;
+    foreach ($wpdb->get_col($wpdb->prepare('SELECT path FROM ' . sitr_tbl('pages') . ' WHERE lang = %s AND pub = 1', $lang)) as $p) $m[$lang][$p] = 1;
     return $m[$lang];
 }
+/** Pages without a list of their own: /blog/page/2/ goes with /blog/. */
+function sitr_first_page($p) { return preg_replace('~/(?:' . preg_quote($GLOBALS['wp_rewrite']->pagination_base ?? 'page', '~') . '/|comment-page-|product-page/)\d+/$|(?<=[^/])/\d{1,3}/$~', '/', $p); }
+/** Cart, checkout and account look different for every visitor, so they cannot be counted: they are always open. */
+function sitr_always($p) {
+    static $a = null;
+    if ($a === null) { $a = []; if (function_exists('wc_get_page_id')) foreach (['cart', 'checkout', 'myaccount'] as $x) if (($i = wc_get_page_id($x)) > 0 && ($u = get_permalink($i))) $a[] = sitr_path($u); $a = array_diff((array) apply_filters('sitr_always', $a), ['/']); }
+    foreach ($a as $x) if (strpos($p, $x) === 0) return true;
+    return false;
+}
+function sitr_is_ready($p, $lang) { $r = sitr_ready($lang); return isset($r[$p]) || isset($r[sitr_first_page($p)]) || sitr_always($p); }
 function sitr_address($path, $lang) { return $lang === '' ? home_url($path) : home_url('/' . $lang . sitr_slug_path($path, $lang)); }
 /** An address of this site in the current (or given) language; other addresses and pages without a translation stay as they are. */
 function sitr_url($u, $lang = null) {
@@ -120,7 +157,7 @@ function sitr_url($u, $lang = null) {
     $p = substr($p, strlen($b)) ?: '/';
     if (preg_match('~^/(?:wp-(?:admin|json|content|includes)(?:/|$)|wp-[a-z-]+\.php|feed/|comments/feed)|\.[a-z0-9]{2,5}$~i', $p)) return $u;
     if (preg_match('~^/(' . SITR_CODE . ')(/|$)~', $p, $m) && isset(sitr_langs()[$m[1]])) return $u;
-    if (!isset(sitr_ready($lang)[sitr_path($b . $p)])) return $u;
+    if (!sitr_is_ready(sitr_path($b . $p), $lang)) return $u;
     $out = apply_filters('sitr_fragment', isset($x['fragment']) ? $x['fragment'] : '', $p, $lang);
     return (isset($x['host']) ? preg_replace('~^((?:https?:)?//[^/]+).*$~i', '$1', $u) : '') . $b . '/' . $lang . sitr_slug_path($p, $lang) . (isset($x['query']) ? '?' . $x['query'] : '') . ($out !== '' ? '#' . $out : '');
 }
@@ -138,7 +175,7 @@ function sitr_load(array $need, $lang) {
         foreach ($c as $x) if (!isset($mem[$x])) $mem[$x] = null;
     }
 }
-/** Remembers texts that were not seen before. Only for editors and the scan, so that visitors cannot fill the table. */
+/** Remembers texts that were not seen before. Only during the scan: visitors cannot fill the table, and nothing personal of a signed-in person gets into it. */
 function sitr_remember(array $need, $lang) {
     global $wpdb; $mem = &$GLOBALS['sitr_mem'][$lang]; $new = [];
     foreach ($need as $h => $s) if (!isset($mem[$h])) $new[$h] = $s;
@@ -175,13 +212,15 @@ function sitr_is_checked($lang, $src) { global $wpdb; return (int) $wpdb->get_va
 /** Changes translated address parts. The earlier ones are remembered and lead to the new address (301). */
 function sitr_set_slugs($lang, array $new) {
     $m = sitr_slugs($lang); $old = (array) get_option('sitr_slugs_old_' . $lang, []);
+    $no = [];
     foreach ($new as $a => $b) {
         $a = (string) $a; $b = trim((string) $b); $b = $b === '' ? '' : rawurldecode(sanitize_title($b)); if (($m[$a] ?? '') === $b) continue;
-        if ($b !== '' && $b !== $a && in_array($b, array_diff_key($m, [$a => 1]), true)) continue; /* taken by another page */
+        if ($b !== '' && $b !== $a && in_array($b, array_diff_key($m, [$a => 1]), true)) { $no[$a] = $b; continue; } /* taken by another page */
         if (isset($m[$a])) $old[$m[$a]] = $a;
         if ($b === '' || $b === $a) unset($m[$a]); else { $m[$a] = $b; unset($old[$b]); }
     }
     update_option('sitr_slugs_' . $lang, $m); update_option('sitr_slugs_old_' . $lang, $old); sitr_slugs($lang, true);
+    return $no;
 }
 function sitr_same_tags($a, $b) {
     preg_match_all('~\{/?\d+/?\}~', $a, $x); preg_match_all('~\{/?\d+/?\}~', $b, $y);
@@ -198,7 +237,7 @@ function sitr_recount($lang) {
         $d = 0; foreach ((array) json_decode($p->hashes, true) as $h => $w) if (isset($done[$h])) $d += $w;
         if ($d !== (int) $p->done) { $wpdb->update(sitr_tbl('pages'), ['done' => $d, 'upd' => current_time('mysql', true)], ['lang' => $lang, 'path' => $p->path]); $n++; }
     }
-    do_action('sitr_changed', $lang);
+    sitr_mark($lang); do_action('sitr_changed', $lang);
     return $n;
 }
 

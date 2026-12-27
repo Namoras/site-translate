@@ -9,10 +9,11 @@ add_action('template_redirect', function () {
     $L = sitr_lang();
     if ($L === '' || is_feed() || is_robots() || is_embed()) return;
     $p = sitr_path(); $q = ($_SERVER['QUERY_STRING'] ?? '') !== '' ? '?' . $_SERVER['QUERY_STRING'] : '';
-    $scan = !empty($GLOBALS['sitr_scan']) && (sitr_can() || hash_equals(sitr_scan_key(), (string) ($GLOBALS['sitr_key'] ?? '')));
-    if (!$scan && !sitr_can() && (!sitr_open($L) || is_404() || !isset(sitr_ready($L)[$p]))) { nocache_headers(); wp_redirect(home_url($p) . $q, 302); exit; }
+    $scan = !empty($GLOBALS['sitr_scan']) && !is_user_logged_in();
+    if (!$scan && !sitr_can() && (!sitr_open($L) || is_404() || !sitr_is_ready($p, $L))) { nocache_headers(); wp_redirect(home_url($p) . $q, 302); exit; }
     if ((!empty($GLOBALS['sitr_old']) || !empty($GLOBALS['sitr_noslash'])) && !$scan && !sitr_editing()) { wp_redirect(sitr_address($p, $L) . $q, 301); exit; }
-    $GLOBALS['sitr_collect'] = $scan || sitr_can();
+    $GLOBALS['sitr_collect'] = $scan;
+    if ($scan) { nocache_headers(); if (!is_paged() && ($n = (int) ($GLOBALS['wp_query']->max_num_pages ?? 0)) > 1) header('X-Sitr-Pages: ' . min($n, 50)); }
     if (!sitr_public($L)) { nocache_headers(); header('X-Robots-Tag: noindex, nofollow'); }
     ob_start('sitr_buffer');
 }, 0);
@@ -25,13 +26,16 @@ function sitr_buffer($html) {
     $P = new Sitr_Page($html, $L, sitr_editing());
     $need = $P->need + ($GLOBALS['sitr_extra'] ?? []);
     sitr_load($need, $L);
-    if (sitr_collecting() && !is_404() && !is_search()) {
+    if (sitr_collecting() && !is_404() && !is_search() && http_response_code() === 200) {
         sitr_remember($need, $L);
         global $wpdb; $w = array_sum($P->words); $d = 0; $h = $P->words;
         foreach ($need as $k => $s) if (!isset($h[$k])) $h[$k] = 0;
         foreach ($P->words as $k => $n) if (sitr_get($need[$k], $L) !== null) $d += $n;
         $path = substr(sitr_path(), 0, 180); $j = wp_json_encode($h); $was = $wpdb->get_row($wpdb->prepare('SELECT hashes, done FROM ' . sitr_tbl('pages') . ' WHERE lang = %s AND path = %s', $L, $path));
-        if (!$was || $was->hashes !== $j || (int) $was->done !== $d) $wpdb->replace(sitr_tbl('pages'), ['lang' => $L, 'path' => $path, 'words' => $w, 'done' => $d, 'hashes' => $j, 'upd' => current_time('mysql', true)]); /* the date is the date of a real change */
+        if (!$was || $was->hashes !== $j || (int) $was->done !== $d) {
+            $wpdb->query($wpdb->prepare('INSERT INTO ' . sitr_tbl('pages') . ' (lang,path,words,done,hashes,upd) VALUES (%s,%s,%d,%d,%s,%s) ON DUPLICATE KEY UPDATE words = VALUES(words), done = VALUES(done), hashes = VALUES(hashes), upd = VALUES(upd)', $L, $path, $w, $d, $j, current_time('mysql', true)));
+            sitr_mark($L);
+        } /* the date is the date of a real change */
     }
     return $P->html();
 }
@@ -40,7 +44,7 @@ function sitr_buffer($html) {
 function sitr_versions() {
     if (is_404() || is_search() || is_admin()) return [];
     $p = sitr_path(); $o = [];
-    foreach (sitr_langs() as $k => $l) if ((sitr_public($k) || sitr_can() && !sitr_resting()) && (isset(sitr_ready($k)[$p]) || $k === sitr_lang())) $o[$k] = sitr_address($p, $k);
+    foreach (sitr_langs() as $k => $l) if ((sitr_public($k) || sitr_can() && !sitr_resting()) && (sitr_is_ready($p, $k) || $k === sitr_lang())) $o[$k] = sitr_address($p, $k);
     return $o ? [sitr_source() => home_url($p)] + $o : [];
 }
 add_action('wp_head', function () {

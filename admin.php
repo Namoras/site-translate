@@ -14,11 +14,12 @@ add_action('admin_enqueue_scripts', function () {
     if (strpos((string) ($_GET['page'] ?? ''), 'sitr') !== 0) return;
     wp_enqueue_style('sitr', SITR_URL . 'assets/admin.css', [], SITR_VER);
     wp_enqueue_script('sitr', SITR_URL . 'assets/admin.js', [], SITR_VER, true);
-    wp_localize_script('sitr', 'SITRA', ['rest' => rest_url('site-translate/v1/'), 'nonce' => wp_create_nonce('wp_rest'), 'home' => home_url('/'), 't' => [
+    wp_localize_script('sitr', 'SITRA', ['rest' => rest_url('site-translate/v1/'), 'nonce' => wp_create_nonce('wp_rest'), 'home' => home_url('/'), 'key' => sitr_scan_key(), 't' => [
         'noanswer' => __('The server did not answer (%1).', 'site-translate'), 'seen' => __('Pages read: %1 of %2', 'site-translate'),
         'scan' => __('Texts: %1, translated: %2. Pages ready: %3 of %4.', 'site-translate'), 'failed' => __('Did not open: %1.', 'site-translate'),
         'going' => __('Translated %1, %2 left…', 'site-translate'), 'end' => __('Done. Translated: %1 of %2 texts.', 'site-translate'),
         'trp' => __('Taken from TranslatePress: %1. Still not translated: %2.', 'site-translate'),
+        'same' => __('Left untranslated, because the translation was the same as the original: %1.', 'site-translate'),
         'tr' => __('Translation', 'site-translate'), 'save' => __('Save', 'site-translate'), 'saved' => __('Saved', 'site-translate'), 'none' => __('No texts found.', 'site-translate'),
         'in' => __('Uploaded: %1', 'site-translate'), 'bad' => __('not suitable: %1', 'site-translate'), 'kept' => __('left as checked by a person: %1', 'site-translate'), 'file' => __('This file is not suitable: %1', 'site-translate'),
         'lose' => __('The translation is not saved. Go on without it?', 'site-translate'), 'marks' => __('Keep the marks {1} {/1}: they stand for bold text, a link or an icon.', 'site-translate'),
@@ -61,6 +62,8 @@ function sitr_page_main() {
     /* translators: 1: a number, 2: a bigger number */
     $of = __('%1$d of %2$d', 'site-translate');
     echo '<div class="wrap sitr"><h1>' . esc_html__('Translations', 'site-translate') . '</h1>' . (isset($_GET['ok']) ? '<div class="notice notice-success"><p>' . esc_html__('Saved.', 'site-translate') . '</p></div>' : '') . (($e = get_option('sitr_error')) ? '<div class="notice notice-error"><p>' . esc_html($e) . '</p></div>' : '');
+    if (get_option('sitr_again') && $l) echo '<div class="notice notice-warning"><p>' . esc_html__('Press “Collect texts” once more for every language: from this version texts are collected only the way a visitor sees them.', 'site-translate') . '</p></div>';
+    foreach ($l as $k => $x) if ($no = get_option('sitr_slugs_skipped_' . $k)) echo '<div class="notice notice-warning"><p>' . esc_html(sprintf(/* translators: 1: language, 2: list */ __('%1$s: these addresses could not be taken over, because another page already has the same one: %2$s', 'site-translate'), $x['name'], implode(', ', array_map(function ($a, $b) { return $a . ' → ' . $b; }, array_keys($no), $no)))) . '</p></div>';
     if (sitr_resting()) echo '<div class="notice notice-info"><p>' . esc_html__('TranslatePress is active, so visitors still see its translations. Collect the texts, take over the translations and check the pages here. When everything is good, deactivate TranslatePress and show the languages.', 'site-translate') . '</p></div>';
     if (array_diff_key($trp, $l)) echo '<p>' . esc_html__('This site has translations of TranslatePress.', 'site-translate') . ' ' . sitr_form('trp', '', __('Add its languages and addresses', 'site-translate')) . '</p>';
     echo '<h2>' . esc_html__('Languages', 'site-translate') . '</h2><table class="widefat striped sitr-l"><thead><tr><th>' . esc_html__('Language', 'site-translate') . '</th><th>' . esc_html__('Texts translated', 'site-translate') . '</th><th>' . esc_html__('Pages ready', 'site-translate') . '</th><th>' . esc_html__('Seen by', 'site-translate') . '</th><th></th></tr></thead><tbody>';
@@ -122,7 +125,7 @@ add_action('rest_api_init', function () {
         foreach (get_taxonomies(['public' => true]) as $t) if (!in_array($t, ['post_tag', 'category', 'post_format'], true) || get_option('show_on_front') !== 'page') { $x = get_terms(['taxonomy' => $t, 'hide_empty' => true]); if (!is_wp_error($x)) foreach ($x as $y) $o[sitr_path(get_term_link($y))] = 1; }
         return array_values(array_filter(apply_filters('sitr_paths', array_map('strval', array_keys($o))), function ($p) { return strpos($p, '?') === false; }));
     });
-    $r('/recount', 'POST', function ($q, $k) { sitr_recount($k); $s = sitr_stats($k); return ['texts' => $s[0], 'done' => $s[1], 'pages' => $s[2], 'ready' => $s[3]]; });
+    $r('/recount', 'POST', function ($q, $k) { if ($q->get_param('scanned')) delete_option('sitr_again'); sitr_recount($k); $s = sitr_stats($k); return ['texts' => $s[0], 'done' => $s[1], 'pages' => $s[2], 'ready' => $s[3]]; });
     $r('/trp', 'POST', function ($q, $k) { return sitr_trp_import($k); });
     $r('/auto', 'POST', function ($q, $k) { @set_time_limit(180); $x = sitr_auto($k); if (!is_wp_error($x) && !$x['left']) sitr_recount($k); return $x; });
     $r('/save', 'POST', function ($q, $k) { $x = sitr_save($k, (string) $q->get_param('src'), (string) $q->get_param('dst'), 2); if ($x !== true) return new WP_Error('sitr', $x === 'no language' ? $x : __('Keep the marks {1} {/1} exactly as in the original.', 'site-translate'), ['status' => 400]); sitr_recount($k); return ['ok' => 1]; });
@@ -143,7 +146,7 @@ add_action('rest_api_init', function () {
     $r('/file', 'POST', function ($q, $k) {
         $n = $kept = 0; $bad = []; $st = $q->get_param('checked') ? 2 : 1;
         foreach ((array) $q->get_param('texts') as $x) { if (!is_array($x) || !isset($x[0], $x[1]) || trim($x[1]) === '') continue; $t = isset($x[2]) ? ((int) $x[2] === 2 ? 2 : 1) : $st; if ($t < 2 && sitr_is_checked($k, (string) $x[0])) { $kept++; continue; } if (sitr_save($k, (string) $x[0], (string) $x[1], $t) === true) $n++; else $bad[] = $x[0]; }
-        if (is_array($s = $q->get_param('slugs'))) sitr_set_slugs($k, $s);
-        sitr_recount($k); return ['saved' => $n, 'kept' => $kept, 'bad' => $bad];
+        if (is_array($s = $q->get_param('slugs'))) $no = sitr_set_slugs($k, $s);
+        sitr_recount($k); return ['taken' => (object) ($no ?? []), 'saved' => $n, 'kept' => $kept, 'bad' => $bad];
     });
 });

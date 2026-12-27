@@ -15,7 +15,7 @@ There is no paid version. You pay only the translation service, with your own ke
 - When a key has no credit or there is an error, the text stays untranslated and is tried again later. The original is never saved as a translation because of an error.
 - A translation checked by a person is never replaced by an automatic one.
 - New and changed pages are translated in the background, not while a visitor waits.
-- A new language is hidden until you show it. A page is shown in a language only when at least 90 % of its text is translated; until then visitors get the original.
+- A new language is hidden until you show it. A page is shown in a language only when at least 90 % of its text is translated; until then visitors get the original. A page that is already open stays open while at least half of it is translated; new sentences are shown in the original until they are translated.
 - Search engines: translated title, description, Open Graph, picture descriptions and structured data, canonical, `hreflang` with `x-default`, translated addresses with 301 redirects from the earlier ones, and a language sitemap in the WordPress sitemap.
 - **Moving from TranslatePress**: takes over its languages, addresses and translations, and remembers which were checked by a person. The tables of TranslatePress are only read. While TranslatePress is active, your visitors go on seeing it.
 
@@ -46,12 +46,15 @@ Anything inside an element with `translate="no"`, `data-no-translation` or the c
 
 ## Not supported yet
 
-- WooCommerce: cart, checkout, product variations and e-mails. Do not use it for a shop yet.
+- WooCommerce: texts of the cart and checkout blocks, product variations, AJAX answers and e-mails stay in the original language. Do not use it for a shop yet.
+- Language packs of WordPress and plugins are not switched on for the translated pages.
 - Texts that a page loads later with JavaScript.
 - Sitemaps of Yoast SEO and Rank Math (the WordPress sitemap is supported).
 - A language prefix for the original language (for example `/en/`).
 
 ## Privacy
+
+Texts are collected only the way a visitor without an account sees your site. What a signed-in person sees (orders, addresses, the account) is not collected.
 
 Without a key nothing leaves your site. With a key, the texts of your pages, the glossary and the description of the site are sent to the service you chose (Anthropic or DeepL).
 
@@ -63,6 +66,7 @@ Without a key nothing leaves your site. With a key, the texts of your pages, the
 | `sitr_paths` | the list of addresses that are collected |
 | `sitr_js` | texts of your scripts, they arrive in `window.SITR.t` |
 | `sitr_fragment` | the part of a link after `#` |
+| `sitr_always` | paths that are always open in every language, such as the WooCommerce cart, checkout and account |
 | `sitr_changed` | runs when the translations of a language changed |
 
 ## License
