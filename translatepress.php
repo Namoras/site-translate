@@ -98,8 +98,9 @@ function sitr_trp_import($k) {
             $id = (int) $r->id; if ((int) $r->status === 0 || trim((string) $r->translated) === '') continue;
             $h = md5($o = sitr_trp_same($orig)); if (!array_key_exists($h, $want)) continue;
             if ((int) $r->status !== 2 && sitr_trp_same($r->translated) === $o) { $stuck[$h] = 1; continue; } /* an automatic “translation” equal to the original usually means that the service had failed */
-            $st = (int) $r->status === 2 ? 2 : 1; if ($want[$h] && $want[$h][1] > $st) continue;
-            $want[$h] = [sitr_trp_same($r->translated), $st]; $has++;
+            $st = (int) $r->status === 2 ? 2 : 1; $raw = preg_match('~&(?:#\d+|[a-z]+);~i', $r->original) ? 1 : 0; /* the same text may be there twice, "–" and "&#8211;": pages show the second one */
+            if ($want[$h] && ($want[$h][1] > $st || $want[$h][1] === $st && $want[$h][2] > $raw)) continue;
+            $want[$h] = [sitr_trp_same($r->translated), $st, $raw]; $has++;
         }
     }
     /* "Showing all %d results": the number or name is put back into the translation. The texts of the shop are kept whole as well: they appear in the cart and in messages, which a scan does not see. */

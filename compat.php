@@ -32,6 +32,19 @@ function sitr_trp_compat_url($locale = null, $url = null) {
     return $orig;
 }
 
+/* With TranslatePress get_locale() gave the language of the page. Here it stays the original one, because plugins must go on speaking the language that is translated.
+   Only the site's own code (snippets, the theme's functions, mu-plugins) gets the language of the page when it asks. */
+add_filter('locale', function ($l) {
+    $L = sitr_lang(); if ($L === '' || !did_action('plugins_loaded')) return $l;
+    foreach (debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 8) as $c) {
+        $n = $c['function'] ?? ''; $f = wp_normalize_path($c['file'] ?? '');
+        if (strpos($n, 'textdomain') !== false || in_array($n, ['translate', 'number_format_i18n'], true)) return $l;
+        if ($f === '' || strpos($f, '/wp-includes/') !== false || strpos($f, wp_normalize_path(SITR_DIR)) === 0) continue;
+        return strpos($f, "eval()'d code") !== false || preg_match('~/(?:themes/[^/]+/functions\.php|mu-plugins/)~', $f) ? sitr_langs()[$L]['locale'] : $l;
+    }
+    return $l;
+}, 98);
+
 /* The class appears only when some code asks for it. On the Plugins screen and in WP-CLI it never does, so that TranslatePress can be activated again. */
 if (!(defined('WP_CLI') && WP_CLI) && !(is_admin() && in_array($GLOBALS['pagenow'] ?? '', ['plugins.php', 'plugin-install.php', 'update.php'], true)) && !wp_doing_ajax()) {
     spl_autoload_register(function ($c) { if (strcasecmp($c, 'TRP_Translate_Press') === 0) require_once SITR_DIR . 'compat-class.php'; });
