@@ -164,8 +164,8 @@ class Sitr_Page {
         if (strpos($s, 'data-sitr-keep') !== false) return $s;
         if ($name === 'a' || $name === 'area' || $name === 'form') { $k = $name === 'form' ? 'action' : 'href'; $u = sitr_attr($s, $k); if ($u) { $v = sitr_url($u, $L); if ($v !== $u) $s = sitr_set_attr($s, $k, $v); } }
         elseif ($name === 'html') { if ($L === '') return $s; $loc = sitr_langs()[$L]['locale'] ?? $L; $s = preg_match('~\slang\s*=~i', $s) ? sitr_set_attr($s, 'lang', str_replace('_', '-', $loc)) : str_replace('<html', '<html lang="' . esc_attr(str_replace('_', '-', $loc)) . '"', $s); }
-        elseif ($name === 'link' && preg_match('~rel=["\']?(canonical|next|prev)~i', $s)) { $u = (string) sitr_attr($s, 'href'); $v = sitr_plain($u); if ($v !== $u && stripos($s, 'canonical') !== false && sitr_path($v) !== sitr_path()) $v = sitr_bare($u); /* the owner may point to another page on purpose */ $s = sitr_set_attr($s, 'href', sitr_url($v, $L)); }
-        elseif ($name === 'meta') { $k = (string) sitr_attr($s, 'property'); if ($k === 'og:url') $s = sitr_set_attr($s, 'content', sitr_url(sitr_plain((string) sitr_attr($s, 'content')), $L)); elseif ($k === 'og:locale' && $L !== '') $s = sitr_set_attr($s, 'content', sitr_langs()[$L]['locale'] ?? $L); }
+        elseif ($name === 'link' && preg_match('~rel=["\']?(canonical|next|prev)~i', $s)) { $u = (string) sitr_attr($s, 'href'); $v = sitr_no_lang($u); if ($v !== $u && stripos($s, 'canonical') !== false && sitr_path($v) !== sitr_path()) $v = sitr_bare($u); /* the owner may point to another page on purpose */ $s = sitr_set_attr($s, 'href', sitr_url($v, $L)); }
+        elseif ($name === 'meta') { $k = (string) sitr_attr($s, 'property'); if ($k === 'og:url') $s = sitr_set_attr($s, 'content', sitr_url(sitr_no_lang((string) sitr_attr($s, "content")), $L)); elseif ($k === 'og:locale' && $L !== '') $s = sitr_set_attr($s, 'content', sitr_langs()[$L]['locale'] ?? $L); }
         return $s;
     }
     private function piece($x) { return is_string($x) ? $x : ($x[0] === 'g' ? $this->out_tag($x) : ''); }
@@ -192,7 +192,7 @@ class Sitr_Page {
             if (is_array($v)) { foreach ($v as $a => &$b) $walk($b, is_int($a) ? $k : (string) $a); return; }
             if (!is_string($v)) return;
             if (in_array($k, ['name', 'headline', 'description', 'text', 'articleSection'], true)) { if (!sitr_on('data')) return; $t = sitr_get(sitr_norm($v), $L); if ($t !== null) $v = $t; }
-            elseif (in_array($k, ['url', 'item', 'mainEntityOfPage', '@id'], true)) { if (strpos($v, '/#website') === false) $v = sitr_url(sitr_plain($v), $L); }
+            elseif (in_array($k, ['url', 'item', 'mainEntityOfPage', '@id'], true)) { if (strpos($v, '/#website') === false) $v = sitr_url(sitr_no_lang($v), $L); }
             elseif ($k === 'inLanguage' && $L !== '') $v = sitr_code($L);
         };
         $was = $j; $walk($j, ''); if ($j === $was) return $s;

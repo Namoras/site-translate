@@ -20,6 +20,17 @@ function sitr_trp_add() {
     update_option('sitr_prefix', preg_match('~^' . SITR_CODE . '$~', $own) && !isset($l[$own]) ? $own : ''); update_option('sitr_first', (string) array_search(reset($f), sitr_trp_langs(), true));
     $d = (string) ($s['default-language'] ?? ''); if ($d !== '' && $d !== sitr_source_locale()) update_option('sitr_source_locale', $d); /* TranslatePress shows the original in this language even when WordPress is set to another one */
     foreach (sitr_trp_langs() as $k => $x) sitr_trp_slugs($k, $x);
+    sitr_trp_words($d);
+}
+/** Texts of plugins and of the theme that TranslatePress translated into the original language itself, because their language pack has no such text: [domain][text] => [translation, 1 when written by a person]. */
+function sitr_trp_words($loc) {
+    global $wpdb; $t = $wpdb->prefix . 'trp_gettext_' . strtolower($loc); if ($loc === '' || !sitr_trp_has($t)) return; $w = [];
+    $pl = !array_diff(['original_id', 'plural_form'], (array) $wpdb->get_col("SHOW COLUMNS FROM $t")) && sitr_trp_has($g = $wpdb->prefix . 'trp_gettext_original_strings');
+    foreach ($wpdb->get_results("SELECT t.original, t.translated, t.status, t.domain" . ($pl ? ', t.plural_form AS pf, g.original_plural AS plural' : '') . " FROM $t t" . ($pl ? " LEFT JOIN $g g ON g.id = t.original_id" : '') . " WHERE t.status IN (1,2) AND t.translated <> '' AND t.translated <> t.original ORDER BY t.id") as $r) {
+        if (strlen($r->original) > 2000 || substr_count($r->translated, '%') !== substr_count($r->original, '%') && empty($r->plural)) continue;
+        $w[$r->domain][$r->original . (empty($r->plural) ? '' : "\0" . (int) $r->pf)] = [$r->translated, (int) $r->status === 2 ? 1 : 0];
+    }
+    update_option('sitr_words', $w, false);
 }
 function sitr_trp_has($t) { global $wpdb; return $wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $wpdb->esc_like($t))) === $t; }
 function sitr_trp_slugs($k, $loc) {
@@ -53,6 +64,10 @@ function sitr_trp_shown($t, $def) {
 }
 /** The original texts of one row of plugin texts: [text => the form of the plural it needs, null when there is no plural]. */
 function sitr_trp_origs($r) {
+    $o = sitr_trp_origs_all($r); if (preg_match('~%(?:\d+\$)?[sd]~', (string) $r->translated)) $o = array_filter($o, function ($pf, $x) { return $pf !== null || preg_match('~%(?:\d+\$)?[sd]~', (string) $x); }, ARRAY_FILTER_USE_BOTH); /* the original pack may say "Į krepšelį" for "Add to cart: %s": that is not a pair */
+    return $o;
+}
+function sitr_trp_origs_all($r) {
     $pf = (int) ($r->pf ?? 0); if (empty($r->plural)) return array_fill_keys(array_unique(array_filter([$r->original, $r->shown ?? ''], 'strlen')), null);
     return array_fill_keys(array_unique(array_filter([$r->original, $r->plural, $pf < 2 ? $r->shown ?? '' : ''], 'strlen')), $pf);
 }
@@ -106,13 +121,15 @@ function sitr_trp_import($k) {
     }
     /* "Showing all %d results": the number or name is put back into the translation. The texts of the shop are kept whole as well: they appear in the cart and in messages, which a scan does not see. */
     if (sitr_trp_has($t = $wpdb->prefix . 'trp_gettext_' . strtolower($loc))) {
-        $miss = []; foreach ($mine as $r) if (empty($want[md5($r->src)])) foreach (strpos($r->src, '{') === false ? [$r->src] : array_merge([$r->src], $cut($r->src)) as $y) foreach ([trim($y), $edge($y)[1]] as $x) if ($x !== '' && preg_match('~\d|^\{|“~u', $x) && empty($want[md5($x)])) $miss[$x] = 1;
+        $miss = $name = []; foreach ($mine as $r) if (empty($want[md5($r->src)])) foreach (strpos($r->src, '{') === false ? [$r->src] : array_merge([$r->src], $cut($r->src)) as $y) foreach ([trim($y), $edge($y)[1]] as $x) if ($x !== '' && empty($want[md5($x)])) { if (preg_match('~\d|^\{|[“„«"]~u', $x)) $miss[$x] = 1; elseif (mb_strlen($x) < 300) $name[$x] = 1; }
         $mid = sitr_trp_shown($t, $def); $dom = array_unique(array_filter(['default', wp_get_theme()->get('TextDomain'), get_template()])); $keep = [];
         $word = function ($y) use ($want) { $q = $want[md5(trim($y))] ?? null; return $q ? $q[0] : $y; };
         for ($id = 0; $rows = $wpdb->get_results($wpdb->prepare("SELECT t.id, t.original, t.translated, t.status, t.domain$mid[0] FROM $t t$mid[1] WHERE t.id > %d AND t.status <> 0 AND t.translated <> '' ORDER BY t.id LIMIT 3000", $id)); ) foreach ($rows as $r) foreach (sitr_trp_origs($r) + ['' => false] as $orig => $pf) {
             $id = (int) $r->id; if ($pf === false) continue; /* also when a row has no original */
             $pair = sitr_trp_pair($orig, $r->translated, $k); if (!$pair) continue; list($o, $d) = $pair;
             if (strpos($o, '%') !== false) foreach ($miss as $src => $_) if (($pf === null || preg_match('~(\d+)\D*$~', $src, $q) && sitr_plural((int) $q[1], $loc) === $pf) && ($out = sitr_fit($src, $o, $d, $word)) !== null) { $want[md5($src)] = [$out, 1]; unset($miss[$src]); }
+            /* "product quantity: Teddy bear": a name at the end or at the beginning of long fixed words. Short words, such as "%s of %s", would fit half of the site. */
+            if ($name && $pf === null && substr_count($o, '%') === 1 && preg_match('~^([^%]{8,})%(?:\d+\$)?s$|^%(?:\d+\$)?s([^%]{8,})$~u', $o, $q)) foreach ($name as $src => $_) if (($q[1] !== '' ? strpos($src, $q[1]) === 0 : substr($src, -strlen($q[2])) === $q[2]) && ($out = sitr_fit($src, $o, $d, $word)) !== null) { $want[md5($src)] = [$out, 1]; unset($name[$src]); }
             if ($o !== $d && (in_array($r->domain, $dom, true) || preg_match(apply_filters('sitr_keep_domains', '~woo|paysera|stripe|payment|checkout|shipping~i'), $r->domain))) $keep[$o] = [$d, (int) $r->status === 2 ? 2 : 1];
         }
         $have = array_flip($wpdb->get_col($wpdb->prepare('SELECT hash FROM ' . sitr_tbl() . ' WHERE lang = %s', $k))); $v = [];

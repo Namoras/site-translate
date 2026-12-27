@@ -27,6 +27,15 @@ add_filter('locale', function ($l) {
     if (empty($GLOBALS['sitr_mail_site']) && (is_admin() && !wp_doing_ajax() || wp_doing_ajax() && strpos((string) wp_get_raw_referer(), '/wp-admin/') !== false)) return $l;
     return $x;
 }, 1);
+/* Texts of plugins in the original language that no language pack has; they came from TranslatePress. */
+add_action('plugins_loaded', function () {
+    if (sitr_resting() || !($w = get_option('sitr_words')) || !is_array($w)) return;
+    $on = function () { if (empty($GLOBALS['sitr_mail_site']) && is_admin() && !wp_doing_ajax()) return false; $s = $GLOBALS['wp_locale_switcher'] ?? null; $x = $s && is_callable([$s, 'get_switched_locale']) ? $s->get_switched_locale() : false; return !$x || $x === sitr_source_locale(); };
+    $f = function ($t, $o, $d) use ($w, $on) { $x = $w[$d][$o] ?? null; return $x && ($t === $o || $x[1]) && $on() ? $x[0] : $t; };
+    add_filter('gettext', $f, 5, 3); add_filter('gettext_with_context', function ($t, $o, $c, $d) use ($f) { return $f($t, $o, $d); }, 5, 4);
+    $n = function ($t, $one, $many, $n, $d) use ($w, $on) { $x = $w[$d][$one . "\0" . sitr_plural((int) $n, sitr_source_locale())] ?? null; return $x && ($t === $one || $t === $many || $x[1]) && $on() ? $x[0] : $t; };
+    add_filter('ngettext', $n, 5, 5); add_filter('ngettext_with_context', function ($t, $one, $many, $k, $c, $d) use ($n) { return $n($t, $one, $many, $k, $d); }, 5, 6);
+}, 1);
 function sitr_source() { return strtolower(substr(sitr_source_locale(), 0, 2)); }
 /** Language code for search engines. An address such as /eng/ is allowed, but hreflang must be a real code. */
 function sitr_code($k) { $x = sitr_langs()[$k]['locale'] ?? ''; if ($x !== '' && $k !== sitr_source() && strtolower(substr($x, 0, 2)) === sitr_source()) return strtolower(str_replace('_', '-', $x)); /* American English beside English */ return preg_match('~^[a-z]{2}(-[a-z]{2})?$~', $k) ? $k : strtolower(substr(sitr_langs()[$k]['locale'] ?? $k, 0, 2)); }
@@ -93,7 +102,7 @@ function sitr_prefix() { return (string) get_option('sitr_prefix', ''); }
 /** An address of this site without that part. */
 function sitr_bare($u) { $x = sitr_prefix(); return $x === '' ? $u : preg_replace('~^((?:https?:)?//' . preg_quote((string) wp_parse_url((string) get_option('home'), PHP_URL_HOST), '~') . '(?::\d+)?)?(' . preg_quote(sitr_base(), '~') . ')/' . preg_quote($x, '~') . '(?=[/?#]|$)~i', '$1$2', (string) $u); }
 /** The same without the part of any language and with the original address parts: other plugins may have remembered /eng/x/ as the address of a page. */
-function sitr_plain($u) {
+function sitr_no_lang($u) {
     $v = sitr_bare($u); if ($v !== $u) return $v;
     if (!preg_match('~^((?:https?:)?//' . preg_quote((string) wp_parse_url((string) get_option('home'), PHP_URL_HOST), '~') . '(?::\d+)?)?' . preg_quote(sitr_base(), '~') . '/(' . SITR_CODE . ')(/[^?#]*)?([?#].*)?$~i', (string) $u, $m)) return $u;
     $p = ($m[3] ?? '') !== '' ? $m[3] : '/'; if (!isset(sitr_langs()[$m[2]]) || isset(sitr_own()[sitr_base() . '/' . $m[2] . $p])) return $u;
