@@ -24,7 +24,7 @@ function sitr_roles() { $o = []; foreach (wp_roles()->roles as $k => $r) if (!em
 /* ---------- Settings in a file ---------- */
 /** Settings that may go to another site. Keys never do. */
 function sitr_setting_names() {
-    $o = ['source_locale', 'langs', 'off', 'roles', 'types_off', 'skip', 'skip_el', 'js_text', 'keep', 'formal', 'engine', 'engine_lang', 'fallback', 'model', 'auto', 'about', 'limits', 'menu', 'places', 'float', 'detect', 'slug_auto', 'numbers', 'delete_all'];
+    $o = ['source_locale', 'langs', 'off', 'roles', 'types_off', 'skip', 'skip_el', 'js_text', 'sisters', 'keep', 'formal', 'engine', 'engine_lang', 'fallback', 'model', 'auto', 'about', 'limits', 'menu', 'places', 'float', 'detect', 'slug_auto', 'numbers', 'delete_all'];
     foreach (sitr_langs() as $k => $_) $o[] = 'terms_' . $k;
     return $o;
 }

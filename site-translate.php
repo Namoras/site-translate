@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Site Translate
  * Description: Translates the whole site. Every language has its own addresses (/de/...), texts are edited by clicking on them in the page, missing texts can be translated with Claude or DeepL. Free, and all translations stay in your site.
- * Version: 1.14.0
+ * Version: 1.15.0
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * License: GPL-2.0-or-later
@@ -11,7 +11,7 @@
  * Domain Path: /languages
  */
 if (!defined('ABSPATH')) exit;
-define('SITR_VER', '1.14.0');
+define('SITR_VER', '1.15.0');
 define('SITR_DIR', plugin_dir_path(__FILE__));
 define('SITR_URL', plugin_dir_url(__FILE__));
 const SITR_CODE = '[a-z]{2,3}(?:-[a-z]{2,4})?'; /* a language in an address: de, eng, pt-br */
@@ -236,6 +236,25 @@ function sitr_url($u, $lang = null) {
     if ($own === '' && !isset(sitr_own()['/' . $lang . sitr_path($b . $p)]) && !sitr_is_ready(sitr_path($b . $p), $lang)) return sitr_prefix() !== '' ? sitr_url($u, '') : $u;
     $out = apply_filters('sitr_fragment', isset($x['fragment']) ? $x['fragment'] : '', $p, $lang);
     return (isset($x['host']) ? preg_replace('~^((?:https?:)?//[^/]+).*$~i', '$1', $u) : '') . $b . '/' . ($own ?: $lang) . ($own === '' ? sitr_slug_path($p, $lang) : $p) . (isset($x['query']) ? '?' . $x['query'] : '') . ($out !== '' ? '#' . $out : '');
+}
+/** Another site of the same owner that has the same languages: https://help.example.com/x/ becomes https://help.example.com/de/x/. In the settings one site in a line, and after it the codes of its languages when it does not have all of them. */
+function sitr_sisters() {
+    static $l = null; if ($l !== null) return $l;
+    $l = []; foreach (preg_split('/\R/', (string) get_option('sitr_sisters', '')) as $x) {
+        $w = preg_split('/[\s,]+/', trim($x), -1, PREG_SPLIT_NO_EMPTY); if (!$w) continue;
+        $u = wp_parse_url(preg_match('~^https?://~i', $w[0]) ? $w[0] : 'https://' . $w[0]); if (empty($u['host'])) continue;
+        $l[strtolower($u['host'])] = [rtrim($u['path'] ?? '', '/'), array_map('strtolower', array_slice($w, 1))];
+    }
+    return $l;
+}
+function sitr_sister_url($u, $lang) {
+    if ($lang === '' || !($l = sitr_sisters()) || !preg_match('~^((?:https?:)?//([^/?#:]+)(?::\d+)?)([^?#]*)(.*)$~i', $u, $m) || !isset($l[strtolower($m[2])])) return $u;
+    list($b, $codes) = $l[strtolower($m[2])]; if ($codes && !in_array($lang, $codes, true)) return $u;
+    if ($b !== '' && strpos($m[3] . '/', $b . '/') !== 0) return $u;
+    $p = substr($m[3], strlen($b)) ?: '/';
+    if (preg_match('~^/(?:wp-(?:admin|json|content|includes)(?:/|$)|wp-[a-z-]+\.php)|\.[a-z0-9]{2,5}$~i', $p)) return $u;
+    if (preg_match('~^/(' . SITR_CODE . ')(?:/|$)~', $p, $x) && (isset(sitr_langs()[$x[1]]) || in_array($x[1], $codes, true))) return $u;
+    return $m[1] . $b . '/' . $lang . $p . $m[4];
 }
 
 /* ---------- Dictionary ---------- */
