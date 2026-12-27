@@ -132,12 +132,15 @@ function sitr_page_move() {
 /* ---------- The same from the command line: wp sitr-move prepare|check|go|back ---------- */
 if (defined('WP_CLI') && WP_CLI) WP_CLI::add_command('sitr-move', function ($a, $o) {
     global $wpdb; $do = $a[0] ?? ''; $say = function ($x) { if (is_wp_error($x)) WP_CLI::error($x->get_error_message()); return $x; };
+    $take = function ($k) use ($say) { $x = $say(sitr_trp_import($k)); $s = sitr_stats($k); WP_CLI::log("$k: texts $s[1]/$s[0], pages $s[3]/$s[2], taken $x[saved], same as original $x[same], addresses skipped " . count((array) get_option('sitr_slugs_skipped_' . $k, []))); };
     if ($do === 'prepare') {
         sitr_trp_add(); $ks = array_keys(sitr_move_langs()); if (!$ks) WP_CLI::error('no languages'); $k = $ks[0]; $q = sitr_paths(); if (isset($o['only'])) $q = array_slice($q, 0, (int) $o['only']); $bad = []; $t = microtime(true);
         for ($i = 0; $i < count($q); $i++) { $x = sitr_move_get(sitr_move_scan_url($k, $q[$i])); $c = is_wp_error($x) ? $x->get_error_message() : wp_remote_retrieve_response_code($x); if ($c !== 200) $bad[$q[$i]] = $c; elseif (($m = (int) wp_remote_retrieve_header($x, 'x-sitr-pages')) > 1) for ($j = 2; $j <= $m; $j++) $q[] = $q[$i] . 'page/' . $j . '/'; if ($i % 25 === 24) WP_CLI::log(($i + 1) . '/' . count($q) . ' ' . round(microtime(true) - $t) . 's'); if (!empty($o['pause'])) usleep((int) ($o['pause'] * 1000000)); }
         if ($q && count($bad) === count($q)) WP_CLI::error('no page opened, nothing was read: ' . key($bad) . ' ' . reset($bad));
         sitr_spread($k, array_keys(sitr_move_langs())); foreach ($bad as $p => $c) WP_CLI::log("did not open: $p $c");
-        foreach ($ks as $k) { $x = $say(sitr_trp_import($k)); $s = sitr_stats($k); WP_CLI::log("$k: texts $s[1]/$s[0], pages $s[3]/$s[2], taken $x[saved], same as original $x[same], addresses skipped " . count((array) get_option('sitr_slugs_skipped_' . $k, []))); }
+        foreach ($ks as $k) if (function_exists('proc_open')) WP_CLI::runcommand('sitr-move import --lang=' . $k, ['launch' => true, 'exit_error' => true]); else $take($k); /* every language in its own process: big dictionaries do not add up in the memory */
+    } elseif ($do === 'import') {
+        foreach (isset($o['lang']) ? explode(',', $o['lang']) : array_keys(sitr_move_langs()) as $k) $take($k);
     } elseif ($do === 'check') {
         $n = (int) ($o['n'] ?? 5); $all = $wpdb->get_col($wpdb->prepare('SELECT path FROM ' . sitr_tbl('pages') . ' WHERE lang = %s ORDER BY path', array_keys(sitr_move_langs())[0] ?? '')) ?: sitr_paths(); $ks = isset($o['lang']) ? explode(',', $o['lang']) : sitr_move_shown(); $sum = $c = $worse = 0;
         foreach ($ks as $k) for ($i = 0; $i < min($n, count($all)); $i++) { $x = sitr_move_check($k, $all[(int) floor($i * count($all) / min($n, count($all)))]); $c++; $sum += $x['same']; if ($x['diff'] || $x['same'] < 99) { $worse++; WP_CLI::log("$k $x[same]% $x[path]" . ($x['diff'] ? ' ' . wp_json_encode($x['diff'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) : '')); if (!empty($o['show'])) WP_CLI::log('   - ' . implode(' | ', $x['lost']) . "\n   + " . implode(' | ', $x['new'] ?? [])); } }
@@ -163,5 +166,5 @@ if (defined('WP_CLI') && WP_CLI) WP_CLI::add_command('sitr-move', function ($a, 
         WP_CLI::success(wp_json_encode($n));
     } elseif ($do === 'go') WP_CLI::success(wp_json_encode($say(sitr_move_go())));
     elseif ($do === 'back') WP_CLI::success(wp_json_encode($say(sitr_move_back())));
-    else WP_CLI::error('prepare | check | missing | snap | go | compare | back');
+    else WP_CLI::error('prepare | import | check | missing | snap | go | compare | back');
 });

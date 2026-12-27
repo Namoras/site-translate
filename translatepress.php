@@ -108,7 +108,8 @@ function sitr_trp_import($k) {
         $miss = []; foreach ($mine as $r) if (empty($want[md5($r->src)])) foreach (strpos($r->src, '{') === false ? [$r->src] : array_merge([$r->src], $cut($r->src)) as $y) foreach ([trim($y), $edge($y)[1]] as $x) if ($x !== '' && preg_match('~\d|^\{|“~u', $x) && empty($want[md5($x)])) $miss[$x] = 1;
         $mid = sitr_trp_shown($t, $def); $dom = array_unique(array_filter(['default', wp_get_theme()->get('TextDomain'), get_template()])); $keep = [];
         $word = function ($y) use ($want) { $q = $want[md5(trim($y))] ?? null; return $q ? $q[0] : $y; };
-        foreach ($wpdb->get_results("SELECT t.original, t.translated, t.status, t.domain$mid[0] FROM $t t$mid[1] WHERE t.status <> 0 AND t.translated <> ''") as $r) foreach (sitr_trp_origs($r) as $orig => $pf) {
+        for ($id = 0; $rows = $wpdb->get_results($wpdb->prepare("SELECT t.id, t.original, t.translated, t.status, t.domain$mid[0] FROM $t t$mid[1] WHERE t.id > %d AND t.status <> 0 AND t.translated <> '' ORDER BY t.id LIMIT 3000", $id)); ) foreach ($rows as $r) foreach (sitr_trp_origs($r) + ['' => false] as $orig => $pf) {
+            $id = (int) $r->id; if ($pf === false) continue; /* also when a row has no original */
             $pair = sitr_trp_pair($orig, $r->translated, $k); if (!$pair) continue; list($o, $d) = $pair;
             if (strpos($o, '%') !== false) foreach ($miss as $src => $_) if (($pf === null || preg_match('~(\d+)\D*$~', $src, $q) && sitr_plural((int) $q[1], $loc) === $pf) && ($out = sitr_fit($src, $o, $d, $word)) !== null) { $want[md5($src)] = [$out, 1]; unset($miss[$src]); }
             if ($o !== $d && (in_array($r->domain, $dom, true) || preg_match(apply_filters('sitr_keep_domains', '~woo|paysera|stripe|payment|checkout|shipping~i'), $r->domain))) $keep[$o] = [$d, (int) $r->status === 2 ? 2 : 1];
