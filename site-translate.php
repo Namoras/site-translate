@@ -70,12 +70,16 @@ PRIMARY KEY  (lang,path)
         $wpdb->query('DELETE FROM ' . sitr_tbl() . " WHERE dst = ''"); update_option('sitr_again', 1, false);
         foreach (array_keys(sitr_langs()) as $k) sitr_mark($k);
     }
-    update_option('sitr_db', '5');
+    /* to 1.10.0 seven languages had a code that WordPress does not use, so its official language packs were not found */
+    $l = get_option('sitr_langs'); $old = ['fi_FI' => 'fi', 'el_GR' => 'el', 'lv_LV' => 'lv', 'et_EE' => 'et', 'uk_UA' => 'uk', 'hr_HR' => 'hr', 'ja_JP' => 'ja'];
+    if (is_array($l)) { $was = $l; foreach ($l as $k => $x) if (isset($old[$x['locale'] ?? ''])) $l[$k]['locale'] = $old[$x['locale']]; if ($l !== $was) { update_option('sitr_langs', $l); sitr_langs(true); } }
+    if (isset($old[$x = (string) get_option('sitr_source_locale', '')])) update_option('sitr_source_locale', $old[$x]);
+    update_option('sitr_db', '6');
 }
 /** A page opens for visitors when 90 % of its words are translated and stays open while at least half of them are: new sentences are shown in the original until they are translated. */
 function sitr_mark($lang) { global $wpdb; $wpdb->query($wpdb->prepare('UPDATE ' . sitr_tbl('pages') . ' SET pub = CASE WHEN words > 0 AND done >= words * %f THEN 1 WHEN done < words * 0.5 THEN 0 ELSE pub END WHERE lang = %s', SITR_READY, $lang)); if (!empty(sitr_langs()[$lang]['keep'])) $wpdb->query($wpdb->prepare('UPDATE ' . sitr_tbl('pages') . ' SET pub = 1 WHERE lang = %s AND words > 0', $lang)); }
 register_activation_hook(__FILE__, 'sitr_install');
-add_action('init', function () { if (get_option('sitr_db') !== '5') sitr_install(); }, 1);
+add_action('init', function () { if (get_option('sitr_db') !== '6') sitr_install(); }, 1);
 
 /* ---------- Addresses ---------- */
 /** On some sites the original has its own part in the address too: /lt/shop/. The option is taken over from TranslatePress; '' when there is no such part. */
@@ -295,6 +299,8 @@ function sitr_same_tags($a, $b) {
     foreach ($y[0] as $t) { if (substr($t, -2) === '/}') continue; if ($t[1] === '/') { if (array_pop($open) !== substr($t, 2, -1)) return false; } else $open[] = substr($t, 1, -1); }
     return !$open;
 }
+/** A sentence with %s keeps every %s. */
+function sitr_same_places($a, $b) { $re = '~%(?:\d+\$)?[sd](?![\p{L}\d])~u'; if (!preg_match_all($re, $a, $x)) return true; preg_match_all($re, $b, $y); $f = function ($z) { return array_map(function ($i) { return substr($i, -1); }, $z[0]); }; $p = $f($x); $q = $f($y); sort($p); sort($q); return $p === $q; }
 /** Every address of the site that can be translated. */
 function sitr_paths() {
     $o = ['/' => 1];

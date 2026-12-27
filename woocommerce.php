@@ -29,7 +29,7 @@ function sitr_piece($s, $lang) {
 add_filter('woocommerce_available_variation', function ($v) {
     $L = sitr_lang() ?: (wp_doing_ajax() || isset($_GET['wc-ajax']) ? sitr_from_page() : '');
     if ($L === '' || !is_array($v)) return $v;
-    foreach (['variation_description', 'availability_html'] as $k) if (isset($v[$k])) $v[$k] = sitr_piece($v[$k], $L);
+    foreach (['variation_description', 'availability_html', 'price_html'] as $k) if (isset($v[$k])) $v[$k] = sitr_piece($v[$k], $L);
     foreach (['title', 'alt', 'caption'] as $k) if (isset($v['image'][$k])) $v['image'][$k] = sitr_piece($v['image'][$k], $L);
     return $v;
 }, 50);
@@ -49,8 +49,13 @@ add_filter('woocommerce_add_to_cart_fragments', function ($f) {
 /* ---------- Cart and checkout blocks ---------- */
 /** Only these fields hold texts of the shop. What the customer typed (addresses, notes) is not touched. */
 function sitr_store_walk(&$v, $lang) {
+    if (isset($v['currency_code'], $v['currency_decimal_separator'], $v['currency_thousand_separator']) && $v['currency_decimal_separator'] === '.' && get_option('sitr_numbers', 1) && sitr_source() === 'en' && ($st = sitr_number_style($lang))) { /* the blocks write the prices themselves */
+        $v['currency_decimal_separator'] = ','; $v['currency_thousand_separator'] = $st[0];
+        if ($v['currency_code'] === 'EUR' && $st[1] !== 'nl' && ($v['currency_suffix'] ?? '') === '') { $v['currency_suffix'] = "\u{A0}" . trim((string) $v['currency_prefix']); $v['currency_prefix'] = ''; }
+    }
     foreach ($v as $k => &$x) {
         if (in_array($k, ['billing_address', 'shipping_address', 'customer_note', 'destination', 'payment_result', 'coupons', 'extensions'], true)) continue;
+        if ($k === 'item_data') { $x = json_decode(wp_json_encode($x), true); if (is_array($x)) foreach ($x as &$i) foreach (['name', 'key'] as $n) if (!empty($i[$n]) && is_string($i[$n])) $i[$n] = sitr_piece($i[$n], $lang); unset($i); continue; } /* the value may be typed by the customer: a name on a patch */
         if (is_object($x)) { $o = get_object_vars($x); if ($o) { sitr_store_walk($o, $lang); $x = (object) $o; } continue; }
         if (is_array($x)) { sitr_store_walk($x, $lang); continue; }
         if (!is_string($x) || $x === '') continue;
@@ -131,9 +136,28 @@ add_action('template_redirect', function () {
         $v = 0; $a = []; if ($t === 'variable') { $c = $p->get_available_variations('objects'); if (!$c) continue; $v = $c[0]->get_id(); $a = $c[0]->get_variation_attributes(); foreach ($a as $n => $x) if ($x === '') { $y = $p->get_variation_attributes(); foreach ($y as $yn => $yv) if ('attribute_' . sanitize_title($yn) === $n) $a[$n] = reset($yv); } }
         elseif (!$p->is_purchasable()) continue;
         try { if (WC()->cart->add_to_cart($p->get_id(), 1, $v, $a)) { wc_clear_notices(); return; } } catch (Throwable $e) {}
+        if (!isset($any)) $any = $v ? wc_get_product($v) : $p;
     }
     wc_clear_notices();
+    /* Every product needs something from the customer, a name for example: a plain sample stands in the cart in its place */
+    if (isset($any) && $any) try { WC()->cart->cart_contents = ['sitr' => ['key' => 'sitr', 'product_id' => $any->get_parent_id() ?: $any->get_id(), 'variation_id' => $any->get_parent_id() ? $any->get_id() : 0, 'variation' => [], 'quantity' => 1, 'data' => $any, 'data_hash' => wc_get_cart_item_data_hash($any)]]; WC()->cart->calculate_totals(); wc_clear_notices(); } catch (Throwable $e) { WC()->cart->cart_contents = []; }
 }, 1);
+/* Sentences that a visitor sees only after buying or pressing something: the page "Order received" and the messages. The scan of the checkout writes them down. */
+function sitr_shop_sentences() {
+    $o = []; foreach (['Order received', 'Thank you. Your order has been received.', 'Order number:', 'Date:', 'Total:', 'Email:', 'Payment method:', 'Order details', 'Product', 'Total', 'Subtotal:', 'Subtotal', 'Shipping:', 'Discount:', 'Tax:', 'Note:', 'Billing address', 'Shipping address', 'Order again', 'View cart', 'Checkout', 'Undo?', 'Cart updated.', 'Coupon code applied successfully.', 'Coupon has been removed.', 'Your cart is currently empty.', 'Return to shop', 'Please choose product options…',
+        '%s removed.', '%s is a required field.', '%s has been added to your cart.', 'Sorry, this product cannot be purchased.', 'You cannot add another "%s" to your cart.', 'Please read and accept the terms and conditions to proceed with your order.', 'Invalid payment method.', 'Unfortunately your order cannot be processed as the originating bank/merchant has declined your transaction. Please attempt your purchase again.', 'Pay'] as $s) $o[] = translate($s, 'woocommerce'); // phpcs:ignore WordPress.WP.I18n
+    $o[] = _n('%s has been added to your cart.', '%s have been added to your cart.', 2, 'woocommerce'); foreach (['Billing %s', 'Shipping %s'] as $s) $o[] = _x($s, 'checkout-validation', 'woocommerce'); // phpcs:ignore WordPress.WP.I18n
+    return (array) apply_filters('sitr_shop_sentences', array_unique($o));
+}
+add_action('template_redirect', function () { if (sitr_collecting() && function_exists('is_checkout') && is_checkout()) foreach (sitr_shop_sentences() as $s) { $n = sitr_norm($s); if (sitr_has_words($n)) $GLOBALS['sitr_extra'][md5($n)] = $n; } }, 2);
+
+/* The way through the shop stays in the language: links that scripts use, and redirects between the cart, the checkout and the account */
+foreach (['woocommerce_get_cart_url', 'woocommerce_get_checkout_url'] as $f) add_filter($f, function ($u) { $L = is_admin() && !wp_doing_ajax() ? '' : sitr_shop_lang(); return $L !== '' && is_string($u) && sitr_open($L) ? sitr_url($u, $L) : $u; }, 99);
+add_filter('wp_redirect', function ($u) {
+    $L = is_admin() && !wp_doing_ajax() || !is_string($u) ? '' : sitr_shop_lang(); if ($L === '' || !sitr_open($L)) return $u;
+    $p = (string) wp_parse_url($u, PHP_URL_PATH); $b = sitr_base(); if ($b !== '' && strpos($p, $b . '/') === 0) $p = substr($p, strlen($b));
+    return $p !== '' && sitr_always(trailingslashit($p)) ? sitr_url($u, $L) : $u;
+}, 99);
 
 /* The language in which the order was made */
 add_action('woocommerce_checkout_create_order', function ($o) { $L = sitr_lang() ?: sitr_from_page(); if ($L !== '') $o->update_meta_data('_sitr_lang', $L); });
@@ -159,7 +183,21 @@ add_filter('woocommerce_order_item_name', function ($h, $item) {
     }
     return $t === $name ? $h : str_replace([$name, esc_html($name)], esc_html($t), $h);
 }, 20, 2);
-foreach (['woocommerce_order_item_display_meta_key', 'woocommerce_order_item_display_meta_value'] as $f) add_filter($f, function ($x) { $L = sitr_order_lang(); return $L === '' ? $x : sitr_piece($x, $L); }, 20);
+add_filter('woocommerce_order_item_display_meta_key', function ($x) { $L = sitr_order_lang(); return $L === '' ? $x : sitr_piece($x, $L); }, 20);
+/* A value is translated only when the shop wrote it: the values of a variation. Everything else may be typed by the customer, "Rose" on a patch, and stays exactly so. */
+add_filter('woocommerce_order_item_display_meta_value', function ($x, $meta = null, $item = null) {
+    $L = sitr_order_lang(); if ($L === '' || !is_string($x)) return $x; $k = is_object($meta) ? (string) $meta->key : '';
+    $p = $item instanceof WC_Order_Item_Product ? $item->get_product() : null;
+    $own = strpos($k, 'pa_') === 0 || $p instanceof WC_Product_Variation && isset($p->get_attributes()[sanitize_title($k)]);
+    return apply_filters('sitr_translate_item_value', $own, $k, $x) ? sitr_piece($x, $L) : '<span class="notranslate">' . $x . '</span>';
+}, 20, 3);
+$sitr_own_values = [];
+add_filter('woocommerce_get_item_data', function ($d) use (&$sitr_own_values) { $sitr_own_values = is_array($d) ? $d : []; return $d; }, PHP_INT_MIN);
+add_filter('woocommerce_get_item_data', function ($d) use (&$sitr_own_values) {
+    if (!is_array($d) || sitr_shop_lang() === '') return $d;
+    foreach ($d as $i => $x) if (is_array($x) && !in_array($x, $sitr_own_values, true)) { $v = !empty($x['display']) ? $x['display'] : ($x['value'] ?? ''); $k = (string) ($x['key'] ?? $x['name'] ?? ''); if (is_scalar($v) && (string) $v !== '' && !apply_filters('sitr_translate_item_value', false, $k, (string) $v)) $d[$i]['display'] = '<span class="notranslate">' . $v . '</span>'; }
+    return $d;
+}, PHP_INT_MAX);
 
 add_filter('woocommerce_order_shipping_method', function ($x) { $L = sitr_order_lang(); return $L === '' || !is_string($x) ? $x : implode(', ', array_map(function ($n) use ($L) { return sitr_piece($n, $L); }, explode(', ', $x))); }, 20);
 

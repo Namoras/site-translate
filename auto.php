@@ -45,7 +45,7 @@ function sitr_prompt($lang) {
     $same = strtolower(substr($l['locale'], 0, 2)) === sitr_source(); $formal = get_option('sitr_formal', [])[$lang] ?? ''; $keep = sitr_keep_words();
     return 'You translate the texts of the website "' . get_bloginfo('name') . '" into ' . $l['name'] . ' (' . $l['locale'] . "). Rules:\n"
         . "- Write the way a native specialist of this field writes. Keep the meaning exactly: add nothing, leave nothing out, never change numbers, units, prices or conditions; write numbers and prices the way this language does (€1,200 is 1.200 € in German).\n"
-        . "- Marks such as {1}, {/1}, {2/} stand for formatting, links and icons. Keep every mark exactly once and put it around the matching words.\n"
+        . "- Marks such as {1}, {/1}, {2/} stand for formatting, links and icons. Keep every mark exactly once and put it around the matching words. %s, %d and %1$s stand for a name or a number: keep them too.\n"
         . "- Do not translate product names, file formats, commands, keyboard keys and names of buttons that a program shows in the original language.\n"
         . "- Short texts are menu items, headings or picture descriptions: keep them short.\n"
         . "- An item with \"max\" is a title or a description for search engines: write it anew so that it has at most that many characters, reads naturally and begins with the words people search for. Never cut it off.\n"
@@ -149,7 +149,7 @@ function sitr_auto($lang) {
         $rows = array_values($rows); $got = call_user_func('sitr_with_' . $e, $lang, array_map(function ($r) { return $r->src; }, $rows), array_filter(array_map(function ($r) use ($max) { return $max[$r->hash] ?? 0; }, $rows)));
         if (is_wp_error($got)) { $err = $got; continue; }
         $answered = true;
-        foreach ($rows as $n => $r) if (isset($got[$n]) && trim($got[$n]) !== '' && sitr_save($lang, $r->src, $got[$n], 1) === true) { $done++; unset($rows[$n]); }
+        foreach ($rows as $n => $r) if (isset($got[$n]) && trim($got[$n]) !== '' && sitr_same_places($r->src, $got[$n]) && sitr_save($lang, $r->src, $got[$n], 1) === true) { $done++; unset($rows[$n]); }
         if (!$rows) break;
     }
     if ($err) update_option('sitr_error', current_time('Y-m-d H:i') . ' ' . $err->get_error_message(), false); else delete_option('sitr_error');
