@@ -2,13 +2,18 @@
 Tags: translation, multilingual, deepl, claude, language
 Requires at least: 6.0
 Requires PHP: 7.4
-Stable tag: 1.11.2
+Stable tag: 1.11.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Translates the whole site: click a text to edit it, or translate automatically with Claude or DeepL. Free.
 
 == Changelog ==
+
+= 1.11.3 =
+* The menu of languages is readable on a dark footer also when the theme gives it its own colour.
+* The button “Proceed to Checkout” of the cart block leads to the checkout in the same language.
+* Changing the language of the site to English no longer switches off the way of writing prices.
 
 = 1.11.2 =
 * Links and prices of the cart and checkout blocks stay in the language.

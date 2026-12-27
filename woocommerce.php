@@ -160,17 +160,16 @@ add_filter('wp_redirect', function ($u) {
     return $p !== '' && sitr_always(trailingslashit($p)) ? sitr_url($u, $L) : $u;
 }, 99);
 
-/* The same for the cart and checkout blocks: their scripts take the links and the way of writing prices from here */
-add_filter('woocommerce_shared_settings', function ($s) {
-    $L = is_admin() ? '' : sitr_lang(); if ($L === '' || !is_array($s) || !sitr_open($L)) return $s;
-    if (is_array($s['storePages'] ?? null)) foreach ($s['storePages'] as $k => $p) if (!empty($p['permalink']) && is_string($p['permalink'])) $s['storePages'][$k]['permalink'] = sitr_url($p['permalink'], $L);
-    foreach ($s as $k => $u) if (is_string($u) && strpos((string) $k, 'page-') === 0) $s[$k] = sitr_url($u, $L);
-    if (is_array($s['currency'] ?? null) && ($s['currency']['decimalSeparator'] ?? '') === '.' && get_option('sitr_numbers', 1) && sitr_source() === 'en' && ($st = sitr_number_style($L))) {
-        $s['currency']['decimalSeparator'] = ','; $s['currency']['thousandSeparator'] = $st[0];
-        if (($s['currency']['code'] ?? '') === 'EUR' && $st[1] !== 'nl') { $s['currency']['symbolPosition'] = 'right_space'; $s['currency']['priceFormat'] = "%2\$s\u{A0}%1\$s"; }
+/* The same for the cart and checkout blocks: their scripts take the links and the way of writing prices from wcSettings, which is printed with priority 1 */
+add_action('wp_print_footer_scripts', function () {
+    $L = sitr_lang(); if ($L === '' || !sitr_open($L) || !wp_script_is('wc-settings', 'enqueued')) return;
+    $u = $id = []; foreach (['myaccount', 'shop', 'cart', 'checkout', 'privacy', 'terms'] as $k) {
+        $p = $k === 'privacy' ? (int) get_option('wp_page_for_privacy_policy') : ($k === 'terms' ? (int) wc_terms_and_conditions_page_id() : (int) wc_get_page_id($k));
+        if ($p > 0 && ($x = get_permalink($p))) $u[$k] = $id['page-' . $p] = sitr_url($x, $L);
     }
-    return $s;
-}, 99);
+    $c = null; if (get_option('sitr_numbers', 1) && sitr_source() === 'en' && ($st = sitr_number_style($L)) && wc_get_price_decimal_separator() === '.') $c = [$st[0], $st[1] !== 'nl' && get_woocommerce_currency() === 'EUR' ? 1 : 0];
+    wp_add_inline_script('wc-settings', '(function(s,u,i,c){if(!s)return;var k;for(k in u)if(s.storePages&&s.storePages[k]&&s.storePages[k].permalink)s.storePages[k].permalink=u[k];for(k in i)if(s[k])s[k]=i[k];if(c&&s.currency){s.currency.decimalSeparator=",";s.currency.thousandSeparator=c[0];if(c[1]){s.currency.symbolPosition="right_space";s.currency.priceFormat="%2$s\u00a0%1$s"}}})(window.wcSettings,' . wp_json_encode($u, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) . ',' . wp_json_encode((object) $id, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) . ',' . wp_json_encode($c) . ');', 'before');
+}, 2);
 
 /* The language in which the order was made */
 add_action('woocommerce_checkout_create_order', function ($o) { $L = sitr_lang() ?: sitr_from_page(); if ($L !== '') $o->update_meta_data('_sitr_lang', $L); });
