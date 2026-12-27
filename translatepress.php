@@ -71,6 +71,17 @@ function sitr_trp_origs_all($r) {
     $pf = (int) ($r->pf ?? 0); if (empty($r->plural)) return array_fill_keys(array_unique(array_filter([$r->original, $r->shown ?? ''], 'strlen')), null);
     return array_fill_keys(array_unique(array_filter([$r->original, $r->plural, $pf < 2 ? $r->shown ?? '' : ''], 'strlen')), $pf);
 }
+/** Rows of a table of TranslatePress, read in parts. Plugins are written in English, so for English TranslatePress keeps no translation: there the text of the plugin itself is the translation of what the original language shows. */
+function sitr_trp_rows($t, $def, $loc) {
+    global $wpdb; $get = strpos($t, 'trp_gettext_') !== false; $mid = $get ? sitr_trp_shown($t, $def) : ['', '']; $dom = $get ? ', t.domain' : '';
+    for ($id = 0; $x = $wpdb->get_results($wpdb->prepare("SELECT t.id, t.original, t.translated, t.status$dom$mid[0] FROM $t t$mid[1] WHERE t.id > %d ORDER BY t.id LIMIT 3000", $id)); ) foreach ($x as $r) { $id = (int) $r->id; yield $r; }
+    $d = $wpdb->prefix . 'trp_gettext_' . $def; if (!$get || strpos($loc, 'en') !== 0 || strpos($def, 'en') === 0 || !sitr_trp_has($d)) return;
+    $m = sitr_trp_shown($d, $def); $pl = strpos($m[0], 'AS plural') !== false;
+    for ($id = 0; $x = $wpdb->get_results($wpdb->prepare("SELECT t.id, t.original, t.translated, t.status, t.domain$m[0] FROM $d t$m[1] WHERE t.id > %d AND t.translated <> '' ORDER BY t.id LIMIT 3000", $id)); ) foreach ($x as $r) {
+        $id = (int) $r->id; $en = $pl && !empty($r->plural) && (int) $r->pf > 0 ? $r->plural : $r->original;
+        if ($en !== $r->translated) yield (object) ['id' => $id, 'original' => $r->translated, 'translated' => $en, 'status' => 1, 'domain' => $r->domain];
+    }
+}
 /** Which form of the plural a language uses for a number. */
 function sitr_plural($n, $loc) {
     $a = $n % 10; $b = $n % 100; $few = $a >= 2 && $a <= 4 && ($b < 12 || $b > 14);
@@ -109,9 +120,8 @@ function sitr_trp_import($k) {
     $def = strtolower(sitr_trp_settings()['default-language']); $has = 0; $stuck = [];
     foreach ([$wpdb->prefix . 'trp_gettext_' . strtolower($loc), $wpdb->prefix . 'trp_dictionary_' . $def . '_' . strtolower($loc)] as $t) { /* texts of the pages win over texts of plugins */
         if (!sitr_trp_has($t)) continue;
-        $mid = strpos($t, 'trp_gettext_') !== false ? sitr_trp_shown($t, $def) : ['', '']; $rows = [];
-        for ($id = 0; $rows = $wpdb->get_results($wpdb->prepare("SELECT t.id, t.original, t.translated, t.status$mid[0] FROM $t t$mid[1] WHERE t.id > %d ORDER BY t.id LIMIT 3000", $id)); ) foreach ($rows as $r) foreach (array_keys(sitr_trp_origs($r)) as $orig) {
-            $id = (int) $r->id; if ((int) $r->status === 0 || trim((string) $r->translated) === '') continue;
+        foreach (sitr_trp_rows($t, $def, $loc) as $r) foreach (array_keys(sitr_trp_origs($r)) as $orig) {
+            if ((int) $r->status === 0 || trim((string) $r->translated) === '') continue;
             $h = md5($o = sitr_trp_same($orig)); if (!array_key_exists($h, $want)) continue;
             if ((int) $r->status !== 2 && sitr_trp_same($r->translated) === $o) { $stuck[$h] = 1; continue; } /* an automatic “translation” equal to the original usually means that the service had failed */
             $st = (int) $r->status === 2 ? 2 : 1; $raw = preg_match('~&(?:#\d+|[a-z]+);~i', $r->original) ? 1 : 0; /* the same text may be there twice, "–" and "&#8211;": pages show the second one */
@@ -122,10 +132,9 @@ function sitr_trp_import($k) {
     /* "Showing all %d results": the number or name is put back into the translation. The texts of the shop are kept whole as well: they appear in the cart and in messages, which a scan does not see. */
     if (sitr_trp_has($t = $wpdb->prefix . 'trp_gettext_' . strtolower($loc))) {
         $miss = $name = []; foreach ($mine as $r) if (empty($want[md5($r->src)])) foreach (strpos($r->src, '{') === false ? [$r->src] : array_merge([$r->src], $cut($r->src)) as $y) foreach ([trim($y), $edge($y)[1]] as $x) if ($x !== '' && empty($want[md5($x)])) { if (preg_match('~\d|^\{|[“„«"]~u', $x)) $miss[$x] = 1; elseif (mb_strlen($x) < 300) $name[$x] = 1; }
-        $mid = sitr_trp_shown($t, $def); $dom = array_unique(array_filter(['default', wp_get_theme()->get('TextDomain'), get_template()])); $keep = [];
+        $dom = array_unique(array_filter(['default', wp_get_theme()->get('TextDomain'), get_template()])); $keep = [];
         $word = function ($y) use ($want) { $q = $want[md5(trim($y))] ?? null; return $q ? $q[0] : $y; };
-        for ($id = 0; $rows = $wpdb->get_results($wpdb->prepare("SELECT t.id, t.original, t.translated, t.status, t.domain$mid[0] FROM $t t$mid[1] WHERE t.id > %d AND t.status <> 0 AND t.translated <> '' ORDER BY t.id LIMIT 3000", $id)); ) foreach ($rows as $r) foreach (sitr_trp_origs($r) + ['' => false] as $orig => $pf) {
-            $id = (int) $r->id; if ($pf === false) continue; /* also when a row has no original */
+        foreach (sitr_trp_rows($t, $def, $loc) as $r) if ((int) $r->status !== 0 && trim((string) $r->translated) !== '') foreach (sitr_trp_origs($r) as $orig => $pf) {
             $pair = sitr_trp_pair($orig, $r->translated, $k); if (!$pair) continue; list($o, $d) = $pair;
             if (strpos($o, '%') !== false) foreach ($miss as $src => $_) if (($pf === null || preg_match('~(\d+)\D*$~', $src, $q) && sitr_plural((int) $q[1], $loc) === $pf) && ($out = sitr_fit($src, $o, $d, $word)) !== null) { $want[md5($src)] = [$out, 1]; unset($miss[$src]); }
             /* "product quantity: Teddy bear": a name at the end or at the beginning of long fixed words. Short words, such as "%s of %s", would fit half of the site. */
