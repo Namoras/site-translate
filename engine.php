@@ -38,9 +38,9 @@ function sitr_number_style($lang) {
 function sitr_shop_prices($h, $lang) {
     if (strpos($h, 'woocommerce-Price-currencySymbol') === false || !get_option('sitr_numbers', 1) || sitr_source() !== 'en' || !($st = sitr_number_style($lang))) return $h;
     $num = function ($n) use ($st) { return preg_match('~^(\d+|\d{1,3}(?:,\d{3})+)(?:\.(\d{1,2}))?$~', $n, $m) ? str_replace(',', $st[0], $m[1]) . (isset($m[2]) ? ',' . $m[2] : '') : $n; };
-    $sign = '<span class="woocommerce-Price-currencySymbol">([^<]*)</span>'; $sp = '((?:&nbsp;|&#160;|\x{A0}|\s)*)'; $d = '(\d[\d.,\x{A0}]*)';
-    $r = preg_replace_callback('~' . $sign . $sp . $d . '~u', function ($m) use ($num, $st) { $s = '<span class="woocommerce-Price-currencySymbol">' . $m[1] . '</span>'; $n = $num($m[3]); return $st[1] !== 'nl' && html_entity_decode($m[1], ENT_QUOTES | ENT_HTML5, 'UTF-8') === '€' ? $n . '&nbsp;' . $s : $s . ($m[2] !== '' ? $m[2] : ($st[1] === 'nl' ? '&nbsp;' : '')) . $n; }, $h);
-    $r = $r === null ? null : preg_replace_callback('~(?<![\d.,])' . $d . $sp . $sign . '~u', function ($m) use ($num) { return $num($m[1]) . $m[2] . '<span class="woocommerce-Price-currencySymbol">' . $m[3] . '</span>'; }, $r);
+    $sign = '(<span class="woocommerce-Price-currencySymbol"[^>]*>)([^<]*)</span>'; $sp = '((?:&nbsp;|&#160;|\x{A0}|\s)*)'; $d = '(\d[\d.,\x{A0}]*)';
+    $r = preg_replace_callback('~' . $sign . $sp . $d . '~u', function ($m) use ($num, $st) { $s = $m[1] . $m[2] . '</span>'; $n = $num($m[4]); return $st[1] !== 'nl' && html_entity_decode($m[2], ENT_QUOTES | ENT_HTML5, 'UTF-8') === '€' ? $n . '&nbsp;' . $s : $s . ($m[3] !== '' ? $m[3] : ($st[1] === 'nl' ? '&nbsp;' : '')) . $n; }, $h);
+    $r = $r === null ? null : preg_replace_callback('~(?<![\d.,])' . $d . $sp . $sign . '~u', function ($m) use ($num) { return $num($m[1]) . $m[2] . $m[3] . $m[4] . '</span>'; }, $r);
     return $r ?? $h;
 }
 /** A price or a number alone, written the way the language does: "€1,200" is one euro twenty for a German, so it becomes "1.200 €". Only from English, and only when nothing but the number stands there. */
@@ -180,7 +180,7 @@ class Sitr_Page {
             else { foreach (preg_split('~(\{/?\d+/?\})~', $t, -1, PREG_SPLIT_DELIM_CAPTURE) as $q) $s .= isset($x[2][$q]) ? $this->piece($x[2][$q]) : htmlspecialchars($q, ENT_NOQUOTES | ENT_HTML5, 'UTF-8', true); $s = $x[3] . $s . $x[4]; }
             $o .= $this->edit && $x[6] ? '<sitr-t data-h="' . md5($x[1]) . '"' . ($t === null ? ' data-no' : '') . '>' . $s . '</sitr-t>' : $s;
         }
-        return $o;
+        return $L === '' ? $o : sitr_shop_prices($o, $L);
     }
     /** Structured data for search engines. */
     private function script($s) {

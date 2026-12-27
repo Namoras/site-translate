@@ -898,6 +898,15 @@ msgstr ""
 msgid "Distance from the top or bottom, pixels"
 msgstr ""
 
+msgid "Distance from the side"
+msgstr ""
+
+msgid "pixels"
+msgstr ""
+
+msgid "% of the width"
+msgstr ""
+
 msgid "short name on a computer"
 msgstr ""
 
@@ -1075,11 +1084,3 @@ msgstr ""
 msgid "TranslatePress has no such language."
 msgstr ""
 
-msgid "Distance from the side"
-msgstr ""
-
-msgid "pixels"
-msgstr ""
-
-msgid "% of the width"
-msgstr ""

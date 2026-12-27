@@ -2,13 +2,18 @@
 Tags: translation, multilingual, deepl, claude, language
 Requires at least: 6.0
 Requires PHP: 7.4
-Stable tag: 1.10.1
+Stable tag: 1.11.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Translates the whole site: click a text to edit it, or translate automatically with Claude or DeepL. Free.
 
 == Changelog ==
+
+= 1.11.0 =
+* WooCommerce: a name that the customer typed is never translated; the cart, the checkout and redirects stay in the language; all prices are written in one way; the page “Order received” and the messages can be translated.
+* The checkout is read also when every product needs something from the customer.
+* Official language packs are found for Finnish, Greek, Latvian, Estonian, Ukrainian, Croatian and Japanese.
 
 = 1.10.1 =
 * Moving from TranslatePress: flags, short or no names, the corner on a computer and on a phone, the distance from the edge and the place in the menu of the site are taken over. Going back puts your own menu settings back too.
