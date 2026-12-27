@@ -11,7 +11,9 @@ add_action('template_redirect', function () {
     if ($L === '') { if (sitr_prefix() !== '' && !sitr_resting()) ob_start(function ($h) { if (stripos(substr($h, 0, 2000), '<html') === false) return $h; $P = new Sitr_Page($h, ''); return $P->html(); }); return; } /* only the links */
     $p = sitr_path(); $q = ($_SERVER['QUERY_STRING'] ?? '') !== '' ? '?' . $_SERVER['QUERY_STRING'] : '';
     $scan = !empty($GLOBALS['sitr_scan']) && !is_user_logged_in();
-    if (!$scan && !sitr_can() && (!sitr_open($L) || is_404() || !sitr_is_ready($p, $L))) { nocache_headers(); wp_redirect(sitr_address($p, '') . $q, 302); exit; }
+    if (!$scan && !sitr_can() && (!sitr_open($L) || is_404() || !sitr_is_ready($p, $L))) { /* nothing to show in this language: the original. A bit later, because an old address may first be sent to a new one, which has a translation. */
+        add_action('template_redirect', function () use ($p, $q) { $GLOBALS['sitr_leave'] = 1; nocache_headers(); wp_redirect(sitr_address($p, '') . $q, 302); exit; }, 98); return;
+    }
     if ((!empty($GLOBALS['sitr_old']) || !empty($GLOBALS['sitr_noslash'])) && !$scan && !sitr_editing()) { wp_redirect(sitr_address($p, $L) . $q, sitr_on('slug') ? 301 : 302); exit; } /* a browser remembers 301, and the switch may be turned on again */
     $GLOBALS['sitr_collect'] = $scan;
     if ($scan || !sitr_public($L) || sitr_editing()) { /* a cache of pages must neither keep these pages nor answer in place of a scan */
@@ -23,6 +25,12 @@ add_action('template_redirect', function () {
 }, 0);
 /* WordPress corrects addresses: keep the language */
 foreach (['redirect_canonical', 'old_slug_redirect_url'] as $f) add_filter($f, function ($to) { return $to && sitr_lang() !== '' ? sitr_url($to) : $to; }, 99);
+
+/* An old address that the site sends to a new one: /de/old/ leads to /de/new/, not to the original. An address without a translation stays as it is. */
+add_filter('wp_redirect', function ($u) {
+    $L = sitr_lang(); if ($L === '' || !is_string($u) || $u === '' || !empty($GLOBALS['sitr_leave']) || is_admin() || !sitr_open($L) || !apply_filters('sitr_keep_language', true, $u)) return $u;
+    return sitr_url($u, $L);
+}, 98);
 
 /** Does the original page want to be in search results? Pages with "noindex" and copies that name another main page (canonical) stay out of the sitemap. */
 function sitr_indexable($html, $path, $lang) {
