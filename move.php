@@ -28,8 +28,8 @@ function sitr_move_read($html) {
     $d = new DOMDocument(); $e = libxml_use_internal_errors(true); $d->loadHTML('<?xml encoding="UTF-8">' . $html); libxml_clear_errors(); libxml_use_internal_errors($e);
     $x = new DOMXPath($d); $one = function ($q) use ($x) { $n = $x->query($q); return $n && $n->length ? sitr_trp_same($n->item(0)->nodeValue) : ''; };
     $o = ['title' => $one('//title'), 'description' => $one('//meta[@name="description"]/@content'), 'h1' => $one('//h1'), 'canonical' => $one('//link[@rel="canonical"]/@href'), 'og:title' => $one('//meta[@property="og:title"]/@content')];
-    $t = []; foreach ($x->query('//body//text()[not(ancestor::script or ancestor::style or ancestor::noscript or ancestor::template or ancestor::*[contains(@class,"trp-language") or contains(@class,"trp-floating") or contains(@class,"trp_") or contains(@class,"trp-") or contains(@class,"related") or contains(@class,"sitr-")])]') as $n) if (($s = sitr_trp_same($n->nodeValue)) !== '') $t[] = $s;
-    foreach ($x->query('//body//img/@alt') as $n) if (($s = sitr_trp_same($n->nodeValue)) !== '') $t[] = $s;
+    $skip = 'not(ancestor::script or ancestor::style or ancestor::noscript or ancestor::template or ancestor::*[contains(@class,"trp-language") or contains(@class,"trp-floating") or contains(@class,"trp_") or contains(@class,"trp-") or contains(@class,"related") or contains(@class,"sitr-")])'; $t = []; foreach ($x->query('//body//text()[' . $skip . ']') as $n) if (($s = sitr_trp_same($n->nodeValue)) !== '') $t[] = $s;
+    foreach ($x->query('//body//img[' . $skip . ']/@alt') as $n) if (($s = sitr_trp_same($n->nodeValue)) !== '') $t[] = $s;
     $o['text'] = $t; preg_match_all('~"@type"\s*:\s*"(\w+)"~', $html, $m); sort($m[1]); $o['data'] = implode(',', array_unique($m[1]));
     return $o;
 }
