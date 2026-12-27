@@ -60,7 +60,7 @@ function sitr_buffer($html) {
 function sitr_versions() {
     if (is_404() || is_search() || is_admin()) return [];
     $p = sitr_path(); $o = []; $own = sitr_own(); $me = sitr_own_lang(); if ($me !== '') { $p = substr($p, strlen($me) + 1); if ($p !== '/' && !array_filter(array_keys(sitr_langs()), function ($k) use ($p) { return sitr_is_ready($p, $k); })) return []; }
-    foreach (sitr_langs() as $k => $l) if (isset($own['/' . $k . $p])) { if ($k === $me || sitr_public($k) || sitr_can()) $o[$k] = home_url('/' . $k . $p); } elseif ((sitr_public($k) || sitr_can() && !sitr_resting()) && (sitr_is_ready($p, $k) || $k === sitr_lang())) $o[$k] = sitr_address($p, $k);
+    foreach (sitr_langs() as $k => $l) if (isset($own['/' . $k . $p])) { if (sitr_public($k) || sitr_can()) $o[$k] = home_url('/' . $k . $p); } elseif ((sitr_public($k) || sitr_can() && !sitr_resting()) && (sitr_is_ready($p, $k) || $k === sitr_lang())) $o[$k] = sitr_address($p, $k);
     return $o ? [sitr_source() => sitr_address($p, '')] + $o : [];
 }
 add_action('wp_head', function () {
