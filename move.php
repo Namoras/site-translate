@@ -106,7 +106,7 @@ add_action('wp_footer', function () {
 });
 
 /* ---------- The page in the administration ---------- */
-add_action('admin_menu', function () { if (sitr_trp_settings() && (sitr_resting() || get_option('sitr_moved'))) add_submenu_page('sitr', __('Moving from TranslatePress', 'site-translate'), __('Moving from TranslatePress', 'site-translate'), sitr_cap(), 'sitr-move', 'sitr_page_move'); }, 10);
+add_action('admin_menu', function () { if (sitr_trp_settings() && (sitr_resting() || get_option('sitr_moved'))) add_submenu_page('sitr', __('Moving from TranslatePress', 'site-translate'), __('Moving from TranslatePress', 'site-translate'), sitr_cap(), 'sitr-move', 'sitr_page_move'); }, 11);
 add_action('rest_api_init', function () {
     $r = function ($p, $f) { register_rest_route('site-translate/v1', '/move/' . $p, ['methods' => 'POST', 'permission_callback' => 'sitr_can', 'callback' => function ($q) use ($f) { @set_time_limit(300); return $f($q); }]); };
     $lang = function ($q) { $k = (string) $q->get_param('lang'); return isset(sitr_move_langs()[$k]) ? $k : ''; };

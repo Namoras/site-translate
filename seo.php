@@ -74,7 +74,7 @@ function sitr_seo($lang) {
     return $o;
 }
 
-add_action('admin_menu', function () { if (sitr_langs()) add_submenu_page('sitr', __('Check for search engines', 'site-translate'), __('Check for search engines', 'site-translate'), sitr_cap(), 'sitr-seo', 'sitr_page_seo'); }, 9);
+add_action('admin_menu', function () { if (sitr_langs()) add_submenu_page('sitr', __('Check for search engines', 'site-translate'), __('Check for search engines', 'site-translate'), sitr_cap(), 'sitr-seo', 'sitr_page_seo'); }, 11);
 function sitr_page_seo() {
     $l = sitr_langs(); $k = sanitize_key($_GET['lang'] ?? ''); if (!isset($l[$k])) $k = (string) array_key_first($l); $types = sitr_seo_types(); $only = sanitize_key($_GET['type'] ?? ''); $all = sitr_seo($k); $by = array_count_values(array_column($all, 0));
     $u = function ($a) use ($k) { return esc_url(add_query_arg($a + ['page' => 'sitr-seo', 'lang' => $k], admin_url('admin.php'))); };
