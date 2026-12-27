@@ -39,9 +39,10 @@ function sitr_skip_el($tag) {
 /** Names of the attributes of a tag that hold text for people. */
 function sitr_text_attrs($tag, $name) {
     $r = [];
+    if ($name === 'meta' && !sitr_on('seo')) return $r;
     if ($name === 'meta') { $k = strtolower((string) (sitr_attr($tag, 'name') ?: sitr_attr($tag, 'property'))); return in_array($k, ['description', 'og:title', 'og:description', 'og:image:alt', 'twitter:title', 'twitter:description'], true) ? ['content'] : []; }
     if ($name === 'link' || $name === 'iframe') return $r;
-    foreach (['alt', 'title', 'placeholder', 'aria-label', 'data-title'] as $a) if (stripos($tag, $a . '=') !== false) $r[] = $a;
+    foreach (['alt', 'title', 'placeholder', 'aria-label', 'data-title'] as $a) if (stripos($tag, $a . '=') !== false && ($a !== 'alt' || sitr_on('alt'))) $r[] = $a;
     if (strpos($tag, 'data-order_button_text=') !== false) $r[] = 'data-order_button_text'; /* WooCommerce puts these on the order button by a script */
     if (strpos($tag, 'place_order') !== false) $r[] = 'data-value';
     if ($name === 'input' && preg_match('/^(submit|button|reset)$/i', (string) sitr_attr($tag, 'type'))) $r[] = 'value';
@@ -57,7 +58,7 @@ class Sitr_Page {
                 if ($t[2] === $skip) { if ($t[0] === 'o') $deep++; elseif ($t[0] === 'c' && --$deep === 0) $skip = ''; }
                 $this->p[] = in_array($t[0], ['o', 'v'], true) ? ['g', $t[1], $t[2], 1] : $t[1]; continue;
             }
-            if ($t[0] === 'o' && ($t[2] === 'address' || preg_match('~\stranslate\s*=\s*["\']?no|\sdata-no-translation\b|\sclass\s*=\s*["\'][^"\']*\bnotranslate\b|\sid\s*=\s*["\']wpadminbar~i', $t[1]) || sitr_skip_el($t[1]))) { /* an address is a name and a street, also of a customer: words of the dictionary must not change it */ $this->run($run); $run = []; $skip = $t[2]; $deep = 1; $this->p[] = ['g', $t[1], $t[2], 1]; continue; }
+            if ($t[0] === 'o' && ($t[2] === 'address' || preg_match('~\stranslate\s*=\s*["\']?no|\sdata-no-translation\b|\sclass\s*=\s*["\'][^"\']*\bnotranslate\b|\sid\s*=\s*["\']wpadminbar~i', $t[1]) || sitr_skip_el($t[1]) || $t[2] === 'title' && !$this->body && !sitr_on('seo'))) { /* an address is a name and a street, also of a customer: words of the dictionary must not change it */ $this->run($run); $run = []; $skip = $t[2]; $deep = 1; $this->p[] = ['g', $t[1], $t[2], 1]; continue; }
             if ($t[0] === 't' || (in_array($t[2], SITR_INLINE, true) && $t[0] !== 'x')) { $run[] = $t; continue; }
             $this->run($run); $run = [];
             if ($t[0] === 'o' && $t[2] === 'body') $this->body = true;
@@ -165,7 +166,7 @@ class Sitr_Page {
         $walk = function (&$v, $k) use (&$walk, $L) {
             if (is_array($v)) { foreach ($v as $a => &$b) $walk($b, is_int($a) ? $k : (string) $a); return; }
             if (!is_string($v)) return;
-            if (in_array($k, ['name', 'headline', 'description', 'text', 'articleSection'], true)) { $t = sitr_get(sitr_norm($v), $L); if ($t !== null) $v = $t; }
+            if (in_array($k, ['name', 'headline', 'description', 'text', 'articleSection'], true)) { if (!sitr_on('data')) return; $t = sitr_get(sitr_norm($v), $L); if ($t !== null) $v = $t; }
             elseif (in_array($k, ['url', 'item', 'mainEntityOfPage', '@id'], true)) { if (strpos($v, '/#website') === false) $v = sitr_url(sitr_bare($v), $L); }
             elseif ($k === 'inLanguage' && $L !== '') $v = sitr_code($L);
         };

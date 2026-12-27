@@ -6,15 +6,18 @@ const SITR_ALL = ['de' => ['Deutsch', 'de_DE'], 'fr' => ['Français', 'fr_FR'], 
 
 /** The pages of the plugin: every subject has its own tab. */
 function sitr_tabs() {
-    $t = ['sitr' => __('Languages', 'site-translate'), 'sitr-switcher' => __('Language menu', 'site-translate'), 'sitr-auto' => __('Automatic translation', 'site-translate'), 'sitr-glossary' => __('Glossary', 'site-translate'), 'sitr-addresses' => __('Addresses', 'site-translate'), 'sitr-texts' => __('All texts', 'site-translate'), 'sitr-seo' => __('Check for search engines', 'site-translate'), 'sitr-settings' => __('Settings', 'site-translate')];
+    $t = ['sitr' => __('Languages', 'site-translate'), 'sitr-switcher' => __('Language menu', 'site-translate'), 'sitr-auto' => __('Automatic translation', 'site-translate'), 'sitr-glossary' => __('Glossary', 'site-translate'), 'sitr-addresses' => __('Addresses', 'site-translate'), 'sitr-texts' => __('All texts', 'site-translate'), 'sitr-seo' => __('Check for search engines', 'site-translate'), 'sitr-settings' => __('Settings', 'site-translate'), 'sitr-tools' => __('Tools', 'site-translate')];
     if (function_exists('sitr_page_move') && sitr_trp_settings() && (sitr_resting() || get_option('sitr_moved'))) $t['sitr-move'] = __('Moving from TranslatePress', 'site-translate');
+    foreach ($t as $k => $_) if (!current_user_can(sitr_tab_cap($k))) unset($t[$k]);
     return $t;
 }
+/** Translators see only the tabs with texts. */
+function sitr_tab_cap($k) { return in_array($k, ['sitr-texts', 'sitr-addresses', 'sitr-seo', 'sitr-edit'], true) ? 'sitr_translate' : sitr_cap(); }
 add_action('admin_menu', function () {
-    add_menu_page(__('Translations', 'site-translate'), __('Translations', 'site-translate'), sitr_cap(), 'sitr', 'sitr_page_main', 'dashicons-translation', 58);
-    $f = ['sitr' => 'main', 'sitr-switcher' => 'switcher', 'sitr-auto' => 'auto', 'sitr-glossary' => 'glossary', 'sitr-addresses' => 'addresses', 'sitr-texts' => 'texts', 'sitr-seo' => 'seo', 'sitr-settings' => 'settings', 'sitr-move' => 'move'];
-    foreach (sitr_tabs() as $k => $n) add_submenu_page('sitr', $n, $n, sitr_cap(), $k, 'sitr_page_' . $f[$k]);
-    add_submenu_page('sitr', __('Translate in the page', 'site-translate'), __('Translate in the page', 'site-translate'), sitr_cap(), 'sitr-edit', 'sitr_page_edit');
+    add_menu_page(__('Translations', 'site-translate'), __('Translations', 'site-translate'), 'sitr_translate', 'sitr', 'sitr_page_main', 'dashicons-translation', 58);
+    $f = ['sitr' => 'main', 'sitr-switcher' => 'switcher', 'sitr-auto' => 'auto', 'sitr-glossary' => 'glossary', 'sitr-addresses' => 'addresses', 'sitr-texts' => 'texts', 'sitr-seo' => 'seo', 'sitr-settings' => 'settings', 'sitr-tools' => 'tools', 'sitr-move' => 'move'];
+    foreach (sitr_tabs() as $k => $n) add_submenu_page('sitr', $n, $n, sitr_tab_cap($k), $k, 'sitr_page_' . $f[$k]);
+    add_submenu_page('sitr', __('Translate in the page', 'site-translate'), __('Translate in the page', 'site-translate'), 'sitr_translate', 'sitr-edit', 'sitr_page_edit');
 }, 9);
 add_action('admin_enqueue_scripts', function () {
     if (strpos((string) ($_GET['page'] ?? ''), 'sitr') !== 0) return;
@@ -30,12 +33,13 @@ add_action('admin_enqueue_scripts', function () {
         'in' => __('Uploaded: %1', 'site-translate'), 'bad' => __('not suitable: %1', 'site-translate'), 'kept' => __('left as checked by a person: %1', 'site-translate'), 'file' => __('This file is not suitable: %1', 'site-translate'),
         'lose' => __('The translation is not saved. Go on without it?', 'site-translate'), 'marks' => __('Keep the marks {1} {/1}: they stand for bold text, a link or an icon.', 'site-translate'),
         'filled' => __('Filled: %1. Look through them and press Save.', 'site-translate'), 'taken' => __('Another page already has this address, so these were not saved: %1', 'site-translate'),
+        'copied' => __('Copied.', 'site-translate'),
         'pc' => __('Translated: %1 %', 'site-translate'), 'all' => __('Everything on this page is translated.', 'site-translate'),
     ]]);
 });
 
 add_action('admin_post_sitr', function () {
-    if (!sitr_can()) wp_die(esc_html__('You are not allowed to do this.', 'site-translate'));
+    if (!sitr_boss()) wp_die(esc_html__('You are not allowed to do this.', 'site-translate'));
     check_admin_referer('sitr'); $l = sitr_langs(); $do = sanitize_key($_POST['do'] ?? ''); $k = sanitize_key($_POST['lang'] ?? '');
     if ($do === 'add' && isset(SITR_ALL[$k]) && $k !== sitr_source() && !isset($l[$k])) { $l[$k] = ['name' => SITR_ALL[$k][0], 'locale' => SITR_ALL[$k][1], 'public' => 0]; update_option('sitr_langs', $l); }
     elseif ($do === 'public' && isset($l[$k])) { $l[$k]['public'] = empty($l[$k]['public']) ? 1 : 0; update_option('sitr_langs', $l); do_action('sitr_changed', $k); }
@@ -44,7 +48,9 @@ add_action('admin_post_sitr', function () {
     elseif (in_array($do, ['up', 'down'], true) && isset($l[$k])) {
         $o = array_keys($l); $i = array_search($k, $o, true); $j = $do === 'up' ? $i - 1 : $i + 1;
         if (isset($o[$j])) { $o[$i] = $o[$j]; $o[$j] = $k; update_option('sitr_langs', array_replace(array_flip($o), $l)); }
-    } elseif ($do === 'settings') {
+    } elseif (in_array($do, ['export', 'import', 'reset', 'gone', 'forget'], true)) $to = sitr_tools_do($do, $k);
+    elseif ($do === 'settings') {
+        update_option('sitr_off', array_values(array_diff(array_keys(sitr_parts()), array_map('sanitize_key', (array) ($_POST['parts'] ?? []))))); update_option('sitr_roles', array_values(array_intersect(array_keys(sitr_roles()), array_map('sanitize_key', (array) ($_POST['roles'] ?? []))))); foreach (array_keys(sitr_langs()) as $x) do_action('sitr_changed', $x);
         if (isset($_POST['source'], SITR_ALL[$_POST['source']])) { $s = SITR_ALL[$_POST['source']]; if (sitr_source() !== $_POST['source']) update_option('sitr_source_locale', $s[1]); }
         update_option('sitr_detect', empty($_POST['detect']) ? 0 : 1); update_option('sitr_slug_auto', empty($_POST['slug_auto']) ? 0 : 1);
         $all = array_keys(sitr_types()); update_option('sitr_types_off', array_values(array_diff($all, array_map('sanitize_key', (array) ($_POST['types'] ?? [])))), false);
@@ -101,13 +107,13 @@ function sitr_page_edit() {
 add_action('rest_api_init', function () {
     $can = function () { return sitr_can(); };
     $lang = function ($q) { $k = (string) $q->get_param('lang'); return isset(sitr_langs()[$k]) ? $k : ''; };
-    $r = function ($p, $m, $f) use ($can, $lang) { register_rest_route('site-translate/v1', $p, ['methods' => $m, 'permission_callback' => $can, 'callback' => function ($q) use ($f, $lang) { $k = $lang($q); return $k === '' ? new WP_Error('sitr', __('There is no such language.', 'site-translate'), ['status' => 400]) : $f($q, $k); }]); };
+    $r = function ($p, $m, $f, $boss = false) use ($can, $lang) { register_rest_route('site-translate/v1', $p, ['methods' => $m, 'permission_callback' => $boss ? 'sitr_boss' : $can, 'callback' => function ($q) use ($f, $lang) { $k = $lang($q); return $k === '' ? new WP_Error('sitr', __('There is no such language.', 'site-translate'), ['status' => 400]) : $f($q, $k); }]); };
     $r('/paths', 'GET', function () { return sitr_paths(); });
     $r('/addresses', 'GET', function ($q, $k) { return sitr_address_list($k); });
-    $r('/spread', 'POST', function ($q, $k) { delete_option('sitr_again'); sitr_prune(); $o = []; sitr_spread($k, array_keys(sitr_langs())); foreach (sitr_langs() as $x => $_) { sitr_recount($x); $s = sitr_stats($x); $o[$x] = ['texts' => $s[0], 'done' => $s[1], 'pages' => $s[2], 'ready' => $s[3]]; } return $o; });
-    $r('/recount', 'POST', function ($q, $k) { if ($q->get_param('scanned')) { delete_option('sitr_again'); sitr_prune(); } sitr_recount($k); $s = sitr_stats($k); return ['texts' => $s[0], 'done' => $s[1], 'pages' => $s[2], 'ready' => $s[3]]; });
-    $r('/trp', 'POST', function ($q, $k) { return sitr_trp_import($k); });
-    $r('/auto', 'POST', function ($q, $k) { @set_time_limit(180); $x = sitr_auto($k); if (!is_wp_error($x) && !$x['left']) sitr_recount($k); return $x; });
+    $r('/spread', 'POST', function ($q, $k) { delete_option('sitr_again'); sitr_prune(); $o = []; sitr_spread($k, array_keys(sitr_langs())); foreach (sitr_langs() as $x => $_) { sitr_recount($x); $s = sitr_stats($x); $o[$x] = ['texts' => $s[0], 'done' => $s[1], 'pages' => $s[2], 'ready' => $s[3]]; } return $o; }, true);
+    $r('/recount', 'POST', function ($q, $k) { if ($q->get_param('scanned')) { delete_option('sitr_again'); sitr_prune(); } sitr_recount($k); $s = sitr_stats($k); return ['texts' => $s[0], 'done' => $s[1], 'pages' => $s[2], 'ready' => $s[3]]; }, true);
+    $r('/trp', 'POST', function ($q, $k) { return sitr_trp_import($k); }, true);
+    $r('/auto', 'POST', function ($q, $k) { @set_time_limit(180); $x = sitr_auto($k); if (!is_wp_error($x) && !$x['left']) sitr_recount($k); return $x; }, true);
     $r('/save', 'POST', function ($q, $k) { $x = sitr_save($k, (string) $q->get_param('src'), (string) $q->get_param('dst'), 2); if ($x !== true) return new WP_Error('sitr', $x === 'no language' ? $x : __('Keep the marks {1} {/1} exactly as in the original.', 'site-translate'), ['status' => 400]); sitr_recount($k); return ['ok' => 1]; });
     $r('/page', 'GET', function ($q, $k) {
         global $wpdb; $p = $wpdb->get_row($wpdb->prepare('SELECT * FROM ' . sitr_tbl('pages') . ' WHERE lang = %s AND path = %s', $k, sitr_path((string) $q->get_param('path'))));

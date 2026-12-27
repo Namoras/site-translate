@@ -585,3 +585,123 @@ msgstr ""
 
 msgid "Addresses that visitors and search engines already know do not change."
 msgstr ""
+
+msgid "/de/preise/ and not /de/prices/. When this is off, translated addresses lead to the original ones and nothing is lost."
+msgstr ""
+
+msgid "Titles and descriptions for search engines"
+msgstr ""
+
+msgid "Also what is shown when a page is shared."
+msgstr ""
+
+msgid "Descriptions of pictures"
+msgstr ""
+
+msgid "Structured data"
+msgstr ""
+
+msgid "Names and descriptions that search engines read from the code of a page."
+msgstr ""
+
+msgid "E-mails to customers"
+msgstr ""
+
+msgid "In the language in which the order was made."
+msgstr ""
+
+msgid "Links between languages for search engines (hreflang)"
+msgstr ""
+
+msgid "Switch it off only if another plugin adds them."
+msgstr ""
+
+msgid "Translated pages in the sitemap"
+msgstr ""
+
+msgid "What is translated"
+msgstr ""
+
+msgid "Kinds of content"
+msgstr ""
+
+msgid "translate the addresses of new pages by itself"
+msgstr ""
+
+msgid "Who may translate"
+msgstr ""
+
+msgid "Administrators always may. The others can change texts and addresses, but not languages, keys and settings, and they cannot start paid translation."
+msgstr ""
+
+msgid "Tools"
+msgstr ""
+
+msgid "Copied."
+msgstr ""
+
+msgid "State"
+msgstr ""
+
+msgid "Copy the report"
+msgstr ""
+
+msgid "Add it when you ask for help. There are no keys in it."
+msgstr ""
+
+msgid "Settings in a file"
+msgstr ""
+
+msgid "To use the same settings and glossaries on another site. Keys and translations are not in the file; translations have their own file in “All texts”."
+msgstr ""
+
+msgid "Download settings"
+msgstr ""
+
+msgid "Upload settings"
+msgstr ""
+
+msgid "Settings file"
+msgstr ""
+
+msgid "This is not a settings file of Site Translate."
+msgstr ""
+
+msgid "Start again"
+msgstr ""
+
+msgid "Reset the settings"
+msgstr ""
+
+msgid "All settings and glossaries go back to the first state. Languages, translations, addresses and keys stay. Go on?"
+msgstr ""
+
+msgid "Delete the automatic translations of this language? Those checked by a person stay. This cannot be undone."
+msgstr ""
+
+msgid "Delete automatic translations"
+msgstr ""
+
+msgid "For example, to translate again with a better glossary. Those checked by a person stay."
+msgstr ""
+
+msgid "When the plugin is deleted"
+msgstr ""
+
+msgid "delete all translations and settings too"
+msgstr ""
+
+msgid "When this is off, translations stay in the database and are there again after a new installation."
+msgstr ""
+
+msgid "plain: addresses such as /de/ do not work, choose another kind in Settings > Permalinks"
+msgstr ""
+
+msgid "two such plugins at once disturb each other"
+msgstr ""
+
+msgid "switched off in wp-config.php: new pages are translated only if the server runs them itself"
+msgstr ""
+
+msgid "is missing: deactivate and activate the plugin"
+msgstr ""
