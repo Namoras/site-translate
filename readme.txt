@@ -12,6 +12,7 @@ Translates the whole site: click a text to edit it, or translate automatically w
 
 = 1.11.9 =
 * An invoice of PDF Invoices & Packing Slips opened from the administration is in the language of the order, the same as the one that the customer got. Orders older than the move from TranslatePress keep their language.
+* An e-mail about an order in the original language is in that language also when it is sent from an administration in another language. The letter to the shop itself is always in the original.
 * A page that does not exist answers 404 in its language, without a redirect to the original first.
 
 = 1.11.8 =
