@@ -2,13 +2,16 @@
 Tags: translation, multilingual, deepl, claude, language
 Requires at least: 6.0
 Requires PHP: 7.4
-Stable tag: 1.11.9
+Stable tag: 1.12.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Translates the whole site: click a text to edit it, or translate automatically with Claude or DeepL. Free.
 
 == Changelog ==
+
+= 1.12.0 =
+* The language menu can show only two languages: the original and the language of the visitor (the browser, or the one read last). The footer then has all of them.
 
 = 1.11.9 =
 * An invoice of PDF Invoices & Packing Slips opened from the administration is in the language of the order, the same as the one that the customer got. Orders older than the move from TranslatePress keep their language.

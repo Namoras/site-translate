@@ -256,6 +256,9 @@ msgstr ""
 msgid "Your site opens, you click any part of the page, and the menu of languages is put before it, after it or inside it. You see the result before you save it. On a page without this part the floating button is shown."
 msgstr ""
 
+msgid "Two languages are simpler: a German sees only English and Deutsch and changes with one click. It is the language of the browser, or the one that the visitor read last. Who has none of your languages sees nothing here and finds all of them in the footer."
+msgstr ""
+
 msgid "The text on the button and in the list. On a narrow screen the button shows the short name."
 msgstr ""
 
@@ -935,6 +938,18 @@ msgid "Several places may be used at once. Or put the shortcode <code>[site_lang
 msgstr ""
 
 msgid "See the site"
+msgstr ""
+
+msgid "Which languages"
+msgstr ""
+
+msgid "All languages in a list"
+msgstr ""
+
+msgid "Only two: the original and the language of the visitor"
+msgstr ""
+
+msgid "With two languages switch on the footer above as well: there all languages are always shown."
 msgstr ""
 
 msgid "Languages are shown as"
