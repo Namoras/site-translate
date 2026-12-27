@@ -126,6 +126,11 @@ if (defined('WP_CLI') && WP_CLI) WP_CLI::add_command('sitr-move', function ($a, 
         $n = (int) ($o['n'] ?? 5); $all = $wpdb->get_col($wpdb->prepare('SELECT path FROM ' . sitr_tbl('pages') . ' WHERE lang = %s ORDER BY path', array_keys(sitr_move_langs())[0] ?? '')) ?: sitr_paths(); $ks = isset($o['lang']) ? explode(',', $o['lang']) : sitr_move_shown(); $sum = $c = $worse = 0;
         foreach ($ks as $k) for ($i = 0; $i < min($n, count($all)); $i++) { $x = sitr_move_check($k, $all[(int) floor($i * count($all) / min($n, count($all)))]); $c++; $sum += $x['same']; if ($x['diff'] || $x['same'] < 99) { $worse++; WP_CLI::log("$k $x[same]% $x[path]" . ($x['diff'] ? ' ' . wp_json_encode($x['diff'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) : '')); if (!empty($o['show'])) WP_CLI::log('   - ' . implode(' | ', $x['lost']) . "\n   + " . implode(' | ', $x['new'] ?? [])); } }
         WP_CLI::success("checked $c, differ $worse, average " . round($sum / max(1, $c), 2) . '%');
+    } elseif ($do === 'missing') { /* why a text has no translation: which piece TranslatePress lacks */
+        $k = $o['lang'] ?? sitr_move_shown()[0]; $have = []; $t = $wpdb->prefix . 'trp_dictionary_' . strtolower(sitr_trp_settings()['default-language']) . '_' . strtolower(sitr_trp_langs()[$k]); $n = ['none' => 0, 'empty' => 0, 'same' => 0, 'has' => 0];
+        foreach ($wpdb->get_results("SELECT original, translated, status FROM $t") as $r) { $x = sitr_trp_same($r->original); $y = !$r->status || trim((string) $r->translated) === '' ? 'empty' : (sitr_trp_same($r->translated) === $x ? 'same' : 'has'); if (($have[$x] ?? '') !== 'has') $have[$x] = $y; }
+        foreach ($wpdb->get_col($wpdb->prepare('SELECT src FROM ' . sitr_tbl() . " WHERE lang = %s AND dst = ''", $k)) as $src) { $w = []; $all = 'has'; foreach (preg_split('~\{/?\d+/?\}~', $src) as $x) if (sitr_has_words($x = trim($x)) && ($y = $have[$x] ?? 'none') !== 'has') { $w[] = "[$y] " . mb_substr($x, 0, 90); $all = $y; } $n[$all]++; if (!empty($o['show'])) WP_CLI::log(mb_substr($src, 0, 60) . ' => ' . implode(' ; ', $w)); }
+        WP_CLI::success(wp_json_encode($n));
     } elseif ($do === 'go') WP_CLI::success(wp_json_encode($say(sitr_move_go())));
     elseif ($do === 'back') WP_CLI::success(wp_json_encode($say(sitr_move_back())));
     else WP_CLI::error('prepare | check | go | back');

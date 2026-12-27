@@ -35,6 +35,8 @@ function sitr_text_attrs($tag, $name) {
     if ($name === 'meta') { $k = strtolower((string) (sitr_attr($tag, 'name') ?: sitr_attr($tag, 'property'))); return in_array($k, ['description', 'og:title', 'og:description', 'og:image:alt', 'twitter:title', 'twitter:description'], true) ? ['content'] : []; }
     if ($name === 'link' || $name === 'iframe') return $r;
     foreach (['alt', 'title', 'placeholder', 'aria-label', 'data-title'] as $a) if (stripos($tag, $a . '=') !== false) $r[] = $a;
+    if (strpos($tag, 'data-order_button_text=') !== false) $r[] = 'data-order_button_text'; /* WooCommerce puts these on the order button by a script */
+    if (strpos($tag, 'place_order') !== false) $r[] = 'data-value';
     if ($name === 'input' && preg_match('/^(submit|button|reset)$/i', (string) sitr_attr($tag, 'type'))) $r[] = 'value';
     return $r;
 }

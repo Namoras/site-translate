@@ -47,6 +47,14 @@ function sitr_trp_shown($t, $def) {
     foreach ([$t, $d] as $x) if (array_diff(['original_id', 'plural_form'], (array) $wpdb->get_col("SHOW COLUMNS FROM $x"))) return ['', ''];
     return [', d.translated AS shown', " LEFT JOIN $d d ON d.original_id = t.original_id AND d.plural_form <=> t.plural_form AND d.translated <> ''"];
 }
+/** A text of a plugin and its translation in our form: with {1}marks{/1} in place of the tags. */
+function sitr_trp_pair($o, $t, $k) {
+    if (strpos($o, '<') !== false) {
+        $x = []; foreach ([$o, $t] as $h) { $p = new Sitr_Page((string) $h, $k); if (count($p->need) !== 1) return null; $x[] = reset($p->need); }
+        list($o, $t) = $x;
+    } else { $o = sitr_trp_same($o); $t = sitr_trp_same($t); }
+    return $o !== '' && $t !== '' && sitr_has_words($o) && sitr_same_tags($o, $t) ? [$o, $t] : null;
+}
 /**
  * Fills our missing texts from TranslatePress. It translates every piece between two tags alone, we translate whole sentences,
  * so a sentence is put together from its pieces, exactly as visitors see it now. A sentence is taken only when all its pieces are translated.
@@ -69,18 +77,20 @@ function sitr_trp_import($k) {
             $want[$h] = [sitr_trp_same($r->translated), $st]; $has++;
         }
     }
-    /* "Showing all %d results": the number or name is put back into the translation */
-    $miss = []; foreach ($mine as $r) if (empty($want[md5($r->src)])) $miss[$r->src] = 1;
-    if ($miss && sitr_trp_has($t = $wpdb->prefix . 'trp_gettext_' . strtolower($loc))) { $mid = sitr_trp_shown($t, $def); foreach ($wpdb->get_results("SELECT t.original, t.translated, t.status$mid[0] FROM $t t$mid[1] WHERE t.status <> 0 AND t.translated <> '' AND t.original LIKE '%\\%%'") as $r) foreach (array_unique([$r->original, $r->shown ?? $r->original]) as $orig) {
-        $x = preg_split('~%(?:(\d+)\$)?[sd]~', $o = sitr_trp_same($orig)); if (count($x) < 2 || count($x) > 4 || !sitr_has_words(implode(' ', $x)) || strlen(implode('', $x)) < 5) continue;
-        $re = '~^' . implode('(.{1,120}?)', array_map(function ($y) { return preg_quote($y, '~'); }, $x)) . '$~u'; preg_match_all('~%(?:(\d+)\$)?[sd]~', $o, $no); $first = ltrim($x[0]) !== '' ? strtok($x[0], ' ') : '';
-        foreach ($miss as $src => $_) {
-            if ($first !== '' && strpos($src, $first) !== 0 || !preg_match($re, $src, $m)) continue;
-            $v = []; foreach ($no[1] as $i => $n) { $y = $m[$i + 1]; $q = $want[md5(trim($y))] ?? null; $v[$n !== '' ? (int) $n : $i + 1] = $q ? $q[0] : $y; }
-            $i = 0; $out = preg_replace_callback('~%(?:(\d+)\$)?[sd]~', function ($z) use (&$i, $v) { $i++; return $v[($z[1] ?? '') !== '' ? (int) $z[1] : $i] ?? $z[0]; }, sitr_trp_same($r->translated));
-            if (strpos($out, '%') === false || strpos($src, '%') !== false) { $want[md5($src)] = [$out, 1]; unset($miss[$src]); }
+    /* "Showing all %d results": the number or name is put back into the translation. The texts of the shop are kept whole as well: they appear in the cart and in messages, which a scan does not see. */
+    if (sitr_trp_has($t = $wpdb->prefix . 'trp_gettext_' . strtolower($loc))) {
+        $miss = []; foreach ($mine as $r) if (empty($want[md5($r->src)])) $miss[$r->src] = 1;
+        $mid = sitr_trp_shown($t, $def); $dom = array_unique(array_filter(['default', wp_get_theme()->get('TextDomain'), get_template()])); $keep = [];
+        $word = function ($y) use ($want) { $q = $want[md5(trim($y))] ?? null; return $q ? $q[0] : $y; };
+        foreach ($wpdb->get_results("SELECT t.original, t.translated, t.status, t.domain$mid[0] FROM $t t$mid[1] WHERE t.status <> 0 AND t.translated <> ''") as $r) foreach (array_unique([$r->original, $r->shown ?? $r->original]) as $orig) {
+            $pair = sitr_trp_pair($orig, $r->translated, $k); if (!$pair) continue; list($o, $d) = $pair;
+            if (strpos($o, '%') !== false) foreach ($miss as $src => $_) if (($out = sitr_fit($src, $o, $d, $word)) !== null) { $want[md5($src)] = [$out, 1]; unset($miss[$src]); }
+            if ($o !== $d && (in_array($r->domain, $dom, true) || preg_match(apply_filters('sitr_keep_domains', '~woo|paysera|stripe|payment|checkout|shipping~i'), $r->domain))) $keep[$o] = [$d, (int) $r->status === 2 ? 2 : 1];
         }
-    } }
+        $have = array_flip($wpdb->get_col($wpdb->prepare('SELECT hash FROM ' . sitr_tbl() . ' WHERE lang = %s', $k))); $v = [];
+        foreach ($keep as $o => $x) if (!isset($have[md5($o)])) $v[] = $wpdb->prepare('(%s,%s,%s,%s,%d,%s)', $k, md5($o), $o, $x[0], $x[1], current_time('mysql', true));
+        foreach (array_chunk($v, 200) as $c) $wpdb->query('INSERT IGNORE INTO ' . sitr_tbl() . ' (lang,hash,src,dst,st,upd) VALUES ' . implode(',', $c));
+    }
     $n = 0;
     foreach ($mine as $r) {
         $w = $want[md5($r->src)] ?? null; $out = $w ? $w[0] : ''; $st = $w ? $w[1] : 2;

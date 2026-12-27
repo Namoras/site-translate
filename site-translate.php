@@ -196,6 +196,23 @@ function sitr_load(array $need, $lang) {
         foreach ($wpdb->get_results($wpdb->prepare('SELECT hash, dst, st FROM ' . sitr_tbl() . " WHERE lang = %s AND hash IN ($in)", $lang)) as $r) $mem[$r->hash] = [$r->dst, (int) $r->st];
         foreach ($c as $x) if (!isset($mem[$x])) $mem[$x] = null;
     }
+    $miss = []; foreach ($h as $x) if (!isset($mem[$x]) || $mem[$x][0] === '') $miss[$x] = $need[$x];
+    if ($miss) foreach ((array) apply_filters('sitr_missing', [], $miss, $lang) as $x => $t) if (isset($miss[$x]) && is_string($t) && $t !== '') $mem[$x] = [$t, 1];
+}
+/**
+ * A sentence of a plugin with a number or a name in it: "%s has been added to your basket." is translated once and fits every product.
+ * Gives the translation of $src when it was made from $orig, otherwise null. $word translates what stands in the place of %s.
+ */
+function sitr_fit($src, $orig, $trans, callable $word) {
+    static $c = [];
+    if (!isset($c[$orig])) {
+        $re = '~%(?:(\d+)\$)?[sd]~'; $x = preg_split($re, $orig); preg_match_all($re, $orig, $no); $ok = count($x) > 1 && count($x) < 6 && strlen(implode('', $x)) >= 4 && sitr_has_words(implode(' ', $x));
+        $c[$orig] = $ok ? ['~^' . implode('(.{1,200}?)', array_map(function ($y) { return preg_quote($y, '~'); }, $x)) . '$~u', $no[1], ltrim($x[0]) !== '' ? strtok($x[0], ' ') : ''] : [];
+    }
+    if (!$c[$orig] || strpos($src, '%s') !== false || $c[$orig][2] !== '' && strpos($src, $c[$orig][2]) !== 0 || !preg_match($c[$orig][0], $src, $m)) return null;
+    $v = []; foreach ($c[$orig][1] as $i => $n) $v[$n !== '' ? (int) $n : $i + 1] = $word($m[$i + 1]);
+    $i = 0; $out = preg_replace_callback('~%(?:(\d+)\$)?[sd]~', function ($z) use (&$i, $v) { $i++; return $v[($z[1] ?? '') !== '' ? (int) $z[1] : $i] ?? $z[0]; }, $trans);
+    return sitr_same_tags($src, $out) ? $out : null;
 }
 /** Remembers texts that were not seen before. Only during the scan: visitors cannot fill the table, and nothing personal of a signed-in person gets into it. */
 function sitr_remember(array $need, $lang) {
