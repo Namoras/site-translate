@@ -11,15 +11,6 @@ function sitr_move_langs() { return array_intersect_key(sitr_trp_langs(), sitr_l
 /** Languages that TranslatePress shows to visitors. */
 function sitr_move_shown() { $s = sitr_trp_settings(); return array_keys(array_intersect(sitr_move_langs(), (array) ($s['publish-languages'] ?? []))); }
 
-/** The original of a page is the same for every language, so its texts are collected once and copied to the other languages. */
-function sitr_move_spread($from) {
-    global $wpdb; $n = 0;
-    foreach (sitr_move_langs() as $k => $_) if ($k !== $from) {
-        $wpdb->query($wpdb->prepare('INSERT IGNORE INTO ' . sitr_tbl() . " (lang,hash,src,dst,st,upd) SELECT %s, hash, src, '', 0, upd FROM " . sitr_tbl() . ' WHERE lang = %s AND st < 9', $k, $from));
-        $wpdb->query($wpdb->prepare('INSERT INTO ' . sitr_tbl('pages') . ' (lang,path,words,done,hashes,upd,idx,seo) SELECT %s, path, words, 0, hashes, upd, idx, seo FROM ' . sitr_tbl('pages') . ' AS x WHERE x.lang = %s ON DUPLICATE KEY UPDATE words = VALUES(words), hashes = VALUES(hashes), idx = VALUES(idx), seo = VALUES(seo)', $k, $from)); $n++;
-    }
-    return $n;
-}
 function sitr_move_get($url) { return wp_remote_get($url, ['timeout' => 40, 'redirection' => 0, 'sslverify' => false, 'cookies' => [], 'headers' => ['Cache-Control' => 'no-cache']]); }
 function sitr_move_scan_url($k, $path) { return add_query_arg(['sitr_scan' => 1, 'sitr_key' => sitr_scan_key()], sitr_address($path, $k)); }
 
@@ -96,23 +87,22 @@ add_action('init', function () {
 add_action('wp_footer', function () {
     if (!get_option('sitr_float') || sitr_resting()) return;
     $v = sitr_versions(); if (count($v) < 2) return; $cur = sitr_lang() ?: sitr_source(); $li = '';
-    $name = function ($k) { return sitr_langs()[$k]['name'] ?? SITR_ALL[$k][0] ?? strtoupper($k); };
+    $name = 'sitr_label';
     foreach ($v as $k => $u) if ($k !== $cur) $li .= '<li><a data-sitr-keep hreflang="' . esc_attr(isset(sitr_langs()[$k]) ? sitr_code($k) : $k) . '" href="' . esc_url($u) . '">' . esc_html($name($k)) . '</a></li>';
     $f = get_option('sitr_float'); if (!is_array($f)) $f = ['pos' => ['bottom-right', 'bottom-right'], 'bg' => '#ffffff', 'text' => '#222222', 'line' => '#cccccc', 'short' => [0, 0]];
     $css = function ($p, $short) { $up = strpos($p, 'top') === 0; $x = strpos($p, 'left') !== false ? 'left' : 'right'; $y = $x === 'left' ? 'right' : 'left';
         return '.sitr-float{' . ($up ? 'top:0;bottom:auto;border-radius:0 0 8px 8px' : 'bottom:0;top:auto;border-radius:8px 8px 0 0') . ";$x:12px;$y:auto;min-width:" . ($short ? 0 : 130) . 'px}.sitr-float .sitr-fn{display:' . ($short ? 'none' : 'inline') . '}.sitr-float .sitr-fc{display:' . ($short ? 'inline' : 'none') . '}'; };
-    $code = strtoupper(isset(sitr_langs()[$cur]) ? sitr_code($cur) : $cur);
+    $code = sitr_short($cur);
     echo '<details class="sitr-float" translate="no"><summary aria-label="' . esc_attr('Language: ' . $name($cur)) . '"><span class="sitr-fn">' . esc_html($name($cur)) . '</span><span class="sitr-fc">' . esc_html($code) . '</span></summary><ul>' . $li . '</ul></details><style>.sitr-float{position:fixed;z-index:9999;background:' . esc_attr($f['bg']) . ';color:' . esc_attr($f['text']) . ';border:1px solid ' . esc_attr($f['line']) . ';font:14px/1.4 sans-serif}.sitr-float summary{padding:10px 14px;cursor:pointer}.sitr-float ul{list-style:none;margin:0;padding:0 0 6px;max-height:50vh;overflow:auto}.sitr-float a{display:block;padding:9px 14px;color:inherit;text-decoration:none}.sitr-float a:hover,.sitr-float a:focus{background:#0000000d}' . $css($f['pos'][0], $f['short'][0]) . '@media(max-width:768px){' . $css($f['pos'][1], $f['short'][1]) . '}</style>';
 });
 
 /* ---------- The page in the administration ---------- */
-add_action('admin_menu', function () { if (sitr_trp_settings() && (sitr_resting() || get_option('sitr_moved'))) add_submenu_page('sitr', __('Moving from TranslatePress', 'site-translate'), __('Moving from TranslatePress', 'site-translate'), sitr_cap(), 'sitr-move', 'sitr_page_move'); }, 11);
 add_action('rest_api_init', function () {
     $r = function ($p, $f) { register_rest_route('site-translate/v1', '/move/' . $p, ['methods' => 'POST', 'permission_callback' => 'sitr_can', 'callback' => function ($q) use ($f) { @set_time_limit(300); return $f($q); }]); };
     $lang = function ($q) { $k = (string) $q->get_param('lang'); return isset(sitr_move_langs()[$k]) ? $k : ''; };
     $no = new WP_Error('sitr', __('There is no such language.', 'site-translate'), ['status' => 400]);
     $r('start', function () { sitr_trp_add(); return ['langs' => array_keys(sitr_move_langs()), 'names' => array_map(function ($x) { return $x['name']; }, sitr_langs(true)), 'paths' => sitr_paths()]; });
-    $r('spread', function ($q) use ($lang, $no) { $k = $lang($q); return $k === '' ? $no : ['ok' => sitr_move_spread($k)]; });
+    $r('spread', function ($q) use ($lang, $no) { $k = $lang($q); return $k === '' ? $no : ['ok' => sitr_spread($k, array_keys(sitr_move_langs()))]; });
     $r('import', function ($q) use ($lang, $no) { $k = $lang($q); if ($k === '') return $no; $x = sitr_trp_import($k); if (is_wp_error($x)) return $x; $s = sitr_stats($k); return $x + ['texts' => $s[0], 'done' => $s[1], 'pages' => $s[2], 'ready' => $s[3]]; });
     $r('check', function ($q) use ($lang, $no) { $k = $lang($q); return $k === '' ? $no : sitr_move_check($k, sitr_path('/' . ltrim((string) $q->get_param('path'), '/'))); });
     $r('go', function () { return sitr_move_go(); });
@@ -121,7 +111,7 @@ add_action('rest_api_init', function () {
 function sitr_page_move() {
     wp_enqueue_script('sitr-move', SITR_URL . 'assets/move.js', ['sitr'], SITR_VER, true); $on = sitr_resting();
     wp_localize_script('sitr-move', 'SITRM', ['t' => ['read' => __('Pages read: %1 of %2', 'site-translate'), 'take' => __('Taking translations: %1', 'site-translate'), 'ready' => __('Prepared. Now check the pages.', 'site-translate'), 'row' => __('%1 of %2 texts', 'site-translate'), 'check' => __('Checked: %1 of %2', 'site-translate'), 'good' => __('All checked pages look the same.', 'site-translate'), 'other' => __('Pages that differ: %1 of %2. The first value is TranslatePress, the second is this plugin.', 'site-translate'), 'sure' => __('Switch all languages from TranslatePress to Site Translate now?', 'site-translate'), 'going' => __('Switching…', 'site-translate'), 'done' => __('Done. Visitors now see Site Translate.', 'site-translate'), 'back' => __('Done. Visitors see TranslatePress again.', 'site-translate'), 'failed' => __('Did not open: %1.', 'site-translate')]]);
-    echo '<div class="wrap sitr"><h1>' . esc_html__('Moving from TranslatePress', 'site-translate') . '</h1><p>' . esc_html__('Your translations and addresses stay the same. Until the last step visitors see TranslatePress, and you can go back with one click.', 'site-translate') . '</p>';
+    sitr_head('sitr-move'); echo '<p>' . esc_html__('Your translations and addresses stay the same. Until the last step visitors see TranslatePress, and you can go back with one click.', 'site-translate') . '</p>';
     if ($on) echo '<h2>1. ' . esc_html__('Prepare', 'site-translate') . '</h2><p>' . esc_html__('Reads every page once and takes over the languages, addresses and translations. Keep this page open.', 'site-translate') . '</p><p><button type="button" class="button button-primary" id="sm-1">' . esc_html__('Prepare', 'site-translate') . '</button> <span id="sm-1s" role="status"></span></p><table class="widefat striped" id="sm-t" hidden><thead><tr><th>' . esc_html__('Language', 'site-translate') . '</th><th>' . esc_html__('Texts translated', 'site-translate') . '</th><th>' . esc_html__('Pages ready', 'site-translate') . '</th></tr></thead><tbody></tbody></table>'
         . '<h2>2. ' . esc_html__('Check', 'site-translate') . '</h2><p>' . esc_html__('Compares pages of TranslatePress with the same pages after the switch: address, title, description, headings, texts and data for Google.', 'site-translate') . '</p><p><label>' . esc_html__('Pages in every language', 'site-translate') . ' <input type="number" id="sm-n" min="1" value="5" class="small-text"></label> <button type="button" class="button" id="sm-2">' . esc_html__('Check', 'site-translate') . '</button> <span id="sm-2s" role="status"></span></p><div id="sm-r"></div>'
         . '<h2>3. ' . esc_html__('Switch', 'site-translate') . '</h2><p><button type="button" class="button button-primary" id="sm-3">' . esc_html__('Switch to Site Translate', 'site-translate') . '</button> <span id="sm-3s" role="status"></span></p>';
@@ -135,7 +125,7 @@ if (defined('WP_CLI') && WP_CLI) WP_CLI::add_command('sitr-move', function ($a, 
     if ($do === 'prepare') {
         sitr_trp_add(); $ks = array_keys(sitr_move_langs()); if (!$ks) WP_CLI::error('no languages'); $k = $ks[0]; $q = sitr_paths(); if (isset($o['only'])) $q = array_slice($q, 0, (int) $o['only']); $bad = []; $t = microtime(true);
         for ($i = 0; $i < count($q); $i++) { $x = sitr_move_get(sitr_move_scan_url($k, $q[$i])); $c = is_wp_error($x) ? $x->get_error_message() : wp_remote_retrieve_response_code($x); if ($c !== 200) $bad[$q[$i]] = $c; elseif (($m = (int) wp_remote_retrieve_header($x, 'x-sitr-pages')) > 1) for ($j = 2; $j <= $m; $j++) $q[] = $q[$i] . 'page/' . $j . '/'; if ($i % 25 === 24) WP_CLI::log(($i + 1) . '/' . count($q) . ' ' . round(microtime(true) - $t) . 's'); if (!empty($o['pause'])) usleep((int) ($o['pause'] * 1000000)); }
-        sitr_move_spread($k); foreach ($bad as $p => $c) WP_CLI::log("did not open: $p $c");
+        sitr_spread($k, array_keys(sitr_move_langs())); foreach ($bad as $p => $c) WP_CLI::log("did not open: $p $c");
         foreach ($ks as $k) { $x = $say(sitr_trp_import($k)); $s = sitr_stats($k); WP_CLI::log("$k: texts $s[1]/$s[0], pages $s[3]/$s[2], taken $x[saved], same as original $x[same], addresses skipped " . count((array) get_option('sitr_slugs_skipped_' . $k, []))); }
     } elseif ($do === 'check') {
         $n = (int) ($o['n'] ?? 5); $all = $wpdb->get_col($wpdb->prepare('SELECT path FROM ' . sitr_tbl('pages') . ' WHERE lang = %s ORDER BY path', array_keys(sitr_move_langs())[0] ?? '')) ?: sitr_paths(); $ks = isset($o['lang']) ? explode(',', $o['lang']) : sitr_move_shown(); $sum = $c = $worse = 0;

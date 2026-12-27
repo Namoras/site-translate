@@ -2,7 +2,7 @@
 Tags: translation, multilingual, deepl, claude, language
 Requires at least: 6.0
 Requires PHP: 7.4
-Stable tag: 1.6.0
+Stable tag: 1.7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -10,10 +10,18 @@ Translates the whole site: click a text to edit it, or translate automatically w
 
 == Changelog ==
 
-= 1.6.0 =
+= 1.7.0 =
 * New pages get a translated address by themselves. Long addresses end with a whole word, also in Cyrillic and Greek.
 * Check for search engines: titles, descriptions, addresses and numbers of every language in one list.
 * Claude keeps titles and descriptions as short as Google shows them.
+
+= 1.6.1 =
+* The settings are divided into tabs: languages, language menu, automatic translation, glossary, addresses, all texts, settings.
+* Language menu: full names, short names or your own; in the menu of the site or in a corner of the page.
+* Addresses of pages can be translated in the administration and filled from translated titles.
+* Words that are never translated, formal or informal address, parts of a page that stay in the original, order of languages, use in every month.
+* Texts are collected once for all languages.
+* American English and British English as languages of their own.
 
 = 1.5.0 =
 * Moving from TranslatePress in three steps, with one step back.

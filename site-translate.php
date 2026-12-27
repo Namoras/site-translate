@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Site Translate
  * Description: Translates the whole site. Every language has its own addresses (/de/...), texts are edited by clicking on them in the page, missing texts can be translated with Claude or DeepL. Free, and all translations stay in your site.
- * Version: 1.6.0
+ * Version: 1.7.0
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * License: GPL-2.0-or-later
@@ -11,7 +11,7 @@
  * Domain Path: /languages
  */
 if (!defined('ABSPATH')) exit;
-define('SITR_VER', '1.6.0');
+define('SITR_VER', '1.7.0');
 define('SITR_DIR', plugin_dir_path(__FILE__));
 define('SITR_URL', plugin_dir_url(__FILE__));
 const SITR_CODE = '[a-z]{2,3}(?:-[a-z]{2,4})?'; /* a language in an address: de, eng, pt-br */
@@ -23,7 +23,7 @@ function sitr_langs($again = false) { static $l = null; if ($l === null || $agai
 function sitr_source_locale() { return (string) get_option('sitr_source_locale', '') ?: (get_option('WPLANG') ?: 'en_US'); }
 function sitr_source() { return strtolower(substr(sitr_source_locale(), 0, 2)); }
 /** Language code for search engines. An address such as /eng/ is allowed, but hreflang must be a real code. */
-function sitr_code($k) { return preg_match('~^[a-z]{2}(-[a-z]{2})?$~', $k) ? $k : strtolower(substr(sitr_langs()[$k]['locale'] ?? $k, 0, 2)); }
+function sitr_code($k) { $x = sitr_langs()[$k]['locale'] ?? ''; if ($x !== '' && $k !== sitr_source() && strtolower(substr($x, 0, 2)) === sitr_source()) return strtolower(str_replace('_', '-', $x)); /* American English beside English */ return preg_match('~^[a-z]{2}(-[a-z]{2})?$~', $k) ? $k : strtolower(substr(sitr_langs()[$k]['locale'] ?? $k, 0, 2)); }
 /** Language of this request, '' for the original. */
 function sitr_lang() { return isset($GLOBALS['sitr_cur']) ? $GLOBALS['sitr_cur'] : ''; }
 function sitr_cap() { return (string) apply_filters('sitr_capability', 'manage_options'); }
@@ -305,6 +305,16 @@ function sitr_prune() {
     $n = 0; foreach ($wpdb->get_col('SELECT DISTINCT path FROM ' . sitr_tbl('pages')) as $p) if (!isset($on[$p]) && !isset($on[preg_replace('~page/\d+/$~', '', $p)])) $n += (int) $wpdb->delete(sitr_tbl('pages'), ['path' => $p]);
     return $n;
 }
+/** The original of a page is the same for every language, so its texts are collected once and copied to the other languages. */
+function sitr_spread($from, array $to) {
+    global $wpdb; $n = 0;
+    foreach ($to as $k) if ($k !== $from) {
+        sitr_slug_spread($from, $k);
+        $wpdb->query($wpdb->prepare('INSERT IGNORE INTO ' . sitr_tbl() . " (lang,hash,src,dst,st,upd) SELECT %s, hash, src, '', 0, upd FROM " . sitr_tbl() . ' WHERE lang = %s AND st < 9', $k, $from));
+        $wpdb->query($wpdb->prepare('INSERT INTO ' . sitr_tbl('pages') . ' (lang,path,words,done,hashes,upd,idx,seo) SELECT %s, path, words, 0, hashes, upd, idx, seo FROM ' . sitr_tbl('pages') . ' AS x WHERE x.lang = %s ON DUPLICATE KEY UPDATE words = VALUES(words), hashes = VALUES(hashes), idx = VALUES(idx), seo = VALUES(seo)', $k, $from)); $n++;
+    }
+    return $n;
+}
 /** How much of every page is translated now, from the remembered lists of texts. */
 function sitr_recount($lang) {
     sitr_slug_new($lang); global $wpdb; $done = array_flip($wpdb->get_col($wpdb->prepare('SELECT hash FROM ' . sitr_tbl() . " WHERE lang = %s AND dst <> ''", $lang))); $n = 0;
@@ -325,3 +335,4 @@ require_once SITR_DIR . 'translatepress.php';
 require_once SITR_DIR . 'move.php';
 add_action('plugins_loaded', function () { if (class_exists('WooCommerce')) require_once SITR_DIR . 'woocommerce.php'; });
 require_once SITR_DIR . 'admin.php';
+require_once SITR_DIR . 'settings.php';

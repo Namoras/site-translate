@@ -24,6 +24,13 @@ function sitr_slug_wait($lang, $path) {
     if ($t === '' || rawurldecode(basename($path)) !== ($slug = rawurldecode($slug)) || isset(sitr_slugs($lang)[$slug])) return;
     $w = (array) get_option('sitr_slug_wait_' . $lang, []); $w[$slug] = sitr_norm(html_entity_decode($t, ENT_QUOTES | ENT_HTML5, 'UTF-8')); update_option('sitr_slug_wait_' . $lang, $w, false);
 }
+/** The texts of a new page are copied to the other languages, and so is its waiting for an address. */
+function sitr_slug_spread($from, $to) {
+    global $wpdb; $w = array_filter((array) get_option('sitr_slug_wait_' . $from, [])); if (!$w) return;
+    $m = (array) get_option('sitr_slug_wait_' . $to, []); $have = sitr_slugs($to); $n = count($m);
+    foreach ($wpdb->get_col($wpdb->prepare('SELECT a.path FROM ' . sitr_tbl('pages') . ' a LEFT JOIN ' . sitr_tbl('pages') . ' b ON b.path = a.path AND b.lang = %s WHERE a.lang = %s AND b.path IS NULL', $to, $from)) as $p) { $s = rawurldecode(basename($p)); if (isset($w[$s]) && !isset($have[$s])) $m[$s] = $w[$s]; }
+    if (count($m) !== $n) update_option('sitr_slug_wait_' . $to, $m, false);
+}
 /** Gives the waiting pages their addresses as soon as their names are translated. The old address leads to the new one. */
 function sitr_slug_new($lang) {
     $w = array_filter((array) get_option('sitr_slug_wait_' . $lang, [])); if (!$w || !isset(sitr_langs()[$lang])) return 0;
@@ -74,13 +81,11 @@ function sitr_seo($lang) {
     return $o;
 }
 
-add_action('admin_menu', function () { if (sitr_langs()) add_submenu_page('sitr', __('Check for search engines', 'site-translate'), __('Check for search engines', 'site-translate'), sitr_cap(), 'sitr-seo', 'sitr_page_seo'); }, 11);
 function sitr_page_seo() {
-    $l = sitr_langs(); $k = sanitize_key($_GET['lang'] ?? ''); if (!isset($l[$k])) $k = (string) array_key_first($l); $types = sitr_seo_types(); $only = sanitize_key($_GET['type'] ?? ''); $all = sitr_seo($k); $by = array_count_values(array_column($all, 0));
+    if (!sitr_langs()) { sitr_first('sitr-seo'); return; }
+    $k = sitr_lang_now(); $types = sitr_seo_types(); $only = sanitize_key($_GET['type'] ?? ''); $all = sitr_seo($k); $by = array_count_values(array_column($all, 0));
     $u = function ($a) use ($k) { return esc_url(add_query_arg($a + ['page' => 'sitr-seo', 'lang' => $k], admin_url('admin.php'))); };
-    echo '<div class="wrap sitr"><h1>' . esc_html__('Check for search engines', 'site-translate') . '</h1><form method="get" class="sitr-bar"><input type="hidden" name="page" value="sitr-seo"><select name="lang" aria-label="' . esc_attr__('Language', 'site-translate') . '" onchange="this.form.submit()">';
-    foreach ($l as $x => $y) echo '<option value="' . esc_attr($x) . '"' . selected($x, $k, false) . '>' . esc_html($y['name']) . '</option>';
-    echo '</select> <noscript><button class="button">OK</button></noscript></form>';
+    sitr_head('sitr-seo'); sitr_lang_links('sitr-seo', $k);
     if (!$all) { echo '<p><strong>' . esc_html__('Nothing to correct.', 'site-translate') . '</strong> ' . esc_html__('If the list has never been filled, press “Collect texts” once.', 'site-translate') . '</p></div>'; return; }
     echo '<ul class="subsubsub" style="float:none">'; foreach ($types as $x => $n) if (!empty($by[$x])) echo '<li><a href="' . $u(['type' => $x]) . '"' . ($x === $only ? ' class="current"' : '') . '>' . esc_html($n) . ' <span class="count">(' . (int) $by[$x] . ')</span></a>&nbsp; </li>'; echo '</ul>';
     echo '<table class="widefat striped"><thead><tr><th>' . esc_html__('What', 'site-translate') . '</th><th>' . esc_html__('Page', 'site-translate') . '</th><th>' . esc_html__('Text', 'site-translate') . '</th></tr></thead><tbody>'; $i = 0;

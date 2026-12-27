@@ -9,6 +9,18 @@ async function scan(lang,say){const l=await api(url('paths?lang='+lang));let n=0
 async function auto(lang,say){let t=0;for(;;){const r=await api('auto',{body:{lang}});t+=r.done;if(!r.left||(!r.done&&!r.bad)){break}say(_('going',t,r.left))}const s=await api('recount',{body:{lang}});say(_('end',s.done,s.texts))}
 document.querySelectorAll('.sitr-l [data-do]').forEach(b=>b.onclick=async()=>{const tr=b.closest('tr'),say=t=>$('.sitr-say',tr).textContent=t;b.disabled=true;try{if(b.dataset.do==='scan')await scan(tr.dataset.lang,say);else if(b.dataset.do==='trp'){await scan(tr.dataset.lang,say);const r=await api('trp',{body:{lang:tr.dataset.lang}});say(_('trp',r.saved,r.left)+(r.same?' '+_('same',r.same):''))}else{await scan(tr.dataset.lang,say);await auto(tr.dataset.lang,say)}}catch(e){say(e.message)}b.disabled=false});
 window.SITRA_scan=scan;
+/* the original is the same for every language: it is read once */
+const spread=async say=>{const lang=$('.sitr-l tr[data-lang]').dataset.lang;await scan(lang,say);const r=await api('spread',{body:{lang}});for(const[k,s]of Object.entries(r)){const tr=$('.sitr-l tr[data-lang="'+k+'"]');if(tr)$('.sitr-say',tr).textContent=_('scan',s.texts,s.done,s.ready,s.pages)}say('')};window.SITRA_spread=spread;
+const sc=$('#sitr-scan');if(sc)sc.onclick=async()=>{const say=t=>$('#sitr-scan-say').textContent=t;sc.disabled=true;try{await spread(say)}catch(e){say(e.message)}sc.disabled=false};
+const all=$('#sitr-all');if(all)all.onclick=async()=>{all.disabled=true;try{await spread(t=>$('#sitr-scan-say').textContent=t)}catch(e){$('#sitr-scan-say').textContent=e.message}for(const tr of document.querySelectorAll('.sitr-l tr[data-lang]')){const say=t=>$('.sitr-say',tr).textContent=t;try{await auto(tr.dataset.lang,say)}catch(e){say(e.message)}}all.disabled=false};
+/* addresses */
+const ad=$('#sa-list');
+if(ad){const lang=ad.dataset.lang,b=ad.tBodies[0],say=t=>$('#sa-say').textContent=t;let was={};
+  const load=async()=>{const l=await api(url('addresses?lang='+lang));b.textContent='';was={};for(const[a,t,title,n]of l){was[a]=t;const tr=b.insertRow(),i=document.createElement('input');tr.insertCell().textContent=title||'—';const c=document.createElement('code');c.textContent=a;tr.insertCell().append(c);i.type='text';i.value=t;i.dataset.a=a;i.dataset.n=n;i.placeholder=n||a;i.setAttribute('aria-label',a);i.className='regular-text';tr.insertCell().append(i)}if(!l.length)say(_('none'))};
+  $('#sa-fill').onclick=()=>{let n=0;b.querySelectorAll('input').forEach(i=>{if(!i.value&&i.dataset.n){i.value=i.dataset.n;n++}});say(_('filled',n))};
+  $('#sa-save').onclick=async()=>{const o={};b.querySelectorAll('input').forEach(i=>{if(i.value.trim()!==was[i.dataset.a])o[i.dataset.a]=i.value.trim()});try{const r=await api('file',{body:{lang,texts:[],slugs:o}}),k=Object.keys(r.taken||{});await load();say(_('saved')+(k.length?'. '+_('taken',k.join(', ')):''))}catch(e){say(e.message)}};
+  load().catch(e=>say(e.message))}
+
 /* all texts */
 const list=$('#st-list');
 if(list){let from=0,no=0;const L=$('#st-lang'),more=$('#st-more'),say=t=>$('#st-say').textContent=t;
