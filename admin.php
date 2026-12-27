@@ -47,6 +47,8 @@ add_action('admin_post_sitr', function () {
         update_option('sitr_fallback', empty($_POST['fallback']) ? 0 : 1); update_option('sitr_auto', empty($_POST['auto']) ? 0 : 1); update_option('sitr_detect', empty($_POST['detect']) ? 0 : 1);
         if (isset(SITR_MODELS[$_POST['model'] ?? ''])) update_option('sitr_model', $_POST['model']);
         if (isset($_POST['source'], SITR_ALL[$_POST['source']])) { $s = SITR_ALL[$_POST['source']]; if (sitr_source() !== $_POST['source']) update_option('sitr_source_locale', $s[1]); }
+        $all = array_keys(sitr_types()); update_option('sitr_types_off', array_values(array_diff($all, array_map('sanitize_key', (array) ($_POST['types'] ?? [])))), false);
+        update_option('sitr_skip', sanitize_textarea_field(wp_unslash($_POST['skip'] ?? '')), true); sitr_own(true);
         update_option('sitr_about', sanitize_textarea_field(wp_unslash($_POST['about'] ?? '')), false); delete_option('sitr_error');
     }
     wp_safe_redirect(admin_url('admin.php?page=sitr&ok=1')); exit;
@@ -94,11 +96,16 @@ function sitr_page_main() {
     $row('s-mod', __('Claude model', 'site-translate'), $sel('s-mod', 'model', array_map(function ($x) { return $x[0]; }, SITR_MODELS), get_option('sitr_model', 'claude-sonnet-5-6')));
     $row('', __('New texts', 'site-translate'), '<label><input type="checkbox" name="auto" value="1"' . checked((bool) get_option('sitr_auto', 1), true, false) . '> ' . esc_html__('translate automatically when a page is published or changed', 'site-translate') . '</label>');
     $row('', __('Visitors', 'site-translate'), '<label><input type="checkbox" name="detect" value="1"' . checked((bool) get_option('sitr_detect'), true, false) . '> ' . esc_html__('open the site in the language of the visitor’s browser', 'site-translate') . '</label><p class="description">' . esc_html__('A language that the visitor chooses in the menu always wins.', 'site-translate') . '</p>');
+    $off = (array) get_option('sitr_types_off', []); $h = ''; foreach (sitr_types() as $k => $n) $h .= '<label style="margin-right:16px"><input type="checkbox" name="types[]" value="' . esc_attr($k) . '"' . checked(!in_array($k, $off, true), true, false) . '> ' . esc_html($n) . '</label>';
+    $row('', __('What to translate', 'site-translate'), $h);
+    $row('s-sk', __('Do not translate', 'site-translate'), '<textarea id="s-sk" name="skip" rows="4" class="large-text code" placeholder="/blog/">' . esc_textarea(get_option('sitr_skip', '')) . '</textarea><p class="description">' . esc_html__('One address in a line. The page and everything under it stay in the original language. Press “Collect texts” after a change.', 'site-translate') . '</p>');
+    if ($own = sitr_own()) $row('', __('Own pages of the site', 'site-translate'), '<code>' . implode('</code> <code>', array_map('esc_html', array_keys($own))) . '</code><p class="description">' . esc_html__('The site already has these pages under a language address. They are shown instead of a translation and are not changed.', 'site-translate') . '</p>');
     $row('s-ab', __('About the site', 'site-translate'), '<textarea id="s-ab" name="about" rows="3" class="large-text">' . esc_textarea(get_option('sitr_about', '')) . '</textarea><p class="description">' . esc_html__('One or two sentences, so that the translator knows the subject.', 'site-translate') . '</p>');
     $by = get_option('sitr_engine_lang', []);
     foreach ($l as $k => $x) $row('t-' . $k, $x['name'], $sel('b-' . $k, 'by[' . $k . ']', ['' => __('Main translator', 'site-translate')] + SITR_ENGINES, $by[$k] ?? '') . '<p><label for="t-' . esc_attr($k) . '">' . esc_html__('Glossary, one term in a line: original = translation', 'site-translate') . '</label></p><textarea id="t-' . esc_attr($k) . '" name="terms[' . esc_attr($k) . ']" rows="6" class="large-text code">' . esc_textarea(get_option('sitr_terms_' . $k, '')) . '</textarea>');
     echo '</table>'; submit_button(__('Save', 'site-translate')); echo '</form></div>';
 }
+function sitr_types() { $o = []; foreach (get_post_types([], 'objects') as $k => $t) if (is_post_type_viewable($t) && !in_array($k, ['attachment', 'elementor_library', 'e-floating-buttons'], true)) $o[$k] = $t->labels->name; return $o; }
 function sitr_first($title) { echo '<div class="wrap"><h1>' . esc_html($title) . '</h1><p>' . esc_html__('Add a language first.', 'site-translate') . '</p></div>'; }
 function sitr_lang_select($id, $cur = '') { echo '<select id="' . $id . '" aria-label="' . esc_attr__('Language', 'site-translate') . '">'; foreach (sitr_langs() as $k => $x) echo '<option value="' . esc_attr($k) . '"' . selected($k, $cur, false) . '>' . esc_html($x['name']) . '</option>'; echo '</select>'; }
 function sitr_page_texts() {

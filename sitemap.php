@@ -3,7 +3,7 @@ if (!defined('ABSPATH')) exit;
 /** Ready pages of a language, 2000 in a file: [['loc' => address, 'lastmod' => date]]. */
 function sitr_sitemap_urls($lang, $page) {
     global $wpdb; $o = []; if (!sitr_public($lang)) return $o;
-    foreach ($wpdb->get_results($wpdb->prepare('SELECT path, upd FROM ' . sitr_tbl('pages') . ' WHERE lang = %s AND pub = 1 AND idx = 1 AND path NOT LIKE %s ORDER BY path LIMIT %d, 2000', $lang, '%/page/%', (max(1, $page) - 1) * 2000)) as $p) $o[] = ['loc' => sitr_address($p->path, $lang), 'lastmod' => gmdate(DATE_W3C, strtotime($p->upd . ' UTC'))];
+    foreach ($wpdb->get_results($wpdb->prepare('SELECT path, upd FROM ' . sitr_tbl('pages') . ' WHERE lang = %s AND pub = 1 AND idx = 1 AND path NOT LIKE %s ORDER BY path LIMIT %d, 2000', $lang, '%/page/%', (max(1, $page) - 1) * 2000)) as $p) if (!isset(sitr_own()['/' . $lang . $p->path])) $o[] = ['loc' => sitr_address($p->path, $lang), 'lastmod' => gmdate(DATE_W3C, strtotime($p->upd . ' UTC'))];
     return apply_filters('sitr_sitemap_urls', $o, $lang);
 }
 function sitr_sitemap_pages($lang) { global $wpdb; return (int) ceil($wpdb->get_var($wpdb->prepare('SELECT COUNT(*) FROM ' . sitr_tbl('pages') . ' WHERE lang = %s AND pub = 1 AND idx = 1 AND path NOT LIKE %s', $lang, '%/page/%')) / 2000); }

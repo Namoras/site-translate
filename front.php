@@ -39,7 +39,7 @@ function sitr_buffer($html) {
     $P = new Sitr_Page($html, $L, sitr_editing());
     $need = $P->need + ($GLOBALS['sitr_extra'] ?? []);
     sitr_load($need, $L);
-    if (sitr_collecting() && !is_404() && !is_search() && http_response_code() === 200) {
+    if (sitr_collecting() && !sitr_skipped(sitr_path()) && !(is_singular() && in_array(get_post_type(), (array) get_option('sitr_types_off', []), true)) && !is_404() && !is_search() && http_response_code() === 200) {
         sitr_remember($need, $L);
         global $wpdb; $w = array_sum($P->words); $d = 0; $h = $P->words;
         foreach ($need as $k => $s) if (!isset($h[$k])) $h[$k] = 0;
@@ -57,8 +57,8 @@ function sitr_buffer($html) {
 /* ---------- Links between the languages for search engines ---------- */
 function sitr_versions() {
     if (is_404() || is_search() || is_admin()) return [];
-    $p = sitr_path(); $o = [];
-    foreach (sitr_langs() as $k => $l) if ((sitr_public($k) || sitr_can() && !sitr_resting()) && (sitr_is_ready($p, $k) || $k === sitr_lang())) $o[$k] = sitr_address($p, $k);
+    $p = sitr_path(); $o = []; $own = sitr_own(); $me = sitr_own_lang(); if ($me !== '') { $p = substr($p, strlen($me) + 1); if ($p !== '/' && !array_filter(array_keys(sitr_langs()), function ($k) use ($p) { return sitr_is_ready($p, $k); })) return []; }
+    foreach (sitr_langs() as $k => $l) if (isset($own['/' . $k . $p])) { if ($k === $me || sitr_public($k) || sitr_can()) $o[$k] = home_url('/' . $k . $p); } elseif ((sitr_public($k) || sitr_can() && !sitr_resting()) && (sitr_is_ready($p, $k) || $k === sitr_lang())) $o[$k] = sitr_address($p, $k);
     return $o ? [sitr_source() => home_url($p)] + $o : [];
 }
 add_action('wp_head', function () {
@@ -74,7 +74,7 @@ add_action('wp_head', function () {
 function sitr_switcher() {
     static $n = 0; $v = sitr_versions(); if (count($v) < 2) return '';
     $names = [sitr_source() => SITR_ALL[sitr_source()][0] ?? strtoupper(sitr_source())]; foreach (sitr_langs() as $k => $l) $names[$k] = $l['name'];
-    $cur = sitr_lang() ?: sitr_source(); $first = array_key_first($v); $rest = $v; unset($rest[$first]);
+    $cur = sitr_lang() ?: (sitr_own_lang() ?: sitr_source()); $first = array_key_first($v); $rest = $v; unset($rest[$first]);
     uksort($rest, function ($a, $b) use ($names) { return strcasecmp(remove_accents($names[$a]), remove_accents($names[$b])); });
     $h = $n++ ? '' : '<style>.sitr-switch{position:relative;display:inline-block;font-size:15px;line-height:1.3}.sitr-switch summary{display:flex;align-items:center;gap:7px;min-height:44px;padding:0 8px;cursor:pointer;list-style:none;font-weight:600;border-radius:8px;white-space:nowrap}.sitr-switch summary::-webkit-details-marker{display:none}.sitr-switch summary svg{flex:none}.sitr-switch summary .sitr-v{transition:transform .15s}.sitr-switch[open] summary .sitr-v{transform:rotate(180deg)}.sitr-switch ul{position:absolute;z-index:1000;top:calc(100% + 4px);right:0;margin:0;padding:6px;list-style:none;background:#fff;color:#1d2327;border:1px solid #d5dbe3;border-radius:12px;box-shadow:0 14px 40px #0b1f3333;max-height:min(70vh,520px);overflow:auto;min-width:180px}.sitr-switch ul.sitr-2{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;width:min(380px,calc(100vw - 24px))}.sitr-switch li{margin:0;padding:0}.sitr-switch li a,.sitr-switch li span{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:42px;padding:0 12px;border-radius:8px;color:inherit;text-decoration:none;font-weight:500}.sitr-switch li a:hover,.sitr-switch li a:focus-visible{background:#eef3f9}.sitr-switch li span{font-weight:700}@media(max-width:600px){.sitr-switch .sitr-n{display:none}}@media(min-width:601px){.sitr-switch .sitr-c{display:none}}</style>';
     $h .= '<details class="sitr-switch" translate="no"><summary aria-label="' . esc_attr('Language: ' . $names[$cur]) . '"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span class="sitr-n">' . esc_html($names[$cur]) . '</span><span class="sitr-c">' . esc_html(strtoupper($cur)) . '</span><svg class="sitr-v" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></summary><ul' . (count($v) > 8 ? ' class="sitr-2" style="grid-template-rows:repeat(' . (int) ceil(count($v) / 2) . ',auto)"' : '') . '>';
@@ -88,7 +88,7 @@ function sitr_switcher() {
  * It works only for a visitor who comes to a page in the original language from outside. A language chosen in the menu always wins.
  */
 add_action('wp_head', function () {
-    if (!get_option('sitr_detect') || sitr_lang() !== '' || sitr_can()) return;
+    if (!get_option('sitr_detect') || sitr_lang() !== '' || sitr_own_lang() !== '' || sitr_can()) return;
     $v = sitr_versions(); $to = []; foreach ($v as $k => $u) if ($k !== sitr_source()) $to[$k] = [sitr_code($k), $u]; if (!$to) return;
     echo '<script>(function(s,v){try{if(document.referrer&&new URL(document.referrer).host===location.host)return;var c=null;try{c=localStorage.getItem("sitr-lang")}catch(x){}var go=function(k){location.replace(v[k][1]+location.search+location.hash)};if(c){if(v[c])go(c);return}var l=navigator.languages||[navigator.language||""];for(var i=0;i<l.length;i++){var x=l[i].toLowerCase(),b=x.split("-")[0];if(b==="nb"||b==="nn")b="no";if(b===s)return;for(var k in v)if(v[k][0]===x){go(k);return}for(k in v){var y=v[k][0].split("-")[0];if((y==="nb"?"no":y)===b){go(k);return}}}}catch(e){}})(' . wp_json_encode(sitr_source()) . ',' . wp_json_encode($to, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) . ")</script>\n";
 }, 1);
@@ -117,7 +117,7 @@ add_action('sitr_work', function () {
     if (get_transient('sitr_busy')) { wp_schedule_single_event(time() + 180, 'sitr_work'); return; }
     set_transient('sitr_busy', 1, 600); @set_time_limit(300); sitr_prune();
     $q = get_option('sitr_queue', []); delete_option('sitr_queue');
-    foreach (array_slice(array_keys($q), 0, 30) as $id) { $u = get_permalink($id); if (!$u) continue; foreach (sitr_langs() as $k => $l) wp_remote_get(add_query_arg(['sitr_scan' => 1, 'sitr_key' => sitr_scan_key()], sitr_address(sitr_path($u), $k)), ['timeout' => 20, 'redirection' => 0]); }
+    $on = array_flip(sitr_paths()); foreach (array_slice(array_keys($q), 0, 30) as $id) { $u = get_permalink($id); if (!$u || !isset($on[sitr_path($u)])) continue; foreach (sitr_langs() as $k => $l) wp_remote_get(add_query_arg(['sitr_scan' => 1, 'sitr_key' => sitr_scan_key()], sitr_address(sitr_path($u), $k)), ['timeout' => 20, 'redirection' => 0]); }
     if (sitr_key() !== '' && get_option('sitr_auto', 1)) foreach (sitr_langs() as $k => $l) { $end = time() + 100; while (time() < $end) { $r = sitr_auto($k); if (is_wp_error($r) || !$r['left'] || !$r['done'] && !$r['bad']) break; } }
     foreach (sitr_langs() as $k => $l) sitr_recount($k);
     if (count($q) > 30) { update_option('sitr_queue', array_slice($q, 30, null, true), false); wp_schedule_single_event(time() + 60, 'sitr_work'); }

@@ -208,6 +208,21 @@ msgstr "atidaryti svetainę lankytojo naršyklės kalba"
 msgid "A language that the visitor chooses in the menu always wins."
 msgstr "Lankytojo meniu pasirinkta kalba visada svarbesnė."
 
+msgid "What to translate"
+msgstr "Ką versti"
+
+msgid "Do not translate"
+msgstr "Neversti"
+
+msgid "One address in a line. The page and everything under it stay in the original language. Press “Collect texts” after a change."
+msgstr "Po vieną adresą eilutėje. Puslapis ir viskas po juo lieka originalo kalba. Pakeitus paspauskite „Surinkti tekstus“."
+
+msgid "Own pages of the site"
+msgstr "Svetainės pačios puslapiai"
+
+msgid "The site already has these pages under a language address. They are shown instead of a translation and are not changed."
+msgstr "Šie puslapiai kalbos adresu svetainėje jau yra. Jie rodomi vietoj vertimo ir nekeičiami."
+
 msgid "About the site"
 msgstr "Apie svetainę"
 

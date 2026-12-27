@@ -208,6 +208,21 @@ msgstr ""
 msgid "A language that the visitor chooses in the menu always wins."
 msgstr ""
 
+msgid "What to translate"
+msgstr ""
+
+msgid "Do not translate"
+msgstr ""
+
+msgid "One address in a line. The page and everything under it stay in the original language. Press “Collect texts” after a change."
+msgstr ""
+
+msgid "Own pages of the site"
+msgstr ""
+
+msgid "The site already has these pages under a language address. They are shown instead of a translation and are not changed."
+msgstr ""
+
 msgid "About the site"
 msgstr ""
 
