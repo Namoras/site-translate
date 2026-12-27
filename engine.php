@@ -91,6 +91,7 @@ class Sitr_Page {
             if ($t[0] === 'o' && $t[2] === 'body') $this->body = true;
             if (in_array($t[2], ['nav', 'aside', 'header', 'footer'], true)) $this->side = max(0, $this->side + ($t[0] === 'o' ? 1 : -1)); /* menus are the same everywhere: they do not count as the text of the page */
             if ($t[2] === 'title') $this->title = $t[0] === 'o' && !$this->body;
+            if ($t[2] === 'textarea' && $t[0] === 'x' && preg_match('~^<textarea(?:[^>"\']|"[^"]*"|\'[^\']*\')*>~i', $t[1], $m)) { $this->p[] = $this->tag(['o', $m[0], 'textarea']); $this->p[] = substr($t[1], strlen($m[0])); continue; } /* what a visitor has written there stays, the hint in the empty field is translated */
             $this->p[] = $t[0] === 'o' || $t[0] === 'v' ? $this->tag($t) : ($t[2] === 'script' ? ['s', $t[1]] : $t[1]);
         }
         $this->run($run);
