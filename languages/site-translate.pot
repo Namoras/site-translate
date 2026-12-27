@@ -37,6 +37,9 @@ msgstr ""
 msgid "Taken from TranslatePress: %1. Still not translated: %2."
 msgstr ""
 
+msgid "Left untranslated, because the translation was the same as the original: %1."
+msgstr ""
+
 msgid "Translation"
 msgstr ""
 
@@ -80,6 +83,12 @@ msgid "%1$d of %2$d"
 msgstr ""
 
 msgid "Saved."
+msgstr ""
+
+msgid "Press “Collect texts” once more for every language: from this version texts are collected only the way a visitor sees them."
+msgstr ""
+
+msgid "%1$s: these addresses could not be taken over, because another page already has the same one: %2$s"
 msgstr ""
 
 msgid "TranslatePress is active, so visitors still see its translations. Collect the texts, take over the translations and check the pages here. When everything is good, deactivate TranslatePress and show the languages."

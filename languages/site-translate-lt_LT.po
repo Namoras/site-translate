@@ -37,6 +37,9 @@ msgstr "Baigta. Išversta tekstų: %1 iš %2."
 msgid "Taken from TranslatePress: %1. Still not translated: %2."
 msgstr "Perimta iš TranslatePress: %1. Dar neišversta: %2."
 
+msgid "Left untranslated, because the translation was the same as the original: %1."
+msgstr "Palikta neišversta, nes vertimas sutapo su originalu: %1."
+
 msgid "Translation"
 msgstr "Vertimas"
 
@@ -81,6 +84,12 @@ msgstr "%1$d iš %2$d"
 
 msgid "Saved."
 msgstr "Išsaugota."
+
+msgid "Press “Collect texts” once more for every language: from this version texts are collected only the way a visitor sees them."
+msgstr "Dar kartą paspauskite „Surinkti tekstus“ prie kiekvienos kalbos: nuo šios versijos renkami tik tie tekstai, kuriuos mato neprisijungęs lankytojas."
+
+msgid "%1$s: these addresses could not be taken over, because another page already has the same one: %2$s"
+msgstr "%1$s: šių adresų perimti nepavyko, nes tokį patį jau turi kitas puslapis: %2$s"
 
 msgid "TranslatePress is active, so visitors still see its translations. Collect the texts, take over the translations and check the pages here. When everything is good, deactivate TranslatePress and show the languages."
 msgstr "„TranslatePress“ įjungtas, todėl lankytojai tebemato jo vertimus. Surinkite tekstus, perimkite vertimus ir čia patikrinkite puslapius. Kai viskas bus gerai, išjunkite „TranslatePress“ ir paskelbkite kalbas."
