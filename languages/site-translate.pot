@@ -1,0 +1,279 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Site Translate\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language:\n"
+
+msgid "Translations"
+msgstr ""
+
+msgid "Languages"
+msgstr ""
+
+msgid "Translate in the page"
+msgstr ""
+
+msgid "All texts"
+msgstr ""
+
+msgid "The server did not answer (%1)."
+msgstr ""
+
+msgid "Pages read: %1 of %2"
+msgstr ""
+
+msgid "Texts: %1, translated: %2. Pages ready: %3 of %4."
+msgstr ""
+
+msgid "Did not open: %1."
+msgstr ""
+
+msgid "Translated %1, %2 left…"
+msgstr ""
+
+msgid "Done. Translated: %1 of %2 texts."
+msgstr ""
+
+msgid "Taken from TranslatePress: %1. Still not translated: %2."
+msgstr ""
+
+msgid "Translation"
+msgstr ""
+
+msgid "Save"
+msgstr ""
+
+msgid "Saved"
+msgstr ""
+
+msgid "No texts found."
+msgstr ""
+
+msgid "Uploaded: %1"
+msgstr ""
+
+msgid "not suitable: %1"
+msgstr ""
+
+msgid "left as checked by a person: %1"
+msgstr ""
+
+msgid "This file is not suitable: %1"
+msgstr ""
+
+msgid "The translation is not saved. Go on without it?"
+msgstr ""
+
+msgid "Keep the marks {1} {/1}: they stand for bold text, a link or an icon."
+msgstr ""
+
+msgid "Translated: %1 %"
+msgstr ""
+
+msgid "Everything on this page is translated."
+msgstr ""
+
+msgid "You are not allowed to do this."
+msgstr ""
+
+msgid "%1$d of %2$d"
+msgstr ""
+
+msgid "Saved."
+msgstr ""
+
+msgid "TranslatePress is active, so visitors still see its translations. Collect the texts, take over the translations and check the pages here. When everything is good, deactivate TranslatePress and show the languages."
+msgstr ""
+
+msgid "This site has translations of TranslatePress."
+msgstr ""
+
+msgid "Add its languages and addresses"
+msgstr ""
+
+msgid "Language"
+msgstr ""
+
+msgid "Texts translated"
+msgstr ""
+
+msgid "Pages ready"
+msgstr ""
+
+msgid "Seen by"
+msgstr ""
+
+msgid "Everyone"
+msgstr ""
+
+msgid "Only you"
+msgstr ""
+
+msgid "Hide"
+msgstr ""
+
+msgid "Show to everyone"
+msgstr ""
+
+msgid "Collect texts"
+msgstr ""
+
+msgid "Take from TranslatePress"
+msgstr ""
+
+msgid "Enter a Claude or DeepL key first."
+msgstr ""
+
+msgid "Translate automatically"
+msgstr ""
+
+msgid "Remove"
+msgstr ""
+
+msgid "Remove this language? Its translations stay saved."
+msgstr ""
+
+msgid "No languages yet."
+msgstr ""
+
+msgid "Add a language"
+msgstr ""
+
+msgid "Add"
+msgstr ""
+
+msgid "Settings"
+msgstr ""
+
+msgid "Language of the site"
+msgstr ""
+
+msgid "The key is set in wp-config.php."
+msgstr ""
+
+msgid "The key is saved"
+msgstr ""
+
+msgid "delete the key"
+msgstr ""
+
+msgid "Monthly limit, USD"
+msgstr ""
+
+msgid "Monthly limit, characters"
+msgstr ""
+
+msgid "Used this month: %s"
+msgstr ""
+
+msgid "Get a key at platform.claude.com."
+msgstr ""
+
+msgid "Get a key at deepl.com (API Free or API Pro)."
+msgstr ""
+
+msgid "%s key"
+msgstr ""
+
+msgid "Main translator"
+msgstr ""
+
+msgid "use the other one when this one cannot work"
+msgstr ""
+
+msgid "Claude model"
+msgstr ""
+
+msgid "New texts"
+msgstr ""
+
+msgid "translate automatically when a page is published or changed"
+msgstr ""
+
+msgid "About the site"
+msgstr ""
+
+msgid "One or two sentences, so that the translator knows the subject."
+msgstr ""
+
+msgid "Glossary, one term in a line: original = translation"
+msgstr ""
+
+msgid "Add a language first."
+msgstr ""
+
+msgid "Show"
+msgstr ""
+
+msgid "All"
+msgstr ""
+
+msgid "Not translated"
+msgstr ""
+
+msgid "Automatic"
+msgstr ""
+
+msgid "Checked by a person"
+msgstr ""
+
+msgid "Search in originals and translations"
+msgstr ""
+
+msgid "Show more"
+msgstr ""
+
+msgid "File"
+msgstr ""
+
+msgid "Download translations"
+msgstr ""
+
+msgid "Download untranslated texts"
+msgstr ""
+
+msgid "Upload translations"
+msgstr ""
+
+msgid "Click a text in the page and change its translation here."
+msgstr ""
+
+msgid "Original"
+msgstr ""
+
+msgid "Next untranslated"
+msgstr ""
+
+msgid "Hidden texts of this page"
+msgstr ""
+
+msgid "Title and description for Google, picture descriptions."
+msgstr ""
+
+msgid "Page"
+msgstr ""
+
+msgid "There is no such language."
+msgstr ""
+
+msgid "Keep the marks {1} {/1} exactly as in the original."
+msgstr ""
+
+msgid "Claude: the monthly limit is reached."
+msgstr ""
+
+msgid "Claude: the answer is not complete."
+msgstr ""
+
+msgid "DeepL: the character limit of the account is reached."
+msgstr ""
+
+msgid "DeepL: the monthly limit is reached."
+msgstr ""
+
+msgid "Translate page"
+msgstr ""
+
+msgid "TranslatePress has no such language."
+msgstr ""
+

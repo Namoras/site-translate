@@ -1,0 +1,279 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Site Translate\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: lt_LT\n"
+
+msgid "Translations"
+msgstr "Vertimai"
+
+msgid "Languages"
+msgstr "Kalbos"
+
+msgid "Translate in the page"
+msgstr "Versti puslapyje"
+
+msgid "All texts"
+msgstr "Visi tekstai"
+
+msgid "The server did not answer (%1)."
+msgstr "Serveris neatsakė (%1)."
+
+msgid "Pages read: %1 of %2"
+msgstr "Peržiūrėta puslapių: %1 iš %2"
+
+msgid "Texts: %1, translated: %2. Pages ready: %3 of %4."
+msgstr "Tekstų: %1, išversta: %2. Paruošta puslapių: %3 iš %4."
+
+msgid "Did not open: %1."
+msgstr "Neatsidarė: %1."
+
+msgid "Translated %1, %2 left…"
+msgstr "Išversta %1, liko %2…"
+
+msgid "Done. Translated: %1 of %2 texts."
+msgstr "Baigta. Išversta tekstų: %1 iš %2."
+
+msgid "Taken from TranslatePress: %1. Still not translated: %2."
+msgstr "Perimta iš TranslatePress: %1. Dar neišversta: %2."
+
+msgid "Translation"
+msgstr "Vertimas"
+
+msgid "Save"
+msgstr "Išsaugoti"
+
+msgid "Saved"
+msgstr "Išsaugota"
+
+msgid "No texts found."
+msgstr "Tekstų nerasta."
+
+msgid "Uploaded: %1"
+msgstr "Įkelta: %1"
+
+msgid "not suitable: %1"
+msgstr "netiko: %1"
+
+msgid "left as checked by a person: %1"
+msgstr "palikta žmogaus patikrintų: %1"
+
+msgid "This file is not suitable: %1"
+msgstr "Failas netinka: %1"
+
+msgid "The translation is not saved. Go on without it?"
+msgstr "Vertimas neišsaugotas. Tęsti be jo?"
+
+msgid "Keep the marks {1} {/1}: they stand for bold text, a link or an icon."
+msgstr "Ženklus {1} {/1} palikite: jie žymi paryškinimą, nuorodą ar piktogramą."
+
+msgid "Translated: %1 %"
+msgstr "Išversta: %1 %"
+
+msgid "Everything on this page is translated."
+msgstr "Šiame puslapyje viskas išversta."
+
+msgid "You are not allowed to do this."
+msgstr "Neturite teisės to daryti."
+
+msgid "%1$d of %2$d"
+msgstr "%1$d iš %2$d"
+
+msgid "Saved."
+msgstr "Išsaugota."
+
+msgid "TranslatePress is active, so visitors still see its translations. Collect the texts, take over the translations and check the pages here. When everything is good, deactivate TranslatePress and show the languages."
+msgstr "„TranslatePress“ įjungtas, todėl lankytojai tebemato jo vertimus. Surinkite tekstus, perimkite vertimus ir čia patikrinkite puslapius. Kai viskas bus gerai, išjunkite „TranslatePress“ ir paskelbkite kalbas."
+
+msgid "This site has translations of TranslatePress."
+msgstr "Šioje svetainėje yra „TranslatePress“ vertimų."
+
+msgid "Add its languages and addresses"
+msgstr "Pridėti jo kalbas ir adresus"
+
+msgid "Language"
+msgstr "Kalba"
+
+msgid "Texts translated"
+msgstr "Išversta tekstų"
+
+msgid "Pages ready"
+msgstr "Paruošta puslapių"
+
+msgid "Seen by"
+msgstr "Mato"
+
+msgid "Everyone"
+msgstr "Visi"
+
+msgid "Only you"
+msgstr "Tik jūs"
+
+msgid "Hide"
+msgstr "Paslėpti"
+
+msgid "Show to everyone"
+msgstr "Rodyti visiems"
+
+msgid "Collect texts"
+msgstr "Surinkti tekstus"
+
+msgid "Take from TranslatePress"
+msgstr "Perimti iš TranslatePress"
+
+msgid "Enter a Claude or DeepL key first."
+msgstr "Pirma įveskite Claude arba DeepL raktą."
+
+msgid "Translate automatically"
+msgstr "Versti automatiškai"
+
+msgid "Remove"
+msgstr "Pašalinti"
+
+msgid "Remove this language? Its translations stay saved."
+msgstr "Pašalinti šią kalbą? Jos vertimai liks išsaugoti."
+
+msgid "No languages yet."
+msgstr "Kalbų dar nėra."
+
+msgid "Add a language"
+msgstr "Pridėti kalbą"
+
+msgid "Add"
+msgstr "Pridėti"
+
+msgid "Settings"
+msgstr "Nustatymai"
+
+msgid "Language of the site"
+msgstr "Svetainės kalba"
+
+msgid "The key is set in wp-config.php."
+msgstr "Raktas įrašytas faile wp-config.php."
+
+msgid "The key is saved"
+msgstr "Raktas įrašytas"
+
+msgid "delete the key"
+msgstr "ištrinti raktą"
+
+msgid "Monthly limit, USD"
+msgstr "Mėnesio riba, USD"
+
+msgid "Monthly limit, characters"
+msgstr "Mėnesio riba, ženklais"
+
+msgid "Used this month: %s"
+msgstr "Sunaudota šį mėnesį: %s"
+
+msgid "Get a key at platform.claude.com."
+msgstr "Raktą gausite platform.claude.com."
+
+msgid "Get a key at deepl.com (API Free or API Pro)."
+msgstr "Raktą gausite deepl.com (API Free arba API Pro)."
+
+msgid "%s key"
+msgstr "%s raktas"
+
+msgid "Main translator"
+msgstr "Pagrindinis vertėjas"
+
+msgid "use the other one when this one cannot work"
+msgstr "naudoti kitą, kai šis negali dirbti"
+
+msgid "Claude model"
+msgstr "Claude modelis"
+
+msgid "New texts"
+msgstr "Nauji tekstai"
+
+msgid "translate automatically when a page is published or changed"
+msgstr "versti automatiškai, kai puslapis paskelbiamas ar pakeičiamas"
+
+msgid "About the site"
+msgstr "Apie svetainę"
+
+msgid "One or two sentences, so that the translator knows the subject."
+msgstr "Vienas ar du sakiniai, kad vertėjas suprastų temą."
+
+msgid "Glossary, one term in a line: original = translation"
+msgstr "Žodynėlis, po vieną terminą eilutėje: originalas = vertimas"
+
+msgid "Add a language first."
+msgstr "Pirma pridėkite kalbą."
+
+msgid "Show"
+msgstr "Rodyti"
+
+msgid "All"
+msgstr "Visi"
+
+msgid "Not translated"
+msgstr "Neišversti"
+
+msgid "Automatic"
+msgstr "Automatiniai"
+
+msgid "Checked by a person"
+msgstr "Patikrinti žmogaus"
+
+msgid "Search in originals and translations"
+msgstr "Ieškoti originaluose ir vertimuose"
+
+msgid "Show more"
+msgstr "Rodyti daugiau"
+
+msgid "File"
+msgstr "Failas"
+
+msgid "Download translations"
+msgstr "Atsisiųsti vertimus"
+
+msgid "Download untranslated texts"
+msgstr "Atsisiųsti neišverstus tekstus"
+
+msgid "Upload translations"
+msgstr "Įkelti vertimus"
+
+msgid "Click a text in the page and change its translation here."
+msgstr "Spustelėkite tekstą puslapyje ir pataisykite jo vertimą čia."
+
+msgid "Original"
+msgstr "Originalas"
+
+msgid "Next untranslated"
+msgstr "Kitas neišverstas"
+
+msgid "Hidden texts of this page"
+msgstr "Nematomi šio puslapio tekstai"
+
+msgid "Title and description for Google, picture descriptions."
+msgstr "Pavadinimas ir aprašymas „Google“ paieškai, paveikslėlių aprašai."
+
+msgid "Page"
+msgstr "Puslapis"
+
+msgid "There is no such language."
+msgstr "Tokios kalbos nėra."
+
+msgid "Keep the marks {1} {/1} exactly as in the original."
+msgstr "Ženklai {1} {/1} turi likti tokie pat kaip originale."
+
+msgid "Claude: the monthly limit is reached."
+msgstr "Claude: pasiekta mėnesio riba."
+
+msgid "Claude: the answer is not complete."
+msgstr "Claude: gautas nepilnas atsakymas."
+
+msgid "DeepL: the character limit of the account is reached."
+msgstr "DeepL: pasiekta paskyros ženklų riba."
+
+msgid "DeepL: the monthly limit is reached."
+msgstr "DeepL: pasiekta mėnesio riba."
+
+msgid "Translate page"
+msgstr "Versti puslapį"
+
+msgid "TranslatePress has no such language."
+msgstr "TranslatePress tokios kalbos neturi."
+
