@@ -47,6 +47,8 @@ add_action('admin_post_sitr', function () {
         update_option('sitr_fallback', empty($_POST['fallback']) ? 0 : 1); update_option('sitr_auto', empty($_POST['auto']) ? 0 : 1); update_option('sitr_detect', empty($_POST['detect']) ? 0 : 1);
         if (isset(SITR_MODELS[$_POST['model'] ?? ''])) update_option('sitr_model', $_POST['model']);
         if (isset($_POST['source'], SITR_ALL[$_POST['source']])) { $s = SITR_ALL[$_POST['source']]; if (sitr_source() !== $_POST['source']) update_option('sitr_source_locale', $s[1]); }
+        $all = array_keys(sitr_types()); update_option('sitr_types_off', array_values(array_diff($all, array_map('sanitize_key', (array) ($_POST['types'] ?? [])))), false);
+        update_option('sitr_skip', sanitize_textarea_field(wp_unslash($_POST['skip'] ?? '')), true); sitr_own(true);
         update_option('sitr_about', sanitize_textarea_field(wp_unslash($_POST['about'] ?? '')), false); delete_option('sitr_error');
     }
     wp_safe_redirect(admin_url('admin.php?page=sitr&ok=1')); exit;
@@ -94,11 +96,16 @@ function sitr_page_main() {
     $row('s-mod', __('Claude model', 'site-translate'), $sel('s-mod', 'model', array_map(function ($x) { return $x[0]; }, SITR_MODELS), get_option('sitr_model', 'claude-sonnet-5-6')));
     $row('', __('New texts', 'site-translate'), '<label><input type="checkbox" name="auto" value="1"' . checked((bool) get_option('sitr_auto', 1), true, false) . '> ' . esc_html__('translate automatically when a page is published or changed', 'site-translate') . '</label>');
     $row('', __('Visitors', 'site-translate'), '<label><input type="checkbox" name="detect" value="1"' . checked((bool) get_option('sitr_detect'), true, false) . '> ' . esc_html__('open the site in the language of the visitor’s browser', 'site-translate') . '</label><p class="description">' . esc_html__('A language that the visitor chooses in the menu always wins.', 'site-translate') . '</p>');
+    $off = (array) get_option('sitr_types_off', []); $h = ''; foreach (sitr_types() as $k => $n) $h .= '<label style="margin-right:16px"><input type="checkbox" name="types[]" value="' . esc_attr($k) . '"' . checked(!in_array($k, $off, true), true, false) . '> ' . esc_html($n) . '</label>';
+    $row('', __('What to translate', 'site-translate'), $h);
+    $row('s-sk', __('Do not translate', 'site-translate'), '<textarea id="s-sk" name="skip" rows="4" class="large-text code" placeholder="/blog/">' . esc_textarea(get_option('sitr_skip', '')) . '</textarea><p class="description">' . esc_html__('One address in a line. The page and everything under it stay in the original language. Press “Collect texts” after a change.', 'site-translate') . '</p>');
+    if ($own = sitr_own()) $row('', __('Own pages of the site', 'site-translate'), '<code>' . implode('</code> <code>', array_map('esc_html', array_keys($own))) . '</code><p class="description">' . esc_html__('The site already has these pages under a language address. They are shown instead of a translation and are not changed.', 'site-translate') . '</p>');
     $row('s-ab', __('About the site', 'site-translate'), '<textarea id="s-ab" name="about" rows="3" class="large-text">' . esc_textarea(get_option('sitr_about', '')) . '</textarea><p class="description">' . esc_html__('One or two sentences, so that the translator knows the subject.', 'site-translate') . '</p>');
     $by = get_option('sitr_engine_lang', []);
     foreach ($l as $k => $x) $row('t-' . $k, $x['name'], $sel('b-' . $k, 'by[' . $k . ']', ['' => __('Main translator', 'site-translate')] + SITR_ENGINES, $by[$k] ?? '') . '<p><label for="t-' . esc_attr($k) . '">' . esc_html__('Glossary, one term in a line: original = translation', 'site-translate') . '</label></p><textarea id="t-' . esc_attr($k) . '" name="terms[' . esc_attr($k) . ']" rows="6" class="large-text code">' . esc_textarea(get_option('sitr_terms_' . $k, '')) . '</textarea>');
     echo '</table>'; submit_button(__('Save', 'site-translate')); echo '</form></div>';
 }
+function sitr_types() { $o = []; foreach (get_post_types([], 'objects') as $k => $t) if (is_post_type_viewable($t) && !in_array($k, ['attachment', 'elementor_library', 'e-floating-buttons'], true)) $o[$k] = $t->labels->name; return $o; }
 function sitr_first($title) { echo '<div class="wrap"><h1>' . esc_html($title) . '</h1><p>' . esc_html__('Add a language first.', 'site-translate') . '</p></div>'; }
 function sitr_lang_select($id, $cur = '') { echo '<select id="' . $id . '" aria-label="' . esc_attr__('Language', 'site-translate') . '">'; foreach (sitr_langs() as $k => $x) echo '<option value="' . esc_attr($k) . '"' . selected($k, $cur, false) . '>' . esc_html($x['name']) . '</option>'; echo '</select>'; }
 function sitr_page_texts() {
@@ -114,21 +121,13 @@ function sitr_page_edit() {
     echo '<span id="se-pc"></span></header><p class="se-tip">' . esc_html__('Click a text in the page and change its translation here.', 'site-translate') . '</p><div id="se-box" hidden><label>' . esc_html__('Original', 'site-translate') . '</label><div id="se-src"></div><label for="se-dst">' . esc_html__('Translation', 'site-translate') . '</label><textarea id="se-dst" rows="6"></textarea><p id="se-marks" class="description"></p><p><button type="button" class="button button-primary" id="se-save">' . esc_html__('Save', 'site-translate') . '</button> <button type="button" class="button" id="se-next">' . esc_html__('Next untranslated', 'site-translate') . '</button></p><p id="se-say" role="status"></p></div><details><summary>' . esc_html__('Hidden texts of this page', 'site-translate') . '</summary><p class="description">' . esc_html__('Title and description for Google, picture descriptions.', 'site-translate') . '</p><div id="se-rest"></div></details></aside><iframe id="se-fr" title="' . esc_attr__('Page', 'site-translate') . '"></iframe></div>';
 }
 
-/** Every address of the site that can be translated. */
-function sitr_paths() {
-    $o = ['/' => 1];
-    foreach (get_posts(['post_type' => array_diff(array_keys(array_filter(get_post_types([], 'objects'), 'is_post_type_viewable')), ['attachment', 'elementor_library', 'e-floating-buttons']), 'post_status' => 'publish', 'numberposts' => -1, 'fields' => 'ids', 'has_password' => false]) as $i) $o[sitr_path(get_permalink($i))] = 1;
-    foreach (get_taxonomies(['public' => true]) as $t) if (!in_array($t, ['post_tag', 'category', 'post_format'], true) || get_option('show_on_front') !== 'page') { $x = get_terms(['taxonomy' => $t, 'hide_empty' => true]); if (!is_wp_error($x)) foreach ($x as $y) $o[sitr_path(get_term_link($y))] = 1; }
-    return array_values(array_filter(apply_filters('sitr_paths', array_map('strval', array_keys($o))), function ($p) { return strpos($p, '?') === false; }));
-}
-
 /* ---------- REST ---------- */
 add_action('rest_api_init', function () {
     $can = function () { return sitr_can(); };
     $lang = function ($q) { $k = (string) $q->get_param('lang'); return isset(sitr_langs()[$k]) ? $k : ''; };
     $r = function ($p, $m, $f) use ($can, $lang) { register_rest_route('site-translate/v1', $p, ['methods' => $m, 'permission_callback' => $can, 'callback' => function ($q) use ($f, $lang) { $k = $lang($q); return $k === '' ? new WP_Error('sitr', __('There is no such language.', 'site-translate'), ['status' => 400]) : $f($q, $k); }]); };
-    $r('/paths', 'GET', 'sitr_paths');
-    $r('/recount', 'POST', function ($q, $k) { if ($q->get_param('scanned')) delete_option('sitr_again'); sitr_recount($k); $s = sitr_stats($k); return ['texts' => $s[0], 'done' => $s[1], 'pages' => $s[2], 'ready' => $s[3]]; });
+    $r('/paths', 'GET', function () { return sitr_paths(); });
+    $r('/recount', 'POST', function ($q, $k) { if ($q->get_param('scanned')) { delete_option('sitr_again'); sitr_prune(); } sitr_recount($k); $s = sitr_stats($k); return ['texts' => $s[0], 'done' => $s[1], 'pages' => $s[2], 'ready' => $s[3]]; });
     $r('/trp', 'POST', function ($q, $k) { return sitr_trp_import($k); });
     $r('/auto', 'POST', function ($q, $k) { @set_time_limit(180); $x = sitr_auto($k); if (!is_wp_error($x) && !$x['left']) sitr_recount($k); return $x; });
     $r('/save', 'POST', function ($q, $k) { $x = sitr_save($k, (string) $q->get_param('src'), (string) $q->get_param('dst'), 2); if ($x !== true) return new WP_Error('sitr', $x === 'no language' ? $x : __('Keep the marks {1} {/1} exactly as in the original.', 'site-translate'), ['status' => 400]); sitr_recount($k); return ['ok' => 1]; });

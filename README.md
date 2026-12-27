@@ -45,6 +45,16 @@ define('SITR_DEEPL_KEY', '...');
 
 Addresses (the HTML element `address`) and anything inside an element with `translate="no"`, `data-no-translation` or the class `notranslate`.
 
+## Moving from TranslatePress
+
+*Translations > Moving from TranslatePress*, or the command line. Visitors see TranslatePress until the third step.
+
+1. **Prepare** reads every page once and takes over languages, addresses and translations, also the texts of the cart, the checkout and messages: `wp sitr-move prepare --pause=1`
+2. **Check** compares pages: `wp sitr-move check --n=5`. More exact, because your own snippets then run as they will after the switch: `wp sitr-move snap --n=12` before the switch and `wp sitr-move compare --show=1` after it.
+3. **Switch**: `wp sitr-move go`. All languages change at once. If a language does not open, TranslatePress is switched on again by itself. One click or `wp sitr-move back` brings TranslatePress back. Do not delete it for some weeks.
+
+A site whose original language has its own part in the address (`/lt/shop/`) keeps it. `wp sitr-move missing --lang=de` tells which texts TranslatePress had not translated. On a shared server start long commands with `setsid`, because a web terminal may close. Try it on a copy of the site first.
+
 ## Own code that talks to TranslatePress
 
 If your site has snippets that use TranslatePress, turn on the compatibility layer in `wp-config.php`:
@@ -53,7 +63,7 @@ If your site has snippets that use TranslatePress, turn on the compatibility lay
 define('SITR_TRP_COMPAT', true);
 ```
 
-It provides `$TRP_LANGUAGE`, the filter `trp_translated_html` and `TRP_Translate_Press::get_trp_instance()` with `settings` (`get_settings`), `url_converter` (`get_url_for_language`, `get_abs_home`) and `query` (`get_table_name`). Nothing else of TranslatePress is provided. It is not available in AJAX requests, and it does nothing while TranslatePress is active.
+It provides `$TRP_LANGUAGE`, the filter `trp_translated_html` and `TRP_Translate_Press::get_trp_instance()` with `settings` (`get_settings`), `url_converter` (`get_url_for_language`, `get_abs_home`) and `query` (`get_table_name`). `get_locale()` gives the language of the page to snippets, the theme's `functions.php` and mu-plugins, also in requests of the cart and checkout, and redirects on `init` see the whole address (`/de/...`). Nothing else of TranslatePress is provided, and it does nothing while TranslatePress is active.
 
 ## Not supported yet
 
