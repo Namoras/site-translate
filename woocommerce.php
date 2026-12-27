@@ -170,10 +170,15 @@ add_filter('woocommerce_order_item_name', function ($h, $item) {
     if ($t === $name && $p instanceof WC_Product_Variation) { /* "Goose patch - Iron-on" is put together from two texts */
         $title = $p->get_title(); if ($title === '' || strpos($name, $title) !== 0) return $h;
         $rest = substr($name, strlen($title)); $t = sitr_t($title, $L);
-        foreach (array_filter($p->get_variation_attributes()) as $a) $rest = str_replace((string) $a, sitr_t((string) $a, $L), $rest);
+        foreach (array_filter($p->get_variation_attributes()) as $k => $a) { /* an attribute of the shop (pa_color) has "white" there and "White" in the name */
+            $tax = preg_replace('~^attribute_~', '', (string) $k); if (taxonomy_exists($tax) && ($x = get_term_by('slug', $a, $tax))) $a = $x->name;
+            $rest = str_replace((string) $a, sitr_t((string) $a, $L), $rest);
+        }
         $t .= $rest;
     }
-    return $t === $name ? $h : str_replace([$name, esc_html($name)], esc_html($t), $h);
+    if ($t === $name) return $h;
+    if (strpos($name, '<') !== false && strpos($h, $name) !== false) return str_replace($name, wp_kses_post($t), $h); /* some themes put "<span> - </span>" between the product and its colour, and WooCommerce shows it as a tag */
+    return str_replace([$name, esc_html($name)], esc_html($t), $h);
 }, 20, 2);
 add_filter('woocommerce_order_item_display_meta_key', function ($x) { $L = sitr_order_lang(); return $L === '' ? $x : sitr_piece($x, $L); }, 20);
 /* A value is translated only when the shop wrote it: the values of a variation. Everything else may be typed by the customer, "Rose" on a patch, and stays exactly so. */

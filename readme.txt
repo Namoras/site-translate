@@ -2,13 +2,16 @@
 Tags: translation, multilingual, deepl, claude, language
 Requires at least: 6.0
 Requires PHP: 7.4
-Stable tag: 1.16.1
+Stable tag: 1.16.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Translates the whole site: click a text to edit it, or translate automatically with Claude or DeepL. Free.
 
 == Changelog ==
+
+= 1.16.2 =
+* The name of a variation in an e-mail and in an invoice: marks such as <span> that a theme puts between the product and its colour are no longer shown as text, and the colour is translated.
 
 = 1.16.1 =
 * An e-mail about an order in a language without a language pack of WooCommerce no longer keeps words of the administration.
