@@ -2,7 +2,11 @@
 Tags: translation, multilingual, deepl, claude, language
 Requires at least: 6.0
 Requires PHP: 7.4
+<<<<<<< HEAD
 Stable tag: 1.8.0
+=======
+Stable tag: 1.7.1
+>>>>>>> origin/main
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -10,10 +14,15 @@ Translates the whole site: click a text to edit it, or translate automatically w
 
 == Changelog ==
 
+<<<<<<< HEAD
 = 1.8.0 =
 * Every part can be switched off: addresses, titles and descriptions, descriptions of pictures, structured data, e-mails, hreflang, sitemap.
 * Editors and other roles may be allowed to translate, without access to keys and settings.
 * Tools: a report for help, settings in a file for another site, a fresh start, what happens when the plugin is deleted.
+=======
+= 1.7.1 =
+* Prices and numbers that stand alone are written the way each language does: €1,200 becomes 1.200 € in German.
+>>>>>>> origin/main
 
 = 1.7.0 =
 * New pages get a translated address by themselves. Long addresses end with a whole word, also in Cyrillic and Greek.
