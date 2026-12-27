@@ -245,4 +245,5 @@ require_once SITR_DIR . 'engine.php';
 require_once SITR_DIR . 'front.php';
 require_once SITR_DIR . 'auto.php';
 require_once SITR_DIR . 'translatepress.php';
+add_action('plugins_loaded', function () { if (class_exists('WooCommerce')) require_once SITR_DIR . 'woocommerce.php'; });
 require_once SITR_DIR . 'admin.php';
