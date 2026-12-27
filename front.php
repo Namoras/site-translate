@@ -83,6 +83,9 @@ add_action('wp_head', function () {
     echo '<script>(function(s,v){try{if(document.referrer&&new URL(document.referrer).host===location.host)return;var c=null;try{c=localStorage.getItem("sitr-lang")}catch(x){}var go=function(k){location.replace(v[k][1]+location.search+location.hash)};if(c){if(v[c])go(c);return}var l=navigator.languages||[navigator.language||""];for(var i=0;i<l.length;i++){var x=l[i].toLowerCase(),b=x.split("-")[0];if(b==="nb"||b==="nn")b="no";if(b===s)return;for(var k in v)if(v[k][0]===x){go(k);return}for(k in v){var y=v[k][0].split("-")[0];if((y==="nb"?"no":y)===b){go(k);return}}}}catch(e){}})(' . wp_json_encode(sitr_source()) . ',' . wp_json_encode($to, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) . ")</script>\n";
 }, 1);
 
+/* A translation is often longer than the original: "Punktwolkenwerkzeuge" in a narrow table. On a phone long words are divided, so that the page does not become wider than the screen. */
+add_action('wp_head', function () { if (sitr_lang() !== '' && apply_filters('sitr_divide_words', true)) echo "<style>@media(max-width:600px){h1,h2,h3,h4,h5,h6,p,li,dt,dd,th,td{hyphens:auto;overflow-wrap:break-word}th,td{overflow-wrap:anywhere}}</style>\n"; }, 3);
+
 /* ---------- Sitemap of WordPress ---------- */
 add_action('init', function () {
     $on = array_filter(array_keys(sitr_langs()), 'sitr_public');
