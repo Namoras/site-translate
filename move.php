@@ -84,6 +84,8 @@ function sitr_move_go() {
     update_option('sitr_langs', $l); sitr_langs(true); foreach ($show as $k) sitr_mark($k);
     update_option('sitr_moved', ['plugins' => $off, 'langs' => $was, 'time' => time(), 'look' => $look], false);
     update_option('active_plugins', array_values(array_diff((array) get_option('active_plugins', []), $off))); /* its own clean-up is not started, so everything stays as it was for the way back */
+    /* Yoast remembers the address of a page as it was when somebody opened it first: with TranslatePress it may be /eng/x/ or /et/x/. Emptied, it is made again. */
+    if (function_exists('YoastSEO')) try { YoastSEO()->helpers->indexable->reset_permalink_indexables(); } catch (Throwable $e) { unset($e); }
     sitr_move_flush(); $bad = [];
     foreach ($show as $k) { $x = sitr_move_get(sitr_address('/', $k)); if (is_wp_error($x) || wp_remote_retrieve_response_code($x) !== 200) $bad[] = $k; }
     if ($bad) { sitr_move_back(); /* translators: %s: languages */ return new WP_Error('sitr', sprintf(__('These languages did not open, so TranslatePress was switched on again: %s', 'site-translate'), implode(', ', $bad))); }

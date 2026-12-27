@@ -92,6 +92,13 @@ add_action('init', function () { if (get_option('sitr_db') !== '6') sitr_install
 function sitr_prefix() { return (string) get_option('sitr_prefix', ''); }
 /** An address of this site without that part. */
 function sitr_bare($u) { $x = sitr_prefix(); return $x === '' ? $u : preg_replace('~^((?:https?:)?//' . preg_quote((string) wp_parse_url((string) get_option('home'), PHP_URL_HOST), '~') . '(?::\d+)?)?(' . preg_quote(sitr_base(), '~') . ')/' . preg_quote($x, '~') . '(?=[/?#]|$)~i', '$1$2', (string) $u); }
+/** The same without the part of any language and with the original address parts: other plugins may have remembered /eng/x/ as the address of a page. */
+function sitr_plain($u) {
+    $v = sitr_bare($u); if ($v !== $u) return $v;
+    if (!preg_match('~^((?:https?:)?//' . preg_quote((string) wp_parse_url((string) get_option('home'), PHP_URL_HOST), '~') . '(?::\d+)?)?' . preg_quote(sitr_base(), '~') . '/(' . SITR_CODE . ')(/[^?#]*)?([?#].*)?$~i', (string) $u, $m)) return $u;
+    $p = ($m[3] ?? '') !== '' ? $m[3] : '/'; if (!isset(sitr_langs()[$m[2]]) || isset(sitr_own()[sitr_base() . '/' . $m[2] . $p])) return $u;
+    return $m[1] . sitr_base() . sitr_slug_path($p, $m[2], true) . ($m[4] ?? '');
+}
 function sitr_site($path) { $h = rtrim((string) get_option('home'), '/') . $path; return is_ssl() ? set_url_scheme($h, 'https') : $h; }
 /* As in TranslatePress: while the original is shown, the address of the site itself ends with /lt, so WordPress finds the pages and makes the links by itself. */
 add_filter('home_url', function ($u) {
