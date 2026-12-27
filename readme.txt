@@ -2,13 +2,16 @@
 Tags: translation, multilingual, deepl, claude, language
 Requires at least: 6.0
 Requires PHP: 7.4
-Stable tag: 1.13.0
+Stable tag: 1.13.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Translates the whole site: click a text to edit it, or translate automatically with Claude or DeepL. Free.
 
 == Changelog ==
+
+= 1.13.1 =
+* A name in braces inside a text, such as {vendor_count} in a cookie banner, stays as it is, so the script finds it and puts the value there.
 
 = 1.13.0 =
 * Texts that a script writes into the page (tabs, calculators) are translated: list them in Settings.

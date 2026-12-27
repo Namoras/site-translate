@@ -147,7 +147,7 @@ class Sitr_Page {
             } else {
                 $s = ''; $tags = []; $no = 0; $id = [];
                 for ($i = $a; $i <= $b; $i++) {
-                    if ($r[$i][0] === 't') { $s .= str_replace(['{', '}'], ['(', ')'], html_entity_decode($r[$i][1], ENT_QUOTES | ENT_HTML5, 'UTF-8')); continue; }
+                    if ($r[$i][0] === 't') { $s .= sitr_braces(html_entity_decode($r[$i][1], ENT_QUOTES | ENT_HTML5, 'UTF-8')); continue; }
                     if ($r[$i][0] === 'c') { $k = '{/' . $id[$pair[$i]] . '}'; $tags[$k] = $r[$i][1]; }
                     else { $id[$i] = ++$no; $k = '{' . $no . ($r[$i][0] === 'v' ? '/' : '') . '}'; $tags[$k] = $this->tag($r[$i]); }
                     $s .= $k;
