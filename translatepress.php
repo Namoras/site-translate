@@ -1,0 +1,67 @@
+<?php
+/**
+ * Moving from TranslatePress. Its tables are only read, never changed.
+ * While TranslatePress is active it goes on serving visitors: this plugin only collects texts and takes over the finished translations.
+ */
+if (!defined('ABSPATH')) exit;
+function sitr_trp_settings() { $s = get_option('trp_settings', []); return is_array($s) && !empty($s['default-language']) ? $s : []; }
+/** [our language => its locale in TranslatePress] */
+function sitr_trp_langs() {
+    $s = sitr_trp_settings(); $o = []; if (!$s) return $o;
+    foreach ((array) ($s['translation-languages'] ?? []) as $x) if ($x !== $s['default-language']) { $k = strtolower($s['url-slugs'][$x] ?? substr($x, 0, 2)); if (preg_match('~^' . SITR_CODE . '$~', $k)) $o[$k] = $x; }
+    return $o;
+}
+/** Adds the languages of TranslatePress with the same addresses. They stay hidden. */
+function sitr_trp_add() {
+    $l = sitr_langs(true);
+    foreach (sitr_trp_langs() as $k => $x) if (!isset($l[$k])) { $n = $x; foreach (SITR_ALL as $a) if ($a[1] === $x) $n = $a[0]; if ($n === $x && isset(SITR_ALL[substr($x, 0, 2)])) $n = SITR_ALL[substr($x, 0, 2)][0]; $l[$k] = ['name' => $n, 'locale' => $x, 'public' => 0]; }
+    update_option('sitr_langs', $l); sitr_langs(true);
+    foreach (sitr_trp_langs() as $k => $x) sitr_trp_slugs($k, $x);
+}
+function sitr_trp_has($t) { global $wpdb; return $wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $wpdb->esc_like($t))) === $t; }
+function sitr_trp_slugs($k, $loc) {
+    global $wpdb; $m = sitr_slugs($k, true); $a = $wpdb->prefix . 'trp_slug_originals'; $b = $wpdb->prefix . 'trp_slug_translations'; $n = 0;
+    $rows = []; /* older versions kept the addresses of posts in post meta; the newer tables win */
+    foreach (['_trp_automatically_translated_slug_' . strtolower($loc), '_trp_translated_slug_' . strtolower($loc)] as $x) $rows = array_merge($rows, $wpdb->get_results($wpdb->prepare("SELECT p.post_name o, m.meta_value t FROM $wpdb->postmeta m JOIN $wpdb->posts p ON p.ID = m.post_id WHERE m.meta_key = %s", $x)));
+    if (sitr_trp_has($a) && sitr_trp_has($b)) $rows = array_merge($rows, $wpdb->get_results($wpdb->prepare("SELECT o.original o, t.translated t FROM $a o JOIN $b t ON t.original_id = o.id WHERE t.language = %s AND t.translated <> ''", $loc)));
+    $new = [];
+    foreach ($rows as $r) { $o = rawurldecode($r->o); $t = rawurldecode($r->t); if ($o === '' || $t === '' || strpbrk($o . $t, '/?#') !== false) continue; if ($t === $o) unset($new[$o]); else $new[$o] = $t; }
+    foreach ($new as $o => $t) if (!isset($m[$o]) && !in_array($t, $m, true)) { $m[$o] = $t; $n++; }
+    update_option('sitr_slugs_' . $k, $m); sitr_slugs($k, true);
+    return $n;
+}
+/** The same text the way we compare it: real characters instead of HTML codes, single spaces. */
+function sitr_trp_same($s) { return sitr_norm(str_replace(['{', '}'], ['(', ')'], html_entity_decode(html_entity_decode((string) $s, ENT_QUOTES | ENT_HTML5, 'UTF-8'), ENT_QUOTES | ENT_HTML5, 'UTF-8'))); }
+/**
+ * Fills our missing texts from TranslatePress. It translates every piece between two tags alone, we translate whole sentences,
+ * so a sentence is put together from its pieces, exactly as visitors see it now. A sentence is taken only when all its pieces are translated.
+ */
+function sitr_trp_import($k) {
+    global $wpdb; $loc = sitr_trp_langs()[$k] ?? ''; if ($loc === '') return new WP_Error('sitr', __('TranslatePress has no such language.', 'site-translate'));
+    @set_time_limit(300);
+    $cut = function ($s) { return preg_split('~(\{/?\d+/?\})~', $s, -1, PREG_SPLIT_DELIM_CAPTURE); };
+    $mine = $wpdb->get_results($wpdb->prepare('SELECT src FROM ' . sitr_tbl() . " WHERE lang = %s AND dst = ''", $k)); $want = [];
+    foreach ($mine as $r) foreach (array_merge([$r->src], $cut($r->src)) as $x) { $x = trim($x); if (sitr_has_words($x)) $want[md5($x)] = null; }
+    $def = strtolower(sitr_trp_settings()['default-language']); $has = 0;
+    foreach ([$wpdb->prefix . 'trp_gettext_' . strtolower($loc), $wpdb->prefix . 'trp_dictionary_' . $def . '_' . strtolower($loc)] as $t) { /* texts of the pages win over texts of plugins */
+        if (!sitr_trp_has($t)) continue;
+        for ($id = 0; $rows = $wpdb->get_results($wpdb->prepare("SELECT id, original, translated, status FROM $t WHERE id > %d ORDER BY id LIMIT 3000", $id)); ) foreach ($rows as $r) {
+            $id = (int) $r->id; if ((int) $r->status === 0 || trim((string) $r->translated) === '') continue;
+            $h = md5(sitr_trp_same($r->original)); if (!array_key_exists($h, $want)) continue;
+            $st = (int) $r->status === 2 ? 2 : 1; if ($want[$h] && $want[$h][1] > $st) continue;
+            $want[$h] = [sitr_trp_same($r->translated), $st]; $has++;
+        }
+    }
+    $n = 0;
+    foreach ($mine as $r) {
+        $w = $want[md5($r->src)] ?? null; $out = $w ? $w[0] : ''; $st = $w ? $w[1] : 2;
+        if (!$w && strpos($r->src, '{') !== false) foreach ($cut($r->src) as $x) {
+            if ($x === '' || $x[0] === '{' || !sitr_has_words($x)) { $out .= $x; continue; }
+            $p = $want[md5(trim($x))] ?? null; if (!$p) { $out = ''; break; }
+            $out .= (ltrim($x) !== $x ? ' ' : '') . $p[0] . (rtrim($x) !== $x ? ' ' : ''); $st = min($st, $p[1]);
+        }
+        if ($out !== '' && sitr_save($k, $r->src, $out, $st) === true) $n++;
+    }
+    sitr_recount($k);
+    return ['found' => $has, 'saved' => $n, 'left' => sitr_left($k)];
+}

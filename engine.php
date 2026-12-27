@@ -1,0 +1,172 @@
+<?php
+/** Finds the texts of a finished page and puts the translations in their place. Nothing else in the page changes. */
+if (!defined('ABSPATH')) exit;
+/* Tags inside a sentence. Everything else ends the sentence. */
+const SITR_INLINE = ['a', 'abbr', 'b', 'strong', 'em', 'i', 'span', 'small', 'code', 'kbd', 'u', 's', 'sub', 'sup', 'mark', 'font', 'q', 'cite', 'time', 'var', 'wbr', 'img', 'bdi', 'ins', 'del', 'label'];
+const SITR_VOID = ['img', 'wbr', 'br', 'hr', 'input', 'meta', 'link', 'source', 'area', 'base', 'col', 'embed', 'param', 'track'];
+
+/** The page as a list of [kind, text, tag name]: t - text, o - opening tag, c - closing tag, v - tag without content, x - leave as it is. */
+function sitr_tokens($html) {
+    $out = []; $n = strlen($html); $i = 0;
+    while ($i < $n) {
+        if ($html[$i] !== '<') { $e = strpos($html, '<', $i); if ($e === false) $e = $n; $out[] = ['t', substr($html, $i, $e - $i), '']; $i = $e; continue; }
+        if (substr($html, $i, 4) === '<!--') { $e = strpos($html, '-->', $i + 4); $e = $e === false ? $n : $e + 3; $out[] = ['x', substr($html, $i, $e - $i), '!']; $i = $e; continue; }
+        if (!preg_match('~\G<(/?)([a-zA-Z][a-zA-Z0-9:-]*)|\G<[!?]~', $html, $m, 0, $i)) { $out[] = ['t', '<', '']; $i++; continue; }
+        /* end of the tag, quotes respected */
+        $j = $i + strlen($m[0]);
+        while ($j < $n) { $k = strcspn($html, "\"'>", $j); $j += $k; if ($j >= $n || $html[$j] === '>') break; $q = strpos($html, $html[$j], $j + 1); if ($q === false) { $j = $n; break; } $j = $q + 1; }
+        $e = min($n, $j + 1); $raw = substr($html, $i, $e - $i); $i = $e;
+        if (!isset($m[2])) { $out[] = ['x', $raw, '!']; continue; }
+        $name = strtolower($m[2]);
+        if ($m[1] === '/') { $out[] = ['c', $raw, $name]; continue; }
+        if (in_array($name, ['script', 'style', 'textarea', 'svg', 'template', 'noscript', 'iframe', 'pre', 'math'], true) && substr($raw, -2) !== '/>') {
+            $e = stripos($html, '</' . $name, $i); if ($e === false) $e = $n; else { $e = strpos($html, '>', $e); $e = $e === false ? $n : $e + 1; }
+            $out[] = ['x', $raw . substr($html, $i, $e - $i), $name]; $i = $e; continue;
+        }
+        $out[] = [in_array($name, SITR_VOID, true) || substr($raw, -2) === '/>' ? 'v' : 'o', $raw, $name];
+    }
+    return $out;
+}
+function sitr_attr($tag, $a) { return preg_match('~\s' . $a . '\s*=\s*(?:"([^"]*)"|\'([^\']*)\'|([^\s>"\']+))~i', $tag, $m) ? html_entity_decode($m[1] !== '' ? $m[1] : (isset($m[2]) && $m[2] !== '' ? $m[2] : (isset($m[3]) ? $m[3] : '')), ENT_QUOTES | ENT_HTML5, 'UTF-8') : null; }
+function sitr_set_attr($tag, $a, $v) { return preg_replace_callback('~(\s' . $a . '\s*=\s*)(?:"[^"]*"|\'[^\']*\'|[^\s>"\']+)~i', function ($m) use ($v) { return $m[1] . '"' . htmlspecialchars($v, ENT_COMPAT | ENT_HTML5, 'UTF-8', true) . '"'; }, $tag, 1); }
+/** Names of the attributes of a tag that hold text for people. */
+function sitr_text_attrs($tag, $name) {
+    $r = [];
+    if ($name === 'meta') { $k = strtolower((string) (sitr_attr($tag, 'name') ?: sitr_attr($tag, 'property'))); return in_array($k, ['description', 'og:title', 'og:description', 'og:image:alt', 'twitter:title', 'twitter:description'], true) ? ['content'] : []; }
+    if ($name === 'link' || $name === 'iframe') return $r;
+    foreach (['alt', 'title', 'placeholder', 'aria-label', 'data-title'] as $a) if (stripos($tag, $a . '=') !== false) $r[] = $a;
+    if ($name === 'input' && preg_match('/^(submit|button|reset)$/i', (string) sitr_attr($tag, 'type'))) $r[] = 'value';
+    return $r;
+}
+function sitr_plain($s) { return trim(preg_replace('/ {2,}/', ' ', preg_replace('~\{/?\d+/?\}~', '', $s))); }
+class Sitr_Page {
+    public $need = []; public $words = []; private $same = []; private $p = []; private $lang; private $edit; private $body = false; private $side = 0; private $title = false; private $tt = '';
+    function __construct($html, $lang, $edit = false) {
+        $this->lang = $lang; $this->edit = $edit; $run = []; $skip = ''; $deep = 0;
+        foreach (sitr_tokens($html) as $t) {
+            if ($skip !== '') { /* inside an element that must not be translated */
+                if ($t[2] === $skip) { if ($t[0] === 'o') $deep++; elseif ($t[0] === 'c' && --$deep === 0) $skip = ''; }
+                $this->p[] = in_array($t[0], ['o', 'v'], true) ? ['g', $t[1], $t[2], 1] : $t[1]; continue;
+            }
+            if ($t[0] === 'o' && preg_match('~\stranslate\s*=\s*["\']?no|\sdata-no-translation\b|\sclass\s*=\s*["\'][^"\']*\bnotranslate\b|\sid\s*=\s*["\']wpadminbar~i', $t[1])) { $this->run($run); $run = []; $skip = $t[2]; $deep = 1; $this->p[] = ['g', $t[1], $t[2], 1]; continue; }
+            if ($t[0] === 't' || (in_array($t[2], SITR_INLINE, true) && $t[0] !== 'x')) { $run[] = $t; continue; }
+            $this->run($run); $run = [];
+            if ($t[0] === 'o' && $t[2] === 'body') $this->body = true;
+            if (in_array($t[2], ['nav', 'aside', 'header', 'footer'], true)) $this->side = max(0, $this->side + ($t[0] === 'o' ? 1 : -1)); /* menus are the same everywhere: they do not count as the text of the page */
+            if ($t[2] === 'title') $this->title = $t[0] === 'o' && !$this->body;
+            $this->p[] = $t[0] === 'o' || $t[0] === 'v' ? $this->tag($t) : ($t[2] === 'script' ? ['s', $t[1]] : $t[1]);
+        }
+        $this->run($run);
+        if ($this->tt !== '') $this->words[$this->tt] = max($this->words[$this->tt], (int) ceil(array_sum($this->words) * .2)); /* without its title a page is never ready */
+        $all = []; foreach ($this->words as $h => $_) $all[$h] = sitr_plain($this->need[$h]);
+        foreach ($this->need as $h => $x) if (!isset($this->words[$h]) && mb_strlen($x) >= 12) foreach ($all as $k => $y) if (strpos($y, $x) === 0) { $this->same[$h] = $this->need[$k]; unset($this->need[$h]); break; }
+    }
+    private function word($s) {
+        $h = md5($s);
+        if (!isset($this->same[$h])) return sitr_get($s, $this->lang);
+        $t = sitr_get($s, $this->lang) ?? sitr_get($this->same[$h], $this->lang); if ($t === null) return null;
+        $t = sitr_plain($t); return mb_strlen($t) > 110 ? preg_replace('/[\s,;:.–-]+\S*$/u', '', mb_substr($t, 0, 110)) : rtrim($t, ' .:');
+    }
+    private function want($s, $count = false) { $s = sitr_norm($s); if (!sitr_has_words($s)) return ''; $h = md5($s); $this->need[$h] = $s; if ($count) $this->words[$h] = $this->side ? ($this->words[$h] ?? 0) : max(1, count(preg_split('/\s+/u', trim(preg_replace('~\{/?\d+/?\}~', ' ', $s))))); if ($count && $this->title) $this->tt = $h; return $s; }
+    private function tag($t) { foreach (sitr_text_attrs($t[1], $t[2]) as $a) $this->want((string) sitr_attr($t[1], $a), $t[2] === 'meta' && $a === 'content' && sitr_attr($t[1], 'name') === 'description'); return ['g', $t[1], $t[2], 0]; }
+    private function raw($t) { $this->p[] = $t[0] === 'o' || $t[0] === 'v' ? $this->tag($t) : $t[1]; }
+    /** Splits a piece between two block tags into texts. */
+    private function run(array $r) {
+        $n = count($r);
+        if (!$n) return;
+        $pair = []; $st = [];
+        for ($i = 0; $i < $n; $i++) {
+            if ($r[$i][0] === 'o') $st[] = $i;
+            elseif ($r[$i][0] === 'c') { for ($k = count($st) - 1; $k >= 0; $k--) if ($r[$st[$k]][2] === $r[$i][2]) { $pair[$st[$k]] = $i; $pair[$i] = $st[$k]; $st = array_slice($st, 0, $k); break; } }
+        }
+        $cut = [];
+        for ($i = 0; $i < $n; $i++) if (($r[$i][0] === 'o' || $r[$i][0] === 'c') && !isset($pair[$i])) $cut[] = $i;
+        $a = 0; $cut[] = $n;
+        foreach ($cut as $c) { $this->seg($r, $pair, $a, $c - 1); if ($c < $n) $this->raw($r[$c]); $a = $c + 1; }
+    }
+    private function letters($r, $a, $b) { for ($i = $a; $i <= $b; $i++) if ($r[$i][0] === 't' && preg_match('/\p{L}/u', html_entity_decode($r[$i][1], ENT_QUOTES | ENT_HTML5, 'UTF-8'))) return true; return false; }
+    private function seg($r, $pair, $a, $b) {
+        $end = [];
+        while ($a <= $b) { /* take off what is not a part of the text */
+            $x = $r[$a];
+            if ($x[0] === 't' && !preg_match('/\S/u', $x[1])) { $this->p[] = $x[1]; $a++; continue; }
+            if ($x[0] === 'v') { $this->raw($x); $a++; continue; }
+            if ($x[0] === 'o' && isset($pair[$a])) {
+                if ($pair[$a] > $b) break;
+                if ($pair[$a] === $b) { $this->raw($x); $a++; $end[] = $r[$b]; $b--; continue; }
+                if (!$this->letters($r, $a, $pair[$a])) { for ($i = $a, $z = $pair[$a]; $i <= $z; $i++) $this->raw($r[$i]); $a = $z + 1; continue; }
+            }
+            $x = $r[$b];
+            if ($x[0] === 't' && !preg_match('/\S/u', $x[1])) { $end[] = $x; $b--; continue; }
+            if ($x[0] === 'v') { $end[] = $x; $b--; continue; }
+            if ($x[0] === 'c' && isset($pair[$b]) && $pair[$b] > $a && !$this->letters($r, $pair[$b], $b)) { for ($i = $b, $z = $pair[$b]; $i >= $z; $i--) $end[] = $r[$i]; $b = $z - 1; continue; }
+            break;
+        }
+        if ($a <= $b) {
+            $own = false; /* words beside the inner tags? If not, every inner tag is a text of its own */
+            for ($i = $a; $i <= $b; $i++) { if ($r[$i][0] === 'o') { $i = $pair[$i]; continue; } if ($r[$i][0] === 't' && $this->letters($r, $i, $i)) { $own = true; break; } }
+            if (!$own) {
+                for ($i = $a; $i <= $b; $i++) { if ($r[$i][0] === 'o') { $this->seg($r, $pair, $i, $pair[$i]); $i = $pair[$i]; } else $this->raw($r[$i]); }
+            } else {
+                $s = ''; $tags = []; $no = 0; $id = [];
+                for ($i = $a; $i <= $b; $i++) {
+                    if ($r[$i][0] === 't') { $s .= str_replace(['{', '}'], ['(', ')'], html_entity_decode($r[$i][1], ENT_QUOTES | ENT_HTML5, 'UTF-8')); continue; }
+                    if ($r[$i][0] === 'c') { $k = '{/' . $id[$pair[$i]] . '}'; $tags[$k] = $r[$i][1]; }
+                    else { $id[$i] = ++$no; $k = '{' . $no . ($r[$i][0] === 'v' ? '/' : '') . '}'; $tags[$k] = $this->tag($r[$i]); }
+                    $s .= $k;
+                }
+                preg_match('/^[\s\x{00A0}]*/u', $s, $l); preg_match('/[\s\x{00A0}]*$/u', $s, $z);
+                $key = $this->want($s, true);
+                if ($key === '') for ($i = $a; $i <= $b; $i++) $this->raw($r[$i]);
+                else { $raw = []; for ($i = $a; $i <= $b; $i++) $raw[] = $r[$i][0] === 'o' || $r[$i][0] === 'v' ? $this->tag($r[$i]) : $r[$i][1]; $this->p[] = ['w', $key, $tags, $l[0] !== '' ? ' ' : '', $z[0] !== '' ? ' ' : '', $raw, $this->body]; }
+            }
+        }
+        foreach (array_reverse($end) as $x) $this->raw($x);
+    }
+    private function out_tag($g) {
+        list(, $s, $name, $no) = $g; $L = $this->lang;
+        if (!$no) foreach (sitr_text_attrs($s, $name) as $a) { $t = $this->word(sitr_norm((string) sitr_attr($s, $a))); if ($t !== null) $s = sitr_set_attr($s, $a, $t); }
+        if (strpos($s, 'data-sitr-keep') !== false) return $s;
+        if ($name === 'a' || $name === 'area' || $name === 'form') { $k = $name === 'form' ? 'action' : 'href'; $u = sitr_attr($s, $k); if ($u) { $v = sitr_url($u, $L); if ($v !== $u) $s = sitr_set_attr($s, $k, $v); } }
+        elseif ($name === 'html') { $loc = sitr_langs()[$L]['locale'] ?? $L; $s = preg_match('~\slang\s*=~i', $s) ? sitr_set_attr($s, 'lang', str_replace('_', '-', $loc)) : str_replace('<html', '<html lang="' . esc_attr(str_replace('_', '-', $loc)) . '"', $s); }
+        elseif ($name === 'link' && preg_match('~rel=["\']?(canonical|next|prev)~i', $s)) { $u = (string) sitr_attr($s, 'href'); $s = sitr_set_attr($s, 'href', sitr_url($u, $L)); }
+        elseif ($name === 'meta') { $k = (string) sitr_attr($s, 'property'); if ($k === 'og:url') $s = sitr_set_attr($s, 'content', sitr_url((string) sitr_attr($s, 'content'), $L)); elseif ($k === 'og:locale') $s = sitr_set_attr($s, 'content', sitr_langs()[$L]['locale'] ?? $L); }
+        return $s;
+    }
+    private function piece($x) { return is_string($x) ? $x : ($x[0] === 'g' ? $this->out_tag($x) : ''); }
+    function html() {
+        $o = ''; $L = $this->lang;
+        foreach ($this->p as $x) {
+            if (is_string($x)) { $o .= $x; continue; }
+            if ($x[0] === 'g') { $o .= $this->out_tag($x); continue; }
+            if ($x[0] === 's') { $o .= $this->script($x[1]); continue; }
+            $t = sitr_get($x[1], $L); $s = '';
+            if ($t === null || !sitr_same_tags($x[1], $t)) foreach ($x[5] as $r) $s .= $this->piece($r);
+            else { foreach (preg_split('~(\{/?\d+/?\})~', $t, -1, PREG_SPLIT_DELIM_CAPTURE) as $q) $s .= isset($x[2][$q]) ? $this->piece($x[2][$q]) : htmlspecialchars($q, ENT_NOQUOTES | ENT_HTML5, 'UTF-8', true); $s = $x[3] . $s . $x[4]; }
+            $o .= $this->edit && $x[6] ? '<sitr-t data-h="' . md5($x[1]) . '"' . ($t === null ? ' data-no' : '') . '>' . $s . '</sitr-t>' : $s;
+        }
+        return $o;
+    }
+    /** Structured data for search engines. */
+    private function script($s) {
+        if (!preg_match('~^(<script[^>]*application/ld\+json[^>]*>)(.*)(</script\s*>)$~is', $s, $m)) return $s;
+        $j = json_decode($m[2], true);
+        if (!is_array($j)) return $s;
+        $L = $this->lang;
+        $walk = function (&$v, $k) use (&$walk, $L) {
+            if (is_array($v)) { foreach ($v as $a => &$b) $walk($b, is_int($a) ? $k : (string) $a); return; }
+            if (!is_string($v)) return;
+            if (in_array($k, ['name', 'headline', 'description', 'text', 'articleSection'], true)) { $t = sitr_get(sitr_norm($v), $L); if ($t !== null) $v = $t; }
+            elseif (in_array($k, ['url', 'item', 'mainEntityOfPage', '@id'], true)) { if (strpos($v, '/#website') === false) $v = sitr_url($v, $L); }
+            elseif ($k === 'inLanguage') $v = sitr_code($L);
+        };
+        $walk($j, '');
+        return $m[1] . wp_json_encode($j, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) . $m[3];
+    }
+}
+/** A piece of HTML in a language (used for search indexes and similar). */
+function sitr_html($html, $lang) {
+    if ($lang === '' || trim($html) === '') return $html;
+    $p = new Sitr_Page($html, $lang); sitr_load($p->need, $lang);
+    return $p->html();
+}

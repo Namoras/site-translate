@@ -1,0 +1,70 @@
+# Site Translate
+
+A free WordPress plugin that translates the whole site. Every language has its own addresses (`/de/...`), texts are edited by clicking on them in the page, and missing texts can be translated automatically with Claude or DeepL.
+
+There is no paid version. You pay only the translation service, with your own key. All translations stay in your database.
+
+> **Early version.** Used on one live site so far. Automatic translation was tested only against simulated answers of Claude and DeepL, not yet with real keys. Make a backup and try it on a copy of your site first.
+
+## What it does
+
+- Translates finished pages, so it works with any theme or page builder that prints its texts in the page.
+- **Translate in the page**: click a text and change its translation at the side.
+- **Claude and DeepL** (API Free and API Pro). One is the main translator, the other takes over when the first cannot work. You can choose a translator for each language.
+- A monthly limit for each key, and a glossary for each language.
+- When a key has no credit or there is an error, the text stays untranslated and is tried again later. The original is never saved as a translation because of an error.
+- A translation checked by a person is never replaced by an automatic one.
+- New and changed pages are translated in the background, not while a visitor waits.
+- A new language is hidden until you show it. A page is shown in a language only when at least 90 % of its text is translated; until then visitors get the original.
+- Search engines: translated title, description, Open Graph, picture descriptions and structured data, canonical, `hreflang` with `x-default`, translated addresses with 301 redirects from the earlier ones, and a language sitemap in the WordPress sitemap.
+- **Moving from TranslatePress**: takes over its languages, addresses and translations, and remembers which were checked by a person. The tables of TranslatePress are only read. While TranslatePress is active, your visitors go on seeing it.
+
+## Requirements
+
+WordPress 6.0 or later, PHP 7.4 or later, pretty permalinks.
+
+## Installation
+
+1. Download the ZIP of the latest release and upload it in **Plugins → Add Plugin → Upload Plugin**.
+2. Open **Translations**, check the language of the site and add a language.
+3. Press **Collect texts**.
+4. Enter a Claude or DeepL key and press **Translate automatically**, or translate by hand.
+5. Check the pages and press **Show to everyone**.
+
+Language switcher: the shortcode `[site_languages]`, or `<?php echo sitr_switcher(); ?>` in a theme.
+
+Keys can also be set in `wp-config.php`:
+
+```php
+define('SITR_CLAUDE_KEY', '...');
+define('SITR_DEEPL_KEY', '...');
+```
+
+## What is not translated
+
+Anything inside an element with `translate="no"`, `data-no-translation` or the class `notranslate`.
+
+## Not supported yet
+
+- WooCommerce: cart, checkout, product variations and e-mails. Do not use it for a shop yet.
+- Texts that a page loads later with JavaScript.
+- Sitemaps of Yoast SEO and Rank Math (the WordPress sitemap is supported).
+- A language prefix for the original language (for example `/en/`).
+
+## Privacy
+
+Without a key nothing leaves your site. With a key, the texts of your pages, the glossary and the description of the site are sent to the service you chose (Anthropic or DeepL).
+
+## For developers
+
+| Hook | Use |
+| --- | --- |
+| `sitr_capability` | who may translate, `manage_options` by default |
+| `sitr_paths` | the list of addresses that are collected |
+| `sitr_js` | texts of your scripts, they arrive in `window.SITR.t` |
+| `sitr_fragment` | the part of a link after `#` |
+| `sitr_changed` | runs when the translations of a language changed |
+
+## License
+
+GPL-2.0-or-later. Not connected with WordPress, Anthropic, DeepL or TranslatePress.
