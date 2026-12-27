@@ -24,6 +24,7 @@ foreach (['wpseo_sitemap_index', 'rank_math/sitemap/index'] as $f) add_filter($f
     }
     return $x;
 });
+add_filter('wpseo_sitemap_entry', function ($x) { if (is_array($x) && !empty($x['loc']) && sitr_prefix() !== '' && !sitr_resting()) $x['loc'] = sitr_url(sitr_bare($x['loc']), ''); return $x; });
 if (!class_exists('WP_Sitemaps_Provider')) return;
 class Sitr_Sitemap extends WP_Sitemaps_Provider {
     public function __construct() { $this->name = 'languages'; $this->object_type = 'languages'; }

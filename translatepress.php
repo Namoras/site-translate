@@ -16,6 +16,8 @@ function sitr_trp_add() {
     $l = sitr_langs(true);
     foreach (sitr_trp_langs() as $k => $x) if (!isset($l[$k])) { $n = $x; foreach (SITR_ALL as $a) if ($a[1] === $x) $n = $a[0]; if ($n === $x && isset(SITR_ALL[substr($x, 0, 2)])) $n = SITR_ALL[substr($x, 0, 2)][0]; $l[$k] = ['name' => $n, 'locale' => $x, 'public' => 0]; }
     update_option('sitr_langs', $l); sitr_langs(true);
+    $s = sitr_trp_settings(); $own = ($s['add-subdirectory-to-default-language'] ?? '') === 'yes' ? strtolower($s['url-slugs'][$s['default-language']] ?? '') : ''; $f = (array) ($s['publish-languages'] ?? []);
+    update_option('sitr_prefix', preg_match('~^' . SITR_CODE . '$~', $own) && !isset($l[$own]) ? $own : ''); update_option('sitr_first', (string) array_search(reset($f), sitr_trp_langs(), true));
     foreach (sitr_trp_langs() as $k => $x) sitr_trp_slugs($k, $x);
 }
 function sitr_trp_has($t) { global $wpdb; return $wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $wpdb->esc_like($t))) === $t; }

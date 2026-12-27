@@ -11,7 +11,7 @@ if (!defined('SITR_TRP_COMPAT') || !SITR_TRP_COMPAT || sitr_resting()) return;
 $GLOBALS['TRP_LANGUAGE'] = sitr_lang() !== '' ? sitr_langs()[sitr_lang()]['locale'] : sitr_source_locale();
 
 function sitr_trp_compat_settings() {
-    $src = sitr_source_locale(); $all = [$src]; $pub = [$src]; $slug = [$src => sitr_source()];
+    $src = sitr_source_locale(); $all = [$src]; $pub = [$src]; $slug = [$src => sitr_prefix() ?: sitr_source()];
     foreach (sitr_langs() as $k => $l) { $all[] = $l['locale']; $slug[$l['locale']] = $k; if (sitr_public($k)) $pub[] = $l['locale']; }
     $s = get_option('trp_settings', []); /* the languages are ours, everything else as it was */
     return array_merge(is_array($s) ? $s : [], ['default-language' => $src, 'translation-languages' => $all, 'publish-languages' => $pub, 'url-slugs' => $slug]);
@@ -19,15 +19,16 @@ function sitr_trp_compat_settings() {
 /** Address of a page in a language given by its locale. A page that visitors cannot see in that language keeps the original address. */
 function sitr_trp_compat_url($locale = null, $url = null) {
     if (!$locale) $locale = $GLOBALS['TRP_LANGUAGE'];
-    if (!$url) $url = home_url(sitr_path()) . (($_SERVER['QUERY_STRING'] ?? '') !== '' ? '?' . $_SERVER['QUERY_STRING'] : '');
+    if (!$url) $url = sitr_address(sitr_path(), '') . (($_SERVER['QUERY_STRING'] ?? '') !== '' ? '?' . $_SERVER['QUERY_STRING'] : '');
     $x = wp_parse_url($url); $home = wp_parse_url(home_url());
     if (!$x || isset($x['host']) && strtolower($x['host']) !== strtolower($home['host'] ?? '')) return $url;
     $p = $x['path'] ?? '/'; $b = sitr_base();
     if ($b !== '' && strpos($p . '/', $b . '/') === 0) $p = substr($p, strlen($b));
+    $p = sitr_bare($b . $p); if ($b !== '') $p = substr($p, strlen($b));
     if ($p === '') $p = '/';
     if ($p[0] === '/' && preg_match('~^/(' . SITR_CODE . ')(/.*)?$~', $p, $m) && isset(sitr_langs()[$m[1]])) $p = sitr_slug_path(($m[2] ?? '') !== '' ? $m[2] : '/', $m[1], true);
-    $orig = home_url($p) . (isset($x['query']) ? '?' . $x['query'] : '') . (isset($x['fragment']) ? '#' . $x['fragment'] : '');
-    foreach (sitr_langs() as $k => $l) if ($l['locale'] === $locale) return sitr_url($orig, $k);
+    $orig = sitr_address($p, '') . (isset($x['query']) ? '?' . $x['query'] : '') . (isset($x['fragment']) ? '#' . $x['fragment'] : '');
+    foreach (sitr_langs() as $k => $l) if ($l['locale'] === $locale) return sitr_url(sitr_bare($orig), $k);
     return $orig;
 }
 

@@ -72,6 +72,26 @@ register_activation_hook(__FILE__, 'sitr_install');
 add_action('init', function () { if (get_option('sitr_db') !== '3') sitr_install(); }, 1);
 
 /* ---------- Addresses ---------- */
+/** On some sites the original has its own part in the address too: /lt/shop/. The option is taken over from TranslatePress; '' when there is no such part. */
+function sitr_prefix() { return (string) get_option('sitr_prefix', ''); }
+/** An address of this site without that part. */
+function sitr_bare($u) { $x = sitr_prefix(); return $x === '' ? $u : preg_replace('~^((?:https?:)?//' . preg_quote((string) wp_parse_url((string) get_option('home'), PHP_URL_HOST), '~') . '(?::\d+)?)?(' . preg_quote(sitr_base(), '~') . ')/' . preg_quote($x, '~') . '(?=[/?#]|$)~i', '$1$2', (string) $u); }
+function sitr_site($path) { $h = rtrim((string) get_option('home'), '/') . $path; return is_ssl() ? set_url_scheme($h, 'https') : $h; }
+/* As in TranslatePress: while the original is shown, the address of the site itself ends with /lt, so WordPress finds the pages and makes the links by itself. */
+add_filter('home_url', function ($u) {
+    $x = sitr_prefix(); if ($x === '' || sitr_lang() !== '' || sitr_resting() || is_admin() && !wp_doing_ajax() || defined('WP_CLI') && WP_CLI) return $u;
+    if (!preg_match('~^((?:https?:)?//[^/?#]+)?' . preg_quote(sitr_base(), '~') . '(/[^?#]*)?([?#].*)?$~i', $u, $m)) return $u;
+    $p = $m[2] ?? ''; if (preg_match('~^/(?:wp-(?:admin|content|includes)(?:/|$)|wp-[a-z-]+\.php)|\.[a-z0-9]{2,5}$~i', $p) || preg_match('~^/(' . SITR_CODE . ')(/|$)~', $p, $l) && ($l[1] === $x || isset(sitr_langs()[$l[1]]))) return $u;
+    return ($m[1] ?? '') . sitr_base() . '/' . $x . $p . ($m[3] ?? '');
+}, 1);
+/* An address without a language leads to the first language of the site, as it did with TranslatePress. */
+add_action('wp_loaded', function () {
+    $x = sitr_prefix(); if ($x === '' || sitr_lang() !== '' || sitr_resting() || is_admin() || wp_doing_ajax() || wp_doing_cron() || defined('WP_CLI') && WP_CLI || !in_array($_SERVER['REQUEST_METHOD'] ?? '', ['GET', 'HEAD'], true)) return;
+    $u = $_SERVER['REQUEST_URI'] ?? '/'; if (sitr_bare($u) !== $u || array_intersect_key($_GET, ['wc-ajax' => 1, 'wc-api' => 1, 'rest_route' => 1, 'preview' => 1, 'customize_changeset_uuid' => 1])) return;
+    $p = (string) wp_parse_url($u, PHP_URL_PATH); if (preg_match('~/(?:wp-[a-z-]+(?:/|\.php|$)|wc-api/|wc-auth/|\.well-known/)|\.[a-z0-9]{2,5}$~i', $p) || !apply_filters('sitr_first_redirect', true, $p)) return;
+    $p = sitr_path($u); $f = (string) get_option('sitr_first', ''); if (!isset(sitr_langs()[$f]) || !sitr_public($f) || !sitr_is_ready($p, $f)) $f = '';
+    $q = (string) wp_parse_url($u, PHP_URL_QUERY); nocache_headers(); wp_safe_redirect(sitr_address($p, $f) . ($q !== '' ? '?' . $q : ''), 302); exit;
+}, 1);
 function sitr_base() { static $b = null; if ($b === null) $b = rtrim((string) wp_parse_url(get_option('home'), PHP_URL_PATH), '/'); return $b; }
 /** Translated address parts: [original => translated]. */
 function sitr_slugs($lang, $again = false) { static $m = []; if (!isset($m[$lang]) || $again) { $m[$lang] = get_option('sitr_slugs_' . $lang, []); if (!is_array($m[$lang])) $m[$lang] = []; } return $m[$lang]; }
@@ -123,6 +143,7 @@ function sitr_slug_before($slug) {
 /** Path of this page without the language, original address parts: "/guide/x/". */
 function sitr_path($uri = null) {
     $p = (string) wp_parse_url($uri === null ? $_SERVER['REQUEST_URI'] : $uri, PHP_URL_PATH); $b = sitr_base();
+    $p = (string) wp_parse_url(sitr_bare($p !== '' ? $p : '/'), PHP_URL_PATH);
     if ($b !== '' && strpos($p, $b . '/') === 0) $p = substr($p, strlen($b));
     return '/' . trim($p, '/') . (trim($p, '/') === '' ? '' : '/');
 }
@@ -144,11 +165,12 @@ function sitr_always($p) {
     return false;
 }
 function sitr_is_ready($p, $lang) { if (!empty(sitr_langs()[$lang]['keep'])) return true; /* taken over from TranslatePress, which showed every page */ $r = sitr_ready($lang); return isset($r[$p]) || isset($r[sitr_first_page($p)]) || sitr_always($p); }
-function sitr_address($path, $lang) { return $lang === '' ? home_url($path) : home_url('/' . $lang . sitr_slug_path($path, $lang)); }
+function sitr_address($path, $lang) { if ($lang === '') $lang = sitr_resting() ? '' : sitr_prefix(); else $path = sitr_slug_path($path, $lang); return sitr_site(($lang === '' ? '' : '/' . $lang) . $path); }
 /** An address of this site in the current (or given) language; other addresses and pages without a translation stay as they are. */
 function sitr_url($u, $lang = null) {
     if ($lang === null) $lang = sitr_lang();
-    if ($lang === '' || $u === '' || $u[0] === '#' || $u[0] === '?') return $u;
+    $own = $lang === '' && !sitr_resting() ? sitr_prefix() : ''; /* the original with its own part in the address */
+    if ($lang === '' && $own === '' || $u === '' || $u[0] === '#' || $u[0] === '?') return $u;
     $x = wp_parse_url($u);
     if (!$x || (isset($x['scheme']) && !preg_match('/^https?$/', $x['scheme'])) || !isset($x['path']) && !isset($x['host'])) return $u;
     if (isset($x['host']) && strtolower($x['host']) !== strtolower((string) wp_parse_url(home_url(), PHP_URL_HOST))) return $u;
@@ -156,10 +178,10 @@ function sitr_url($u, $lang = null) {
     if ($p[0] !== '/' || ($b !== '' && strpos($p . '/', $b . '/') !== 0)) return $u;
     $p = substr($p, strlen($b)) ?: '/';
     if (preg_match('~^/(?:wp-(?:admin|json|content|includes)(?:/|$)|wp-[a-z-]+\.php|feed/|comments/feed)|\.[a-z0-9]{2,5}$~i', $p)) return $u;
-    if (preg_match('~^/(' . SITR_CODE . ')(/|$)~', $p, $m) && isset(sitr_langs()[$m[1]])) return $u;
-    if (!sitr_is_ready(sitr_path($b . $p), $lang)) return $u;
+    if (preg_match('~^/(' . SITR_CODE . ')(/|$)~', $p, $m) && ($m[1] === sitr_prefix() || isset(sitr_langs()[$m[1]]))) return $u;
+    if ($own === '' && !sitr_is_ready(sitr_path($b . $p), $lang)) return sitr_prefix() !== '' ? sitr_url($u, '') : $u;
     $out = apply_filters('sitr_fragment', isset($x['fragment']) ? $x['fragment'] : '', $p, $lang);
-    return (isset($x['host']) ? preg_replace('~^((?:https?:)?//[^/]+).*$~i', '$1', $u) : '') . $b . '/' . $lang . sitr_slug_path($p, $lang) . (isset($x['query']) ? '?' . $x['query'] : '') . ($out !== '' ? '#' . $out : '');
+    return (isset($x['host']) ? preg_replace('~^((?:https?:)?//[^/]+).*$~i', '$1', $u) : '') . $b . '/' . ($own ?: $lang) . ($own === '' ? sitr_slug_path($p, $lang) : $p) . (isset($x['query']) ? '?' . $x['query'] : '') . ($out !== '' ? '#' . $out : '');
 }
 
 /* ---------- Dictionary ---------- */
