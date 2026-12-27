@@ -7,10 +7,11 @@ function sitr_scan_key() { $k = get_option('sitr_scan_key'); if (!$k) { $k = wp_
 
 add_action('template_redirect', function () {
     $L = sitr_lang();
-    if ($L === '' || is_feed() || is_robots() || is_embed()) return;
+    if (is_feed() || is_robots() || is_embed()) return;
+    if ($L === '') { if (sitr_prefix() !== '' && !sitr_resting()) ob_start(function ($h) { if (stripos(substr($h, 0, 2000), '<html') === false) return $h; $P = new Sitr_Page($h, ''); return $P->html(); }); return; } /* only the links */
     $p = sitr_path(); $q = ($_SERVER['QUERY_STRING'] ?? '') !== '' ? '?' . $_SERVER['QUERY_STRING'] : '';
     $scan = !empty($GLOBALS['sitr_scan']) && !is_user_logged_in();
-    if (!$scan && !sitr_can() && (!sitr_open($L) || is_404() || !sitr_is_ready($p, $L))) { nocache_headers(); wp_redirect(home_url($p) . $q, 302); exit; }
+    if (!$scan && !sitr_can() && (!sitr_open($L) || is_404() || !sitr_is_ready($p, $L))) { nocache_headers(); wp_redirect(sitr_address($p, '') . $q, 302); exit; }
     if ((!empty($GLOBALS['sitr_old']) || !empty($GLOBALS['sitr_noslash'])) && !$scan && !sitr_editing()) { wp_redirect(sitr_address($p, $L) . $q, 301); exit; }
     $GLOBALS['sitr_collect'] = $scan;
     if ($scan) { nocache_headers(); if (!is_paged() && ($n = (int) ($GLOBALS['wp_query']->max_num_pages ?? 0)) > 1) header('X-Sitr-Pages: ' . min($n, 50)); }
@@ -59,7 +60,7 @@ function sitr_versions() {
     if (is_404() || is_search() || is_admin()) return [];
     $p = sitr_path(); $o = []; $own = sitr_own(); $me = sitr_own_lang(); if ($me !== '') { $p = substr($p, strlen($me) + 1); if ($p !== '/' && !array_filter(array_keys(sitr_langs()), function ($k) use ($p) { return sitr_is_ready($p, $k); })) return []; }
     foreach (sitr_langs() as $k => $l) if (isset($own['/' . $k . $p])) { if ($k === $me || sitr_public($k) || sitr_can()) $o[$k] = home_url('/' . $k . $p); } elseif ((sitr_public($k) || sitr_can() && !sitr_resting()) && (sitr_is_ready($p, $k) || $k === sitr_lang())) $o[$k] = sitr_address($p, $k);
-    return $o ? [sitr_source() => home_url($p)] + $o : [];
+    return $o ? [sitr_source() => sitr_address($p, '')] + $o : [];
 }
 add_action('wp_head', function () {
     if (sitr_editing()) echo '<meta name="sitr-path" content="' . esc_attr(sitr_path()) . '" data-sitr-keep>';

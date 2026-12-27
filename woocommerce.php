@@ -73,6 +73,68 @@ add_filter('load_script_translation_file', function ($f, $handle, $domain) {
     $alt = WP_LANG_DIR . '/plugins/' . basename($new); return is_readable($alt) ? $alt : $f;
 }, 20, 3);
 
+/* ---------- The cart and the checkout without blocks, and messages ---------- */
+/** Language of this request: of the page, or of the page that a script works for. */
+function sitr_shop_lang() { return sitr_lang() ?: (wp_doing_ajax() || isset($_GET['wc-ajax']) ? sitr_from_page() : ''); }
+/* Sentences with a name or a number in them. They are looked for only where the shop speaks with one customer: other pages are scanned whole. */
+add_filter('sitr_missing', function ($o, $miss, $L) {
+    static $all = [], $deep = 0;
+    if ($deep > 1 || !(wp_doing_ajax() || isset($_GET['wc-ajax']) || !empty($GLOBALS['sitr_notice']) || !empty(end($GLOBALS['sitr_mail'])) || did_action('wp') && sitr_always(sitr_path()))) return $o;
+    if (!isset($all[$L])) { global $wpdb; $all[$L] = $wpdb->get_results($wpdb->prepare('SELECT src, dst FROM ' . sitr_tbl() . " WHERE lang = %s AND dst <> '' AND src LIKE %s", $L, '%\\%%')); usort($all[$L], function ($a, $b) { return strlen($b->src) - strlen($a->src); }); /* the most exact one first */ }
+    $word = function ($y) use ($L) { if (strpos($y, '{') === false && ($t = sitr_shop_word(trim($y), $L)) !== trim($y)) return str_replace(trim($y), $t, $y); return preg_match('~^([\s"“”„«»\'‘’(]*(?:\{\d+\})?[\s"“”„«»\'‘’(]*)(.+?)([\s"“”„«»\'‘’):*]*(?:\{/\d+\})?[\s"“”„«»\'‘’):*]*)$~u', $y, $m) ? $m[1] . sitr_shop_word($m[2], $L) . $m[3] : $y; };
+    $deep++; foreach ($miss as $h => $s) if (sitr_has_words($s)) foreach ($all[$L] as $r) if (($t = sitr_fit($s, $r->src, $r->dst, $word)) !== null) { $o[$h] = $t; break; }
+    foreach ($miss as $h => $s) if (!isset($o[$h]) && strpos($s, '{') === false && sitr_has_words($s) && ($t = $word($s)) !== $s) $o[$h] = $t;
+    /* "Order notes {1}(optional){/1}": put together from its pieces when they are translated; a short word such as "optional" may be the same in both languages */
+    foreach ($miss as $h => $s) if (!isset($o[$h]) && strpos($s, '{') !== false) {
+        $t = ''; $yes = $no = 0; foreach (preg_split('~(\{/?\d+/?\})~', $s, -1, PREG_SPLIT_DELIM_CAPTURE) as $x) { if ($x === '' || $x[0] === '{' || !sitr_has_words($x)) { $t .= $x; continue; } $y = $word($x); if ($y === $x) $no += strlen($x); else $yes += strlen($x); $t .= $y; }
+        if ($yes > $no && ($no < 15 || $yes > 4 * $no) && sitr_same_tags($s, $t)) $o[$h] = $t;
+    }
+    $deep--; return $o;
+}, 10, 3);
+/** A name inside a sentence; "Goose patch - Iron-on" is the name of the product and of the variation. */
+function sitr_shop_word($s, $L) {
+    $one = function ($x) use ($L) { $t = sitr_t($x, $L); if ($t !== $x) return $t; $y = html_entity_decode(wptexturize($x), ENT_QUOTES | ENT_HTML5, 'UTF-8'); /* pages show “I’m”, a cart shows "I'm" */ $t = $y !== $x ? sitr_t($y, $L) : $x; return $t !== $y ? $t : $x; };
+    $t = $one($s); if ($t !== $s) return $t;
+    foreach ([' - ', ' – '] as $d) if (($i = strrpos($s, $d)) !== false && ($a = $one(substr($s, 0, $i))) !== substr($s, 0, $i)) return $a . $d . implode(', ', array_map($one, explode(', ', substr($s, $i + strlen($d)))));
+    return $s;
+}
+foreach (['error', 'success', 'notice'] as $f) add_filter('woocommerce_add_' . $f, function ($x) { $L = sitr_shop_lang(); if ($L === '' || !is_string($x)) return $x; $GLOBALS['sitr_notice'] = 1; $x = sitr_piece($x, $L); unset($GLOBALS['sitr_notice']); return $x; }, 99);
+add_filter('woocommerce_update_order_review_fragments', function ($f) { $L = sitr_shop_lang(); if ($L !== '' && is_array($f)) foreach ($f as $k => $h) $f[$k] = sitr_piece($h, $L); return $f; }, 99);
+add_filter('gettext_woocommerce', function ($t, $s) { return $s === 'The following problems were found:' && ($L = sitr_shop_lang()) !== '' ? sitr_t($t, $L) : $t; }, 99, 2);
+/* Names of the address fields: a script changes them for every country */
+foreach (['', '_default'] as $f) add_filter('woocommerce_get_country_locale' . $f, function ($c) {
+    $L = sitr_lang(); if ($L === '' || !is_array($c)) return $c;
+    $need = []; array_walk_recursive($c, function ($x, $k) use (&$need) { if (in_array($k, ['label', 'placeholder'], true) && is_string($x) && $x !== '') $need[md5(sitr_norm($x))] = sitr_norm($x); });
+    sitr_load($need, $L); if (sitr_collecting()) sitr_remember($need, $L);
+    array_walk_recursive($c, function (&$x, $k) use ($L) { if (in_array($k, ['label', 'placeholder'], true) && is_string($x)) $x = sitr_t($x, $L); });
+    return $c;
+}, 99);
+/* Words that the scripts of WooCommerce show by themselves: "Please select some product options" */
+add_filter('woocommerce_get_script_data', function ($d) { $L = sitr_lang(); if ($L !== '' && is_array($d)) foreach ($d as $k => $x) if (is_string($x) && strpos((string) $k, 'i18n') === 0) $d[$k] = sitr_piece($x, $L); return $d; }, 99);
+/* The window of the bank or of Stripe opens in the language of the page: plugins of payments ask WordPress for it. Everything else goes on in the original language. */
+add_filter('locale', function ($l) {
+    static $dirs = null, $in = false; if ($in || !function_exists('WC') || !did_action('wp_loaded')) return $l;
+    $in = true; $L = sitr_shop_lang() ?: (defined('REST_REQUEST') && REST_REQUEST ? sitr_from_page() : ''); if ($L === '' || !isset(sitr_langs()[$L])) { $in = false; return $l; }
+    if ($dirs === null && WC()->payment_gateways) { $dirs = []; foreach (WC()->payment_gateways->payment_gateways as $g) { $f = wp_normalize_path((string) (new ReflectionClass($g))->getFileName()); if (preg_match('~^' . preg_quote(wp_normalize_path(WP_PLUGIN_DIR), '~') . '/([^/]+)/~', $f, $m) && $m[1] !== 'woocommerce') $dirs[$m[1]] = 1; } }
+    $in = false; if (!$dirs) return $l;
+    foreach (debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 12) as $c) {
+        if (strpos($c['function'] ?? '', 'textdomain') !== false || in_array($c['function'] ?? '', ['translate', '__', '_x', '_n', 'esc_html__', 'esc_attr__'], true)) return $l;
+        if (!empty($c['file']) && preg_match('~/plugins/([^/]+)/~', wp_normalize_path($c['file']), $m) && $m[1] !== 'site-translate' && $m[1] !== basename(untrailingslashit(SITR_DIR))) return isset($dirs[$m[1]]) ? sitr_langs()[$L]['locale'] : $l;
+    }
+    return $l;
+}, 99);
+/* An empty cart has few texts, so the scan of the cart and of the checkout puts one product into it. Nothing is saved: it lives only while this page is made. */
+add_action('template_redirect', function () {
+    if (!sitr_collecting() || !function_exists('is_cart') || !(is_cart() || is_checkout()) || is_wc_endpoint_url() || !WC()->cart || !WC()->cart->is_empty()) return;
+    add_filter('woocommerce_set_cookie_enabled', '__return_false', 99); remove_action('shutdown', [WC()->session, 'save_data'], 20);
+    foreach (['simple', 'variable'] as $t) foreach (wc_get_products(['type' => $t, 'status' => 'publish', 'stock_status' => 'instock', 'limit' => 5]) as $p) {
+        $v = 0; $a = []; if ($t === 'variable') { $c = $p->get_available_variations('objects'); if (!$c) continue; $v = $c[0]->get_id(); $a = $c[0]->get_variation_attributes(); foreach ($a as $n => $x) if ($x === '') { $y = $p->get_variation_attributes(); foreach ($y as $yn => $yv) if ('attribute_' . sanitize_title($yn) === $n) $a[$n] = reset($yv); } }
+        elseif (!$p->is_purchasable()) continue;
+        try { if (WC()->cart->add_to_cart($p->get_id(), 1, $v, $a)) { wc_clear_notices(); return; } } catch (Throwable $e) {}
+    }
+    wc_clear_notices();
+}, 1);
+
 /* The language in which the order was made */
 add_action('woocommerce_checkout_create_order', function ($o) { $L = sitr_lang() ?: sitr_from_page(); if ($L !== '') $o->update_meta_data('_sitr_lang', $L); });
 add_action('woocommerce_store_api_checkout_update_order_meta', function ($o) { $L = sitr_from_page(); if ($L !== '') $o->update_meta_data('_sitr_lang', $L); });

@@ -2,13 +2,18 @@
 Tags: translation, multilingual, deepl, claude, language
 Requires at least: 6.0
 Requires PHP: 7.4
-Stable tag: 1.4.1
+Stable tag: 1.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Translates the whole site: click a text to edit it, or translate automatically with Claude or DeepL. Free.
 
 == Changelog ==
+
+= 1.5.0 =
+* Moving from TranslatePress in three steps, with one step back.
+* The cart and checkout without blocks, messages, address fields and the windows of payments.
+* The original may have its own part in the address.
 
 = 1.4.1 =
 * Pages that the site already has under a language address (a hand-made /de/) stay as they are and take the place of the translation.

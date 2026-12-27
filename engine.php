@@ -35,6 +35,8 @@ function sitr_text_attrs($tag, $name) {
     if ($name === 'meta') { $k = strtolower((string) (sitr_attr($tag, 'name') ?: sitr_attr($tag, 'property'))); return in_array($k, ['description', 'og:title', 'og:description', 'og:image:alt', 'twitter:title', 'twitter:description'], true) ? ['content'] : []; }
     if ($name === 'link' || $name === 'iframe') return $r;
     foreach (['alt', 'title', 'placeholder', 'aria-label', 'data-title'] as $a) if (stripos($tag, $a . '=') !== false) $r[] = $a;
+    if (strpos($tag, 'data-order_button_text=') !== false) $r[] = 'data-order_button_text'; /* WooCommerce puts these on the order button by a script */
+    if (strpos($tag, 'place_order') !== false) $r[] = 'data-value';
     if ($name === 'input' && preg_match('/^(submit|button|reset)$/i', (string) sitr_attr($tag, 'type'))) $r[] = 'value';
     return $r;
 }
@@ -128,9 +130,9 @@ class Sitr_Page {
         if (!$no) foreach (sitr_text_attrs($s, $name) as $a) { $t = $this->word(sitr_norm((string) sitr_attr($s, $a))); if ($t !== null) $s = sitr_set_attr($s, $a, $t); }
         if (strpos($s, 'data-sitr-keep') !== false) return $s;
         if ($name === 'a' || $name === 'area' || $name === 'form') { $k = $name === 'form' ? 'action' : 'href'; $u = sitr_attr($s, $k); if ($u) { $v = sitr_url($u, $L); if ($v !== $u) $s = sitr_set_attr($s, $k, $v); } }
-        elseif ($name === 'html') { $loc = sitr_langs()[$L]['locale'] ?? $L; $s = preg_match('~\slang\s*=~i', $s) ? sitr_set_attr($s, 'lang', str_replace('_', '-', $loc)) : str_replace('<html', '<html lang="' . esc_attr(str_replace('_', '-', $loc)) . '"', $s); }
-        elseif ($name === 'link' && preg_match('~rel=["\']?(canonical|next|prev)~i', $s)) { $u = (string) sitr_attr($s, 'href'); $s = sitr_set_attr($s, 'href', sitr_url($u, $L)); }
-        elseif ($name === 'meta') { $k = (string) sitr_attr($s, 'property'); if ($k === 'og:url') $s = sitr_set_attr($s, 'content', sitr_url((string) sitr_attr($s, 'content'), $L)); elseif ($k === 'og:locale') $s = sitr_set_attr($s, 'content', sitr_langs()[$L]['locale'] ?? $L); }
+        elseif ($name === 'html') { if ($L === '') return $s; $loc = sitr_langs()[$L]['locale'] ?? $L; $s = preg_match('~\slang\s*=~i', $s) ? sitr_set_attr($s, 'lang', str_replace('_', '-', $loc)) : str_replace('<html', '<html lang="' . esc_attr(str_replace('_', '-', $loc)) . '"', $s); }
+        elseif ($name === 'link' && preg_match('~rel=["\']?(canonical|next|prev)~i', $s)) { $u = (string) sitr_attr($s, 'href'); $s = sitr_set_attr($s, 'href', sitr_url(sitr_bare($u), $L)); }
+        elseif ($name === 'meta') { $k = (string) sitr_attr($s, 'property'); if ($k === 'og:url') $s = sitr_set_attr($s, 'content', sitr_url(sitr_bare((string) sitr_attr($s, 'content')), $L)); elseif ($k === 'og:locale' && $L !== '') $s = sitr_set_attr($s, 'content', sitr_langs()[$L]['locale'] ?? $L); }
         return $s;
     }
     private function piece($x) { return is_string($x) ? $x : ($x[0] === 'g' ? $this->out_tag($x) : ''); }
@@ -157,10 +159,10 @@ class Sitr_Page {
             if (is_array($v)) { foreach ($v as $a => &$b) $walk($b, is_int($a) ? $k : (string) $a); return; }
             if (!is_string($v)) return;
             if (in_array($k, ['name', 'headline', 'description', 'text', 'articleSection'], true)) { $t = sitr_get(sitr_norm($v), $L); if ($t !== null) $v = $t; }
-            elseif (in_array($k, ['url', 'item', 'mainEntityOfPage', '@id'], true)) { if (strpos($v, '/#website') === false) $v = sitr_url($v, $L); }
-            elseif ($k === 'inLanguage') $v = sitr_code($L);
+            elseif (in_array($k, ['url', 'item', 'mainEntityOfPage', '@id'], true)) { if (strpos($v, '/#website') === false) $v = sitr_url(sitr_bare($v), $L); }
+            elseif ($k === 'inLanguage' && $L !== '') $v = sitr_code($L);
         };
-        $walk($j, '');
+        $was = $j; $walk($j, ''); if ($j === $was) return $s;
         return $m[1] . wp_json_encode($j, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) . $m[3];
     }
 }
