@@ -1,0 +1,19 @@
+<?php /* kabinam.lt: anglu ir lietuviu likuciai vertimuose. Lenteles zod.txt frag.txt visos.txt tame paciame aplanke. wp eval-file tais.php [rasyti] */
+global $wpdb; ini_set('memory_limit','2048M'); $T=sitr_tbl(); $D=getenv('HOME').'/irankiai-vertimai/'; $W=in_array('rasyti',$args??[]); $rd=function($f)use($D){ return array_map(function($l){return explode('|',rtrim($l,"\r\n"));},array_filter(file($D.$f),function($l){return trim($l)!=='';})); };
+$z=$rd('zod.txt'); $z[0][0]=ltrim($z[0][0],'#'); $en=$z[0]; $Z=[]; foreach(array_slice($z,1) as $r) foreach($en as $i=>$e) $Z[$r[0]][$e]=$r[$i+1];
+$F=[]; foreach($rd('frag.txt') as $r){ if($r[0][0]==='#') continue; foreach(['lv','et','de','eng'] as $i=>$k) if(($r[$i+1]??'-')!=='-') $F[$k][$r[0]]=$r[$i+1]; }
+$V=[]; $v=$rd('visos.txt'); foreach(array_slice($v,1) as $r) $V[$r[0]]=array_slice($r,1);
+$old='P{1}akabukas Eat Sleep Fly{/1}'; $new='{1}Pakabukas Eat Sleep Fly{/1}';
+$ti=[]; foreach($wpdb->get_col("select post_title from $wpdb->posts where post_type='product' and post_status='publish'") as $t){ $t=sitr_norm(html_entity_decode(wptexturize($t),ENT_QUOTES|ENT_HTML5,'UTF-8')); if(mb_strlen($t)>14) $ti[]=$t; } usort($ti,function($a,$b){return strlen($b)-strlen($a);});
+$f=$W?fopen(getenv('HOME').'/atsargine-kabinam-lt/pries-tais.jsonl','a'):null; $tot=[]; $ex=[];
+foreach(array_keys(sitr_langs()) as $k){ if($k==='ru') continue; $n=0; $rows=$wpdb->get_results($wpdb->prepare("select src,dst,st from $T where lang=%s and dst<>''",$k)); $m=[]; foreach($rows as $r) $m[$r->src]=$r->dst; $tt=[]; foreach($ti as $t) if(!empty($m[$t])&&$m[$t]!==$t) $tt[$t]=$m[$t]; $btn=$m['Išsaugoti nustatymus']??($m['Išsaugoti pasirinkimus']??'');
+ foreach($rows as $r){ $d=$r->dst; $s=$r->src; if($d===$s&&!isset($F[$k][$s])) { } 
+  if(isset($Z[$k])) $d=preg_replace_callback('~\{(\d+)\}([A-Za-z][A-Za-z ]+)\{/\1\}~',function($x)use($k,$Z){ $w=$x[2]; if($w==='animal lovers') $w='animal lover'; return isset($Z[$k][$w])?'{'.$x[1].'}'.$Z[$k][$w].'{/'.$x[1].'}':$x[0]; },$d);
+  foreach($F[$k]??[] as $a=>$b) if(strpos($d,$a)!==false&&(in_array($a,['Remove ',' from cart'])?strpos($s,'Pašalinti iš krepšelio')===0:true)) $d=str_replace($a,$b,$d);
+  if(isset($V[$k])){ $q=$V[$k]; foreach(['trynio'=>$q[0],'margutis'=>$q[1],'{4}seges{/4}'=>$q[2],'dar nesinchronizuotas'=>$q[3],'rodyklė į kairę'=>$q[4]] as $a=>$b) $d=str_replace($a,$b,$d); if($btn!=='') $d=str_replace('Išsaugoti nustatymus',$btn,$d); }
+  if(mb_strlen($s)<400&&$s!==$d) foreach($tt as $t=>$b) if(strpos($d,$t)!==false&&strpos($s,$t)!==false){ $d=str_replace($t,$b,$d); break; }
+  if(strpos($s,'Natos segė su „deimančiuku')!==false&&isset($m['Natos segė su „deimančiuku“'])) $d=str_replace(['Natos segė su „deimančiuku“','Natos segė su „deimančiuku'],$m['Natos segė su „deimančiuku“'],$d);
+  if(isset($V[$k])&&strpos($s,$old)!==false){ $d=preg_replace('~\p{L}\{1\}akabukas[^{]*\{/1\}~u','{1}'.$V[$k][5].' Eat Sleep Fly{/1}',$d); $s2=str_replace($old,$new,$s); if($W) sitr_save($k,$s2,$d,2); $n++; continue; }
+  if($d!==$r->dst){ $n++; if(count($ex)<400&&$n%9===1) $ex[]="$k: ".mb_substr($d,0,170); if($W){ $x=sitr_save($k,$s,$d,2); if($x!==true) echo "$k klaida ",mb_substr($d,0,80),"\n"; else fwrite($f,json_encode([$k,$s,$r->dst],320)."\n"); } } } $tot[$k]=$n; }
+if($W) foreach($wpdb->get_results("select ID,post_content c from $wpdb->posts where post_status='publish' and post_content like '%akabukas Eat Sleep Fly%'") as $p){ $c=preg_replace('~P(<(strong|b|em|a)\b[^>]*>)akabukas Eat Sleep Fly~','$1Pakabukas Eat Sleep Fly',$p->c); if($c!==$p->c){ $wpdb->update($wpdb->posts,['post_content'=>$c],['ID'=>$p->ID]); clean_post_cache($p->ID); echo "saltinis $p->ID\n"; } }
+echo json_encode($tot),"\n"; if(!$W){ file_put_contents(ABSPATH.'wp-content/uploads/zz-tais.json',json_encode($ex,320)); }

@@ -1,0 +1,23 @@
+#trynio|margutis|{4}seges{/4}|dar nesinchronizuotas|rodyklė į kairę|raktų pakabukas
+eng|yolk|Easter egg|{4}pins{/4}|not yet synchronised|left arrow|Keychain
+lv|dzeltenumu|Lieldienu ola|{4}piespraudes{/4}|vēl nav sinhronizēts|bultiņa pa kreisi|Atslēgu piekariņš
+et|munakollast|lihavõttemuna|{4}märke{/4}|veel sünkroonimata|nool vasakule|Võtmehoidja
+de|Eigelb|Osterei|{4}Anstecker{/4}|noch nicht synchronisiert|Pfeil nach links|Schlüsselanhänger
+bg|жълтък|великденско яйце|{4}значки{/4}|все още не е синхронизирано|стрелка наляво|Ключодържател
+hr|žumanjka|uskrsno jaje|{4}značke{/4}|još nije sinkronizirano|strelica ulijevo|Privjesak
+cs|žloutku|velikonoční vajíčko|{4}odznaky{/4}|dosud nesynchronizováno|šipka doleva|Klíčenka
+da|æggeblomme|påskeæg|{4}pins{/4}|endnu ikke synkroniseret|venstre pil|Nøglering
+nl|eigeel|paasei|{4}pins{/4}|nog niet gesynchroniseerd|pijl naar links|Sleutelhanger
+fi|keltuaista|pääsiäismuna|{4}pinssejä{/4}|ei vielä synkronoitu|nuoli vasemmalle|Avaimenperä
+fr|jaune d’œuf|œuf de Pâques|{4}pin’s{/4}|pas encore synchronisé|flèche gauche|Porte-clés
+el|κρόκου|πασχαλινό αυγό|{4}καρφίτσες{/4}|δεν έχει συγχρονιστεί ακόμη|αριστερό βέλος|Μπρελόκ
+hu|tojássárgáját|húsvéti tojás|{4}kitűzőket{/4}|még nincs szinkronizálva|balra nyíl|Kulcstartó
+it|tuorlo|uovo di Pasqua|{4}spille{/4}|non ancora sincronizzato|freccia sinistra|Portachiavi
+pl|żółtka|pisanka|{4}przypinki{/4}|jeszcze niezsynchronizowano|strzałka w lewo|Brelok
+pt|gema|ovo da Páscoa|{4}pins{/4}|ainda não sincronizado|seta para a esquerda|Porta-chaves
+ro|gălbenuș|ou de Paște|{4}insigne{/4}|încă nesincronizat|săgeată la stânga|Breloc
+sk|žĺtka|veľkonočné vajíčko|{4}odznaky{/4}|zatiaľ nesynchronizované|šípka doľava|Kľúčenka
+sl|rumenjaka|pirh|{4}značke{/4}|še ni sinhronizirano|puščica levo|Obesek za ključe
+es|yema|huevo de Pascua|{4}pines{/4}|aún no sincronizado|flecha izquierda|Llavero
+sv|äggula|påskägg|{4}pins{/4}|ännu inte synkroniserat|vänsterpil|Nyckelring
+uk|жовтка|писанка|{4}значки{/4}|ще не синхронізовано|стрілка вліво|Брелок
