@@ -206,7 +206,7 @@ class Sitr_Page {
         $walk = function (&$v, $k) use (&$walk, $L) {
             if (is_array($v)) { foreach ($v as $a => &$b) $walk($b, is_int($a) ? $k : (string) $a); return; }
             if (!is_string($v)) return;
-            if (in_array($k, ['name', 'headline', 'description', 'text', 'articleSection', 'caption'], true)) { if (!sitr_on('data')) return; $t = sitr_get($n = sitr_ld_text($v), $L); if ($t !== null) $v = $t; elseif ($k === 'description') $this->plain[md5($n)] = 1; }
+            if (in_array($k, ['name', 'headline', 'description', 'text', 'articleSection', 'caption'], true)) { if (!sitr_on('data')) return; $t = sitr_get($n = sitr_ld_text($v), $L); if ($t !== null) $v = $t; elseif ($k === 'description' || $k === 'name') $this->plain[md5($n)] = 1; }
             elseif (in_array($k, ['url', 'item', 'mainEntityOfPage', '@id'], true)) { if (strpos($v, '/#website') === false) $v = sitr_url(sitr_no_lang($v), $L); }
             elseif ($k === 'inLanguage' && $L !== '') $v = sitr_code($L);
         };
@@ -219,14 +219,15 @@ class Sitr_Page {
             $all($j, ''); if ($need) sitr_load($need, $L);
         }
         $walk($j, '');
-        if ($L !== '' && $this->desc !== '' && sitr_on('data')) { /* a description of a product that is only here and has no translation: the one of the page, in its language */
-            $d = sitr_get($this->desc, $L); if ($d !== null) {
-                $fix = function (&$x, $list) use (&$fix, $L, $d) { if (!is_array($x)) return;
-                    $t = (array) ($x['@type'] ?? []); $list = $list || in_array('ItemList', $t, true);
-                    if (!$list && isset($x['description']) && is_string($x['description']) && array_intersect($t, ['Product', 'ProductGroup']) && isset($this->plain[md5(sitr_ld_text($x['description']))])) $x['description'] = $d;
-                    foreach ($x as &$y) $fix($y, $list); };
-                $fix($j, false);
-            }
+        if ($L !== '' && $this->plain && sitr_on('data')) { /* the name of the page or the description of its product is only here and has no translation: the title and the description of the page, in its language */
+            $d = $this->desc !== '' ? sitr_get($this->desc, $L) : null; $n = $this->tt !== '' && isset($GLOBALS['sitr_mem'][$L][$this->tt]) && $GLOBALS['sitr_mem'][$L][$this->tt][0] !== '' ? $GLOBALS['sitr_mem'][$L][$this->tt][0] : null;
+            $no = function ($x, $k) { return isset($x[$k]) && is_string($x[$k]) && isset($this->plain[md5(sitr_ld_text($x[$k]))]); };
+            $fix = function (&$x, $list) use (&$fix, $d, $n, $no) { if (!is_array($x)) return;
+                $t = (array) ($x['@type'] ?? []); $list = $list || in_array('ItemList', $t, true);
+                if (!$list && $d !== null && array_intersect($t, ['Product', 'ProductGroup', 'WebPage', 'ItemPage', 'CollectionPage']) && $no($x, 'description')) $x['description'] = $d;
+                if (!$list && $n !== null && array_intersect($t, ['WebPage', 'ItemPage', 'CollectionPage']) && $no($x, 'name')) $x['name'] = sitr_plain($n);
+                foreach ($x as &$y) $fix($y, $list); };
+            $fix($j, false);
         }
         if ($j === $was) return $s;
         return $m[1] . wp_json_encode($j, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) . $m[3];

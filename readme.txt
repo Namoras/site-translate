@@ -44,7 +44,7 @@ If you enter an address in “Languages on another site” and WooCommerce is ac
 == Changelog ==
 
 = 1.21.3 =
-* Structured data: names of products in lists, captions and texts with HTML codes are translated too. A description that has no translation gives way to the translated description of the page.
+* Structured data: names of products in lists, captions and texts with HTML codes are translated too. A name or a description without a translation gives way to the translated title or description of the page.
 
 = 1.21.2 =
 * Moving from TranslatePress: paragraphs that were translated there as one block, together with their links and bold words, are taken too.
