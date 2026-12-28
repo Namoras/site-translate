@@ -64,7 +64,7 @@ function sitr_shop_lang() { return sitr_lang() ?: (wp_doing_ajax() || isset($_GE
 /* Sentences with a name or a number in them. They are looked for only where the shop speaks with one customer: other pages are scanned whole. */
 add_filter('sitr_missing', function ($o, $miss, $L) {
     static $all = [], $deep = 0;
-    if ($deep > 1 || !(wp_doing_ajax() || isset($_GET['wc-ajax']) || !empty($GLOBALS['sitr_notice']) || !empty(end($GLOBALS['sitr_mail'])) || did_action('wp') && sitr_always(sitr_path()))) return $o;
+    if ($deep > 1 || !(wp_doing_ajax() || isset($_GET['wc-ajax']) || !empty($GLOBALS['sitr_notice']) || !empty(end($GLOBALS['sitr_mail'])) || did_action('wp') && (sitr_always(sitr_path()) || is_search()))) return $o;
     if (!isset($all[$L])) { global $wpdb; $all[$L] = $wpdb->get_results($wpdb->prepare('SELECT src, dst FROM ' . sitr_tbl() . " WHERE lang = %s AND dst <> '' AND INSTR(src, %s) > 0", $L, '%')); usort($all[$L], function ($a, $b) { return strlen($b->src) - strlen($a->src); }); /* the most exact one first */ }
     $word = function ($y) use ($L) { if (strpos($y, '{') === false && ($t = sitr_shop_word(trim($y), $L)) !== trim($y)) return str_replace(trim($y), $t, $y); return preg_match('~^([\s"“”„«»\'‘’(]*(?:\{\d+\})?[\s"“”„«»\'‘’(]*)(.+?)([\s"“”„«»\'‘’):*]*(?:\{/\d+\})?[\s"“”„«»\'‘’):*]*)$~u', $y, $m) ? $m[1] . sitr_shop_word($m[2], $L) . $m[3] : $y; };
     $deep++; foreach ($miss as $h => $s) if (sitr_has_words($s)) foreach ($all[$L] as $r) if (($t = sitr_fit($s, $r->src, $r->dst, $word)) !== null) { $o[$h] = $t; break; }

@@ -10,7 +10,12 @@ function sitr_label($k) { $m = sitr_menu(); if (($m['names'][$k] ?? '') !== '') 
 /** A language taken over from another plugin may have only its code for a name. */
 function sitr_name($k) { $l = sitr_langs()[$k] ?? []; $n = (string) ($l['name'] ?? ''); return $n !== '' && $n !== ($l['locale'] ?? '') && $n !== $k ? $n : (SITR_ALL[$k][0] ?? ($n !== '' ? $n : strtoupper($k))); }
 /** The languages of the menu: what visitors see. A hidden language is there only on its own pages, also for the owner. */
-function sitr_menu_versions() { $v = sitr_versions(); foreach ($v as $k => $_) if ($k !== sitr_source() && !sitr_public($k) && $k !== sitr_lang() && $k !== sitr_own_lang()) unset($v[$k]); return $v; }
+function sitr_menu_versions() {
+    $v = sitr_versions();
+    if (!$v && !is_admin() && (is_404() || is_search())) { $v = [sitr_source() => sitr_address('/', '')]; foreach (sitr_langs() as $k => $_) if (sitr_public($k) || $k === sitr_lang()) $v[$k] = sitr_address('/', $k); } /* there is no such page in the other languages: their front page */
+    foreach ($v as $k => $_) if ($k !== sitr_source() && !sitr_public($k) && $k !== sitr_lang() && $k !== sitr_own_lang()) unset($v[$k]);
+    return $v;
+}
 /** Country of the flag: the owner's own, or from the locale (de_AT is Austria). */
 function sitr_flag_code($k) {
     $f = sitr_menu()['flags'][$k] ?? ''; if ($f !== '') return $f;

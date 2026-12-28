@@ -44,6 +44,7 @@ You pay the service directly, by its own prices.
 = 1.19.4 =
 * Complianz: the links of the cookie banner lead to the pages in the language of the visitor.
 * Moving from TranslatePress: names of products in the hints of buttons (“Add to cart: …”) are translated also when they have quotation marks or a dash.
+* The page of search results has the language menu, and its heading and the number of results are in the language of the visitor. The menu is also on a page that does not exist.
 
 = 1.19.3 =
 * WooCommerce: after a change of language the cart in the header no longer keeps the language and the links of the previous page.
