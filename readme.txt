@@ -3,7 +3,7 @@ Tags: translation, multilingual, translate, language, hreflang
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.21.2
+Stable tag: 1.21.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -42,6 +42,9 @@ If you enter an address in “Languages on another site” and WooCommerce is ac
 4. Check the pages and press "Show to everyone".
 
 == Changelog ==
+
+= 1.21.3 =
+* Structured data: names of products in lists, captions and texts with HTML codes are translated too. A description that has no translation gives way to the translated description of the page.
 
 = 1.21.2 =
 * Moving from TranslatePress: paragraphs that were translated there as one block, together with their links and bold words, are taken too.

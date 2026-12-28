@@ -106,7 +106,8 @@ class Sitr_Page {
         $t = sitr_plain($t); return mb_strlen($t) > 110 ? preg_replace('/[\s,;:.–-]+\S*$/u', '', mb_substr($t, 0, 110)) : preg_replace('/[\s.:→›»]+$/u', '', $t); /* the longer text may end with an arrow that a script adds by itself */
     }
     private function want($s, $count = false) { $s = sitr_norm($s); if (!sitr_has_words($s)) return ''; $h = md5($s); $this->need[$h] = $s; if ($count) $this->words[$h] = $this->side ? ($this->words[$h] ?? 0) : max(1, count(preg_split('/\s+/u', trim(preg_replace('~\{/?\d+/?\}~', ' ', $s))))); if ($count && $this->title) $this->tt = $h; return $s; }
-    private function tag($t) { foreach (sitr_text_attrs($t[1], $t[2]) as $a) $this->want((string) sitr_attr($t[1], $a), $t[2] === 'meta' && $a === 'content' && sitr_attr($t[1], 'name') === 'description'); return ['g', $t[1], $t[2], 0]; }
+    private $desc = ''; private $plain = [];
+    private function tag($t) { if ($t[2] === 'meta' && $this->desc === '' && sitr_attr($t[1], 'name') === 'description') $this->desc = sitr_norm((string) sitr_attr($t[1], 'content')); foreach (sitr_text_attrs($t[1], $t[2]) as $a) $this->want((string) sitr_attr($t[1], $a), $t[2] === 'meta' && $a === 'content' && sitr_attr($t[1], 'name') === 'description'); return ['g', $t[1], $t[2], 0]; }
     private function raw($t) { $this->p[] = $t[0] === 'o' || $t[0] === 'v' ? $this->tag($t) : ($t[0] === 't' ? sitr_number($t[1], $this->lang) : $t[1]); }
     /** Splits a piece between two block tags into texts. */
     private function run(array $r) {
@@ -205,14 +206,34 @@ class Sitr_Page {
         $walk = function (&$v, $k) use (&$walk, $L) {
             if (is_array($v)) { foreach ($v as $a => &$b) $walk($b, is_int($a) ? $k : (string) $a); return; }
             if (!is_string($v)) return;
-            if (in_array($k, ['name', 'headline', 'description', 'text', 'articleSection'], true)) { if (!sitr_on('data')) return; $t = sitr_get(sitr_norm($v), $L); if ($t !== null) $v = $t; }
+            if (in_array($k, ['name', 'headline', 'description', 'text', 'articleSection', 'caption'], true)) { if (!sitr_on('data')) return; $t = sitr_get($n = sitr_ld_text($v), $L); if ($t !== null) $v = $t; elseif ($k === 'description') $this->plain[md5($n)] = 1; }
             elseif (in_array($k, ['url', 'item', 'mainEntityOfPage', '@id'], true)) { if (strpos($v, '/#website') === false) $v = sitr_url(sitr_no_lang($v), $L); }
             elseif ($k === 'inLanguage' && $L !== '') $v = sitr_code($L);
         };
-        $was = $j; $walk($j, ''); if ($j === $was) return $s;
+        $was = $j;
+        if ($L !== '' && sitr_on('data')) { /* names that the page itself does not show, such as products of a list, have to be read first */
+            $need = []; $all = function ($v, $k) use (&$all, &$need) {
+                if (is_array($v)) { foreach ($v as $a => $b) $all($b, is_int($a) ? $k : (string) $a); return; }
+                if (is_string($v) && in_array($k, ['name', 'headline', 'description', 'text', 'articleSection', 'caption'], true) && sitr_has_words($n = sitr_ld_text($v))) $need[md5($n)] = $n;
+            };
+            $all($j, ''); if ($need) sitr_load($need, $L);
+        }
+        $walk($j, '');
+        if ($L !== '' && $this->desc !== '' && sitr_on('data')) { /* a description of a product that is only here and has no translation: the one of the page, in its language */
+            $d = sitr_get($this->desc, $L); if ($d !== null) {
+                $fix = function (&$x, $list) use (&$fix, $L, $d) { if (!is_array($x)) return;
+                    $t = (array) ($x['@type'] ?? []); $list = $list || in_array('ItemList', $t, true);
+                    if (!$list && isset($x['description']) && is_string($x['description']) && array_intersect($t, ['Product', 'ProductGroup']) && isset($this->plain[md5(sitr_ld_text($x['description']))])) $x['description'] = $d;
+                    foreach ($x as &$y) $fix($y, $list); };
+                $fix($j, false);
+            }
+        }
+        if ($j === $was) return $s;
         return $m[1] . wp_json_encode($j, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) . $m[3];
     }
 }
+/** A text of structured data the way pages show it: "Pin&#039;s" is "Pin's". */
+function sitr_ld_text($s) { return sitr_norm(html_entity_decode($s, ENT_QUOTES | ENT_HTML5, 'UTF-8')); }
 /** A piece of HTML in a language (used for search indexes and similar). */
 function sitr_html($html, $lang) {
     if ($lang === '' || trim($html) === '') return $html;
