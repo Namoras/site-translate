@@ -44,6 +44,7 @@ If you enter an address in “Languages on another site” and WooCommerce is ac
 == Changelog ==
 
 = 1.21.3 =
+* Sentences with a number or a name, such as "Showing 1–40 of 214 results" or "Add to cart: “Bear”", are put together on every page: a new product or another number no longer leaves the original text.
 * Structured data: names of products in lists, captions and texts with HTML codes are translated too. A name or a description without a translation gives way to the translated title or description of the page.
 
 = 1.21.2 =
