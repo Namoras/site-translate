@@ -1,0 +1,22 @@
+bg|върху сив суитшърт с качулка|върху джоба на тъмно дънково яке|върху бежова платнена раница|клавиш от клавиатура, избродиран с конец
+cs|na šedé mikině s kapucí|na kapse tmavé džínové bundy|na béžovém plátěném batohu|klávesa vyšitá nití
+da|på en grå hættetrøje|på lommen af en mørk denimjakke|på en beige lærredsrygsæk|en tastaturtast broderet med tråd
+de|auf einem grauen Hoodie|auf der Tasche einer dunklen Jeansjacke|auf einem beigen Canvas-Rucksack|eine Tastaturtaste, mit Garn gestickt
+el|σε γκρι φούτερ με κουκούλα|στην τσέπη ενός σκούρου τζιν μπουφάν|σε μπεζ σακίδιο από καμβά|ένα πλήκτρο κεντημένο με κλωστή
+es|en una sudadera gris con capucha|en el bolsillo de una chaqueta vaquera oscura|en una mochila de lona beige|una tecla bordada con hilo
+et|hallil kapuutsiga pusal|tumeda teksajaki taskul|beežil lõuendist seljakotil|niidiga tikitud klahv
+fi|harmaassa hupparissa|tumman farkkutakin taskussa|beigessä kangasrepussa|langalla kirjailtu näppäin
+fr|sur un sweat à capuche gris|sur la poche d’une veste en jean foncé|sur un sac à dos en toile beige|une touche de clavier brodée au fil
+hr|na sivoj majici s kapuljačom|na džepu tamne traper jakne|na bež platnenom ruksaku|tipka izvezena koncem
+hu|szürke kapucnis pulóveren|sötét farmerdzseki zsebén|bézs vászon hátizsákon|cérnával hímzett billentyű
+it|su una felpa grigia con cappuccio|sulla tasca di una giacca di jeans scura|su uno zaino di tela beige|un tasto della tastiera ricamato a filo
+lt|ant pilko džemperio su gobtuvu|ant tamsios džinsinės striukės kišenės|ant smėlio spalvos drobinės kuprinės|siūlais išsiuvinėtas klaviatūros klavišas
+lv|uz pelēka kapučdžempera|uz tumšas džinsa jakas kabatas|uz bēša audekla mugursomas|ar diegu izšūts tastatūras taustiņš
+nl|op een grijze hoodie|op de zak van een donker spijkerjasje|op een beige canvas rugzak|een toets geborduurd met garen
+pl|na szarej bluzie z kapturem|na kieszeni ciemnej kurtki dżinsowej|na beżowym płóciennym plecaku|klawisz wyhaftowany nicią
+pt|numa sweatshirt cinzenta com capuz|no bolso de um casaco de ganga escuro|numa mochila de lona bege|uma tecla bordada com linha
+ro|pe un hanorac gri cu glugă|pe buzunarul unei jachete din denim închis|pe un rucsac bej din pânză|o tastă brodată cu ață
+sk|na sivej mikine s kapucňou|na vrecku tmavej džínsovej bundy|na béžovom plátenom batohu|kláves vyšitý niťou
+sl|na sivem puloverju s kapuco|na žepu temne džins jakne|na bež platnenem nahrbtniku|tipka, izvezena z nitjo
+sv|på en grå huvtröja|på fickan av en mörk jeansjacka|på en beige canvasryggsäck|en tangent broderad med tråd
+uk|на сірому худі|на кишені темної джинсової куртки|на бежевому полотняному рюкзаку|клавіша, вишита ниткою
