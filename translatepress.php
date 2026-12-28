@@ -52,7 +52,7 @@ function sitr_trp_slugs($k, $loc) {
     return $n;
 }
 /** The same text the way we compare it: real characters instead of HTML codes, single spaces. */
-function sitr_trp_same($s) { return sitr_norm(str_replace(['{', '}'], ['(', ')'], html_entity_decode(html_entity_decode((string) $s, ENT_QUOTES | ENT_HTML5, 'UTF-8'), ENT_QUOTES | ENT_HTML5, 'UTF-8'))); }
+function sitr_trp_same($s) { return sitr_norm(sitr_braces(html_entity_decode(html_entity_decode((string) $s, ENT_QUOTES | ENT_HTML5, 'UTF-8'), ENT_QUOTES | ENT_HTML5, 'UTF-8'))); }
 /** A plugin says “Add to cart”, a British site shows “Add to basket”: the text that the original language really shows, to be read together with the translation. */
 function sitr_trp_shown($t, $def) {
     global $wpdb; $d = $wpdb->prefix . 'trp_gettext_' . $def; $g = $wpdb->prefix . 'trp_gettext_original_strings'; $o = ['', ''];
