@@ -1,25 +1,4 @@
-4c4400|A functional metal vernier caliper – an original keychain and a practical gift for a man.
-1e0371|{1}A gift for an engineer{/1} or handyman: a working metal vernier caliper – a keychain and a practical tool.
-f2b2b3|A stylish gold bar keychain with the inscription “FINE GOLD 999.9 1 oz” – it looks like real gold, but it is an imitation.
-fc154c|A metal pin in the shape of a coffee cup – a stylish accessory for fans of punk style.
-4482f8|The enamel daisy pin is an elegant accent for an everyday look.
-909399|A retro sunglasses pin with black lenses – a playful touch for an original style.
-4c4095|A funny engraved keychain with a drawing of one stick figure holding another one’s back.
-673c1e|A sleeping bear keychain with a hat, made of PVC – a cute, stylish and practical accessory for your keys.
-cb11a1|A strong and stylish rugged keychain – a metal carabiner with gold details for keys or heavier items.
-7ec0ae|A unique metal robot keychain made of bolts and nuts, with movable arms and legs.
-310f70|The Back+Body Hurts keychain is a black fabric accessory with embroidered lettering and checkered stripes that make your keys stand out.
-b999bb|The I LOVE LYING keychain is an original black fabric accessory with white lettering and a red heart, giving your keys a unique and provocative message.
-9e07c8|Fabric keychain “BREAKING NEWS I DON’T CARE!” – a black fabric accessory with red and yellow accents, perfect for motorcycle keys.
-988ce0|The NO IT’S NOT HIS BIKE keychain in black fabric is an original, modern and durable accessory for your keys.
-be04c3|The Eat Sleep Fly keychain is a black fabric accessory with embroidered lettering, perfect for aviation enthusiasts.
-de17d9|Ride Or Die keychain – a unique motorcycle key accessory made of black fabric with the embroidered text “RIDE OR DIE”, which conveys freedom and courage.
-b1730b|Glass keychains with symbols: compass, yin-yang, animals.
-dc07cd|The Follow Me keychain is a bright and stylish motorcycle key accessory for travellers, riders and freedom lovers.
-8be4b2|A metal pin with a skeleton hand and a lollipop – a collectible style accent.
-348ad2|A playful metal starfish pin with colourful enamel.
-67a7db|A fun corgi pin with the text “I woof you!” – a cute and original accessory for corgi fans or as a special gift.
-r|/„([^”“"„]*)[”“"]/u=>“$1”
-r|/\.”\./u=>.”
-r|/^„/u=>
-r|/"([^"]*)"/u=>“$1”
+2526fa|A metal pin in the shape of a “Like” button – a fun and meaningful gift for a friend that conveys support and positivity.
+r|/“\{\/1\}/u=>{/1}
+s|Watermelon Sticker=>Watermelon Pin
+s|Seahorse Keychain=>Seahorse Pin
