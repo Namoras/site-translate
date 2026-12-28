@@ -1,16 +1,6 @@
-35dd29|Ranskanbulldoggin muotoinen avaimenperä – suloinen {1}lahja koirien ystävälle{/1}. Pieni ja kestävä.
-2ff236|{1}Hauska avaimenperä{/1}, jossa on kirjailtu teksti ”It is too peopley outside” – niille, joiden mielestä ulkona on liikaa ihmisiä. Musta kankainen avaimenperä keltaisilla reunoilla sopii avaimiin, reppuun tai laukkuun ja on hauska {2}lahja introvertille{/2}.
-13fc2c|Etsitkö {1}avaimenperiä miehille{/1}, joista autoharrastaja pitäisi? Tässä on yksi niistä.
-1ced49|Omaperäinen {1}lahja kampaajalle{/1} tai parturille – ammattijuhlaan, syntymäpäiväksi tai jouluksi.
-67b0b2|Metallinen {1}iskunvaimentaja-avaimenperä{/1}, jossa on toimiva jousi – aidon näköinen auton osa autoharrastajalle.
-5cf987|Metallinen {1}avaimenperä{/1}, jonka esikuvana on punainen 20 litran bensakanisteri. Hauska {2}lahja uudelle kuljettajalle{/2}, joka on juuri läpäissyt ajokokeen, tai kelle tahansa autoharrastajalle. Kestävää metallia, kirkas väri ja aidon näköiset yksityiskohdat.
-8166a8|Metallinen {1}peliveitsi-avaimenperä{/1} – 4 mallia pelien ystäville. Kestävä ja yksityiskohtainen. Loistava lahja pelaajalle.
-d8d03f|Hauska {1}lahja poikaystävälle{/1}: kirjailtu avaimenperä ”Send Nudes”. Vitsi, joka kulkee avainten mukana joka päivä.
-6fcc20|Flamingo-avaimenperä, jossa on kannustava teksti – ruostumatonta metallia. Kiva {1}lahja ystävälle{/1} syntymäpäiväksi tai jouluksi.
-d21ca2|Ainutlaatuinen {1}revolveri-avaimenperä jauhimella{/1} – {2}metallinen lieriö{/2}, jossa on luotikuvio ja kolmiosainen jauhin sisällä. Pieni ja kätevä {3}asuste{/3}. Värit: {4}pronssi{/4} ja {5}hopea{/5}.
-49fb2b|Lähetä kuva lapsesi piirustuksesta – {1}3D-tulostimella{/1} teemme siitä kolmiulotteisen {2}avaimenperän{/2}, kooltaan enintään 7 cm, enintään 4 väriä, metallirengas. {3}Avaimenperä lapsen piirustuksesta{/3} – 3D-tulostettu (ei hartsia), henkilökohtainen lahja isovanhemmille, isälle, äidille tai opettajalle.
-c4439d|Lähetä kuva koirastasi tai kissastasi – teemme {1}3D-tulostetun avaimenperän{/1}, jossa on lemmikkisi tyylitellyt kasvot ja nimi, noin 7 cm, enintään 4 väriä, metalliketju ja avainrengas. {2}Lemmikki-avaimenperä{/2} on lahja jokaiselle eläinten ystävälle.
-ae0870|{1}Avaimenperä autoon{/1} tai moottoripyörään – vauhdin ystäville.
-891848|{1}Avaimenperä motoristille{/1}, sopii myös lahjaksi.
-5091b4|{1}Pupu-avaimenperä{/1} – pupu astronautin puvussa ja teksti ”Explore”. Suloinen koriste avaimiin tai reppuun.
-076446|{1}Lasiset avaimenperät{/1}, joissa on symboleja: kompassi, jin ja jang, eläimiä. Pieni, tyylikäs ja merkityksellinen lahja.
+4c4400|Toimiva metallinen työntömitta – omaperäinen avaimenperä ja käytännöllinen lahja miehelle.
+1e0371|{1}Lahja insinöörille{/1} tai nikkarille: toimiva metallinen työntömitta – avaimenperä ja kätevä työkalu.
+b1730b|Lasisia avaimenperiä, joissa on symboleja: kompassi, jin ja jang, eläimiä.
+cb11a1|Vahva ja tyylikäs avaimenperä rouheaan tyyliin – metallinen karabiinihaka kultaisin yksityiskohdin avaimille tai painavammille esineille.
+723ccd|{1}Mandalorian-avaimenperä{/1} ”This Is The Way” – kestävä avaimenperä Star Wars -faneille.
+c14b3e|Mandalorian-avaimenperä ”This Is The Way” – kestävä ja tyylikäs asuste Star Wars -faneille.
