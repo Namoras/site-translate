@@ -16,6 +16,7 @@ s2=schnelle Lösung
 s3=für Ausrüstung mit Flauschfläche
 see=Siehe auch
 key=Schlüsselanhänger auf
+cart=noch heute in den Warenkorb!
 @fr
 p1=Se marie bien avec
 p2=Plus de modèles
@@ -34,6 +35,7 @@ s2=solution rapide
 s3=pour l’équipement avec panneau velcro
 see=Voir aussi
 key=porte-clés sur
+cart=ajoutez-le au panier dès aujourd’hui !
 @es
 p1=Combina bien con
 p2=Más diseños
@@ -52,6 +54,7 @@ s2=solución rápida
 s3=para equipo con panel de velcro
 see=Ver también
 key=llaveros en
+cart=¡añádelo hoy a la cesta!
 @uk
 p1=Добре поєднується з товаром
 p2=Більше дизайнів
@@ -70,6 +73,7 @@ s2=швидке рішення
 s3=для спорядження з липучкою
 see=Дивіться також
 key=брелоки на
+cart=додайте до кошика вже сьогодні!
 @cs
 p1=Hodí se k tomu
 p2=Další vzory
@@ -78,7 +82,7 @@ or=nebo
 and=a
 pin=tento odznak
 patch=tato nášivka
-det=Tento|Tato|Toto|Tyto|Ten|Ta|To|Náš|Naše|Naši|Každý|Každá|Každé
+det=Tento|Tato|Toto|Tyto|Tenhle|Ten|Ta|To|Náš|Naše|Naši|Každý|Každá|Každé
 in=v kategorii
 inre=(?:v|ve|mezi) (?:naš(?:em|í|ich|imi))
 cat=kategorii
@@ -88,6 +92,7 @@ s2=rychlé řešení
 s3=na výstroj se suchým zipem
 see=Podívejte se také na
 key=klíčenky na
+cart=přidejte ji do košíku ještě dnes!
 @hr
 p1=Dobro se slaže uz
 p2=Više dizajna
@@ -106,6 +111,7 @@ s2=brzo rješenje
 s3=za opremu s čičak-površinom
 see=Pogledajte i
 key=privjesci na
+cart=dodajte u košaricu još danas!
 @nl
 p1=Past goed bij
 p2=Meer ontwerpen
@@ -124,6 +130,7 @@ s2=snelle oplossing
 s3=voor uitrusting met klittenbandvlak
 see=Bekijk ook
 key=sleutelhangers op
+cart=vandaag nog in je winkelmandje!
 @et
 p1=Sobib hästi kokku
 p2=Rohkem kujundusi
@@ -142,6 +149,7 @@ s2=kiire lahendus
 s3=takjapaneeliga varustusele
 see=Vaata ka
 key=võtmehoidjad lehel
+cart=lisa juba täna ostukorvi!
 @lv
 p1=Labi sader kopā
 p2=Vairāk dizainu
@@ -160,6 +168,7 @@ s2=ātrs risinājums
 s3=ekipējumam ar līplentes paneli
 see=Skatiet arī
 key=atslēgu piekariņi vietnē
+cart=pievienojiet grozam jau šodien!
 @lt
 p1=Puikiai dera kartu
 p2=Daugiau dizainų
@@ -168,7 +177,7 @@ or=arba
 and=ir
 pin=šis ženkliukas
 patch=šis antsiuvas
-det=Šis|Ši|Tai|Šie|Šios|Mūsų|Kiekvienas|Kiekviena
+det=Šis|Ši|Tas|Ta|Tai|Šie|Šios|Mūsų|Kiekvienas|Kiekviena
 in=kategorijoje
 inre=(?:tarp )?mūsų
 cat=kategoriją
@@ -178,6 +187,7 @@ s2=greitas sprendimas
 s3=ekipuotei su lipnia juosta
 see=Taip pat žiūrėkite
 key=raktų pakabukai svetainėje
+cart=įdėkite į krepšelį jau šiandien!
 @pl
 p1=Dobrze pasuje do tego
 p2=Więcej wzorów
@@ -196,6 +206,7 @@ s2=szybkie rozwiązanie
 s3=do sprzętu z panelem na rzep
 see=Zobacz także
 key=breloki na
+cart=dodaj do koszyka już dziś!
 @it
 p1=Si abbina bene a
 p2=Altri modelli
@@ -214,6 +225,7 @@ s2=soluzione rapida
 s3=per attrezzatura con pannello in velcro
 see=Vedi anche
 key=portachiavi su
+cart=aggiungila al carrello oggi stesso!
 @pt
 p1=Combina bem com
 p2=Mais modelos
@@ -232,6 +244,7 @@ s2=solução rápida
 s3=para equipamento com painel de velcro
 see=Veja também
 key=porta-chaves em
+cart=adicione ao carrinho ainda hoje!
 @sl
 p1=Lepo se poda zraven
 p2=Več motivov
@@ -250,6 +263,7 @@ s2=hitra rešitev
 s3=za opremo z ježkom
 see=Oglejte si tudi
 key=obeski za ključe na
+cart=dodajte v košarico še danes!
 @sv
 p1=Passar bra ihop med
 p2=Fler motiv
@@ -268,6 +282,7 @@ s2=snabb lösning
 s3=för utrustning med kardborrepanel
 see=Se även
 key=nyckelringar på
+cart=lägg i varukorgen redan idag!
 @ro
 p1=Se potrivește bine cu
 p2=Mai multe modele
@@ -286,6 +301,7 @@ s2=soluție rapidă
 s3=pentru echipament cu panou velcro
 see=Vezi și
 key=brelocuri pe
+cart=adaugă în coș chiar azi!
 @bg
 p1=Подхожда добре с
 p2=Още модели
@@ -304,6 +320,7 @@ s2=бързо решение
 s3=за екипировка с велкро панел
 see=Вижте също
 key=ключодържатели на
+cart=добавете в количката още днес!
 @da
 p1=Passer godt sammen med
 p2=Flere designs
@@ -322,6 +339,7 @@ s2=hurtig løsning
 s3=til udstyr med velcropanel
 see=Se også
 key=nøgleringe på
+cart=læg i kurven allerede i dag!
 @fi
 p1=Sopii hyvin yhteen
 p2=Lisää malleja
@@ -340,6 +358,7 @@ s2=nopea ratkaisu
 s3=tarrapaneelilla varustettuihin varusteisiin
 see=Katso myös
 key=avaimenperät sivustolla
+cart=lisää ostoskoriin jo tänään!
 @el
 p1=Ταιριάζει ωραία με
 p2=Περισσότερα σχέδια
@@ -358,6 +377,7 @@ s2=γρήγορη λύση
 s3=για εξοπλισμό με επιφάνεια velcro
 see=Δείτε επίσης
 key=μπρελόκ στο
+cart=προσθέστε το στο καλάθι σήμερα!
 @hu
 p1=Jól illik hozzá
 p2=További minták
@@ -376,6 +396,7 @@ s2=gyors megoldás
 s3=tépőzáras felszerelésre
 see=Lásd még
 key=kulcstartók itt:
+cart=tedd a kosárba még ma!
 @sk
 p1=Hodí sa k tomu
 p2=Ďalšie vzory
@@ -394,3 +415,4 @@ s2=rýchle riešenie
 s3=na výstroj so suchým zipsom
 see=Pozrite si aj
 key=kľúčenky na
+cart=pridajte do košíka ešte dnes!
