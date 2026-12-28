@@ -6,11 +6,15 @@ if (!defined('ABSPATH')) exit;
 function sitr_menu() { $m = get_option('sitr_menu'); return (is_array($m) ? $m : []) + ['label' => 'name', 'names' => [], 'place' => '', 'icon' => 'globe', 'flags' => [], 'which' => 'all']; }
 function sitr_short($k) { return ['gb' => 'UK', 'no' => 'NO'][$k] ?? strtoupper($k); }
 /** Name of a language in the menu: the owner's own, short or full. */
-function sitr_label($k) { $m = sitr_menu(); if (($m['names'][$k] ?? '') !== '') return $m['names'][$k]; return $m['label'] === 'code' ? sitr_short($k) : (sitr_langs()[$k]['name'] ?? SITR_ALL[$k][0] ?? strtoupper($k)); }
+function sitr_label($k) { $m = sitr_menu(); if (($m['names'][$k] ?? '') !== '') return $m['names'][$k]; return $m['label'] === 'code' ? sitr_short($k) : sitr_name($k); }
+/** A language taken over from another plugin may have only its code for a name. */
+function sitr_name($k) { $l = sitr_langs()[$k] ?? []; $n = (string) ($l['name'] ?? ''); return $n !== '' && $n !== ($l['locale'] ?? '') && $n !== $k ? $n : (SITR_ALL[$k][0] ?? ($n !== '' ? $n : strtoupper($k))); }
+/** The languages of the menu: what visitors see. A hidden language is there only on its own pages, also for the owner. */
+function sitr_menu_versions() { $v = sitr_versions(); foreach ($v as $k => $_) if ($k !== sitr_source() && !sitr_public($k) && $k !== sitr_lang() && $k !== sitr_own_lang()) unset($v[$k]); return $v; }
 /** Country of the flag: the owner's own, or from the locale (de_AT is Austria). */
 function sitr_flag_code($k) {
     $f = sitr_menu()['flags'][$k] ?? ''; if ($f !== '') return $f;
-    $x = $k === sitr_source() ? sitr_source_locale() : (sitr_langs()[$k]['locale'] ?? ''); if (!preg_match('~_([A-Z]{2})\b~', $x, $m)) $m = preg_match('~_([A-Z]{2})\b~', SITR_ALL[$k][1] ?? '', $n) ? $n : ['', ['fi' => 'FI', 'el' => 'GR', 'lv' => 'LV', 'et' => 'EE', 'uk' => 'UA', 'hr' => 'HR', 'ja' => 'JP'][substr($x, 0, 2)] ?? ''];
+    $x = $k === sitr_source() ? sitr_source_locale() : (sitr_langs()[$k]['locale'] ?? ''); if (!preg_match('~_([A-Z]{2})\b~', $x, $m)) $m = preg_match('~_([A-Z]{2})\b~', SITR_ALL[$k][1] ?? '', $n) ? $n : ['', ['fi' => 'FI', 'el' => 'GR', 'lv' => 'LV', 'et' => 'EE', 'uk' => 'UA', 'hr' => 'HR', 'ja' => 'JP', 'ga' => 'IE', 'mt' => 'MT'][substr($x, 0, 2)] ?? ''];
     return $m[1];
 }
 function sitr_flag($k) { $c = sitr_flag_code($k); return $c !== '' && is_file(SITR_DIR . 'assets/flags/' . $c . '.svg') ? '<img class="sitr-flag" src="' . esc_url(SITR_URL . 'assets/flags/' . $c . '.svg') . '" width="21" height="14" alt="" data-sitr-keep>' : ''; }
@@ -34,18 +38,18 @@ function sitr_switcher_assets() {
 /** Only two languages: the original and the one of the visitor. A cached page is the same for everybody, so on a page in the original language the browser chooses the second one. Nothing is shown to a visitor whose language the site does not have. */
 function sitr_pair_html() {
     static $r = null; if ($r !== null) return $r;
-    $v = sitr_versions(); $src = sitr_source(); if (count($v) < 2 || !isset($v[$src])) return $r = '';
+    $v = sitr_menu_versions(); $src = sitr_source(); if (count($v) < 2 || !isset($v[$src])) return $r = '';
     $cur = sitr_lang() ?: (sitr_own_lang() ?: $src); $m = sitr_menu(); $only = $m['label'] === 'none';
     $f = function ($k) use ($m, $only) { $g = $m['icon'] === 'flag' ? sitr_flag($k) : ''; $n = sitr_label($k); return $only && $g !== '' ? $g : $g . '<span class="sitr-n">' . esc_html($n) . '</span><span class="sitr-c">' . esc_html(sitr_short($k)) . '</span>'; };
     $h = '<span class="sitr-switch sitr-pair" translate="no" role="group" aria-label="Language" data-src="' . esc_attr($src) . '"' . ($cur !== $src ? ' data-cur="' . esc_attr($cur) . '"' : '') . '>';
-    foreach ($cur !== $src ? array_intersect_key($v, [$src => 1, $cur => 1]) + [$cur => ''] : $v as $k => $u) $h .= $k === $cur ? '<span aria-current="true">' . $f($k) . '</span>' : '<a data-sitr-keep data-sitr-l="' . esc_attr($k) . '" hreflang="' . esc_attr(sitr_code($k)) . '" lang="' . esc_attr(sitr_code($k)) . '" title="' . esc_attr(sitr_langs()[$k]['name'] ?? SITR_ALL[$k][0] ?? $k) . '" href="' . esc_url($u) . '"' . ($k === $src ? '' : ' hidden') . '>' . $f($k) . '</a>';
+    foreach ($cur !== $src ? array_intersect_key($v, [$src => 1, $cur => 1]) + [$cur => ''] : $v as $k => $u) $h .= $k === $cur ? '<span aria-current="true">' . $f($k) . '</span>' : '<a data-sitr-keep data-sitr-l="' . esc_attr($k) . '" hreflang="' . esc_attr(sitr_code($k)) . '" lang="' . esc_attr(sitr_code($k)) . '" title="' . esc_attr(sitr_name($k)) . '" href="' . esc_url($u) . '"' . ($k === $src ? '' : ' hidden') . '>' . $f($k) . '</a>';
     return $r = $h . '</span>';
 }
 /** Language switcher: [site_languages] or sitr_switcher(). A menu, so that twenty languages take the same place as two. Empty when the page has only one language. */
 function sitr_switcher($a = []) { $h = sitr_menu()['which'] === 'two' && empty($a['all']) ? sitr_pair_html() : sitr_switcher_html(); return $h === '' ? '' : sitr_switcher_assets() . $h; }
 function sitr_switcher_html() {
     static $r = null; if ($r !== null) return $r;
-    $v = sitr_versions(); if (count($v) < 2) return $r = '';
+    $v = sitr_menu_versions(); if (count($v) < 2) return $r = '';
     $names = []; foreach (array_merge([sitr_source()], array_keys(sitr_langs())) as $k) $names[$k] = sitr_label($k);
     $cur = sitr_lang() ?: (sitr_own_lang() ?: sitr_source()); $first = array_key_first($v); $rest = $v; unset($rest[$first]); $icon = sitr_menu()['icon'];
     uksort($rest, function ($a, $b) use ($names) { return strcasecmp(remove_accents($names[$a]), remove_accents($names[$b])); });
