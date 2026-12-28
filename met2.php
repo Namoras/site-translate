@@ -1,0 +1,6 @@
+<?php // ranka parašyti meta aprašymai: metai-<svetainė>-<kalba>.txt (numeris iš met.php, tekstas)
+global $wpdb; $go=($args[1]??'')==='go'; $T=sitr_tbl(); $l=$args[0]; $s=basename(dirname(ABSPATH)); $M=[]; $bk=fopen(getenv('HOME')."/atsargine-".str_replace('.','-',$s)."/pries-met.jsonl",'a');
+foreach($wpdb->get_col("select m.meta_value from {$wpdb->postmeta} m join {$wpdb->posts} p on p.ID=m.post_id where m.meta_key='_yoast_wpseo_metadesc' and p.post_status='publish' and m.meta_value<>'' order by p.ID") as $x) $M[$x]=1; $M=array_keys($M);
+$D=[]; foreach($wpdb->get_results($wpdb->prepare("select src,dst from $T where lang=%s and char_length(src)<400",$l)) as $r) $D[html_entity_decode($r->src,ENT_QUOTES|ENT_HTML5,'UTF-8')][]=$r;
+$n=0; $bl=[]; foreach(file(__DIR__."/metai-$s-$l.txt",FILE_IGNORE_NEW_LINES|FILE_SKIP_EMPTY_LINES) as $q){ [$i,$t]=explode(' ',$q,2); $rs=$D[html_entity_decode($M[$i]??'',ENT_QUOTES|ENT_HTML5,'UTF-8')]??[]; if(!$rs||mb_strlen($t)>160){ $bl[]=$i.':'.mb_strlen($t); if(!$rs) continue; } foreach($rs as $r){ if($r->dst===$t) continue; $n++; if($go){ fwrite($bk,json_encode([$l,$r->src,$r->dst],JSON_UNESCAPED_UNICODE)."\n"); sitr_save($l,$r->src,$t,2); } } }
+echo "$s $l pakeista $n; patikrinti: ".implode(' ',$bl)."\n";
