@@ -4,7 +4,7 @@ A free WordPress plugin that translates the whole site. Every language has its o
 
 There is no paid version. You pay only the translation service, with your own key. All translations stay in your database.
 
-> **Early version.** Used on one live site so far. Automatic translation was tested with real keys of Claude and DeepL. Make a backup and try it on a copy of your site first.
+> **Early version.** Used on three live sites so far. Automatic translation was tested with real keys of Claude and DeepL. Make a backup and try it on a copy of your site first.
 
 ## What it does
 
@@ -83,8 +83,9 @@ It provides `$TRP_LANGUAGE`, the filter `trp_translated_html` and `TRP_Translate
 
 - WooCommerce: product variations, the mini cart, the cart and checkout blocks and customer e-mails work. Payment gateways, the classic checkout and the official language packs are not tested. Try it on a copy of your shop first.
 - Language packs of WordPress and plugins are not switched on for the translated pages.
-- Texts that a page loads later with JavaScript.
-- A language prefix for the original language (for example `/en/`).
+- Texts that a page loads later with JavaScript, except those that you list in *Settings > Texts written by scripts*.
+- Forms: Contact Form 7 answers in the language of the page; other form plugins are not tested.
+- Adding a language prefix for the original language (for example `/en/`). A site that comes from TranslatePress with such a prefix keeps it.
 
 ## Privacy
 
