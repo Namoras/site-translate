@@ -153,7 +153,7 @@ Til påsyning, påstrygning eller med burrebånd.
 Att sy fast, stryka på eller fästa med kardborre.
 Ommeltava, silitettävä tai tarranauhalla kiinnitettävä.
 Õmmeldav, triigitav või takjakinnitusega.
-Piešujams, uzgludināms vai ar līplenti.
+Piešūšanai, uzgludināšanai vai ar līplenti.
 Felvarrható, felvasalható vagy tépőzáras.
 De cusut, de călcat sau cu scai.
 За зашиване, за залепване с ютия или с велкро.
@@ -199,9 +199,9 @@ Perfekt til jakker, tasker og kasketter.
 Perfekt för jackor, väskor och mössor.
 Sopii takkeihin, laukkuihin ja hattuihin.
 Sobib jakile, kotile ja mütsile.
-Lieliski piemērots jakām, somām un cepurēm.
+Lielisks aksesuārs jakām, somām un cepurēm.
 Tökéletes dzsekire, táskára és sapkára.
-Ideal pentru jachete, genți și șepci.
+Arată grozav pe jachete, genți și șepci.
 Чудесен аксесоар за якета, чанти и шапки.
 Ιδανικό αξεσουάρ για μπουφάν, τσάντες και καπέλα.
 Odličen dodatek za jakne, torbe in kape.
