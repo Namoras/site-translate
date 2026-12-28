@@ -391,6 +391,9 @@ msgstr ""
 msgid "Tabs, calculators and sliders often write their texts later with a script, and such a text stays in the original language. List it here, and the visitor sees the translation."
 msgstr ""
 
+msgid "For a shop with a separate site for one language. In the menu this language leads to that site, and on that site the same field leads back. The other pages do not change."
+msgstr ""
+
 msgid "For a second site with this plugin, such as a shop or a help site. A link to it from a German page leads to its German page. A page that has no translation there opens in the original."
 msgstr ""
 
@@ -983,6 +986,12 @@ msgid "Only two: the original and the language of the visitor"
 msgstr ""
 
 msgid "With two languages switch on the footer above as well: there all languages are always shown."
+msgstr ""
+
+msgid "Languages on another site"
+msgstr ""
+
+msgid "Codes and an address in a line: “lt https://example.lt”, or “de fr https://example.eu/{lang}/” for several. The menu leads there."
 msgstr ""
 
 msgid "Languages are shown as"

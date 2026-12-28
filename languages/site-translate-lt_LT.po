@@ -391,6 +391,9 @@ msgstr "Puslapio dalis, kuri visur lieka originalo kalba, pavyzdžiui, klientų 
 msgid "Tabs, calculators and sliders often write their texts later with a script, and such a text stays in the original language. List it here, and the visitor sees the translation."
 msgstr "Skirtukai, skaičiuoklės ir skaidrės tekstą dažnai įrašo vėliau skriptu, todėl jis lieka originalo kalba. Įrašykite jį čia, ir lankytojas matys vertimą."
 
+msgid "For a shop with a separate site for one language. In the menu this language leads to that site, and on that site the same field leads back. The other pages do not change."
+msgstr "Parduotuvei, kurios viena kalba yra atskiroje svetainėje. Meniu ši kalba veda į tą svetainę, o joje toks pat laukas veda atgal. Kiti puslapiai nesikeičia."
+
 msgid "For a second site with this plugin, such as a shop or a help site. A link to it from a German page leads to its German page. A page that has no translation there opens in the original."
 msgstr "Antrai svetainei su šiuo įskiepiu, pavyzdžiui, parduotuvei ar pagalbos svetainei. Nuoroda į ją iš vokiško puslapio veda į jos vokišką puslapį. Jei puslapis ten neišverstas, atsidaro originalas."
 
@@ -984,6 +987,12 @@ msgstr "Tik dvi: originalo ir lankytojo kalbą"
 
 msgid "With two languages switch on the footer above as well: there all languages are always shown."
 msgstr "Jei rodote dvi kalbas, viršuje įjunkite ir poraštę: joje visada rodomos visos kalbos."
+
+msgid "Languages on another site"
+msgstr "Kalbos kitoje svetainėje"
+
+msgid "Codes and an address in a line: “lt https://example.lt”, or “de fr https://example.eu/{lang}/” for several. The menu leads there."
+msgstr "Eilutėje – kodai ir adresas: „lt https://example.lt“ arba „de fr https://example.eu/{lang}/“, jei jų keli. Meniu nuves ten."
 
 msgid "Languages are shown as"
 msgstr "Kaip rodyti kalbas"

@@ -3,7 +3,7 @@ Tags: translation, multilingual, translate, language, hreflang
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.19.6
+Stable tag: 1.20.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -40,6 +40,9 @@ You pay the service directly, by its own prices.
 4. Check the pages and press "Show to everyone".
 
 == Changelog ==
+
+= 1.20.0 =
+* Language menu: “Languages on another site”. A shop with its Lithuanian version at another address has all languages in one menu, on both sites. A site without translations of its own can have the menu too. Filter `sitr_out_url` for leading to the same product.
 
 = 1.19.6 =
 * A text that a script completes with an arrow has one arrow in the translated page, not two.
