@@ -9,7 +9,7 @@ $sv=function($l,$src,$old,$new) use(&$n,&$o,$go,$bk){ if($old===$new) return; $n
 $ALL=[4918,5018,5059,5079,5773]; $done=[];
 foreach($J['O'] as $l=>$m) foreach($m as $i=>$r){ [$f,$v,$t,$y,$d]=$r; if($v||$t==='') continue; $g=$J['G'][$i][0]; $e=$J['G'][$i][1]; $re='/'.$K[$l][$g].'/u'; $q=$QT[$l]??['„','“']; $bad=preg_match('/[TY]/',$f); $txt=$g===0&&!isset($HR[$i]);
  if(!($bad||($l==='hr'&&$g===0)||in_array((int)$i,$ALL))) continue; $lb=$LB[$l][$g];
- if($l==='hr'&&isset($HR[$i])) $nt=$HR[$i].($i==6870?'':" – $lb"); elseif($txt){ $s=html_entity_decode(preg_replace('/\s+(Glow )?Patch\b.*$/u','',$e),ENT_QUOTES|ENT_HTML5,'UTF-8'); $nt=$q[0].$s.$q[1]." – $lb"; }
+ if($l==='hr'&&isset($HR[$i])) $nt=$HR[$i].($i==6870?'':" – $lb"); elseif($txt){ $s=html_entity_decode(preg_replace('/\s+(Glow )?Patch\b.*$/u','',$e),ENT_QUOTES|ENT_HTML5,'UTF-8'); $s=str_replace('Option Goose','Option',$s); $nt=$q[0].$s.$q[1]." – $lb"; }
  elseif(strpos($f,'T')!==false){ $b=preg_split('/\s+[-–—|]\s+/u',$t)[0]; $nt="$b – $lb"; } else $nt=$t;
  $ny=(mb_strlen($nt)>62&&!$txt?preg_replace('/\s+[–—|]\s+[^–—|]*$/u','',$nt):$nt).' | Pin and Patch'; if(!preg_match($re,kwn($ny))) $ny="$nt | Pin and Patch";
  $S=$z($e); $Y=$z($J['S'][$i][1]); foreach($R[$l][$S]??[] as $a) $sv($l,$a[0],$a[1],$nt); if($Y!==$S) foreach($R[$l][$Y]??[] as $a) $sv($l,$a[0],$a[1],$ny); $done["$l|$S"]=$done["$l|$Y"]=1; }
