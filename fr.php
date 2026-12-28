@@ -157,7 +157,7 @@ $dem=['lv'=>['[Šš]is'=>'šī'],'pl'=>['ten|to|te'=>'ta'],'sk'=>['táto|toto|ti
 $dic=['aksesuaras'=>'acc','dovanos idėja'=>'gi','emalio broška'=>'ep','emalio sagės'=>'eps','emalio segtuko'=>'epc','emalio segtukas'=>'ep','aukštos kokybės pin’as'=>'hq','šaltinyje'=>'src','čia'=>'here','kačių pin’as'=>'cat','kačių segtukas'=>'cat'];
 if(in_array('atstatyti',$args)){$sn=[];$k0=0;foreach(file("$dir/pries-formas.jsonl") as $z){$j=json_decode($z,true);$k1=$j[0].$j[1];if(isset($sn[$k1]))continue;$sn[$k1]=1;$wpdb->update($T,['dst'=>$j[2]],['lang'=>$j[0],'hash'=>$j[1],'st'=>1]);$k0++;}rename("$dir/pries-formas.jsonl","$dir/pries-formas-".time().'.jsonl');echo "atstatyta $k0\n";}
 $L=$args[0]==='visos'?array_keys($X):explode(',',$args[0]);
-foreach($L as $l){ $Y=$X[$l]; $f=$do?fopen("$dir/pries-formas.jsonl",'a'):null; $C=[];$n=0;$neat=0;$ex=[];
+foreach($L as $l){ $Y=$X[$l]; $NE=$NE??[]; $f=$do?fopen("$dir/pries-formas.jsonl",'a'):null; $C=[];$n=0;$neat=0;$ex=[];
  foreach($wpdb->get_results($wpdb->prepare("select hash,src,dst from $T where lang=%s and st=1 and dst<>'' and src like '%%{/%%'",$l)) as $r){ $ss=$slots($r->src); if($ss===null)$ss=[];
   /* 1. angliski zodeliai ir zodynas */
   $d=$r->dst; foreach($ss as $s){ $e=$isen($s['t']); if($e===null&&isset($dic[$s['t']]))$e=$Y[$dic[$s['t']]]; if($e===null&&preg_match('~^pin’(as|us|ais|ų|ai|o|ą|ams|u)$~u',$s['t']))$e=$Y['p_'.strtr($s['t'],['pin’'=>''])]??'pin'; if($e===null)continue; $d=preg_replace('~'.preg_quote($s['o'],'~').'[^{}]*'.preg_quote($s['c'],'~').'~u',$s['o'].str_replace('$','\$',$e).$s['c'],$d);}
@@ -167,7 +167,7 @@ foreach($L as $l){ $Y=$X[$l]; $f=$do?fopen("$dir/pries-formas.jsonl",'a'):null; 
   /* 2. sakiniu formos */
   $S=$sp($r->src);$D=$sp($d);$eq=count($S)===count($D);$R=[];$all=true;
   $FR2=[]; foreach($S as $i=>$s){ $label='';$dl='';$b=$s; if(preg_match("~^((?:[🔹✅•]\s*)?\{(\d+)\}[^{}]*:\{/\\2\}) (.+)$~us",$s,$m)){ $b=$m[3]; $k=$m[2]; if(preg_match('~(?:[🔹✅•]\s*)?\{'.$k.'\}[^{}]*\{/'.$k.'\}~u',$d,$q))$dl=rtrim($q[0]).' '; else $b=''; }
-   $z=$b===''?null:$slots($b); $o=null;$fr='';
+   $z=$b===''?null:$slots($b); if($z){$nt=0;foreach($z as $q)$nt+=2*substr_count($q['o'],'{');if($nt!==preg_match_all('~\{/?\d+\}~',$b))$z=null;} $o=null;$fr='';
    if($z){ $c=count($z); $cur=[]; foreach($z as $j=>$q){ $cur[$j]=preg_match('~'.preg_quote($q['o'],'~').'([^{}]*)'.preg_quote($q['c'],'~').'~u',$d,$m)?trim($m[1]):$q['t']; }
     $put=function($j,$t=null)use($z,$cur){return $z[$j]['o'].($t??$cur[$j]).$z[$j]['c'];};
     $list=function($a)use($put,$z,$lt){return implode(', ',array_map(function($j)use($put,$z,$lt){return $put($j,$lt[trim($z[$j]['t'])]??null);},$a));};
@@ -203,7 +203,7 @@ foreach($L as $l){ $Y=$X[$l]; $f=$do?fopen("$dir/pries-formas.jsonl",'a'):null; 
     elseif($c===1&&$t0==='aksesuaras'&&mb_strlen($only)<60&&preg_match('~^\S+(?: \S+)? #~u',$only)){$fr='J0';$o=$ap('J0',['%1'=>$put(0,$Y['acc'])]);}
     elseif($sl&&$c>1&&preg_match('~[.!]$~u',$only)&&!in_array('aksesuaras',array_column($z,'t'))){$fr='Z';$o=$ap('Z',['%L'=>$list(range(0,$c-1))]);} }
    if($z===null&&$b!==''&&preg_match('~^\{(\d)\}[^{}]*((?:\{\d+\}[^{}]*\{/\d+\}[^{}]*)*)pin’as\*?\{/\1\}\*?\.$~u',$b,$m)){ $in=[];foreach($slots($m[2])??[] as $q){ $w1=$isen($q['t'])??$lt[trim($q['t'])]??$q['t']; $in[]=$q['o'].$w1.$q['c'];} $fr='P';$o='{'.$m[1].'}'.$Y['epc'].($in?' – '.implode(', ',$in):'').'{/'.$m[1].'}.'; }
-   if($o!==null){$C[$fr]=($C[$fr]??0)+1;$R[]=$dl.$o;$FR2[$i]=$dl.$o;} else {$all=false;$R[]=$eq?$D[$i]:null;} }
+   if($o!==null){$C[$fr]=($C[$fr]??0)+1;$R[]=$dl.$o;$FR2[$i]=$dl.$o;} else {$all=false;$R[]=$eq?$D[$i]:null;if($l==='de'&&preg_match('~[^\s{].*\{\d~u',$b))$NE[$b]=[$r->hash,$D[$i]??''];} }
   if(!$eq){ if($all)$new=implode(' ',$R); else { $neat++; $DD=$D; foreach($S as $i=>$s){ if(($FR2[$i]??null)===null)continue; preg_match_all('~\{\d+\}~',$s,$m); $want=$m[0]; $a=null;$b2=null; foreach($DD as $j=>$x)foreach($want as $g)if(strpos($x,$g)!==false){$a=$a??$j;$b2=$j;} if($a===null)continue; preg_match_all('~\{\d+\}~',implode(' ',array_slice($DD,$a,$b2-$a+1)),$m); $h=$m[0];sort($h);$w3=$want;sort($w3); if($h!==$w3)continue; array_splice($DD,$a,$b2-$a+1,[$FR2[$i]]); } $new=implode(' ',$DD);} } else $new=implode(' ',$R);
   $new=preg_replace('~(^|[.!?}]\s+)(\{\d\})'.preg_quote($Y['ep'],'~').'([^{}]*\{/\d\}:)~u','${1}${2}'.$Y['epc'].'$3',$new);
   if($new===$r->dst)continue; if(!sitr_same_tags($r->src,$new)){$C['!']=($C['!']??0)+1;$new=$d;if($new===$r->dst||!sitr_same_tags($r->src,$new))continue;}
@@ -212,3 +212,5 @@ foreach($L as $l){ $Y=$X[$l]; $f=$do?fopen("$dir/pries-formas.jsonl",'a'):null; 
  }
  arsort($C); echo "$l pakeista $n nelygiu $neat ".json_encode($C)."\n".(count($L)<3?implode("\n",$ex)."\n":'');
 }
+
+if(!empty($NE))file_put_contents('wp-content/uploads/zz-neap-1228.json',json_encode($NE,JSON_UNESCAPED_UNICODE));
