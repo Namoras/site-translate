@@ -1,28 +1,46 @@
 1 Coșul de cumpărături al magazinului Pin and Patch.
 83 Insignă emailată cu un corgi hot dog – un corgi amuzant în flăcări, din email moale, pentru jachete și genți. Un cadou drăguț.
+89 Insignă emailată cu un panda cu rucsac – un panda drăguț văzut din spate, cu un rucsac verde. Un cadou pentru iubitorii de animale.
+93 Insignă emailată cu un brad de Crăciun cu ochelari de soare în formă de stea și luminițe colorate. Un accesoriu festiv.
+100 Insignă emailată cu o pisică neagră dolofană care ține un pahar de vin în formă de acvariu. Un accesoriu amuzant.
 101 Insignă emailată cu un astronaut care face cu mâna și o inimă roșie. Un accesoriu frumos pentru jachete, genți și șepci.
 134 Insignă emailată „Everything is fine” cu pisică neagră – umor negru pentru iubitorii de pisici care se simt bine în haos.
 137 Insignă emailată cu o pisică neagră ghemuită ca o pâine. Rezistentă, lucioasă și perfectă pentru iubitorii de pisici.
+138 Insignă emailată amuzantă cu o pisică neagră întinsă pe burtă, cu ochi galbeni strălucitori, pentru iubitorii de animale.
 172 Emblemă brodată (patch) „Before You Ask The Answer Is No” – un petic amuzant pentru rucsacuri tactice, jachete și șepci.
 179 Emblemă brodată (patch) „I Don't Know How to Act My Age” – n-am mai fost niciodată atât de bătrân. Amuzantă pentru zile de naștere.
 187 Emblemă brodată (patch) „In My Defense I Was Left Unsupervised” – amuzantă, pentru rucsacuri, șepci și tricouri.
 188 Emblemă „Sniper on the Roof” – așa îmi imaginez ajutorul de sus. Emblemă tactică rotundă, kaki sau roșie.
+189 Emblemă brodată (patch) „If You Think I Hate You” – probabil că așa este. Sarcastică, pentru hanorace, jachete și genți.
+194 Emblemă „See You In Hell” cu flăcări portocalii pe fond negru, pentru motocicliști, geci de piele și veste.
 195 Emblemă „Bad Example” – nu sunt chiar inutil, pot servi drept exemplu prost. O emblemă amuzantă și sarcastică.
+196 Emblemă brodată (patch) „Achievement in Adulting” – rotundă, cu o stea căzătoare, pentru micile victorii de adult.
 197 Emblemă brodată (patch) „An Effort Was Made” – o stea aurie rotundă pentru toți cei care măcar au încercat. Plină de autoironie.
 199 Emblemă brodată (patch) cu tabelul periodic și elementul Um – Confusion. Amuzantă, pentru profesori și elevi.
 201 Emblemă brodată (patch) „I'm Moving to Mars” cu o planetă roșie, o rachetă mică și litere galbene.
+203 Emblemă cu rață și cuțit – un pui de rață galben și drăguț care ține un cuțit, cu textul roz „Don't Mess With Me”.
 204 Emblemă cu indicatorul de combustibil și acul pe „E” – amuzantă, pentru șoferi obosiți și pasionați de mașini.
 205 Emblemă „I Am The Danger” – semn de avertizare în formă de romb galben, cu litere negre, pentru hanorace, șepci și genți.
 209 Emblemă brodată (patch) „Zombie Outbreak Response Team” cu simbol verde de risc biologic și craniu.
 211 Emblemă brodată (patch) „Whatever” – rotundă, neagră, cu litere albe. Stil minimalist din anii ’90.
 212 Emblemă „Cute But Psycho” – pâslă roz pal, cu litere de culoarea prunei închise. Aspect dulce, atitudine îndrăzneață.
+213 Emblemă „Don't Worry Bee Happy” – rotundă, din pâslă moale turcoaz, cu o albină zâmbitoare.
+217 Emblemă brodată (patch) „What Goes Around Comes Around” – karma cu litere albe pe o emblemă pătrată neagră cu săgeți.
 218 Emblemă „It's a Beautiful Day to Leave Me Alone” – litere albe și roz pe o emblemă pătrată neagră.
+219 Emblemă brodată (patch) „Mouth Operates Faster Than Brain” – fond negru cu oval roșu de avertizare. Un cadou amuzant.
+220 Emblemă „I'm Not Lazy I'm On Energy Saving Mode” – litere albe pe negru cu pictograma bateriei descărcate.
+221 Emblemă „No I Don't Think Before I Speak” – asta ar strica surpriza! Crem, cu litere roșii îngroșate.
 222 Emblemă brodată (patch) „Not Normal Cat” – rotundă, crem, cu o pisică verde cu trei ochi. Ciudată, dar drăguță.
 223 Emblemă „I Have No Idea What I Am Doing” – semn de avertizare amuzant cu triunghi galben și text negru îngroșat.
+224 Emblemă „Smile It's Gonna Get Worse” – rotundă și sarcastică, cu un smiley galben care face cu ochiul.
+225 Emblemă brodată (patch) „Current Mood” – pătrată, neagră, cu litere albe și pictogramă de încărcare. Un cadou amuzant.
+232 Emblemă brodată (patch) „Humans Scare Me” – rotundă, neagră, cu o pisică extraterestră verde și litere fosforescente.
 233 Emblemă „That's a Terrible Idea. When Do We Start?” – emblemă neagră cu text. De cusut, de călcat sau cu scai.
 254 Emblemă „Silly Goose” – rotundă, detaliată, cu o gâscă albă care își întinde ciocul portocaliu spre tine.
 256 Emblemă „Do I Look Like I Give A Sh*t” – neagră, cu un text alb sarcastic pentru cei cărora nu le mai pasă.
 261 Emblemă pentru motocicliști „Some Need Therapy, I Have My Motorcycle”. Text roșu pe negru, pentru veste de piele și rucsacuri.
 263 Embleme de aplicat pe haine – leneș cu textul „Naps Are My Cardio”. De cusut, de călcat sau cu scai.
 265 Emblemă „Shenanigans Coordinator” cu text roșu pe negru. O funcție amuzantă pentru hanorace, jachete și rucsacuri.
+267 Emblemă „Forgive and Forget, But Keep a List of the Names”. Text alb pe negru pentru hanorace și genți.
 270 Emblemă cu câinele din meme în flăcări care spune „Estoy bien”, pentru genți, jachete și huse de laptop.
+275 Emblemă brodată (patch) „Mama Says I'm Special” în negru/măslin, negru/alb sau salvie/negru.
