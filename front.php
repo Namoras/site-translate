@@ -82,8 +82,9 @@ function sitr_versions() {
 add_action('wp_head', function () {
     if (sitr_editing()) echo '<meta name="sitr-path" content="' . esc_attr(sitr_path()) . '" data-sitr-keep>';
     if (sitr_lang() !== '' && ($js = apply_filters('sitr_js', sitr_js_list()))) { $t = $need = []; foreach ($js as $s) { $n = sitr_norm($s); $need[md5($n)] = $n; } sitr_load($need, sitr_lang()); foreach ($js as $s) $t[$s] = sitr_t($s); echo '<script>window.SITR=' . wp_json_encode(['lang' => sitr_lang(), 't' => $t], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) . "</script>\n"; if (get_option('sitr_js_text')) echo sitr_js_watch(); }
-    $v = sitr_versions(); if (!$v) return;
+    $v = sitr_versions(); $x = is_404() || is_search() || sitr_own_lang() !== '' ? [] : sitr_out_links(); if (!$v && !$x) return; if (!$v) $v = [sitr_source() => sitr_address(sitr_path(), '')]; $o = [];
     foreach ($v as $k => $u) if ($k === sitr_source() || sitr_public($k)) $o[$k] = $u;
+    $o += $x;
     if (count($o) < 2) return;
     if (!sitr_on('hreflang')) return;
     foreach ($o as $k => $u) echo '<link rel="alternate" hreflang="' . esc_attr($k === sitr_source() ? $k : sitr_code($k)) . '" href="' . esc_url($u) . "\" data-sitr-keep>\n";

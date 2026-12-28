@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Site Translate
  * Description: Translates the whole site. Every language has its own addresses (/de/...), texts are edited by clicking on them in the page, missing texts can be translated with Claude, ChatGPT or DeepL. Free, and all translations stay in your site.
- * Version: 1.20.0
+ * Version: 1.21.0
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * License: GPL-2.0-or-later
@@ -11,7 +11,7 @@
  * Domain Path: /languages
  */
 if (!defined('ABSPATH')) exit;
-define('SITR_VER', '1.20.0');
+define('SITR_VER', '1.21.0');
 define('SITR_DIR', plugin_dir_path(__FILE__));
 define('SITR_URL', plugin_dir_url(__FILE__));
 const SITR_CODE = '[a-z]{2,3}(?:-[a-z]{2,4})?'; /* a language in an address: de, eng, pt-br */
@@ -94,6 +94,7 @@ PRIMARY KEY  (lang,path)
 /** A page opens for visitors when 90 % of its words are translated and stays open while at least half of them are: new sentences are shown in the original until they are translated. */
 function sitr_mark($lang) { global $wpdb; $wpdb->query($wpdb->prepare('UPDATE ' . sitr_tbl('pages') . ' SET pub = CASE WHEN words > 0 AND done >= words * %f THEN 1 WHEN done < words * 0.5 THEN 0 ELSE pub END WHERE lang = %s', SITR_READY, $lang)); if (!empty(sitr_langs()[$lang]['keep'])) $wpdb->query($wpdb->prepare('UPDATE ' . sitr_tbl('pages') . ' SET pub = 1 WHERE lang = %s AND words > 0', $lang)); }
 register_activation_hook(__FILE__, 'sitr_install');
+register_deactivation_hook(__FILE__, function () { wp_clear_scheduled_hook('sitr_twins'); });
 add_action('init', function () { if (get_option('sitr_db') !== '6') sitr_install(); }, 1);
 
 /* ---------- Addresses ---------- */

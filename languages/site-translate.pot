@@ -991,7 +991,7 @@ msgstr ""
 msgid "Languages on another site"
 msgstr ""
 
-msgid "Codes and an address in a line: “lt https://example.lt”, or “de fr https://example.eu/{lang}/” for several. The menu leads there."
+msgid "Codes and an address in a line: “lt https://example.lt”, or “de fr https://example.eu/{lang}/” for several. The menu leads there; from a product with an SKU, to the product with the same SKU."
 msgstr ""
 
 msgid "Languages are shown as"

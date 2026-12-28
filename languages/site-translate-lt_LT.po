@@ -991,8 +991,8 @@ msgstr "Jei rodote dvi kalbas, viršuje įjunkite ir poraštę: joje visada rodo
 msgid "Languages on another site"
 msgstr "Kalbos kitoje svetainėje"
 
-msgid "Codes and an address in a line: “lt https://example.lt”, or “de fr https://example.eu/{lang}/” for several. The menu leads there."
-msgstr "Eilutėje – kodai ir adresas: „lt https://example.lt“ arba „de fr https://example.eu/{lang}/“, jei jų keli. Meniu nuves ten."
+msgid "Codes and an address in a line: “lt https://example.lt”, or “de fr https://example.eu/{lang}/” for several. The menu leads there; from a product with an SKU, to the product with the same SKU."
+msgstr "Eilutėje – kodai ir adresas: „lt https://example.lt“ arba „de fr https://example.eu/{lang}/“, jei jų keli. Meniu nuves ten, o iš prekės su SKU kodu – į prekę su tuo pačiu kodu."
 
 msgid "Languages are shown as"
 msgstr "Kaip rodyti kalbas"
