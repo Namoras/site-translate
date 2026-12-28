@@ -3,7 +3,7 @@ Tags: translation, multilingual, translate, language, hreflang
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.20.0
+Stable tag: 1.21.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -32,6 +32,8 @@ The plugin sends nothing until you enter a key of one of these services in Trans
 
 You pay the service directly, by its own prices.
 
+If you enter an address in “Languages on another site” and WooCommerce is active, the public list of products of that site of yours is read once a day. Nothing is sent to it.
+
 == Installation ==
 
 1. Upload the ZIP in Plugins > Add Plugin > Upload Plugin and activate it.
@@ -40,6 +42,10 @@ You pay the service directly, by its own prices.
 4. Check the pages and press "Show to everyone".
 
 == Changelog ==
+
+= 1.21.0 =
+* Languages on another site (example.lt, example.it, example.fr): from a product the menu leads to the same product there. Products are matched by SKU; the list is read once a day from the public WooCommerce list of that site, which does not need the plugin.
+* `hreflang` also names the front page and the same product on the other site, when this site does not have that language itself.
 
 = 1.20.0 =
 * Language menu: “Languages on another site”. A shop with its Lithuanian version at another address has all languages in one menu, on both sites. A site without translations of its own can have the menu too. Filter `sitr_out_url` for leading to the same product.

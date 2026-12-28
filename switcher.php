@@ -13,6 +13,41 @@ function sitr_out() {
     }
     return $c[$t] = $o;
 }
+/** The other site without the part of a language: https://example.eu/de/ is https://example.eu. */
+function sitr_twin_site($u, $k) { return preg_replace('~/' . preg_quote($k, '~') . '$~', '', rtrim($u, '/')); }
+/** The same product on the other site, found by its SKU. Other pages, and a product that the other site does not have, lead to the address from the settings. */
+function sitr_twin($u, $k) {
+    static $sku = null, $t = null;
+    if ($sku === null) { $x = function_exists('wc_get_product') && is_singular('product') ? wc_get_product(get_queried_object_id()) : null; $sku = $x ? (string) $x->get_sku() : ''; }
+    if ($sku === '') return $u; if ($t === null) $t = (array) get_option('sitr_twins', []);
+    $s = sitr_twin_site($u, $k); $p = $t[$s]['s:' . $sku] ?? ''; return $p === '' ? $u : ($s === rtrim($u, '/') ? $s : $s . '/' . $k) . $p;
+}
+/** Once a day: which products the other sites have. It is read from the public list of WooCommerce, so the other site needs no plugin. When a site does not answer, the earlier list stays. */
+function sitr_twins_read() {
+    $old = (array) get_option('sitr_twins', []); $new = [];
+    foreach (sitr_out() as $k => $u) {
+        $s = sitr_twin_site($u, $k); if (isset($new[$s])) continue; $l = []; $b = rtrim((string) wp_parse_url($s, PHP_URL_PATH), '/'); $h = preg_replace('~^www\.~', '', strtolower((string) wp_parse_url($s, PHP_URL_HOST)));
+        for ($i = 1; $i <= 100; $i++) {
+            $r = wp_safe_remote_get($s . '/wp-json/wc/store/v1/products?per_page=100&page=' . $i, ['timeout' => 20]); $j = is_wp_error($r) || wp_remote_retrieve_response_code($r) !== 200 ? null : json_decode(wp_remote_retrieve_body($r), true);
+            if (!is_array($j)) { $l = $old[$s] ?? []; break; } if (!$j) break;
+            foreach ($j as $x) {
+                $sku = is_array($x) && is_string($x['sku'] ?? null) ? $x['sku'] : ''; $w = $sku === '' || !is_string($x['permalink'] ?? null) ? null : wp_parse_url($x['permalink']); $p = $w['path'] ?? '';
+                if ($p === '' || !empty($w['query']) || preg_replace('~^www\.~', '', strtolower($w['host'] ?? '')) !== $h || $b !== '' && strpos($p, $b . '/') !== 0) continue;
+                $l['s:' . $sku] = $l['s:' . $sku] ?? substr($p, strlen($b));
+            }
+        }
+        $new[$s] = $l;
+    }
+    if ($new !== $old) { update_option('sitr_twins', $new, false); sitr_move_flush(); }
+}
+add_action('sitr_twins', 'sitr_twins_read');
+add_action('admin_init', function () { $on = class_exists('WooCommerce') && sitr_out(); $at = wp_next_scheduled('sitr_twins'); if ($on && !$at) wp_schedule_event(time() + 5, 'daily', 'sitr_twins'); elseif (!$on && $at) wp_clear_scheduled_hook('sitr_twins'); });
+/** Pages of the other sites for search engines: the front page and the same product. Not for a language that this site has too: two addresses of one language would contradict each other. */
+function sitr_out_links() {
+    $o = []; $front = sitr_path() === '/';
+    foreach (sitr_out() as $k => $u) { if (isset(sitr_langs()[$k])) continue; if ($front) $o[$k] = wp_parse_url($u, PHP_URL_PATH) ? $u : $u . '/'; elseif (sitr_twin_site($u, $k) === rtrim($u, '/') && ($t = sitr_twin($u, $k)) !== $u) $o[$k] = $t; }
+    return $o;
+}
 /** The choice of a language of another site is not remembered: this site would look for it here. */
 function sitr_out_mark($k) { return isset(sitr_out()[$k]) ? ' data-sitr-out' : ''; }
 function sitr_short($k) { return ['gb' => 'UK', 'no' => 'NO'][$k] ?? strtoupper($k); }
@@ -27,7 +62,7 @@ function sitr_menu_versions() {
     foreach ($v as $k => $_) if ($k !== sitr_source() && !sitr_public($k) && $k !== sitr_lang() && $k !== sitr_own_lang()) unset($v[$k]);
     if (!is_admin() && ($o = sitr_out())) {
         $p = sitr_path(); $cur = sitr_lang() ?: (sitr_own_lang() ?: sitr_source()); if (!$v) $v = [sitr_source() => sitr_address($p, '')];
-        foreach ($o as $k => $u) if ($k !== $cur) $v[$k] = (string) apply_filters('sitr_out_url', $u, $k, $p); /* the filter may lead to the same product instead of the front page */
+        foreach ($o as $k => $u) if ($k !== $cur) $v[$k] = (string) apply_filters('sitr_out_url', sitr_twin($u, $k), $k, $p);
     }
     return $v;
 }
@@ -171,7 +206,7 @@ function sitr_page_switcher() {
     sitr_row('', __('Where to show', 'site-translate'), $h . '</div><p class="description">' . wp_kses(__('Several places may be used at once. Or put the shortcode <code>[site_languages]</code> into a page, a widget or a template.', 'site-translate'), ['code' => []]) . ' <a href="' . esc_url(home_url('/')) . '" target="_blank">' . esc_html__('See the site', 'site-translate') . '</a></p>', 'where');
     $r = function ($n, $v, $cur, $t) { return '<label><input type="radio" name="' . $n . '" value="' . $v . '"' . checked($cur, $v, false) . '> ' . esc_html($t) . '</label><br>'; };
     sitr_row('', __('Which languages', 'site-translate'), $r('which', 'all', $m['which'], __('All languages in a list', 'site-translate')) . $r('which', 'two', $m['which'], __('Only two: the original and the language of the visitor', 'site-translate')) . '<p class="description">' . esc_html__('With two languages switch on the footer above as well: there all languages are always shown.', 'site-translate') . '</p>', 'which');
-    sitr_row('m-out', __('Languages on another site', 'site-translate'), '<textarea id="m-out" name="out" rows="3" class="large-text code" placeholder="lt https://example.lt">' . esc_textarea($m['out']) . '</textarea><p class="description">' . esc_html__('Codes and an address in a line: “lt https://example.lt”, or “de fr https://example.eu/{lang}/” for several. The menu leads there.', 'site-translate') . '</p>', 'out');
+    sitr_row('m-out', __('Languages on another site', 'site-translate'), '<textarea id="m-out" name="out" rows="3" class="large-text code" placeholder="lt https://example.lt">' . esc_textarea($m['out']) . '</textarea><p class="description">' . esc_html__('Codes and an address in a line: “lt https://example.lt”, or “de fr https://example.eu/{lang}/” for several. The menu leads there; from a product with an SKU, to the product with the same SKU.', 'site-translate') . '</p>', 'out');
     sitr_row('', __('Languages are shown as', 'site-translate'), $r('label', 'name', $m['label'], __('Full names: Deutsch, Français', 'site-translate')) . $r('label', 'code', $m['label'], __('Short: DE, FR', 'site-translate')) . $r('label', 'none', $m['label'], __('Only the flag or the globe on the button, names in the list', 'site-translate')), 'label');
     sitr_row('', __('Before the name', 'site-translate'), $r('icon', 'globe', $m['icon'], __('Globe', 'site-translate')) . $r('icon', 'flag', $m['icon'], __('Flag', 'site-translate')) . $r('icon', 'none', $m['icon'], __('Nothing', 'site-translate')), 'icon');
     $h = '<div class="sitr-names">'; foreach ($all as $k => $n) $h .= '<div><label for="n-' . esc_attr($k) . '">' . esc_html($n) . '</label><span class="sitr-nf"><input id="n-' . esc_attr($k) . '" type="text" name="names[' . esc_attr($k) . ']" maxlength="40" value="' . esc_attr($m['names'][$k] ?? '') . '" placeholder="' . esc_attr($m['label'] === 'code' ? sitr_short($k) : $n) . '">' . sitr_flag($k) . '<input type="text" name="flags[' . esc_attr($k) . ']" maxlength="2" size="2" value="' . esc_attr($m['flags'][$k] ?? '') . '" placeholder="' . esc_attr(sitr_flag_code($k)) . '" aria-label="' . esc_attr(__('Country of the flag', 'site-translate') . ': ' . $n) . '"></span></div>';
@@ -190,5 +225,6 @@ function sitr_switcher_save() {
     $p = sitr_places(); $p['header'] = ['on' => $on('header'), 'pos' => $one('hpos', ['before', 'end'], 'after')]; $p['footer'] = ['on' => $on('footer'), 'pos' => $one('fpos', ['left', 'right'], 'center')]; $p['own']['on'] = $on('own'); update_option('sitr_places', $p);
     $c = function ($f, $d) { $v = sanitize_hex_color((string) ($_POST[$f] ?? '')); return $v ?: $d; }; $co = ['bottom-right', 'bottom-left', 'top-right', 'top-left'];
     update_option('sitr_float', ['pos' => [$one('pos0', $co, 'bottom-right'), $one('pos1', $co, 'bottom-right')], 'bg' => $c('bg', '#ffffff'), 'text' => $c('text', '#222222'), 'line' => $c('line', '#cccccc'), 'short' => [(int) !empty($_POST['short0']), (int) !empty($_POST['short1'])], 'on' => $on('float'), 'gap' => min(300, max(0, (int) ($_POST['gap'] ?? 16))), 'unit' => $u = $one('unit', ['%'], 'px'), 'side' => min($u === '%' ? 45 : 600, max(0, (int) ($_POST['side'] ?? 16)))]);
+    wp_clear_scheduled_hook('sitr_twins'); /* the list of products is read again right away */
     sitr_move_flush(); /* cached pages still have the old place */
 }
