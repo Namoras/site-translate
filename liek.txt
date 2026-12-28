@@ -1,0 +1,8 @@
+<?php /* sakiniai, kuriuose liko originalo kalbos zodziu -> uploads/zz-liek.json */ global $wpdb; ini_set('memory_limit','2048M'); $s=basename(dirname(ABSPATH)); $T=sitr_tbl(); $out=[];
+$W=function($t){ $t=preg_replace('~https?://\S+|\S+@\S+|\{/?\d+/?\}~',' ',$t); preg_match_all("~(?<![\p{L}'’\-./])\p{L}{3,}(?![\p{L}'’\-./])~u",$t,$m); $o=[]; foreach($m[0] as $w) if(preg_match('~^\p{Ll}~u',$w)) $o[$w]=1; return $o; };
+$srcAll=[]; foreach($wpdb->get_col("select distinct src from $T") as $x) foreach($W($x) as $w=>$_) $srcAll[$w]=($srcAll[$w]??0)+1;
+foreach(array_keys(sitr_langs()) as $k){ if(in_array($k,['ru','nn','ga','mt'])) continue; $rows=$wpdb->get_results($wpdb->prepare("select src,dst from $T where lang=%s and dst<>''",$k)); $ok=[]; $c=[];
+ foreach($rows as $r){ $a=$W($r->src); foreach($W($r->dst) as $w=>$_){ if(!isset($a[$w])) $ok[$w]=($ok[$w]??0)+1; } }
+ foreach($rows as $r){ if($r->src===$r->dst) { $c[]=[$k,$r->src,$r->dst,'=']; continue; } $a=$W($r->src); $b=[]; foreach($W($r->dst) as $w=>$_) if(isset($a[$w])&&empty($ok[$w])) $b[]=$w; if($b) $c[]=[$k,$r->src,$r->dst,implode(' ',$b)]; }
+ foreach($c as $x) $out[]=$x; }
+file_put_contents(ABSPATH.'wp-content/uploads/zz-liek.json',json_encode($out,JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_INVALID_UTF8_SUBSTITUTE)); echo "$s ",count($out),"\n";
