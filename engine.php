@@ -32,6 +32,7 @@ function sitr_set_attr($tag, $a, $v) { return preg_replace_callback('~(\s' . $a 
 /** [sign between thousands, language], or null when the language writes numbers as English does. */
 function sitr_number_style($lang) {
     $l = strtolower(substr(sitr_langs()[$lang]['locale'] ?? '', 0, 2)); $dot = ['de', 'it', 'es', 'nl', 'da', 'pt', 'ro', 'el', 'tr', 'sl', 'hr', 'id', 'vi']; $gap = ['fr', 'pl', 'cs', 'sk', 'hu', 'fi', 'sv', 'no', 'nb', 'bg', 'uk', 'lt', 'lv', 'et'];
+    if ((sitr_langs()[$lang]['locale'] ?? '') === 'pt_BR') $l = 'br'; /* Brazil: € 1.200, Portugal: 1.200 € */ $dot[] = 'br';
     return in_array($l, $dot, true) ? ['.', $l] : (in_array($l, $gap, true) ? ["\u{A0}", $l] : null);
 }
 /** Prices of WooCommerce: the sign of the currency has its own element there, so the number and its sign are put right together. "€8.50" is "8,50 €" in German. */
@@ -39,7 +40,7 @@ function sitr_shop_prices($h, $lang) {
     if (strpos($h, 'woocommerce-Price-currencySymbol') === false || !get_option('sitr_numbers', 1) || sitr_source() !== 'en' || !($st = sitr_number_style($lang))) return $h;
     $num = function ($n) use ($st) { return preg_match('~^(\d+|\d{1,3}(?:,\d{3})+)(?:\.(\d{1,2}))?$~', $n, $m) ? str_replace(',', $st[0], $m[1]) . (isset($m[2]) ? ',' . $m[2] : '') : $n; };
     $sign = '(<span class="woocommerce-Price-currencySymbol"[^>]*>)([^<]*)</span>'; $sp = '((?:&nbsp;|&#160;|\x{A0}|\s)*)'; $d = '(\d[\d.,\x{A0}]*)';
-    $r = preg_replace_callback('~' . $sign . $sp . $d . '~u', function ($m) use ($num, $st) { $s = $m[1] . $m[2] . '</span>'; $n = $num($m[4]); return $st[1] !== 'nl' && html_entity_decode($m[2], ENT_QUOTES | ENT_HTML5, 'UTF-8') === '€' ? $n . '&nbsp;' . $s : $s . ($m[3] !== '' ? $m[3] : ($st[1] === 'nl' ? '&nbsp;' : '')) . $n; }, $h);
+    $r = preg_replace_callback('~' . $sign . $sp . $d . '~u', function ($m) use ($num, $st) { $s = $m[1] . $m[2] . '</span>'; $n = $num($m[4]); return !in_array($st[1], ['nl', 'br', 'id'], true) && html_entity_decode($m[2], ENT_QUOTES | ENT_HTML5, 'UTF-8') === '€' ? $n . '&nbsp;' . $s : $s . ($m[3] !== '' ? $m[3] : (in_array($st[1], ['nl', 'br'], true) ? '&nbsp;' : '')) . $n; }, $h);
     $r = $r === null ? null : preg_replace_callback('~(?<![\d.,])' . $d . $sp . $sign . '~u', function ($m) use ($num) { return $num($m[1]) . $m[2] . $m[3] . $m[4] . '</span>'; }, $r);
     return $r ?? $h;
 }
@@ -52,7 +53,7 @@ function sitr_number($s, $lang) {
     if (!preg_match('~^(\s*[+–-]?)([€$£]?)([\s\x{A0}]?)(\d{1,3}(?:,\d{3})+|\d+)(\.\d{1,2})?([\s\x{A0}]?)([€$£]?)([*+]?\s*)$~u', $x, $m)) return $s;
     $c = $m[2] ?: $m[7]; if ($c === '' && strpos($m[4], ',') === false) return $s; /* a plain number or a version, 7.4, stays */
     $n = str_replace(',', $st[0], $m[4]) . ($m[5] !== '' ? ',' . substr($m[5], 1) : '');
-    return $m[1] . ($c === '' ? $n : ($l === 'nl' || $c !== '€' ? $c . ($l === 'nl' ? $nb : '') . $n : $n . $nb . $c)) . $m[8];
+    return $m[1] . ($c === '' ? $n : (in_array($l, ['nl', 'br', 'id'], true) || $c !== '€' ? $c . (in_array($l, ['nl', 'br'], true) ? $nb : '') . $n : $n . $nb . $c)) . $m[8];
 }
 /** Does the owner want this element to stay in the original? ".class" or "#id" in the settings. */
 function sitr_skip_el($tag) {
