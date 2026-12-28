@@ -163,5 +163,4 @@ dc7c77|{1}Atloka piespraude ar kroni{/1} – pulēts zelta krāsas kronis ar pie
 088e24|{1}Sudrabainu briļļu piespraude{/1} mazu apaļu briļļu formā ar {2}faktūrainu vintāžas ietvaru{/2}. Burvīga detaļa mēteļiem, džemperiem un somām un jautra {3}dāvana grāmatu mīļotājiem{/3}.
 634e34|{1}Uzšuvju pārsteiguma komplekts{/1}: {2}3 vai 5 nejaušas izšūtas uzšuves{/2} no mūsu piedāvājuma. Dizaini ir pārsteigums, un tos nevar izvēlēties; katra uzšuve komplektā ir atšķirīga. Uzšujamas, uzgludināmas vai ar līpošo lentu – lētāk nekā pa vienai.
 fff56a|{1}Atloka piespraude ar noti{/1} ar bordo emalju un dzidru slīpētu stikla akmeni. Maza, eleganta {2}dāvana mūziķiem{/2}, dziedātājiem un mūzikas skolotājiem. Izmērs attēlos var atšķirties no īstā.
-r|/“([^”]*)”/u=>„$1“
 r|/(?:Tas|The|A) (\{1\})/u=>$1
