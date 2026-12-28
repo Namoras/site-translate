@@ -3,7 +3,7 @@ Tags: translation, multilingual, translate, language, hreflang
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.18.0
+Stable tag: 1.19.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -40,6 +40,9 @@ You pay the service directly, by its own prices.
 4. Check the pages and press "Show to everyone".
 
 == Changelog ==
+
+= 1.19.0 =
+* Search in the language of the visitor: “Katze” on a German page finds what is called “cat” in the original. It can be switched off in Settings.
 
 = 1.18.0 =
 * ChatGPT (OpenAI API) as a third translator, with its own key, model and monthly limit.

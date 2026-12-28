@@ -1132,3 +1132,8 @@ msgstr "Išjungus vertimai lieka duomenų bazėje ir vėl atsiranda įdiegus įs
 msgid "TranslatePress has no such language."
 msgstr "TranslatePress tokios kalbos neturi."
 
+msgid "Search in the language of the visitor"
+msgstr "Paieška lankytojo kalba"
+
+msgid "“Katze” on a German page finds what is called “cat” in the original."
+msgstr "Vokiškame puslapyje įrašius „Katze“ randama tai, kas originale vadinasi „cat“."
