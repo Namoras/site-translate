@@ -1,0 +1,22 @@
+#bold|classic|bright|unique|party|asian|smart|soft|charming|interactive|sarcasm|iconic|glam|light|magical|very cozy|witty|official|tech|expressive|summer|fun
+lv|drosmīgs|klasisks|spilgts|unikāls|ballītēm|āzijas|gudrs|maigs|burvīgs|interaktīvs|sarkasms|ikonisks|glamūrs|viegls|maģisks|ļoti mājīgs|asprātīgs|oficiāls|tehnika|izteiksmīgs|vasara|jautrs
+et|julge|klassikaline|erk|ainulaadne|pidudeks|aasiapärane|nutikas|pehme|võluv|interaktiivne|sarkasm|ikooniline|glamuur|kerge|maagiline|väga hubane|vaimukas|ametlik|tehnika|väljendusrikas|suvi|lõbus
+de|mutig|klassisch|leuchtend|einzigartig|Party|asiatisch|clever|sanft|charmant|interaktiv|Sarkasmus|ikonisch|glamourös|leicht|magisch|sehr gemütlich|witzig|offiziell|Technik|ausdrucksstark|Sommer|lustig
+bg|смел|класически|ярък|уникален|за партита|азиатски|интелигентен|нежен|очарователен|интерактивен|сарказъм|емблематичен|бляскав|лек|магически|много уютен|остроумен|официален|техника|изразителен|лято|забавен
+hr|odvažan|klasičan|živopisan|jedinstven|za zabave|azijski|pametan|nježan|šarmantan|interaktivan|sarkazam|kultni|glamurozan|lagan|čaroban|vrlo ugodan|duhovit|službeni|tehnika|izražajan|ljeto|zabavan
+cs|odvážný|klasický|zářivý|jedinečný|na večírky|asijský|chytrý|jemný|okouzlující|interaktivní|sarkasmus|kultovní|okázalý|lehký|kouzelný|velmi útulný|vtipný|oficiální|technika|výrazný|léto|zábavný
+da|modig|klassisk|klar|unik|til fest|asiatisk|smart|blød|charmerende|interaktiv|sarkasme|ikonisk|glamourøs|let|magisk|meget hyggelig|vittig|officiel|teknik|udtryksfuld|sommer|sjov
+nl|gewaagd|klassiek|helder|uniek|voor feestjes|Aziatisch|slim|zacht|charmant|interactief|sarcasme|iconisch|glamoureus|licht|magisch|heel gezellig|geestig|officieel|techniek|expressief|zomer|leuk
+fi|rohkea|klassinen|kirkas|ainutlaatuinen|juhliin|aasialainen|älykäs|pehmeä|viehättävä|interaktiivinen|sarkasmi|ikoninen|loistokas|kevyt|taianomainen|todella kodikas|nokkela|virallinen|tekniikka|ilmeikäs|kesä|hauska
+fr|audacieux|classique|éclatant|unique|pour les soirées|asiatique|malin|doux|charmant|interactif|sarcasme|emblématique|glamour|léger|magique|très douillet|spirituel|officiel|technologie|expressif|été|amusant
+el|τολμηρό|κλασικό|έντονο|μοναδικό|για πάρτι|ασιατικό|έξυπνο|απαλό|γοητευτικό|διαδραστικό|σαρκασμός|εμβληματικό|λαμπερό|ανάλαφρο|μαγικό|πολύ ζεστό|πνευματώδες|επίσημο|τεχνολογία|εκφραστικό|καλοκαίρι|διασκεδαστικό
+hu|merész|klasszikus|élénk|egyedi|bulikra|ázsiai|okos|lágy|bájos|interaktív|szarkazmus|ikonikus|csillogó|könnyed|varázslatos|nagyon meghitt|szellemes|hivatalos|technika|kifejező|nyár|vicces
+it|audace|classico|vivace|unico|per le feste|asiatico|intelligente|delicato|affascinante|interattivo|sarcasmo|iconico|glamour|leggero|magico|molto accogliente|spiritoso|ufficiale|tecnologia|espressivo|estate|divertente
+pl|odważny|klasyczny|jaskrawy|unikalny|na imprezy|azjatycki|inteligentny|delikatny|czarujący|interaktywny|sarkazm|kultowy|błyszczący|lekki|magiczny|bardzo przytulny|dowcipny|oficjalny|technika|wyrazisty|lato|zabawny
+pt|ousado|clássico|vibrante|único|para festas|asiático|inteligente|suave|encantador|interativo|sarcasmo|icónico|glamoroso|leve|mágico|muito acolhedor|espirituoso|oficial|tecnologia|expressivo|verão|divertido
+ro|îndrăzneț|clasic|viu|unic|pentru petreceri|asiatic|inteligent|delicat|fermecător|interactiv|sarcasm|iconic|strălucitor|ușor|magic|foarte confortabil|spiritual|oficial|tehnică|expresiv|vară|amuzant
+sk|odvážny|klasický|žiarivý|jedinečný|na večierky|ázijský|múdry|jemný|očarujúci|interaktívny|sarkazmus|kultový|okázalý|ľahký|čarovný|veľmi útulný|vtipný|oficiálny|technika|výrazný|leto|zábavný
+sl|drzen|klasičen|živahen|edinstven|za zabave|azijski|pameten|nežen|očarljiv|interaktiven|sarkazem|kulten|bleščeč|lahek|čaroben|zelo prijeten|duhovit|uraden|tehnika|izrazit|poletje|zabaven
+es|atrevido|clásico|vivo|único|para fiestas|asiático|ingenioso|suave|encantador|interactivo|sarcasmo|icónico|glamuroso|ligero|mágico|muy acogedor|ocurrente|oficial|tecnología|expresivo|verano|divertido
+sv|djärv|klassisk|klar|unik|för fester|asiatisk|smart|mjuk|charmig|interaktiv|sarkasm|ikonisk|glamorös|lätt|magisk|väldigt mysig|kvick|officiell|teknik|uttrycksfull|sommar|rolig
+uk|сміливий|класичний|яскравий|унікальний|для вечірок|азійський|розумний|ніжний|чарівний|інтерактивний|сарказм|культовий|гламурний|легкий|магічний|дуже затишний|дотепний|офіційний|техніка|виразний|літо|веселий

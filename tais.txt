@@ -1,6 +1,7 @@
 <?php /* kabinam.lt: anglu ir lietuviu likuciai vertimuose. Lenteles zod.txt frag.txt visos.txt tame paciame aplanke. wp eval-file tais.php [rasyti] */
 global $wpdb; ini_set('memory_limit','2048M'); $T=sitr_tbl(); $D=getenv('HOME').'/irankiai-vertimai/'; $W=in_array('rasyti',$args??[]); $rd=function($f)use($D){ return array_map(function($l){return explode('|',rtrim($l,"\r\n"));},array_filter(file($D.$f),function($l){return trim($l)!=='';})); };
 $z=$rd('zod.txt'); $z[0][0]=ltrim($z[0][0],'#'); $en=$z[0]; $Z=[]; foreach(array_slice($z,1) as $r) foreach($en as $i=>$e) $Z[$r[0]][$e]=$r[$i+1];
+$z=$rd('zod2.txt'); $z[0][0]=ltrim($z[0][0],'#'); foreach(array_slice($z,1) as $r) foreach($z[0] as $i=>$e) $Z[$r[0]][$e]=$r[$i+1];
 $F=[]; foreach($rd('frag.txt') as $r){ if($r[0][0]==='#') continue; foreach(['lv','et','de','eng'] as $i=>$k) if(($r[$i+1]??'-')!=='-') $F[$k][$r[0]]=$r[$i+1]; }
 $V=[]; $v=$rd('visos.txt'); foreach(array_slice($v,1) as $r) $V[$r[0]]=array_slice($r,1);
 $old='P{1}akabukas Eat Sleep Fly{/1}'; $new='{1}Pakabukas Eat Sleep Fly{/1}';
@@ -8,7 +9,7 @@ $ti=[]; foreach($wpdb->get_col("select post_title from $wpdb->posts where post_t
 $f=$W?fopen(getenv('HOME').'/atsargine-kabinam-lt/pries-tais.jsonl','a'):null; $tot=[]; $ex=[];
 foreach(array_keys(sitr_langs()) as $k){ if($k==='ru') continue; $n=0; $rows=$wpdb->get_results($wpdb->prepare("select src,dst,st from $T where lang=%s and dst<>''",$k)); $m=[]; foreach($rows as $r) $m[$r->src]=$r->dst; $tt=[]; foreach($ti as $t) if(!empty($m[$t])&&$m[$t]!==$t) $tt[$t]=$m[$t]; $btn=$m['Išsaugoti nustatymus']??($m['Išsaugoti pasirinkimus']??'');
  foreach($rows as $r){ $d=$r->dst; $s=$r->src; if($d===$s&&!isset($F[$k][$s])) { } 
-  if(isset($Z[$k])) $d=preg_replace_callback('~\{(\d+)\}([A-Za-z][A-Za-z ]+)\{/\1\}~',function($x)use($k,$Z){ $w=$x[2]; if($w==='animal lovers') $w='animal lover'; return isset($Z[$k][$w])?'{'.$x[1].'}'.$Z[$k][$w].'{/'.$x[1].'}':$x[0]; },$d);
+  if(isset($Z[$k])) $d=preg_replace_callback('~\{(\d+)\}([A-Za-z][A-Za-z ]+)\{/\1\}(?! \{)~',function($x)use($k,$Z){ $w=strtolower($x[2]); if($w==='animal lovers') $w='animal lover'; if($w==='christmas'||$w==='lithuanian') $w=ucfirst($w); return isset($Z[$k][$w])?'{'.$x[1].'}'.$Z[$k][$w].'{/'.$x[1].'}':$x[0]; },$d);
   foreach($F[$k]??[] as $a=>$b) if(strpos($d,$a)!==false&&(in_array($a,['Remove ',' from cart'])?strpos($s,'Pašalinti iš krepšelio')===0:true)) $d=str_replace($a,$b,$d);
   if(isset($V[$k])){ $q=$V[$k]; foreach(['trynio'=>$q[0],'margutis'=>$q[1],'{4}seges{/4}'=>$q[2],'dar nesinchronizuotas'=>$q[3],'rodyklė į kairę'=>$q[4]] as $a=>$b) $d=str_replace($a,$b,$d); if($btn!=='') $d=str_replace('Išsaugoti nustatymus',$btn,$d); }
   if(mb_strlen($s)<400&&$s!==$d) foreach($tt as $t=>$b) if(strpos($d,$t)!==false&&strpos($s,$t)!==false){ $d=str_replace($t,$b,$d); break; }
