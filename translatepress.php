@@ -133,7 +133,8 @@ function sitr_trp_import($k) {
     if (sitr_trp_has($t = $wpdb->prefix . 'trp_gettext_' . strtolower($loc))) {
         $miss = $name = []; foreach ($mine as $r) if (empty($want[md5($r->src)])) foreach (strpos($r->src, '{') === false ? [$r->src] : array_merge([$r->src], $cut($r->src)) as $y) foreach ([trim($y), $edge($y)[1]] as $x) if ($x !== '' && empty($want[md5($x)])) { if (preg_match('~\d|^\{|[“„«"]~u', $x)) $miss[$x] = 1; elseif (mb_strlen($x) < 300) $name[$x] = 1; }
         $dom = array_unique(array_filter(['default', wp_get_theme()->get('TextDomain'), get_template()])); $keep = [];
-        $word = function ($y) use ($want) { $q = $want[md5(trim($y))] ?? null; return $q ? $q[0] : $y; };
+        $word = function ($y) use ($want, $cut) { /* the piece may be a link: "I agree to the {1}terms{/1}" */
+            return implode('', array_map(function ($z) use ($want) { $q = $want[md5(trim($z))] ?? null; return $q ? str_replace(trim($z), $q[0], $z) : $z; }, !empty($want[md5(trim($y))]) ? [$y] : $cut($y))); };
         foreach (sitr_trp_rows($t, $def, $loc) as $r) if ((int) $r->status !== 0 && trim((string) $r->translated) !== '') foreach (sitr_trp_origs($r) as $orig => $pf) {
             $pair = sitr_trp_pair($orig, $r->translated, $k); if (!$pair) continue; list($o, $d) = $pair;
             if (strpos($o, '%') !== false) foreach ($miss as $src => $_) if (($pf === null || preg_match('~(\d+)\D*$~', $src, $q) && sitr_plural((int) $q[1], $loc) === $pf) && ($out = sitr_fit($src, $o, $d, $word)) !== null) { $want[md5($src)] = [$out, 1]; unset($miss[$src]); }
