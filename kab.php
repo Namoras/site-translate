@@ -1,0 +1,5 @@
+<?php // lietuviškos kabutės „…“ vertimuose -> kalbos kabutės
+global $wpdb; $go=($args[0]??'')==='go'; $T=sitr_tbl(); $s=basename(dirname(ABSPATH)); $bk=fopen(getenv('HOME')."/atsargine-".str_replace('.','-',$s)."/pries-kab.jsonl",'a');
+$Q=['fr'=>["« "," »"],'es'=>['«','»'],'pt'=>['«','»'],'uk'=>['«','»'],'el'=>['«','»'],'it'=>['“','”'],'nl'=>['‘','’'],'da'=>['»','«'],'sv'=>['”','”'],'fi'=>['”','”'],'pl'=>['„','”'],'hu'=>['„','”'],'ro'=>['„','”'],'eng'=>['“','”'],'en'=>['“','”']];
+$pv=[]; foreach($Q as $l=>$q){ $k=0; foreach($wpdb->get_results($wpdb->prepare("select src,dst from $T where lang=%s and dst like %s",$l,'%„%')) as $r){ $d=preg_replace_callback('/„[\s\x{00a0}]?([^„“”<>]{1,90}?)[\s\x{00a0}]?“/u',fn($m)=>$q[0].$m[1].$q[1],$r->dst); if($d===null||$d===$r->dst||!sitr_same_tags($r->src,$d)) continue; $k++; if($k<4) $pv[]="$l: ".mb_substr($d,0,170); if($go){ fwrite($bk,json_encode([$l,$r->src,$r->dst],JSON_UNESCAPED_UNICODE)."\n"); sitr_save($l,$r->src,$d,2); } } echo "$l $k; "; }
+file_put_contents(ABSPATH.'wp-content/uploads/zz-kab.json',json_encode($pv,JSON_UNESCAPED_UNICODE)); echo "$s\n";
