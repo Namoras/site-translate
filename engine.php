@@ -192,7 +192,7 @@ class Sitr_Page {
         $L = $this->lang;
         return preg_replace_callback('~("page_links":)(\{(?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*\})~', function ($m) use ($L) {
             $j = json_decode($m[2], true); if (!is_array($j)) return $m[0];
-            array_walk_recursive($j, function (&$v, $k) use ($L) { if (!is_string($v) || $v === '') return; if ($k === 'url') $v = sitr_url(sitr_no_lang($v), $L); elseif ($k === 'title') $v = sitr_get(sitr_norm($v), $L) ?? $v; });
+            array_walk_recursive($j, function (&$v, $k) use ($L) { if (!is_string($v) || $v === '') return; if ($k === 'url') $v = sitr_url(sitr_no_lang($v), $L); elseif ($k === 'title') $v = sitr_t(sitr_norm($v), $L); });
             return $m[1] . wp_json_encode($j, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP);
         }, $s) ?? $s;
     }
