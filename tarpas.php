@@ -1,0 +1,2 @@
+<?php global $wpdb; $T=sitr_tbl(); $o=[]; foreach($wpdb->get_results("select lang,src,dst from $T where dst<>'' and src like '%space pin%'") as $r) if(mb_strlen($r->src)<400||preg_match('~^\{1\}Space|^This|^Dreaming~',$r->src)) $o[]=$r->lang.' ['.mb_substr($r->src,0,24).']: '.mb_substr($r->dst,0,75);
+file_put_contents(ABSPATH.'wp-content/uploads/zz-tarpas.json',json_encode([[],$o],JSON_UNESCAPED_UNICODE)); echo count($o),"\n";
