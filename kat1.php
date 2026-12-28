@@ -1,0 +1,7 @@
+<?php global $wpdb; $T=sitr_tbl(); $O=[]; $t=get_term_by('slug','anime-kawaii-pins','product_cat'); $O[]='DB: '.mb_substr($t->description,0,500);
+foreach($wpdb->get_results("select id,name,modified,active,code from {$wpdb->prefix}snippets where code like '%kiriro-cat-faq%' or code like '%term_description%' or code like '%anime-style designs%'") as $s) $O[]="SNIP $s->id $s->name $s->modified akt $s->active ilgis ".strlen($s->code).' '.mb_substr(preg_replace('~\s+~',' ',$s->code),0,1500);
+$O[]='term keitimai: '.json_encode($wpdb->get_results("select term_id,left(description,60) d,char_length(description) n from {$wpdb->term_taxonomy} where taxonomy='product_cat'"),JSON_UNESCAPED_UNICODE);
+foreach(['Pastel colours','flag patches{/1} are','Flag patches','Pride pins'] as $p) $O[]="$p: ".implode(' || ',$wpdb->get_col($wpdb->prepare("select concat(lang,'>',left(src,120),'=>',left(dst,60)) from $T where src like %s and lang in('lv','bg','de') limit 8",'%'.$wpdb->esc_like($p).'%')));
+foreach(glob(WPMU_PLUGIN_DIR.'/*.php') as $f) $O[]=basename($f).' '.date('m-d H:i',filemtime($f));
+$q=$wpdb->get_results("select option_name,char_length(option_value) n from {$wpdb->options} where option_value like '%anime-style designs%' limit 5"); $O[]='opt '.json_encode($q); $q=$wpdb->get_results("select term_id,meta_key,left(meta_value,200) v from {$wpdb->termmeta} where meta_value like '%anime-style designs%' limit 5"); $O[]='meta '.json_encode($q);
+file_put_contents(ABSPATH.'wp-content/uploads/zz-ilgiai.json',json_encode([$O],JSON_UNESCAPED_UNICODE)); echo "ok\n";
