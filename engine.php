@@ -103,7 +103,7 @@ class Sitr_Page {
         $h = md5($s);
         if (!isset($this->same[$h])) return sitr_get($s, $this->lang);
         $t = sitr_get($s, $this->lang) ?? sitr_get($this->same[$h], $this->lang); if ($t === null) return null;
-        $t = sitr_plain($t); return mb_strlen($t) > 110 ? preg_replace('/[\s,;:.–-]+\S*$/u', '', mb_substr($t, 0, 110)) : rtrim($t, ' .:');
+        $t = sitr_plain($t); return mb_strlen($t) > 110 ? preg_replace('/[\s,;:.–-]+\S*$/u', '', mb_substr($t, 0, 110)) : preg_replace('/[\s.:→›»]+$/u', '', $t); /* the longer text may end with an arrow that a script adds by itself */
     }
     private function want($s, $count = false) { $s = sitr_norm($s); if (!sitr_has_words($s)) return ''; $h = md5($s); $this->need[$h] = $s; if ($count) $this->words[$h] = $this->side ? ($this->words[$h] ?? 0) : max(1, count(preg_split('/\s+/u', trim(preg_replace('~\{/?\d+/?\}~', ' ', $s))))); if ($count && $this->title) $this->tt = $h; return $s; }
     private function tag($t) { foreach (sitr_text_attrs($t[1], $t[2]) as $a) $this->want((string) sitr_attr($t[1], $a), $t[2] === 'meta' && $a === 'content' && sitr_attr($t[1], 'name') === 'description'); return ['g', $t[1], $t[2], 0]; }
