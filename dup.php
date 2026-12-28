@@ -1,0 +1,12 @@
+<?php // dvigubi pradžios žodžiai ir „hook“ klaidos meta aprašymuose
+global $wpdb; $go=($args[0]??'')==='go'; $T=sitr_tbl(); $s=basename(dirname(ABSPATH)); $bk=fopen(getenv('HOME')."/atsargine-".str_replace('.','-',$s)."/pries-dup.jsonl",'a');
+$R=['es'=>['/^Pin esmaltado\. (?:Chapa|Pin|Broche|Insignia)(?: esmaltad[oa])? (?=con|de|del|en|para|«|minimalista|festiv)/u'=>'Pin esmaltado '],
+'fr'=>['/^Pin\'s émaillé\. Broche(?: en émail| émaillée)? (?=en forme|représentant|«|sur|avec|d\')/u'=>"Pin's émaillé "],
+'nl'=>['/Met naai-, strijk- of haak(?:achterkant|rand|rug|sluiting|band)?\b/u'=>'Opnaaibaar, opstrijkbaar of met klittenband'],
+'da'=>['/fastgøres med (?:kroge|hage|krog)/u'=>'fastgøres med burrebånd','/sy-, stryge- eller burrebåndsbagside/u'=>'bagside til syning, strygning eller burrebånd'],
+'fi'=>['/Kiinnitetään ompelemalla, (?:silittämällä|silitysraudalla) tai (?:koukulla|koukkukiinnityksellä)/u'=>'Ommeltava, silitettävä tai tarranauhalla kiinnitettävä','/ommeltava, silitettävä tai koukku[a-zäö]*/u'=>'ommeltava, silitettävä tai tarranauhalla kiinnitettävä'],
+'pl'=>['/podkładem haczykowym/u'=>'rzepem'],'cs'=>['/K dispozici v provedení k přišití, k nažehlení nebo s háčkovaným podkladem/u'=>'K přišití, nažehlení nebo na suchý zip'],
+'bg'=>['/(?:С|За) приши(?:ване|ваща)[^.]*куки[^.]*\./u'=>'За зашиване, за залепване с ютия или с велкро.','/С подложка[^.]*(?:куки|закач)[^.]*\./u'=>'За зашиване, за залепване с ютия или с велкро.','/за шиене, гладене с ютия или закопчаване/u'=>'за шиене, залепване с ютия или с велкро'],
+'el'=>['/με υπόστρωμα για γάντζο/u'=>'με βέλκρο','/Για ράψιμο, σίδερο ή hook/u'=>'Για ράψιμο, σιδέρωμα ή με βέλκρο','/για ράψιμο, σίδερο ή hook/u'=>'για ράψιμο, σιδέρωμα ή με βέλκρο','/Με ραφή, (?:με )?θερμοκόλληση ή (?:με )?αυτοκόλλητη επένδυση/u'=>'Για ράψιμο, σιδέρωμα ή με βέλκρο','/Με ραφή, θερμοκολλητικό ή με αυτοκόλλητη επένδυση/u'=>'Για ράψιμο, σιδέρωμα ή με βέλκρο']];
+$n=0; $pv=[]; foreach($R as $l=>$rr){ $k=0; foreach($wpdb->get_results($wpdb->prepare("select src,dst from $T where lang=%s and char_length(src)<700",$l)) as $r){ $d=$r->dst; foreach($rr as $a=>$b) $d=preg_replace($a,$b,$d); if($d===null||$d===$r->dst||!sitr_same_tags($r->src,$d)) continue; $k++; if($k<9) $pv[]="$l: ".mb_substr($d,0,150); if($go){ fwrite($bk,json_encode([$l,$r->src,$r->dst],JSON_UNESCAPED_UNICODE)."\n"); sitr_save($l,$r->src,$d,2); } } echo "$l $k; "; }
+file_put_contents(ABSPATH.'wp-content/uploads/zz-dup.json',json_encode($pv,JSON_UNESCAPED_UNICODE)); echo "$s\n";

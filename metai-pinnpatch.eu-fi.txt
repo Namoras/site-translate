@@ -1,30 +1,67 @@
 1 Pin and Patch -verkkokaupan ostoskori.
+7 Emalipinssi, jossa on kirkkaankeltainen salama, kiillotettu kultainen ääriviiva ja kestävä pehmeä emali.
+15 Emalipinssi, jossa kaksi kissaa halaa. Kaunis mustavalkoinen kuvio, jossa hännät muodostavat sydämen.
+24 Emalipinssi, jossa on vaaleanpunainen meritähti ja söpöt hymyilevät kasvot – merihenkinen asuste takkeihin ja laukkuihin.
+25 Emalipinssi, jossa luurankokäsi pitelee sydämenmuotoista tikkaria. Täydellinen pastel goth -asuste takkeihin ja laukkuihin.
+31 Emalipinssi, jossa on Instagramin tykkäys – punainen sydän ilmoitusmerkkinä. Sopii takkeihin ja reppuihin.
 37 Emalipinssi, jossa on iloinen hymyilevä pilvi ja kultaiset reunat. Laadukas pehmeä emali sopii takkeihin ja laukkuihin.
+49 Emalipinssi, jossa on musta kissa ja pussillinen kalaherkkuja. Suloinen asuste kissojen ystäville.
+59 Emalipinssi, jossa astronautti kurottaa kohti tähteä – pehmeä emali ja kultainen pohja. Space Pin -kokoelmasta.
+65 Emalipinssi, jossa on tyylikäs vihreä rusetti ja kultaiset reunat. Sopii takkeihin, laukkuihin ja hattuihin.
+78 Emalipinssi, jossa kawaii-panda lukee kirjaa. Täydellinen kirjojen ystäville, opiskelijoille ja pinssien keräilijöille.
+99 Emalipinssi, jossa on musta kissa ja veitsi – tuttu suositusta meemistä. Sopii takkeihin ja laukkuihin.
+100 Emalipinssi, jossa pullea musta kissa pitelee kalamaljan muotoista viinilasia. Hauska asuste.
 101 Emalipinssi, jossa on vilkuttava astronautti ja punainen sydän. Kiva lisä takkeihin, laukkuihin ja hattuihin.
+103 Emalipinssi, jossa roikkuvat söpö kissa, koala ja laiskiainen. Sopii takkeihin, laukkuihin ja hattuihin.
+110 Emalipinssi, jossa on valkoinen matkustajalentokone ja kirkkaat yksityiskohdat. Lentäjille, matkailijoille ja keräilijöille.
+122 Emalipinssi, jossa on turkoosi maitotölkki ja japanilaisia katakana-merkkejä. Sopii takkeihin ja laukkuihin.
+123 Emalipinssi, jossa on kukkaiskummitus, turkoosit lehdet ja kultaiset reunat. Söpö ja hieman aavemainen asuste.
 130 Hauska emalipinssi, jossa musta kissa päästää pierun. Omaperäinen asuste takkeihin, laukkuihin ja hattuihin.
+131 Emalipinssi, jossa on musta kissanpentu vihreässä sammakkohupussa. Suloinen asuste takkeihin ja laukkuihin.
 137 Emalipinssi, jossa musta kissa on kerällä kuin leipälimppu. Kestävä, kiiltävä ja täydellinen kissojen ystäville.
+138 Emalipinssi, jossa musta kissa makaa pitkin pituuttaan, silmät kirkkaankeltaisina. Hauska lahja eläinten ystäville.
+144 Emalipinssi, jossa on kirkkaan punakeltainen avaruusraketti. Täydellinen avaruuden ystäville ja keräilijöille.
+150 Emalipinssi, jossa musta kissa miettii veistä – ripaus mustaa huumoria asuusi. Sopii takkeihin ja laukkuihin.
+152 Emalipinssi, jossa astronautti leijuu asteroidien keskellä – tunnelmallinen, oransseja yksityiskohtia tummalla metallilla.
+165 Emalipinssi ”Kawaii fries” – hymyilevät kultaiset ranskalaiset punaisessa rasiassa. Kawaii Food Pin -kokoelmasta.
 172 Brodeerattu kangasmerkki ”Before You Ask The Answer Is No” – hauska merkki taktisiin reppuihin, takkeihin ja lippalakkeihin.
+177 Brodeerattu kangasmerkki ”I Choose Violence” ja ankka – söpö mutta kaoottinen meemimerkki hattuihin ja reppuihin.
 179 Brodeerattu kangasmerkki ”I Don't Know How to Act My Age” – en ole koskaan ennen ollut näin vanha. Hauska syntymäpäivälahja.
 187 Brodeerattu kangasmerkki ”In My Defense I Was Left Unsupervised” – hauska merkki reppuihin, lippalakkeihin ja t-paitoihin.
 188 Brodeerattu kangasmerkki ”Sniper on the Roof” – tällaista on minun apuni ylhäältä. Pyöreä taktinen merkki, khaki tai punainen.
+192 Limited Edition -kangasmerkki – kirkkaankeltaiset kirjaimet mustalla pohjalla farkkutakkeihin, reppuihin ja lippiksiin.
 195 Brodeerattu kangasmerkki ”Bad Example” – en ole ihan hyödytön, kelpaan huonoksi esimerkiksi. Hauska ja sarkastinen.
+196 Brodeerattu kangasmerkki ”Achievement in Adulting” – pyöreä ansiomerkki ja tähdenlento aikuisuuden pienille voitoille.
 197 Brodeerattu kangasmerkki ”An Effort Was Made” – pyöreä kultatähti kaikille, jotka ainakin yrittivät. Hauska ja itseironinen.
 199 Brodeerattu kangasmerkki, jossa on jaksollisen järjestelmän alkuaine Um – Confusion. Hauska merkki opettajille ja oppilaille.
+200 Brodeerattu kangasmerkki ”8 Ball” – pyöreä musta biljardipallo ja valkoinen kahdeksikko. Rockabilly- ja motoristiklassikko.
 201 Brodeerattu kangasmerkki ”I'm Moving to Mars” – punainen planeetta, pieni raketti ja keltaiset kirjaimet.
+203 Brodeerattu kangasmerkki, jossa söpö keltainen ankanpoikanen pitelee veistä, ja vaaleanpunainen teksti ”Don't Mess With Me”.
 205 Brodeerattu kangasmerkki ”I Am The Danger” – keltainen vinoneliön muotoinen varoitusmerkki huppareihin, lippiksiin ja laukkuihin.
 209 Brodeerattu kangasmerkki ”Zombie Outbreak Response Team” – vihreä biovaaran symboli ja pääkallo. Kauhun ja airsoftin ystäville.
 211 Brodeerattu kangasmerkki ”Whatever” – pyöreä musta merkki valkoisella tekstillä. Minimalistinen 90-luvun tyyli.
 212 Brodeerattu kangasmerkki ”Cute But Psycho” – vaaleanpunaista huopaa, luumunvärinen teksti. Suloinen ulkonäkö, uhmakas asenne.
 218 Brodeerattu kangasmerkki ”It's a Beautiful Day to Leave Me Alone” – valkoinen ja vaaleanpunainen teksti mustalla neliöllä.
+219 Kangasmerkki ”Mouth Operates Faster Than Brain” – musta pohja ja punainen soikea varoitusmerkki. Hauska lahja.
+220 Kangasmerkki ”I'm Not Lazy I'm On Energy Saving Mode” – valkoiset kirjaimet mustalla ja tyhjän akun kuvake.
+221 Brodeerattu kangasmerkki ”No I Don't Think Before I Speak” – se pilaisi yllätyksen! Kermanvärinen, punainen teksti.
 222 Brodeerattu kangasmerkki ”Not Normal Cat” – pyöreä kermanvärinen merkki, jossa on vihreä kolmisilmäinen kissa. Outo mutta söpö.
 223 Brodeerattu kangasmerkki ”I Have No Idea What I Am Doing” – hauska varoitusmerkki, keltainen kolmio ja lihavoitu musta teksti.
+224 Brodeerattu kangasmerkki ”Smile It's Gonna Get Worse” – pyöreä sarkastinen merkki, jossa on silmää iskevä keltainen hymiö.
+232 Brodeerattu kangasmerkki ”Humans Scare Me” – pyöreä musta merkki, vihreä avaruuskissa ja pimeässä hohtavat kirjaimet.
 233 Brodeerattu kangasmerkki ”That's a Terrible Idea. When Do We Start?” – musta tekstimerkki takkeihin, laukkuihin ja reppuihin.
 254 Brodeerattu kangasmerkki ”Silly Goose” – pyöreä merkki, jossa valkoinen hanhi ojentaa oranssia nokkaansa suoraan sinua kohti.
+255 Brodeerattu kangasmerkki ”Dead End” – musta vinoneliön muotoinen merkki keltaisin kirjaimin, kuin liikennemerkki.
 256 Musta kangasmerkki ”Do I Look Like I Give A Sh*t” – sarkastinen valkoinen teksti kaikille, joita ei enää kiinnosta.
 258 Silitettävä kangasmerkki – vaaleanpunainen flamingo mustalla ympyrällä. T-paitoihin, kangaskasseihin ja huppareihin.
 261 Brodeerattu kangasmerkki ”Some Need Therapy, I Have My Motorcycle”. Punainen teksti mustalla nahkaliiveihin ja huppareihin.
 263 Silitettävä kangasmerkki, jossa on laiskiainen ja teksti ”Naps Are My Cardio”. Huppareihin, t-paitoihin ja reppuihin.
 265 Brodeerattu kangasmerkki ”Shenanigans Coordinator” – punainen teksti mustalla. Hauska työnimike huppareihin ja reppuihin.
+267 Brodeerattu kangasmerkki ”Forgive and Forget, But Keep a List of the Names”. Valkoinen teksti mustalla.
 268 Brodeerattu kangasmerkki ”Sh*t Show Supervisor” – näyttävät mustavalkoiset kirjaimet huppareihin ja laukkuihin.
 269 Brodeerattu kangasmerkki, jossa on suloinen kawaii-hymynaama, soikeat silmät ja punainen reuna. Laukkuihin ja hattuihin.
 270 Brodeerattu kangasmerkki, jossa liekeissä istuva meemikoira sanoo ”Estoy bien”. Laukkuihin, takkeihin ja läppärikoteloihin.
+275 Kangasmerkkejä – ”Mama Says I'm Special”. Hauska merkki: ommeltava, silitettävä tai tarranauhalla kiinnitettävä.
+279 Emalipinssi, jossa on sulka ja linnunkynsi – vintage-tyylinen pronssinsävyinen metallipinssi pukuihin ja farkkutakkeihin.
+284 Emalipinssi, jossa on keltainen sitruunaviipale ja vihreät lehdet, pellavapaitoihin, olkihattuihin ja kangaskasseihin.
+286 Emalipinssi, jossa on mustavalkoinen mäyräkoira, neuleisiin, takkeihin ja reppuihin. Hauska lahja mäyräkoiran omistajille.

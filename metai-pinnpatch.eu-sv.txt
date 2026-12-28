@@ -1,6 +1,23 @@
 1 Varukorg hos Pin and Patch.
+10 Emaljpin i form av en orange morot. En högkvalitativ pin med grönsaksmotiv i livfullt orange och grönt för jackor och väskor.
+23 Emaljpin med körsbärsblomma, mjukrosa emalj och guldplätering – en elegant sakura-pin för jackor och väskor.
+25 Emaljpin med en skeletthand som håller en hjärtformad klubba. Ett perfekt pastellgotiskt tillbehör till jackor och väskor.
+31 Emaljpin med Instagram-gilla – ett rött hjärta som notisikon. Perfekt för jackor, ryggsäckar och fans av sociala medier.
+49 Emaljpin med en svart katt och en påse fisksnacks. Ett sött tillbehör av hög kvalitet för kattälskare.
+65 Emaljpin i form av en elegant grön rosett med guldkant. Högkvalitativ finish, perfekt för jackor, väskor och mössor.
+74 Emaljpin med regnbåge och vita moln. Högkvalitativ guldpläterad yta, perfekt för jackor och ryggsäckar.
+76 Emaljpin i form av en färgglad vindsnurra i retrostil – perfekt för vintagefans och 90-talsbarn.
+95 Julpin med en klargrön gran, en guldstjärna och färgglada julkulor – ett festligt tillbehör i emalj.
+100 Emaljpin med en knubbig svart katt som håller ett vinglas format som en fiskskål. Ett roligt tillbehör.
 101 Emaljpin med en vinkande astronaut och ett rött hjärta. Ett fint tillbehör till jackor, väskor och mössor.
+104 Emaljpin i form av ett elegant läppstift med röd spets och ett guldfärgat hjärta. Perfekt för sminkälskare.
+128 Emaljpin med en katt i en fiskskål – en rolig svart katt som dricker ur skålen. En originell present till kattälskare.
 137 Emaljpin med en svart katt som ligger hopkurad som en limpa. Slitstark, glansig och perfekt för kattälskare.
+138 Rolig emaljpin med en svart katt som ligger platt utsträckt, med knallgula ögon, för djurälskare.
+145 Emaljpin med en bedårande panda i en julklapp. Ett högkvalitativt tillbehör till jackor och väskor.
+152 Emaljpin med en astronaut som svävar bland asteroider – stämningsfull med orange detaljer på mörk metall.
+158 Emaljpin med en vajande regnbågsflagga på en silverfärgad stång – sex färger, från Pride Pin-kollektionen.
+171 Broderat tygmärke ”Anti Social” – ett roligt märke för introverta, för tygkassar, tröjor och kepsar.
 172 Broderat tygmärke ”Before You Ask The Answer Is No” – ett roligt märke för taktiska ryggsäckar, jackor och kepsar.
 179 Broderat tygmärke ”I Don't Know How to Act My Age” – jag har aldrig varit så här gammal förut. Rolig present till födelsedagen.
 187 Broderat tygmärke ”In My Defense I Was Left Unsupervised” – ett roligt märke för ryggsäckar, kepsar och t-tröjor.
@@ -9,21 +26,31 @@
 197 Tygmärke ”An Effort Was Made” – en rund guldstjärna till alla som åtminstone försökte. Rolig patch med självironi.
 199 Broderat tygmärke med periodiska systemet och grundämnet Um – Confusion. Ett roligt kemimärke för lärare och elever.
 201 Broderat tygmärke ”I'm Moving to Mars” med en röd planet, en liten raket och gula bokstäver. Ett roligt rymdmärke.
+203 Broderat tygmärke med en söt gul ankunge som håller en kniv och rosa text ”Don't Mess With Me”.
 205 Tygmärke ”I Am The Danger” – en gul rombformad varningsskylt med tydliga svarta bokstäver för hoodies, kepsar och väskor.
 209 Broderat tygmärke ”Zombie Outbreak Response Team” med grön symbol för biologisk fara och dödskalle. För skräck- och airsoftfans.
+210 Broderat tygmärke ”Paranormal Investigator” – ett vitt spöke på svart bakgrund. För spökjägare och halloween.
 211 Tygmärke ”Whatever” – en rund svart patch med vit text. Minimalistisk 90-talsstil.
 212 Tygmärke ”Cute But Psycho” – mjukrosa filt med tydlig text i mörk plommonfärg. Söt look, kaxig attityd.
 218 Broderat tygmärke ”It's a Beautiful Day to Leave Me Alone” – vit och rosa text på en fyrkantig svart patch.
+219 Broderat tygmärke ”Mouth Operates Faster Than Brain” på svart med en röd oval varningsskylt. En rolig present.
+220 Tygmärke ”I'm Not Lazy I'm On Energy Saving Mode” – vita bokstäver på svart med en ikon för lågt batteri.
+221 Broderat tygmärke ”No I Don't Think Before I Speak” – det skulle ju förstöra överraskningen! Krämfärgat med röd text.
 222 Tygmärke ”Not Normal Cat” – rund, krämfärgad patch med en grön katt med tre ögon och svart text. Konstig men gullig.
 223 Tygmärke ”I Have No Idea What I Am Doing” – en rolig varningsskylt med gul triangel och fet svart text.
+224 Tygmärke ”Smile It's Gonna Get Worse” – en rund, sarkastisk patch med en blinkande gul smiley.
+231 Broderat tygmärke som lyser i mörkret – ett runt ”Paranormal Investigator”-märke med ett grönt spöke.
 233 Broderat tygmärke ”That's a Terrible Idea. When Do We Start?” – svart textmärke. Sys fast, stryks på eller fästs med kardborre.
 254 Broderat tygmärke ”Silly Goose” – ett detaljerat runt märke med en vit gås som sträcker sin orange näbb rakt mot dig.
 256 Tygmärke ”Do I Look Like I Give A Sh*t” – en svart patch med sarkastisk vit text för alla som slutat bry sig.
+257 Broderat tygmärke ”Bite Risk” för hundselar – en röd varningstriangel som ber folk hålla avstånd.
 259 Broderat tygmärke med en vit gås i profil med orange näbb på en svart cirkel. För ryggsäckar, t-tröjor och hoodies.
 261 Broderat tygmärke ”Some Need Therapy, I Have My Motorcycle”. Röd text på svart för skinnvästar, huvtröjor och ryggsäckar.
 262 Broderat tygmärke med gul och svart varningssymbol för strålning, för huvtröjor, jackor och ryggsäckar.
 263 Tygmärke med en sengångare och texten ”Naps Are My Cardio” – en rolig patch för hoodies, t-shirts och ryggsäckar.
 265 Broderat tygmärke ”Shenanigans Coordinator” med fet röd text på svart. En rolig jobbtitel för hoodies, jackor och ryggsäckar.
+267 Tygmärke ”Forgive and Forget, But Keep a List of the Names”. Vit text på svart för hoodies och väskor.
 268 Broderat tygmärke ”Sh*t Show Supervisor” för den som hanterar allt kaos. Svartvit text för hoodies och väskor.
 269 Broderat tygmärke med en smiley i kawaii-stil, ovala ögon och röd kant – för väskor, mössor och jackor.
 271 Broderat tygmärke ”Rock Taco” med vit hard rock-text och en blixt, för jackor, förkläden och gitarrfodral.
+279 Emaljpin i form av en fjäder med fågelklo – vintagepin i bronsfärgad metall för kostymer, hattar och jeansjackor.

@@ -145,6 +145,141 @@ R='''
 138 Zabawna emaliowana przypinka z rozciągniętym na podłodze czarnym kotem o jasnożółtych oczach, dla miłośników zwierząt.
 143 Emaliowana przypinka w kształcie jaskrawożółtego samolotu w kreskówkowym stylu. Dla podróżników i miłośników lotnictwa.
 144 Emaliowana przypinka z rakietą kosmiczną w żywych odcieniach czerwieni i żółci. Dla miłośników kosmosu i kolekcjonerów.
+=pt
+25 Pin esmaltado de uma mão esquelética a segurar um chupa-chupa em forma de coração. Um acessório pastel goth para casacos e malas.
+49 Pin esmaltado de um gato preto com um saco de guloseimas de peixe. Um acessório fofo e de qualidade para amantes de gatos.
+52 Pin esmaltado de uma coelhinha bruxa montada numa vassoura. Esmalte macio de alta qualidade com banho de ouro.
+81 Pin esmaltado em forma de pêssego com esmalte rosa suave e banho de ouro – um pin de fruta fofo para casacos e malas.
+89 Pin esmaltado de um panda com mochila – um panda fofo visto de costas com uma mochila verde. Um presente para amantes de animais.
+90 Pin esmaltado em forma de pata de gato, com esmalte branco, almofadinhas cor-de-rosa e banho de ouro.
+93 Pin esmaltado de uma árvore de Natal com óculos de sol em forma de estrela e luzes coloridas. Um acessório natalício divertido.
+99 Pin esmaltado de um gato preto com uma faca, inspirado no meme viral. Perfeito para casacos e malas.
+100 Pin esmaltado de um gato preto gorducho com um copo de vinho em forma de aquário. Um acessório divertido.
+138 Pin esmaltado engraçado com um gato preto esticado no chão, de olhos amarelos brilhantes, para amantes de animais.
+173 Emblema «I Tried It At Home» – um emblema divertido com um boneco de palitos em chamas para casacos, camisolas e malas.
+189 Emblema «If You Think I Hate You» – provavelmente odeio mesmo. Um emblema bordado sarcástico para camisolas e casacos.
+196 Emblema «Achievement in Adulting» – redondo, com uma estrela cadente, para as pequenas vitórias da vida adulta.
+198 Emblema «Menace to Society» – um emblema redondo e rebelde com riscas vermelhas e pretas e letras brancas em negrito.
+203 Emblema de pato com faca – um patinho amarelo fofo a segurar uma faca, com as letras cor-de-rosa «Don't Mess With Me».
+207 Emblema de extraterrestre com cabeça verde néon e a frase «I Don't Believe In Humans». Ficção científica dos anos 90.
+214 Emblema «Staring Goose» – um emblema redondo preto com um ganso branco de bico laranja. Um meme de ganso divertido.
+217 Emblema «What Goes Around Comes Around» – o karma em letras brancas num emblema quadrado preto com setas.
+219 Emblema «Mouth Operates Faster Than Brain» em preto com uma oval vermelha de sinal de segurança. Um presente engraçado.
+220 Patch «I'm Not Lazy I'm On Energy Saving Mode» – letras brancas em preto com ícone de bateria fraca. Um presente engraçado.
+221 Emblema «No I Don't Think Before I Speak» – isso estragaria a surpresa! Emblema creme com letras vermelhas em negrito.
+224 Emblema «Smile It's Gonna Get Worse» – um emblema redondo e sarcástico com um smiley amarelo a piscar o olho.
+231 Emblema que brilha no escuro «Paranormal Investigator» – redondo, com um fantasma verde que brilha à noite.
+232 Emblema «Humans Scare Me» – redondo, preto, com um gato extraterrestre verde e letras que brilham no escuro.
+233 Emblema «That's a Terrible Idea. When Do We Start?» – texto em preto. Para coser, passar a ferro ou com fecho de contacto.
+255 Emblema «Dead End» – um emblema preto em forma de losango com letras amarelas em negrito, tal como um sinal de trânsito.
+267 Emblema «Forgive and Forget, But Keep a List of the Names». Texto branco em preto para camisolas com capuz e sacos.
+275 Emblema «Mama Says I'm Special» em preto/oliva, preto/branco ou salva/preto. Para coser, passar a ferro ou com velcro.
+284 Pin esmaltado de rodela de limão amarelo com folhas verdes, para camisas de linho, chapéus de palha e sacos. Um presente alegre.
+=da
+26 Emaljepin i metal »Midnight Sky« med måne og stjerner i høj kvalitet, til jakker, tasker og kasketter.
+49 Emalje-pin med en sort kat og en pose fiskesnacks. Et sødt tilbehør i høj kvalitet til katteelskere.
+76 Farverig retro-emaljepin i form af en vindmølle – det perfekte tilbehør til vintage-fans og 90'er-børn.
+81 Ferskenformet emalje-pin med lyserød emalje og guldbelægning – en sød frugt-pin til jakker og tasker.
+100 Emalje-pin med en buttet sort kat, der holder et vinglas formet som en guldfiskebowle. Et sjovt tilbehør.
+114 Emaljepin med en blå node i kawaii-stil. Perfekt til musikere, studerende og musikelskere. Holdbar emalje.
+129 Emalje-pin med en sort kat med fire øjne. Et unikt, minimalistisk okkult design til jakker og tasker.
+138 Sjov emaljepin med en sort kat, der ligger fladt udstrakt, med lysegule øjne – til dyreelskere.
+152 Emalje-pin med en astronaut, der svæver blandt asteroider – stemningsfuld med orange detaljer på mørkt metal.
+158 Emalje-pin med et vajende regnbueflag på en sølvfarvet stang – seks farver, fra Pride Pin-kollektionen.
+203 Patch med and og kniv – en sød gul ælling, der holder en kniv, med lyserøde »Don't Mess With Me«-bogstaver.
+208 »This Planet Sucks«-mærke – et rundt stofmærke med et grønt rumvæsenhoved, hvide bogstaver og en lilla kant.
+219 »Mouth Operates Faster Than Brain«-mærke på sort med et rødt, ovalt sikkerhedsskilt. En sjov gave.
+221 »No I Don't Think Before I Speak«-patch – det ville jo ødelægge overraskelsen! Cremefarvet med røde bogstaver.
+224 »Smile It's Gonna Get Worse«-mærke – et rundt, sarkastisk mærke med en blinkende gul smiley.
+267 »Forgive and Forget, But Keep a List of the Names«-patch. Hvid tekst på sort til hættetrøjer og tasker.
+=sv
+10 Emaljpin i form av en orange morot. En högkvalitativ pin med grönsaksmotiv i livfullt orange och grönt för jackor och väskor.
+23 Emaljpin med körsbärsblomma, mjukrosa emalj och guldplätering – en elegant sakura-pin för jackor och väskor.
+25 Emaljpin med en skeletthand som håller en hjärtformad klubba. Ett perfekt pastellgotiskt tillbehör till jackor och väskor.
+31 Emaljpin med Instagram-gilla – ett rött hjärta som notisikon. Perfekt för jackor, ryggsäckar och fans av sociala medier.
+49 Emaljpin med en svart katt och en påse fisksnacks. Ett sött tillbehör av hög kvalitet för kattälskare.
+65 Emaljpin i form av en elegant grön rosett med guldkant. Högkvalitativ finish, perfekt för jackor, väskor och mössor.
+74 Emaljpin med regnbåge och vita moln. Högkvalitativ guldpläterad yta, perfekt för jackor och ryggsäckar.
+76 Emaljpin i form av en färgglad vindsnurra i retrostil – perfekt för vintagefans och 90-talsbarn.
+95 Julpin med en klargrön gran, en guldstjärna och färgglada julkulor – ett festligt tillbehör i emalj.
+100 Emaljpin med en knubbig svart katt som håller ett vinglas format som en fiskskål. Ett roligt tillbehör.
+104 Emaljpin i form av ett elegant läppstift med röd spets och ett guldfärgat hjärta. Perfekt för sminkälskare.
+128 Emaljpin med en katt i en fiskskål – en rolig svart katt som dricker ur skålen. En originell present till kattälskare.
+138 Rolig emaljpin med en svart katt som ligger platt utsträckt, med knallgula ögon, för djurälskare.
+145 Emaljpin med en bedårande panda i en julklapp. Ett högkvalitativt tillbehör till jackor och väskor.
+152 Emaljpin med en astronaut som svävar bland asteroider – stämningsfull med orange detaljer på mörk metall.
+158 Emaljpin med en vajande regnbågsflagga på en silverfärgad stång – sex färger, från Pride Pin-kollektionen.
+171 Broderat tygmärke ”Anti Social” – ett roligt märke för introverta, för tygkassar, tröjor och kepsar.
+203 Broderat tygmärke med en söt gul ankunge som håller en kniv och rosa text ”Don't Mess With Me”.
+210 Broderat tygmärke ”Paranormal Investigator” – ett vitt spöke på svart bakgrund. För spökjägare och halloween.
+219 Broderat tygmärke ”Mouth Operates Faster Than Brain” på svart med en röd oval varningsskylt. En rolig present.
+220 Tygmärke ”I'm Not Lazy I'm On Energy Saving Mode” – vita bokstäver på svart med en ikon för lågt batteri.
+221 Broderat tygmärke ”No I Don't Think Before I Speak” – det skulle ju förstöra överraskningen! Krämfärgat med röd text.
+224 Tygmärke ”Smile It's Gonna Get Worse” – en rund, sarkastisk patch med en blinkande gul smiley.
+231 Broderat tygmärke som lyser i mörkret – ett runt ”Paranormal Investigator”-märke med ett grönt spöke.
+257 Broderat tygmärke ”Bite Risk” för hundselar – en röd varningstriangel som ber folk hålla avstånd.
+267 Tygmärke ”Forgive and Forget, But Keep a List of the Names”. Vit text på svart för hoodies och väskor.
+279 Emaljpin i form av en fjäder med fågelklo – vintagepin i bronsfärgad metall för kostymer, hattar och jeansjackor.
+=fi
+7 Emalipinssi, jossa on kirkkaankeltainen salama, kiillotettu kultainen ääriviiva ja kestävä pehmeä emali.
+15 Emalipinssi, jossa kaksi kissaa halaa. Kaunis mustavalkoinen kuvio, jossa hännät muodostavat sydämen.
+24 Emalipinssi, jossa on vaaleanpunainen meritähti ja söpöt hymyilevät kasvot – merihenkinen asuste takkeihin ja laukkuihin.
+25 Emalipinssi, jossa luurankokäsi pitelee sydämenmuotoista tikkaria. Täydellinen pastel goth -asuste takkeihin ja laukkuihin.
+31 Emalipinssi, jossa on Instagramin tykkäys – punainen sydän ilmoitusmerkkinä. Sopii takkeihin ja reppuihin.
+49 Emalipinssi, jossa on musta kissa ja pussillinen kalaherkkuja. Suloinen asuste kissojen ystäville.
+59 Emalipinssi, jossa astronautti kurottaa kohti tähteä – pehmeä emali ja kultainen pohja. Space Pin -kokoelmasta.
+65 Emalipinssi, jossa on tyylikäs vihreä rusetti ja kultaiset reunat. Sopii takkeihin, laukkuihin ja hattuihin.
+78 Emalipinssi, jossa kawaii-panda lukee kirjaa. Täydellinen kirjojen ystäville, opiskelijoille ja pinssien keräilijöille.
+99 Emalipinssi, jossa on musta kissa ja veitsi – tuttu suositusta meemistä. Sopii takkeihin ja laukkuihin.
+100 Emalipinssi, jossa pullea musta kissa pitelee kalamaljan muotoista viinilasia. Hauska asuste.
+103 Emalipinssi, jossa roikkuvat söpö kissa, koala ja laiskiainen. Sopii takkeihin, laukkuihin ja hattuihin.
+110 Emalipinssi, jossa on valkoinen matkustajalentokone ja kirkkaat yksityiskohdat. Lentäjille, matkailijoille ja keräilijöille.
+122 Emalipinssi, jossa on turkoosi maitotölkki ja japanilaisia katakana-merkkejä. Sopii takkeihin ja laukkuihin.
+123 Emalipinssi, jossa on kukkaiskummitus, turkoosit lehdet ja kultaiset reunat. Söpö ja hieman aavemainen asuste.
+131 Emalipinssi, jossa on musta kissanpentu vihreässä sammakkohupussa. Suloinen asuste takkeihin ja laukkuihin.
+138 Emalipinssi, jossa musta kissa makaa pitkin pituuttaan, silmät kirkkaankeltaisina. Hauska lahja eläinten ystäville.
+144 Emalipinssi, jossa on kirkkaan punakeltainen avaruusraketti. Täydellinen avaruuden ystäville ja keräilijöille.
+150 Emalipinssi, jossa musta kissa miettii veistä – ripaus mustaa huumoria asuusi. Sopii takkeihin ja laukkuihin.
+152 Emalipinssi, jossa astronautti leijuu asteroidien keskellä – tunnelmallinen, oransseja yksityiskohtia tummalla metallilla.
+165 Emalipinssi ”Kawaii fries” – hymyilevät kultaiset ranskalaiset punaisessa rasiassa. Kawaii Food Pin -kokoelmasta.
+177 Brodeerattu kangasmerkki ”I Choose Violence” ja ankka – söpö mutta kaoottinen meemimerkki hattuihin ja reppuihin.
+192 Limited Edition -kangasmerkki – kirkkaankeltaiset kirjaimet mustalla pohjalla farkkutakkeihin, reppuihin ja lippiksiin.
+196 Brodeerattu kangasmerkki ”Achievement in Adulting” – pyöreä ansiomerkki ja tähdenlento aikuisuuden pienille voitoille.
+200 Brodeerattu kangasmerkki ”8 Ball” – pyöreä musta biljardipallo ja valkoinen kahdeksikko. Rockabilly- ja motoristiklassikko.
+203 Brodeerattu kangasmerkki, jossa söpö keltainen ankanpoikanen pitelee veistä, ja vaaleanpunainen teksti ”Don't Mess With Me”.
+219 Kangasmerkki ”Mouth Operates Faster Than Brain” – musta pohja ja punainen soikea varoitusmerkki. Hauska lahja.
+220 Kangasmerkki ”I'm Not Lazy I'm On Energy Saving Mode” – valkoiset kirjaimet mustalla ja tyhjän akun kuvake.
+221 Brodeerattu kangasmerkki ”No I Don't Think Before I Speak” – se pilaisi yllätyksen! Kermanvärinen, punainen teksti.
+224 Brodeerattu kangasmerkki ”Smile It's Gonna Get Worse” – pyöreä sarkastinen merkki, jossa on silmää iskevä keltainen hymiö.
+232 Brodeerattu kangasmerkki ”Humans Scare Me” – pyöreä musta merkki, vihreä avaruuskissa ja pimeässä hohtavat kirjaimet.
+255 Brodeerattu kangasmerkki ”Dead End” – musta vinoneliön muotoinen merkki keltaisin kirjaimin, kuin liikennemerkki.
+267 Brodeerattu kangasmerkki ”Forgive and Forget, But Keep a List of the Names”. Valkoinen teksti mustalla.
+275 Kangasmerkkejä – ”Mama Says I'm Special”. Hauska merkki: ommeltava, silitettävä tai tarranauhalla kiinnitettävä.
+279 Emalipinssi, jossa on sulka ja linnunkynsi – vintage-tyylinen pronssinsävyinen metallipinssi pukuihin ja farkkutakkeihin.
+284 Emalipinssi, jossa on keltainen sitruunaviipale ja vihreät lehdet, pellavapaitoihin, olkihattuihin ja kangaskasseihin.
+286 Emalipinssi, jossa on mustavalkoinen mäyräkoira, neuleisiin, takkeihin ja reppuihin. Hauska lahja mäyräkoiran omistajille.
+=hu
+25 Zománc kitűző szív alakú nyalókát tartó csontvázkézzel. Tökéletes pastel goth kiegészítő kabátokra és táskákra.
+28 „Lusta panda” zománc kitűző – vicces fekete-fehér pandafenék, vidám ajándék az állatbarátoknak.
+49 Zománc kitűző egy fekete macskával és egy zacskó halas jutalomfalattal. Aranyos kiegészítő macskabarátoknak.
+94 Karácsonyfa alakú zománc kitűző cukorbotokkal, díszekkel és csillaggal. Tökéletes ünnepi viselethez és ajándéknak.
+99 Vicces zománc kitűző egy késes fekete macskával, a népszerű mém alapján. Kiválóan illik kabátra és táskára.
+100 Zománc kitűző egy pufók fekete macskával, aki akvárium alakú borospoharat tart. Vicces kiegészítő.
+138 Vicces zománc kitűző egy hosszan elnyúlt fekete macskával, élénksárga szemekkel, állatbarátoknak.
+150 Zománc kitűző egy fekete macskával, aki egy késre gondol – egy csipet fekete humor az öltözékedhez.
+152 Zománc kitűző aszteroidák között lebegő űrhajóssal – hangulatos, narancssárga részletekkel, sötét fém alapon.
+196 „Achievement in Adulting” felvarró – kerek felvarró hullócsillaggal a felnőtt élet mindennapi sikereiért.
+203 Felvarró kiskacsával és késsel – aranyos sárga kiskacsa késsel, rózsaszín „Don't Mess With Me” felirattal.
+207 Űrlényes felvarró neonzöld fejjel és az „I Don't Believe In Humans” felirattal. Vicces, 90-es évekbeli sci-fi stílus.
+219 „Mouth Operates Faster Than Brain” felvarró – fekete alapon piros ovális biztonsági jelzéssel. Vicces ajándék.
+220 „I'm Not Lazy I'm On Energy Saving Mode” felvarró – fehér betűk fekete alapon, lemerült akkumulátor ikonjával.
+221 „No I Don't Think Before I Speak” felvarró – az elrontaná a meglepetést! Krémszínű, vastag piros betűkkel.
+224 „Smile It's Gonna Get Worse” felvarró – kerek, szarkasztikus felvarró kacsintó sárga smileyval.
+225 „Current Mood” felvarró – négyzet alakú fekete felvarró fehér felirattal és betöltés ikonnal. Vicces ajándék.
+232 „Humans Scare Me” felvarró – kerek fekete felvarró zöld űrmacskával és sötétben világító betűkkel.
+257 „Bite Risk” felvarró kutyahámra – piros háromszög alakú figyelmeztető felvarró, amely távolságtartásra kér.
+264 Felvarró középső ujját mutató macskával: pimasz fehér macska sárga halászsapkában és szemüvegben.
+289 Zománcozott kitűző koronával – aranyszínű korona átlátszó kristályokkal zakókra, szmokingokra és kabátokra.
 '''
 import os
 for b in R.strip().split('\n='):
