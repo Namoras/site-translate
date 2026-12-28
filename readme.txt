@@ -43,6 +43,9 @@ If you enter an address in “Languages on another site” and WooCommerce is ac
 
 == Changelog ==
 
+= Next =
+* Texts of the search page (“Search Results for “%s””, “Nothing found”, “%d results”) are collected with all the others. The word that a visitor looks for is never saved and never translated.
+
 = 1.21.5 =
 * Prices in Brazilian Portuguese and Indonesian: the sign stands before the number (€ 1.200, €1.200).
 
