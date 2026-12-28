@@ -10,5 +10,5 @@ foreach(get_posts(['post_type'=>'product','numberposts'=>-1,'post_status'=>'publ
  foreach($L as $l=>$_){ if(!sitr_public($l)||!isset($K[$l])) continue; $re='/'.$K[$l][$gr].'/u'; $t=$g($l,$p->post_title); $yt=$g($l,$y); $dt=$g($l,$d); $s=sitr_slugs($l)[$sl]??''; $v=$V["$l|$p->ID"]??0;
   $f=''; foreach(['T'=>$t,'Y'=>$yt,'D'=>$dt,'S'=>$s] as $k=>$x){ if($x==='') $f.=strtolower($k); elseif(!preg_match($re,kwn($x))) $f.=$k; }
   @$C[$l]['viso']++; if($v) @$C[$l]['lank']++; else foreach(str_split($f?:'-') as $q) @$C[$l][$q]++;
-  if($f!=='') $O[$l][$p->ID]=[$f,$v,$t,$yt,$dt,$s]; } }
+  $O[$l][$p->ID]=[$f,$v,$t,$yt,$dt,$s]; } }
 file_put_contents(ABSPATH.'wp-content/uploads/zz-kw.json',json_encode(['O'=>$O,'C'=>$C,'G'=>$GR,'S'=>$S],JSON_UNESCAPED_UNICODE)); echo "$h ".count($GR).' '.json_encode(array_count_values(array_column($GR,0)))."\n";
