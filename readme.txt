@@ -3,7 +3,7 @@ Tags: translation, multilingual, translate, language, hreflang
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.19.3
+Stable tag: 1.19.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -40,6 +40,10 @@ You pay the service directly, by its own prices.
 4. Check the pages and press "Show to everyone".
 
 == Changelog ==
+
+= 1.19.4 =
+* Complianz: the links of the cookie banner lead to the pages in the language of the visitor.
+* Moving from TranslatePress: names of products in the hints of buttons (“Add to cart: …”) are translated also when they have quotation marks or a dash.
 
 = 1.19.3 =
 * WooCommerce: after a change of language the cart in the header no longer keeps the language and the links of the previous page.

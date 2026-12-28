@@ -187,7 +187,17 @@ class Sitr_Page {
         return $L === '' ? $o : sitr_shop_prices($o, $L);
     }
     /** Structured data for search engines. */
+    /** Complianz keeps the links of the cookie banner in a script: "page_links":{"eu":{"cookie-statement":{"title":"Cookie Policy","url":"https://..."}}} */
+    private function banner($s) {
+        $L = $this->lang;
+        return preg_replace_callback('~("page_links":)(\{(?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*\})~', function ($m) use ($L) {
+            $j = json_decode($m[2], true); if (!is_array($j)) return $m[0];
+            array_walk_recursive($j, function (&$v, $k) use ($L) { if (!is_string($v) || $v === '') return; if ($k === 'url') $v = sitr_url(sitr_no_lang($v), $L); elseif ($k === 'title') $v = sitr_get(sitr_norm($v), $L) ?? $v; });
+            return $m[1] . wp_json_encode($j, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP);
+        }, $s) ?? $s;
+    }
     private function script($s) {
+        if (strpos($s, '"page_links":{') !== false) return $this->banner($s);
         if (!preg_match('~^(<script[^>]*application/ld\+json[^>]*>)(.*)(</script\s*>)$~is', $s, $m)) return $s;
         $j = json_decode($m[2], true);
         if (!is_array($j)) return $s;
