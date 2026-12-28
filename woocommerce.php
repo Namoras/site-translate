@@ -81,7 +81,7 @@ function sitr_typed() {
     static $l = null; if ($l !== null) return $l;
     if (!function_exists('WC') || !WC()->cart || !did_action('woocommerce_cart_loaded_from_session')) return [];
     $l = []; foreach (WC()->cart->get_cart() as $i) { unset($i['data'], $i['variation'], $i['key'], $i['data_hash']); array_walk_recursive($i, function ($v) use (&$l) { if (is_string($v) && trim($v) !== '' && !is_numeric($v)) $l[trim($v)] = 1; }); }
-    return $l;
+    return $l = (array) apply_filters('sitr_typed', $l); /* [text => 1]: a plugin that keeps the text in pieces adds the whole one */
 }
 /** A name inside a sentence; "Goose patch - Iron-on" is the name of the product and of the variation. */
 function sitr_shop_word($s, $L) {

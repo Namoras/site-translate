@@ -1063,6 +1063,12 @@ msgstr "Išjunkite tik tada, jei jas prideda kitas įskiepis."
 msgid "Translated pages in the sitemap"
 msgstr "Išversti puslapiai svetainės žemėlapyje"
 
+msgid "Search in the language of the visitor"
+msgstr "Paieška lankytojo kalba"
+
+msgid "“Katze” on a German page finds what is called “cat” in the original."
+msgstr "Vokiškame puslapyje įrašius „Katze“ randama tai, kas originale vadinasi „cat“."
+
 msgid "This is not a settings file of Site Translate."
 msgstr "Tai ne „Site Translate“ nustatymų failas."
 
@@ -1132,8 +1138,3 @@ msgstr "Išjungus vertimai lieka duomenų bazėje ir vėl atsiranda įdiegus įs
 msgid "TranslatePress has no such language."
 msgstr "TranslatePress tokios kalbos neturi."
 
-msgid "Search in the language of the visitor"
-msgstr "Paieška lankytojo kalba"
-
-msgid "“Katze” on a German page finds what is called “cat” in the original."
-msgstr "Vokiškame puslapyje įrašius „Katze“ randama tai, kas originale vadinasi „cat“."
