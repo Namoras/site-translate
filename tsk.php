@@ -1,0 +1,5 @@
+<?php // meta aprašymams be galutinio skyrybos ženklo pridedamas taškas
+global $wpdb; $go=($args[0]??'')==='go'; $T=sitr_tbl(); $M=[]; $n=0; $bk=fopen(getenv('HOME')."/atsargine-".str_replace('.','-',basename(dirname(ABSPATH)))."/pries-tsk.jsonl",'a');
+foreach($wpdb->get_col("select m.meta_value from {$wpdb->postmeta} m join {$wpdb->posts} p on p.ID=m.post_id where m.meta_key='_yoast_wpseo_metadesc' and p.post_status='publish' and char_length(m.meta_value)>40") as $x) $M[html_entity_decode($x,ENT_QUOTES|ENT_HTML5,'UTF-8')]=1;
+foreach($wpdb->get_results("select lang,src,dst from $T where dst<>'' and char_length(src)<400") as $r){ if(!isset($M[html_entity_decode($r->src,ENT_QUOTES|ENT_HTML5,'UTF-8')])||!preg_match('/[\p{L}\d”“»«"’]$/u',rtrim($r->dst))||preg_match('/[.!?;][”“»«"’]$/u',$r->dst)) continue; $n++; if($go){ fwrite($bk,json_encode([$r->lang,$r->src,$r->dst],JSON_UNESCAPED_UNICODE)."\n"); sitr_save($r->lang,$r->src,rtrim($r->dst).'.',2); } }
+echo basename(dirname(ABSPATH))." taškai $n\n";
