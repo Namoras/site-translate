@@ -85,7 +85,7 @@ d16c23|Rēķini samaksāti, vakariņas pagatavotas, veļa izmazgāta? Jūs esat 
 194086|Uz Zemes par skaļu? Laiks pārvākties. {1}Uzšuve „I'm Moving To Mars“{/1} – apaļa {2}kosmosa uzšuve{/2} ar sarkanu planētu, mazu raķeti un lieliem dzelteniem burtiem. ~3
 24e553|Radījis cilvēks, nevis algoritms. {1}Uzšuve „No AI“{/1} – apaļa {2}uzšuve pret MI{/2} ar lieliem baltiem burtiem, pārsvītrotiem ar sarkanu līniju. ~3
 c9d203|Mīļš? Jā. Nekaitīgs? Ne gluži. {1}Uzšuve „Pīle ar nazi“{/1} attēlo smaidošu dzeltenu pīlēnu ar asmeni, ko ieskauj rozā teksts „Don't Mess With Me“. ~2
-9413bd|Pirmdienas rīts, un bāka jau tukša. {1}Degvielas rādītāja uzšuve{/1} attēlo sarkanu bultu pie „E“ blakus baltam degvielas sūknim – {2}„Running on Empty“ uzšuve{/2} nogurušām dvēselēm. ~3
+9413bd|Pirmdienas rīts, un degvielas tvertne jau tukša. {1}Degvielas rādītāja uzšuve{/1} attēlo sarkanu bultu pie „E“ blakus baltam degvielas sūknim – {2}„Running on Empty“ uzšuve{/2} nogurušām dvēselēm. ~3
 e76746|Jums nedraud briesmas – jūs pats esat briesmas. {1}Uzšuve „I Am The Danger“{/1} – romba formas {2}brīdinājuma zīmes uzšuve{/2} ar lieliem dzeltenmelniem burtiem. ~3
 d1669d|Kad nekam nav jēgas, bet jūs tik un tā mājat ar galvu. {1}Uzšuve ar apjukušu zosi{/1} attēlo baltu zosi ar trim jautājuma zīmēm – {2}„Silly Goose“ uzšuve{/2} apjukušām dvēselēm. ~3
 5014b8|Cilvēki šaubās par citplanētiešiem, bet šis citplanētietis šaubās par cilvēkiem. {1}Citplanētieša uzšuve{/1} attēlo neona zaļu galvu ar tekstu „I Don't Believe In Humans“ – {2}smieklīga zinātniskās fantastikas uzšuve{/2}. ~3

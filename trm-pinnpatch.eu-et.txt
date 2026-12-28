@@ -68,7 +68,7 @@ c9fdcd|Kaebuste osakond? Suletud. {1}Embleem „Don't Like My Attitude“{/1} an
 f94a7e|Vabandus, mida keegi ei palunud. {1}Embleem „Sorry I'm High“{/1} ühendab vaba valge käekirja suurte punaste tähtedega – {2}naljakas retroembleem{/2} rahulikele hingedele ja festivalisõpradele. ~3
 76cdda|Sea kõik kahtluse alla. {1}Embleem „Trust No One“{/1} kujutab kõikenägevat silma kuldses kolmnurgas loorberipärjaga – {2}salapärane tikitud embleem{/2} skeptikutele ja vandenõufilmide sõpradele. ~3
 18d63a|Ainus keel, mida sa ei pidanud õppima. {1}Embleem „I Speak Fluent Sarcasm“{/1} ütleb seda kolmes käsitsi kirjutatud reas mustal taustal – {2}naljakas tikitud embleem{/2} vaimukatele inimestele. ~3
-77dd5b|Universaalne vabandus kõigele, mis viltu läks. {1}Embleem „In My Defense I Was Left Unsupervised“{/1} ütleb seda kolmes selges reas – {2}naljakas embleem{/2} loomingulistele vigurdajatele. ~3
+77dd5b|Universaalne vabandus kõigele, mis viltu läks. {1}Embleem „In My Defense I Was Left Unsupervised“{/1} ütleb seda kolmes selges reas – {2}naljakas embleem{/2} loomingulistele üleannetutele. ~3
 3921a0|„Abi ülalt on minu jaoks snaiper katusel.“ {1}Embleemil „Sniper on the Roof“{/1} ümbritseb see tekst sihikut – {2}khaki{/2} või {3}punane{/3} mustal taustal. {4}Taktikaline embleem{/4} airsofti mängijatele ja varustuse sõpradele. ~5
 f60a46|„Kui arvad, et ma vihkan sind… siis tõenäoliselt ongi nii.“ {1}Embleem „If You Think I Hate You“{/1} ütleb seda valge käekirja ja punase viimase reaga – {2}sarkastiline embleem{/2} otsekohestele. ~3
 bf9cb0|Sihtkoht: sinna, kuhu läheb orav. {1}ADHD embleem{/1} ühendab rokilikud tähed ja välgunoole lausega „Highway to hey look a squirrel“ – {2}naljakas tikitud embleem{/2} neile, kelle mõtted kergesti uitama lähevad. ~3
