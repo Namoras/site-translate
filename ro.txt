@@ -1,0 +1,27 @@
+<?php /* pinnpatch.eu: rumunu kalbos angliski intarpai ir "arrow left" visose kalbose. wp eval-file ro.php [rasyti] */
+global $wpdb; $T=sitr_tbl(); $W=in_array('rasyti',$args??[]); $f=$W?fopen(getenv('HOME').'/atsargine-pinnpatch-eu/pries-ro.jsonl','a'):null; $n=0;
+$re=[
+'~(\{(\d)\})(new arrivals|best sellers)(\{/\2\}) (section right now|section|secțiunea|secțiune|category|categorie|listă|list|collection)\b~u'=>'$1$3$4',
+'~\} and our latest \{~'=>'} și {','~\} and \{~'=>'} și {',
+'~Check out our \{1\}new arrivals\{/1\}~'=>'Vezi {1}noutățile{/1}',
+'~new arrivals~'=>'noutăți','~best sellers~'=>'cele mai vândute produse',
+'~este un excelent (\{\d\})gift idea~u'=>'este o excelentă $1idee de cadou','~gift idea~'=>'idee de cadou',
+'~ from the \{~'=>' din {','~Order this \{~'=>'Comandă {',
+'~Adding (?:this|a) (\{\d\})([Ii])nsignă~u'=>'$1Insignă','~(?:Adding (?:this|a) |Your )(\{\d\})~'=>'$1','~Grab your \{~'=>'Ia-ți {','~We build this \{~'=>'Realizăm această {',
+'~ to your bag\.~'=>' pe geantă.','~ for all ages\.~'=>' pentru toate vârstele.','~ selection today\.~'=>'.','~ delivers both\.~'=>' le oferă pe amândouă.',
+'~Perfectă pentru (\{\d\})accessory(\{/\d\}) pentru~u'=>'Un $1accesoriu$2 perfect pentru','~\{(\d)\}accessory\{/\1\}~'=>'{$1}accesoriu{/$1}',
+'~\{(\d)\}fries\{/\1\}~'=>'{$1}cartofi prăjiți{/$1}','~\{(\d)\}smile\{/\1\}~'=>'{$1}zâmbet{/$1}','~zâmbitor și strălucitor \{~u'=>'zâmbitori și strălucitori: {',
+'~rocket badge~'=>'insignă rachetă','~fries badge~'=>'insignă cu cartofi prăjiți','~\{(\d)\}space collection~'=>'{$1}colecția spațială','~colecția noastră (\{\d\}\{\d\})colecția spațială~u'=>'$1colecția noastră spațială',
+'~a fun \{3\}rocket\{/3\}~'=>'o {3}rachetă{/3} amuzantă','~botanical pins~'=>'insigne botanice','~\{(\d)\}playful\{/\1\} ținute~u'=>'{$1}jucăușe{/$1} – ținute','~\{(\d)\}playful\{/\1\}~'=>'{$1}jucăuș{/$1}',
+'~Gamer gifts~'=>'Cadouri pentru gameri','~gamer gifts~'=>'cadouri pentru gameri','~gamer gift~'=>'cadou pentru gameri','~nucleu spațial~u'=>'space core','~academia întunecată~u'=>'dark academia',
+'~’s(\{/\d\}):~u'=>'$1:','~\{1\}Food pin\{/1\}:~'=>'{1}Insigna{/1}:','~\{1\}Kawaii cat pin~'=>'{1}Insigna cu pisică kawaii','~kawaii cat pin~'=>'insignă cu pisică kawaii',
+'~^Crispy \{1\}~'=>'{1}','~^Iconic \{1\}Insignă~u'=>'Emblematica {1}insignă','~^Inspirator \{1\}~'=>'{1}','~^Elegant \{1\}insign~'=>'Elegantă {1}insign','~^Clasic \{1\}insign~'=>'Clasică {1}insign','~^Romantic \{1\}insign~'=>'Romantică {1}insign','~^Adorable \{1\}insign~'=>'Adorabilă {1}insign',
+'~\bUn (\{\d\})insignă~u'=>'O $1insignă','~\bun (\{\d\})insignă~u'=>'o $1insignă','~\bun (\{\d\})Insignă~u'=>'o $1insignă','~\bunui (\{\d\})insignă~u'=>'unei $1insigne','~\b([Aa])cest (\{\d\})insignă~u'=>'$1ceastă $2insignă','~\bAsta (\{\d\})insignă~u'=>'Această $1insignă',
+'~brings a smile to everyone’s face\. It fits perfectly into a growing collection of~u'=>'aduce un zâmbet pe chipul tuturor. Se potrivește perfect într-o colecție în creștere de',
+'~astăzi și adaugă-l la~u'=>'astăzi și adaug-o la','~însignă~u'=>'insignă'];
+$pil=['accessories are the ultimate way to showcase'=>'{1}Insignele cu pisica neagră flămândă{/1} sunt cel mai bun mod de a-ți arăta dragostea pentru prietenii tăi felini pretențioși. Această bijuterie fermecătoare surprinde ceea ce trăiește fiecare proprietar de pisică: o pisică neagră cu ochi mari se ițește deasupra unui panou galben rustic. Textul îngroșat “FEED ME MEOW HOOMAN” rezumă perfect atitudinea unei pisici care crede că nu a fost hrănită de ani de zile. Este o completare amuzantă și de calitate pentru orice colecție.'];
+$left=[]; foreach($wpdb->get_results("select src,dst from $T where lang='ro' and dst<>''") as $r){ if(strpos($r->src,'%s')!==false) continue; $d=$r->dst; foreach($pil as $a=>$b) if(strpos($d,$a)!==false) $d=$b; if(strpos($r->src,'{')!==false||preg_match('~ delivers both| from the ~',$d)) $d=preg_replace(array_keys($re),array_values($re),$d); if($d!==$r->dst){ $n++; if($W){ $x=sitr_save('ro',$r->src,$d,2); if($x!==true) echo 'klaida ',mb_substr($d,0,90),"\n"; else fwrite($f,json_encode([$r->src,$r->dst],320)."\n"); } }
+ $q=preg_replace('~[„“”"«»‘][^„“”"«»’]*[“”"»’]~u','',$d); if(preg_match('~\b(the|this|our|your|is|with|for|and|makes|every|you|it) \p{Ll}~u',$q)&&preg_match('~[a-z]{4}~',$r->src)) $left[]=[$r->src,$d]; }
+$v=[]; foreach(array_slice(file(getenv('HOME').'/irankiai-vertimai/visos.txt'),1) as $l){ $p=explode('|',trim($l)); $v[$p[0]]=$p[5]; } $m=0; foreach($wpdb->get_results("select lang,src,dst from $T where src like '%arrow left%' and dst like '%arrow left%'") as $r) if(isset($v[$r->lang])&&$r->lang!=='eng'){ $m++; if($W) sitr_save($r->lang,$r->src,str_replace('arrow left',$v[$r->lang],$r->dst),2); }
+if($W){ foreach($wpdb->get_results("select src,dst from $T where lang='hr' and dst like '%The {1}staring goose patch{/1}%'") as $r) sitr_save('hr',$r->src,str_replace('The {1}staring goose patch{/1}','{1}Prišivak „Staring Goose“{/1}',$r->dst),2); }
+file_put_contents(ABSPATH.'wp-content/uploads/zz-ro.json',json_encode($left,JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES)); echo "ro $n, arrow $m, liko ",count($left),"\n";
