@@ -1,0 +1,8 @@
+<?php global $wpdb; ini_set('memory_limit','1024M'); $T=sitr_tbl(); $kb=parse_url(home_url(),PHP_URL_HOST)==='kabinam.lt';
+$LT='~(?<!\p{L})(ir|su|yra|kad|kaip|raktų|raktams|pakabuk\p{L}*|ženkliuk\p{L}*|segtuk\p{L}*|dovan(?!i)\p{L}*|jūsų|mūsų|metalin(?:is|ė|iai|io|į)|spalvos|prekė\p{L}*|kurie|galite|arba|nuo|iki|apie|tik|kur|šis|visi|antsiuv\p{L}*)(?!\p{L})~ui';
+$EN='~(?<!\p{L})(the|and|with|your|this|that|for|you|are|our|from|is|of|to|in|it|on|page|patch|pin|at|by|a|an|my|not|quantity|archives)(?!\p{L})~i';
+$o=[]; foreach($wpdb->get_results("select lang,src,dst from $T where dst<>'' and lang not in ('ru','nn','ga','mt')") as $r){ $k=$r->lang; $t=preg_replace('~\{/?\d+/?\}~','',$r->dst); $z=preg_replace('~[„“”"«»‘’»«\'][^„“”"«»]{2,120}[“”"«»’\']|Pin ?(?:and|\'n\'|’n’) ?Patch|https?://\S+|\S+@\S+~u','',$t); $hit='';
+if($kb&&preg_match_all($LT,$z,$q)>=($k==='lv'?3:1)&&count(array_unique(array_map('mb_strtolower',$q[0])))>=($k==='lv'?3:1)){ $w=array_unique(array_map('mb_strtolower',$q[0])); if(!($k==='lv'?false:!array_diff($w,['su','ir','kur','tik','visi','kad','iki','arba'])&&count($w)<2)) $hit='LT '.implode(',',$w); }
+if($hit===''&&($kb?$k!=='eng':true)&&preg_match_all($EN,$z,$q)>=3){ $w=array_unique(array_map('strtolower',$q[0])); if(count($w)>=3) $hit='EN '.implode(',',$w); }
+if($hit!=='') $o[]=[$k,$hit,mb_substr($r->src,0,140),mb_substr($t,0,260)]; }
+file_put_contents(ABSPATH.'wp-content/uploads/zz-mis.json',json_encode($o,JSON_UNESCAPED_UNICODE)); $c=[]; foreach($o as $x) $c[$x[0].' '.substr($x[1],0,2)]=($c[$x[0].' '.substr($x[1],0,2)]??0)+1; echo count($o),' ',json_encode($c),"\n";
