@@ -1,0 +1,5 @@
+<?php /* ko dar truksta */ global $wpdb; $T=sitr_tbl(); $g=function($n)use($wpdb){return maybe_unserialize($wpdb->get_var("select option_value from {$wpdb->options} where option_name='$n'"));}; $L=array_diff(array_keys(sitr_langs()),['ru']); $o=[];
+$u=$g('kiriro_naudojami')?:[]; $src=[]; foreach($wpdb->get_results("select distinct hash,src from $T") as $r)$src[$r->hash]=$r->src; foreach(($g('kiriro_truksta')?:[]) as $z)$src[md5(sitr_norm($z['s']))]=$z['s'];
+$have=[]; foreach($wpdb->get_results("select lang,hash from $T where dst<>''") as $r)$have[$r->hash][$r->lang]=1; $tr=[]; foreach(($g('kiriro_truksta')?:[]) as $z)$tr[md5(sitr_norm($z['s']))]=$z['p'];
+foreach($src as $h=>$s){ if(!isset($u[$h])&&!isset($tr[$h]))continue; $m=[]; foreach($L as $l)if(!isset($have[$h][$l]))$m[]=$l; if(!$m)continue; $m2=[]; foreach($m as $l){ if(sitr_t(sitr_norm($s),$l)===sitr_norm($s))$m2[]=$l; } if($m2)$o[]=[$s,is_array($u[$h]??0)?1:($u[$h]??0),$tr[$h]??'',count($m2)==count($L)?'*':implode(',',$m2)]; }
+echo basename(dirname(ABSPATH)).' '.count($u).' truksta '.count($o)."\n"; file_put_contents(ABSPATH.'wp-content/uploads/zz-tr-1228.json',json_encode($o,JSON_UNESCAPED_UNICODE));
