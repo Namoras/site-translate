@@ -42,6 +42,7 @@ You pay the service directly, by its own prices.
 == Changelog ==
 
 = 1.19.0 =
+* Filter sitr_typed: other plugins can add texts that a customer typed.
 * Search in the language of the visitor: “Katze” on a German page finds what is called “cat” in the original. It can be switched off in Settings.
 
 = 1.18.0 =

@@ -1063,6 +1063,12 @@ msgstr ""
 msgid "Translated pages in the sitemap"
 msgstr ""
 
+msgid "Search in the language of the visitor"
+msgstr ""
+
+msgid "“Katze” on a German page finds what is called “cat” in the original."
+msgstr ""
+
 msgid "This is not a settings file of Site Translate."
 msgstr ""
 
@@ -1132,8 +1138,3 @@ msgstr ""
 msgid "TranslatePress has no such language."
 msgstr ""
 
-msgid "Search in the language of the visitor"
-msgstr ""
-
-msgid "“Katze” on a German page finds what is called “cat” in the original."
-msgstr ""
