@@ -1,0 +1,121 @@
+Emaljepin med 
+1|Passer til jakken, tasken og rygsækken.
+2|En fin gave til katteelskere.
+3|En fin gave til hundeelskere.
+4|En fin gave til naturelskere.
+5|En julet detalje til frakken, trøjen eller huen.
+6|Et fint tilskud til enhver pinsamling.
+7|En fin gave til musikelskere.
+8|En fin gave til den rejselystne.
+9|En sjov detalje til madelskere.
+mælkekarton|turkis karton med “MILK” og japansk tekst|6
+doven sort kat|en søvnig sort kat med teksten “Not Today”|2
+juletræ “I Love Christmas”|farverige kugler, guldstjerne og et bånd med tekst|5
+corgi “Hot Dog”|en sød hvalp i en rød flamme|3
+corgier “You’re my honey bun”|to runde corginumser og tekst med legende bogstaver|3
+corgi “fun-size”|en lille hund med teksten “I’m Not Short, I’m Fun-Size!”|3
+corgi og hjerteformet numse|et sjovt motiv med den lyserøde tekst “I Love You”|3
+panda i julegave|en sød panda i en gul gaveæske|5
+panda og juletræ|en panda krammer et pyntet juletræ|5
+julepanda|en panda i nissehue med en prikket sæk gaver|5
+panda i julelys|en glad panda i nissehue, viklet ind i farvede lys|5
+panda i julekrans|en lykkelig panda i en pyntet julekrans|5
+sort kat, der tænker på en kniv|en siddende kat med en kniv i tankeboblen|2
+gult fly|et glad lille fly med guldfarvet kant|8
+raket|en rød retroraket med gul flamme|1
+trist panda|en melankolsk panda i grøn, ternet, kegleformet hat|6
+solsikke|en gul blomst med ternet midte og grønne blade|4
+hvalp|en sød sort-hvid hund med guldfarvede detaljer|3
+kattedetektiv|en plettet kat med forstørrelsesglas, sølvfarvet finish|2
+sort kat og guldfiskebowle|en storøjet kat drikker med sugerør af en guldfiskebowle|2
+pruttende sort kat|en fræk kat og en lille hvid gassky|2
+sulten sort kat|en kat med et sjovt gult skilt|2
+sort kat|slank silhuet og knaldgule øjne|2
+gnaven sort kat|surt udtryk og knaldgule øjne|2
+udstrakt kat|en liggende sort kat med komisk store øjne|2
+kat, der strækker sig|en sort kat bøjet som et U, med gule øjne|2
+kawaii-kat|mørk kattesilhuet og velkendte gule øjne|2
+spejlæg|klare farver og guldfarvet kant|9
+kaktus|en grøn saguarokaktus med guldfarvet kant|4
+ananas|en gul ananas med guldfarvede detaljer, der giver tropisk stemning|9
+pak choi|grønne blade, hvide stilke og guldfarvet kant|9
+blå node|en klarblå node i enkel kawaii-stil|7
+juletræ med solbriller|et glad juletræ med stjerneformede briller|5
+juletræ “Merry Christmas”|grønt træ med guldstjerne og pynt|5
+pyntet juletræ|stjerner, julesokker og en nissehue på grenene|5
+Litauens flag|gul, grøn og rød stribe i guldfarvet ramme|1
+kat “Everything is fine”|en sort kat sidder roligt i flammerne|2
+sort kat og kniv|en sjov kat holder en kniv i poten|2
+astronaut og hjerte|en vinkende astronaut i hvid dragt med et rødt hjerte|1
+hængende dyr|en gul kat, en turkis koala og et orange dovendyr på en stang|6
+læbestift|rød og sort læbestift med et guldhjerte|1
+hvid solhat|sommerhat med rødt bånd i retrostil|1
+batteri “Need coffee”|et næsten tomt batteri og en tekst til den, der starter dagen med kaffe|1
+ahornblad|et rødt blad med guldfarvet kant|4
+kirsebær|blanke røde kirsebær med et guldfarvet blad|9
+jetfly|et moderne hvidt fly med farverige detaljer|8
+fodbold|den klassiske sort-hvide bold til fans og spillere|1
+teksten “Nothing is Impossible”|en orange pokal med et motiverende budskab|1
+narhval|en sød blå narhval med guldfarvet kant|4
+panda i juletræ|en lykkelig panda inde i et pyntet træ med guldstjerne|5
+regnbue og skyer|en farverig regnbue mellem to smilende skyer|1
+bjerge|tofarvede tinder i guldfarvet ramme|8
+grøn sløjfe|dybgrøn, cremefarvede detaljer og guldfarvet kant|6
+snefnug|et sølvfarvet snefnug med sommerfuglelås|5
+sort kanin|en sort kanin med guldfarvet kontur og rødt bånd|6
+krigerkanin|en hvid kanin med grønt krigerpandebånd|6
+sovende hvid kanin|et fredfyldt ansigt og lyserøde ører|6
+fransk bulldog|en sød sort-hvid hvalp|3
+pixeleret enhjørning|en magisk enhjørning i nostalgisk 8-bit-stil|6
+regnbue|en bue i seks farver og luftige hvide skyer|1
+honningbi|en lille bi med ferskenfarvede vinger|4
+vindmølle til leg|en farverig legetøjsvindmølle i nostalgisk 90’er-stil|1
+rød node|en dobbelt ottendedelsnode med guldfarvet kant|7
+læsende panda|en flittig panda med en grøn bog|6
+sombrero|en farverig mexicansk hat|8
+fersken|pastelrosa med guldfarvet kontur|9
+corgi i urtepotte|en hvalp kigger op af en potte med blomster|3
+doven panda|en sort-hvid panda med sølvfarvet kant|6
+hvid fransk bulldog|en hvalp med lyserøde ører|3
+surrealistisk pige|en figur med mange øjne i lyserød kjole|6
+Totoro|en figur inspireret af Studio Ghiblis film, i sort emalje med guldfarvet kant|6
+kattepote|en hvid pote med lyserøde trædepuder|2
+måne og sky|en gul halvmåne og en luftig hvid sky|1
+EU-flag|et vajende flag med tolv stjerner|1
+spøgelse og hjerter|et hvidt spøgelse med røde hjerter|6
+heksekanin|en hvid kanin i blå kappe flyver på en kost|6
+regnbue og opmuntrende tekst|en farverig regnbue, skyer og ord, der løfter humøret|1
+regnbue og blå skyer|fem farverige striber og to lyseblå skyer|1
+kaninen Miffy|en hvid kanin i mønstret lyserød kjole og røde støvler|6
+blåhval|en marineblå hval med guldfarvet kant|4
+dinosaur|en knaldgrøn T-rex med guldfarvet kant|6
+grunge-smiley|et gult ansigt med X-øjne og bølget mund i 90’er-stil|1
+sort og hvid kat|et legende motiv med mariehøns, der bringer held|2
+corgi og sjov tekst|en tegnet hund laver sjov med sine korte ben|3
+små blade|fem blade, skiftevis blå og mørkegrønne|4
+glad sky|en hvid sky med smil og røde kinder|1
+skive vandmelon|rød og grøn melon med sølvfarvede kerner|9
+morgenmadsæg|knaldgul blomme og guldfarvet kant|9
+firkløver|et grønt lykkesymbol med guldfarvet kant|1
+batteri på 99 %|et næsten fuldt hvidt batteri med guldfarvet kant|1
+ræv|en rød ræv rækker ud efter en gul stjerne|4
+basketball|den klassiske orange og sorte bold til spillere og fans|1
+minimalistisk panda|et enkelt sort-hvidt motiv|4
+lyserød søhest|en sød tegnet søhest i klar lyserød|4
+sky og lyn|et gult lyn på en hvid sky|1
+kirsebærblomst|en sart lyserød sakura med guldfarvet kant|4
+himmelsk sky|en elegant sky i blåt og guld til drømmere|1
+panda bagfra|en tegnet panda kigger over skulderen|6
+sovende panda|en doven panda i minimalistisk stil|6
+corgi og rose|en hvalp holder en rose, med et sødt ordspil|3
+kaffekop|et hvidt og brunt to go-krus med guldfarvede detaljer|1
+lyn|et knaldgult lyn med guldfarvet kant|1
+solbriller|runde sorte glas i guldfarvet stel|1
+“Mia”|den legendariske dansesilhuet til filmelskere|1
+hvid kanin|en kanin med rød sløjfe|1
+krammende katte|en sort og en hvid kat, hvis haler danner et hjerte|2
+smilende sol|en gul og orange sol med glad ansigt|1
+gul ananas|en farvestrålende ananas med guldfarvet kant|9
+jordbær|et rødt jordbær med grønt blad|9
+tomat|en rød tomat med grønt blad|9
+sort-hvid kat og stjerne|en kat i “smoking” holder en gul stjerne|2

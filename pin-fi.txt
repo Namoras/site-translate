@@ -1,0 +1,121 @@
+Emalipinssi: 
+1|Sopii takkiin, laukkuun ja reppuun.
+2|Mukava lahja kissojen ystävälle.
+3|Mukava lahja koirien ystävälle.
+4|Mukava lahja luonnon ystävälle.
+5|Jouluinen yksityiskohta takkiin, neuleeseen tai pipoon.
+6|Kaunis lisä jokaiseen pinssikokoelmaan.
+7|Mukava lahja musiikin ystävälle.
+8|Mukava lahja matkailun ystävälle.
+9|Hauska asuste herkuttelijalle.
+maitotölkki|turkoosi tölkki, jossa lukee ”MILK” ja japaninkielinen teksti|6
+laiska musta kissa|uninen musta kissa ja teksti ”Not Today”|2
+joulukuusi ”I Love Christmas”|värikkäät koristeet, kultainen tähti ja nauha, jossa on teksti|5
+corgi ”Hot Dog”|suloinen pentu punaisen liekin sisällä|3
+corgit ”You’re my honey bun”|kaksi pyöreää corgin peppua ja leikkisä teksti|3
+corgi ”fun-size”|pieni koira ja teksti ”I’m Not Short, I’m Fun-Size!”|3
+corgi ja sydämenmuotoinen peppu|hauska kuvio ja vaaleanpunainen teksti ”I Love You”|3
+panda lahjapaketissa|suloinen panda keltaisessa juhlalaatikossa|5
+panda ja joulukuusi|panda halaa koristeltua joulukuusta|5
+joulupanda|panda tonttulakissa, mukanaan pilkullinen lahjasäkki|5
+panda jouluvaloissa|iloinen panda tonttulakissa, kietoutuneena värivaloihin|5
+panda joulukranssissa|onnellinen panda koristellussa joulukranssissa|5
+veistä ajatteleva musta kissa|istuva kissa, jonka ajatuskuplassa on veitsi|2
+keltainen lentokone|iloinen pikkukone, jossa on kullanvärinen reunus|8
+raketti|punainen retroraketti ja keltainen liekki|1
+surullinen panda|haikea panda vihreässä ruudullisessa kartiohatussa|6
+auringonkukka|keltainen kukka, ruudullinen keskusta ja vihreät lehdet|4
+koiranpentu|suloinen mustavalkoinen koira ja kullanväriset yksityiskohdat|3
+kissaetsivä|laikukas kissa ja suurennuslasi, hopeanvärinen viimeistely|2
+musta kissa ja kalamalja|suurisilmäinen kissa juo pillillä kalamaljasta|2
+pieraiseva musta kissa|kujeileva kissa ja pieni valkoinen kaasupilvi|2
+nälkäinen musta kissa|kissa ja hauska keltainen kyltti|2
+musta kissa|siro siluetti ja kirkkaankeltaiset silmät|2
+äkäinen musta kissa|hapan ilme ja kirkkaankeltaiset silmät|2
+pitkäkseen venynyt kissa|makaava musta kissa, jolla on hullunkurisen suuret silmät|2
+venyttelevä kissa|U-kirjaimen muotoon taipunut musta kissa, jolla on keltaiset silmät|2
+kawaii-kissa|tumma kissan siluetti ja tutut keltaiset silmät|2
+paistettu kananmuna|eloisat värit ja kullanvärinen reunus|9
+kaktus|vihreä saguarokaktus ja kullanvärinen reunus|4
+ananas|keltainen ananas ja kullanväriset yksityiskohdat tuovat trooppista tunnelmaa|9
+paksoi|vihreät lehdet, valkoinen tyvi ja kullanvärinen reunus|9
+sininen nuotti|kirkkaansininen nuotti pelkistettyyn kawaii-tyyliin|7
+joulukuusi aurinkolaseissa|iloinen joulukuusi, jolla on tähdenmuotoiset lasit|5
+joulukuusi ”Merry Christmas”|vihreä kuusi, kultainen tähti ja koristeet|5
+koristeltu joulukuusi|tähtiä, joulusukkia ja tonttulakki oksilla|5
+Liettuan lippu|keltainen, vihreä ja punainen raita kullanvärisessä kehyksessä|1
+kissa ”Everything is fine”|musta kissa istuu rauhallisena liekeissä|2
+musta kissa ja veitsi|hauska kissa pitää veistä tassussaan|2
+astronautti ja sydän|valkopukuinen astronautti vilkuttaa, mukanaan punainen sydän|1
+roikkuvat eläimet|keltainen kissa, turkoosi koala ja oranssi laiskiainen tangolla|6
+huulipuna|punamusta huulipuna ja kultainen sydän|1
+valkoinen aurinkohattu|kesähattu ja punainen nauha retrotyyliin|1
+akku ”Need coffee”|lähes tyhjä akku ja teksti niille, joiden päivä alkaa kahvilla|1
+vaahteranlehti|punainen lehti ja kullanvärinen reunus|4
+kirsikat|kiiltävät punaiset kirsikat ja kullanvärinen lehti|9
+suihkukone|moderni valkoinen lentokone ja värikkäät yksityiskohdat|8
+jalkapallo|klassinen mustavalkoinen pallo kannattajille ja pelaajille|1
+”Nothing is Impossible”|oranssi pokaali ja kannustava teksti|1
+sarvivalas|suloinen sininen sarvivalas ja kullanvärinen reunus|4
+panda joulukuusessa|onnellinen panda koristellun kuusen sisällä, latvassa kultainen tähti|5
+sateenkaari ja pilvet|värikäs sateenkaari kahden hymyilevän pilven välissä|1
+vuoret|kaksiväriset huiput kullanvärisessä kehyksessä|8
+vihreä rusetti|syvää vihreää, kermanvärisiä yksityiskohtia ja kullanvärinen reunus|6
+lumihiutale|hopeanvärinen hiutale ja perhoslukko|5
+musta kani|musta kani, kullanväriset ääriviivat ja punainen nauha|6
+soturikani|valkoinen kani, jolla on vihreä soturin otsanauha|6
+nukkuva valkoinen pupu|rauhalliset kasvot ja vaaleanpunaiset korvat|6
+ranskanbulldoggi|suloinen mustavalkoinen pentu|3
+pikseliyksisarvinen|taianomainen yksisarvinen nostalgiseen 8-bittiseen tyyliin|6
+sateenkaari|kuusivärinen kaari ja pörröiset valkoiset pilvet|1
+mehiläinen|pieni mehiläinen, jolla on persikanväriset siivet|4
+tuulihyrrä|värikäs hyrrä nostalgiseen 90-luvun tyyliin|1
+punainen nuotti|kaksoiskahdeksasosanuotti ja kullanvärinen reunus|7
+lukeva panda|ahkera panda ja vihreä kirja|6
+sombrero|värikäs meksikolainen hattu|8
+persikka|pastellinen vaaleanpunainen ja kullanväriset ääriviivat|9
+corgi kukkaruukussa|pentu kurkistaa kukkaruukusta|3
+laiska panda|mustavalkoinen panda ja hopeanvärinen reunus|6
+valkoinen ranskanbulldoggi|pentu, jolla on vaaleanpunaiset korvat|3
+surrealistinen tyttö|monisilmäinen hahmo vaaleanpunaisessa mekossa|6
+Totoro|Studio Ghiblin elokuvasta inspiroitunut hahmo mustaa emalia, kullanvärinen reunus|6
+kissantassu|valkoinen tassu ja vaaleanpunaiset anturat|2
+kuu ja pilvi|keltainen kuunsirppi ja pörröinen valkoinen pilvi|1
+EU:n lippu|liehuva lippu ja kaksitoista tähteä|1
+sydänkummitus|valkoinen kummitus ja punaisia sydämiä|6
+noitapupu|sinisessä viitassa luudalla lentävä valkoinen kani|6
+sateenkaari ja kannustava teksti|värikäs sateenkaari, pilviä ja mieltä piristävät sanat|1
+sateenkaari ja siniset pilvet|viisi värikästä raitaa ja kaksi vaaleansinistä pilveä|1
+Miffy-pupu|valkoinen pupu kuviollisessa vaaleanpunaisessa mekossa ja punaisissa saappaissa|6
+sinivalas|laivastonsininen valas ja kullanvärinen reunus|4
+dinosaurus|kirkkaanvihreä T-Rex ja kullanvärinen reunus|6
+grunge-hymiö|keltaiset kasvot, X-silmät ja aaltoileva suu 90-luvun tyyliin|1
+musta ja valkoinen kissa|leikkisä kuvio, jossa leppäkertut tuovat onnea|2
+corgi ja hauska teksti|piirretty koira vitsailee lyhyistä jaloistaan|3
+pienet lehdet|viisi lehteä vuorotellen sinisenä ja tummanvihreänä|4
+iloinen pilvi|valkoinen pilvi, hymy ja punaiset posket|1
+vesimeloniviipale|punavihreä meloni ja hopeanväriset siemenet|9
+aamiaismuna|kirkkaankeltainen keltuainen ja kullanvärinen reunus|9
+neliapila|vihreä onnen symboli ja kullanvärinen reunus|1
+akku 99 %|lähes täysi valkoinen akku ja kullanvärinen reunus|1
+kettu|punainen kettu kurottaa kohti keltaista tähteä|4
+koripallo|klassinen oranssimusta pallo pelaajille ja kannattajille|1
+minimalistinen panda|pelkistetty mustavalkoinen kuvio|4
+vaaleanpunainen merihevonen|suloinen piirretty merihevonen kirkkaassa vaaleanpunaisessa|4
+pilvi ja salama|keltainen salama valkoisella pilvellä|1
+kirsikankukka|hento vaaleanpunainen sakura ja kullanvärinen reunus|4
+taivaallinen pilvi|tyylikäs sini-kultainen pilvi unelmoijille|1
+panda takaapäin|piirretty panda vilkaisee olkansa yli|6
+nukkuva panda|laiska panda minimalistiseen tyyliin|6
+corgi ja ruusu|pentu pitää ruusua, vieressä suloinen sanaleikki|3
+kahvikuppi|valko-ruskea take away -muki ja kullanväriset yksityiskohdat|1
+salama|kirkkaankeltainen salama ja kullanvärinen reunus|1
+aurinkolasit|pyöreät mustat linssit kullanvärisissä kehyksissä|1
+”Mia”|legendaarinen tanssisiluetti elokuvien ystäville|1
+valkoinen pupu|pupu, jolla on punainen rusetti|1
+halaavat kissat|musta ja valkoinen kissa, joiden hännät muodostavat sydämen|2
+hymyilevä aurinko|keltaoranssi aurinko, jolla on iloiset kasvot|1
+keltainen ananas|kirkkaan värinen ananas ja kullanvärinen reunus|9
+mansikka|punainen mansikka ja vihreä kanta|9
+tomaatti|punainen tomaatti ja vihreä lehti|9
+mustavalkoinen kissa ja tähti|”smokkiin” pukeutunut kissa pitää keltaista tähteä|2

@@ -1,0 +1,121 @@
+Pin esmaltado 
+1|Fica bem no casaco, na mala ou na mochila.
+2|Um presente simpático para quem gosta de gatos.
+3|Um presente simpático para quem gosta de cães.
+4|Um presente simpático para quem gosta da natureza.
+5|Um acessório festivo para casaco, camisola ou gorro.
+6|Um belo complemento para qualquer coleção de pins.
+7|Um presente simpático para quem gosta de música.
+8|Um presente simpático para quem gosta de viajar.
+9|Um acessório divertido para gulosos.
+com pacote de leite|pacote turquesa com o texto «MILK» e caracteres japoneses|6
+com gato preto preguiçoso|um gato preto sonolento com a frase «Not Today»|2
+com árvore de Natal «I Love Christmas»|enfeites coloridos, estrela dourada e faixa com a frase|5
+com corgi «Hot Dog»|um cachorrinho amoroso numa chama vermelha|3
+com corgis «You’re my honey bun»|dois rabinhos redondos de corgi e uma frase em letras divertidas|3
+com corgi «fun-size»|um cãozinho com a frase «I’m Not Short, I’m Fun-Size!»|3
+com corgi e rabinho em forma de coração|um desenho divertido com a frase «I Love You» em rosa|3
+com panda no presente|um panda amoroso numa caixa festiva amarela|5
+com panda e árvore de Natal|um panda abraça uma árvore de Natal enfeitada|5
+com panda de Natal|um panda com gorro de Pai Natal e um saco de presentes às bolinhas|5
+com panda e luzes de Natal|um panda alegre com gorro de Pai Natal, enrolado em luzes coloridas|5
+com panda na coroa de Natal|um panda feliz numa coroa de Natal enfeitada|5
+com gato preto a pensar numa faca|um gato sentado com uma faca no balão de pensamento|2
+com avião amarelo|um aviãozinho alegre com contorno dourado|8
+com foguetão|um foguetão retro vermelho com chama amarela|1
+com panda triste|um panda melancólico com chapéu cónico verde aos quadrados|6
+com girassol|uma flor amarela com centro quadriculado e folhas verdes|4
+com cachorrinho|um cãozinho preto e branco com detalhes dourados|3
+com gato detetive|um gato malhado com lupa, acabamento prateado|2
+com gato preto e aquário|um gato de olhos arregalados bebe por uma palhinha de um aquário redondo|2
+com gato preto a dar um pum|um gato travesso e uma nuvenzinha branca de gás|2
+com gato preto esfomeado|um gato com um letreiro amarelo divertido|2
+com gato preto|silhueta esguia e olhos amarelos vivos|2
+com gato preto rabugento|expressão carrancuda e olhos amarelos vivos|2
+com gato esticado|um gato preto deitado com olhos comicamente arregalados|2
+com gato a espreguiçar-se|um gato preto arqueado em forma de U, com olhos amarelos|2
+com gato kawaii|silhueta escura de gato e inconfundíveis olhos amarelos|2
+com ovo estrelado|cores vivas e contorno dourado|9
+com cato|um cato saguaro verde com contorno dourado|4
+com ananás|um ananás amarelo com detalhes dourados, para um toque tropical|9
+com couve pak choi|folhas verdes, base branca e contorno dourado|9
+com nota musical azul|uma nota azul viva num estilo kawaii simples|7
+com árvore de Natal de óculos|uma árvore alegre com óculos em forma de estrela|5
+com árvore «Merry Christmas»|árvore verde com estrela dourada e enfeites|5
+com árvore de Natal enfeitada|estrelas, meias e um gorro de Pai Natal nos ramos|5
+com bandeira da Lituânia|faixas amarela, verde e vermelha numa moldura dourada|1
+«Everything is fine» com gato|um gato preto sentado calmamente entre as chamas|2
+com gato preto e faca|um gato divertido segura uma faca na pata|2
+com astronauta e coração|um astronauta de fato branco e coração vermelho a acenar|1
+com animais pendurados|um gato amarelo, um coala turquesa e uma preguiça laranja numa barra|6
+com batom|um batom vermelho e preto com coração dourado|1
+com chapéu branco|chapéu de verão com fita vermelha em estilo retro|1
+com bateria «Need coffee»|uma bateria quase vazia e uma frase para quem começa o dia com café|1
+com folha de ácer|uma folha vermelha com contorno dourado|4
+com cerejas|cerejas vermelhas brilhantes com folhinha dourada|9
+com avião a jato|um avião branco moderno com detalhes coloridos|8
+com bola de futebol|a clássica bola preta e branca para adeptos e jogadores|1
+«Nothing is Impossible»|uma taça laranja com uma frase motivadora|1
+com narval|um narval azul amoroso com contorno dourado|4
+com panda dentro da árvore de Natal|um panda feliz numa árvore enfeitada com estrela dourada|5
+com arco-íris e nuvens|um arco-íris colorido entre duas nuvens sorridentes|1
+com montanhas|picos de duas cores numa moldura dourada|8
+com laço verde|verde intenso, detalhes creme e contorno dourado|6
+com floco de neve|um floco prateado com fecho borboleta|5
+com coelho preto|um coelho preto com contorno dourado e fita vermelha|6
+com coelho guerreiro|um coelho branco com fita verde de guerreiro na cabeça|6
+com coelhinho branco a dormir|carinha serena e orelhas cor-de-rosa|6
+com buldogue francês|um cachorrinho preto e branco amoroso|3
+com unicórnio em píxeis|um unicórnio mágico em estilo nostálgico de 8 bits|6
+com arco-íris|um arco de seis cores e nuvens brancas fofas|1
+com abelha|uma abelhinha com asas cor de pêssego|4
+com cata-vento|um cata-vento colorido no estilo nostálgico dos anos 90|1
+com nota musical vermelha|duas colcheias ligadas com contorno dourado|7
+com panda a ler|um panda estudioso com um livro verde|6
+com sombrero|um chapéu mexicano colorido|8
+com pêssego|rosa pastel com contorno dourado|9
+com corgi num vaso|um cachorrinho espreita de um vaso de flores|3
+com panda preguiçoso|um panda preto e branco com contorno prateado|6
+com buldogue francês branco|um cachorrinho de orelhas cor-de-rosa|3
+com rapariga surrealista|uma figura com muitos olhos e vestido cor-de-rosa|6
+com Totoro|uma figura inspirada no filme do Studio Ghibli, em esmalte preto com contorno dourado|6
+com pata de gato|uma patinha branca com almofadinhas cor-de-rosa|2
+com lua e nuvem|um quarto crescente amarelo e uma nuvem branca fofa|1
+com bandeira da União Europeia|uma bandeira ondulante com doze estrelas|1
+com fantasma de corações|um fantasminha branco com corações vermelhos|6
+com coelho bruxa|um coelho branco de capa azul voa numa vassoura|6
+com arco-íris e mensagem de ânimo|um arco-íris colorido, nuvens e uma frase para animar o dia|1
+com arco-íris e nuvens azuis|cinco faixas coloridas e duas nuvens azul-claras|1
+com a coelhinha Miffy|um coelhinho branco de vestido rosa estampado e botas vermelhas|6
+com baleia azul|uma baleia azul-marinho com contorno dourado|4
+com dinossauro|um T-Rex verde vivo com contorno dourado|6
+com smiley grunge|um rosto amarelo com olhos em X e boca ondulada, no estilo dos anos 90|1
+com gato preto e gato branco|um desenho divertido com joaninhas da sorte|2
+com corgi e frase divertida|um cãozinho de banda desenhada brinca com as suas patas curtas|3
+com folhinhas|cinco folhinhas, alternadamente azuis e verde-escuras|4
+com nuvem feliz|uma nuvem branca com sorriso e bochechas rosadas|1
+com fatia de melancia|melancia vermelha e verde com sementes prateadas|9
+com ovo ao pequeno-almoço|gema amarela viva e contorno dourado|9
+com trevo de quatro folhas|um símbolo verde da sorte com contorno dourado|1
+com bateria a 99%|uma bateria branca quase cheia com contorno dourado|1
+com raposa|uma raposa ruiva tenta alcançar uma estrela amarela|4
+com bola de basquetebol|a clássica bola laranja e preta para jogadores e adeptos|1
+com panda minimalista|um desenho simples a preto e branco|4
+com cavalo-marinho cor-de-rosa|um cavalo-marinho amoroso em rosa vivo|4
+com nuvem e raio|um raio amarelo sobre uma nuvem branca|1
+com flor de cerejeira|uma sakura rosa delicada com contorno dourado|4
+com nuvem celestial|uma nuvem elegante em azul e dourado para sonhadores|1
+com panda de costas|um panda de desenhos animados olha por cima do ombro|6
+com panda a dormir|um panda preguiçoso em estilo minimalista|6
+com corgi e rosa|um cachorrinho segura uma rosa, com um trocadilho carinhoso|3
+com copo de café|um copo para levar branco e castanho com detalhes dourados|1
+com raio|um raio amarelo vivo com contorno dourado|1
+com óculos de sol|lentes pretas redondas em armação dourada|1
+«Mia»|a lendária silhueta de dança para quem gosta de cinema|1
+com coelhinho branco|um coelhinho com lacinho vermelho|1
+com gatos abraçados|um gato preto e um branco cujas caudas formam um coração|2
+com sol sorridente|um sol amarelo e laranja de cara alegre|1
+com ananás amarelo|um ananás vivo com contorno dourado|9
+com morango|um morango vermelho com pé verde|9
+com tomate|um tomate vermelho com folhinha verde|9
+com gato preto e branco e estrela|um gato de «smoking» segura uma estrela amarela|2
