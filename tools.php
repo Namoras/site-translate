@@ -10,7 +10,8 @@ function sitr_parts() {
         'data' => [__('Structured data', 'site-translate'), __('Names and descriptions that search engines read from the code of a page.', 'site-translate')]]
         + (class_exists('WooCommerce') ? ['mail' => [__('E-mails to customers', 'site-translate'), __('In the language in which the order was made.', 'site-translate')]] : [])
         + ['hreflang' => [__('Links between languages for search engines (hreflang)', 'site-translate'), __('Switch it off only if another plugin adds them.', 'site-translate')],
-        'sitemap' => [__('Translated pages in the sitemap', 'site-translate'), '']];
+        'sitemap' => [__('Translated pages in the sitemap', 'site-translate'), ''],
+        'search' => [__('Search in the language of the visitor', 'site-translate'), __('“Katze” on a German page finds what is called “cat” in the original.', 'site-translate')]];
 }
 
 /* ---------- Who may translate ---------- */
