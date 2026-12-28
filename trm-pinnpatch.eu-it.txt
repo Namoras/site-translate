@@ -172,3 +172,9 @@ b84f60|A volte la risposta migliore è una sola parola. La {1}toppa «Whatever»
 cda9bc|Più di un semplice gioco. La {1}toppa da basket{/1} è una {2}toppa sportiva{/2} arancione con cuciture nere, disponibile in due misure. ~3
 194086|Troppo rumore sulla Terra? È ora di traslocare. La {1}toppa «I'm Moving To Mars»{/1} è una {2}toppa spaziale{/2} rotonda con un pianeta rosso, un piccolo razzo e grandi lettere gialle. ~3
 3dfd72|Strani rumori in soffitta? Chiama lo specialista. La {1}toppa «Paranormal Investigator»{/1} è una {2}toppa acchiappafantasmi{/2} rotonda con un fantasma bianco e grandi lettere bianche su nero. ~3
+r|/^((?!Spille|\{1\}Spille)[^.]*?)caratterizzato/u=>$1caratterizzata
+s|pandà=>panda
+r|/"([^"]+)"/u=>«$1»
+r|/smaltat([ae]) (?:con|a forma di) ([^{}.]*)\{\/1\} caratterizzata da/u=>smaltat$1 con $2{/1}, caratterizzata da
+s|spilla{/2} per cappotti, blazer e zaini e un regalo indimenticabile {3}regalo=>spilla{/2} per cappotti, blazer e zaini e un indimenticabile {3}regalo
+r|/Una spilla (gotica|estiva|sportiva) \{2\}spilla/u=>Una $1 {2}spilla

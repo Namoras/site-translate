@@ -165,3 +165,126 @@ dc7c77|{1}Karūnos ženkliukas{/1} – poliruota auksinės spalvos karūna su pe
 fff56a|{1}Muzikos natos ženkliukas{/1} su bordo emaliu ir skaidriu briaunuotu stikliuku. Nedidelė, elegantiška {2}dovana muzikantams{/2}, dainininkams ir muzikos mokytojams. Dydis nuotraukose gali skirtis nuo tikrojo.
 r|/“([^”]*)”/u=>„$1“
 r|/(?:Šis|The|A) (\{1\})/u=>$1
+b61249|{1}Emalinis pieno pakelio ženkliukas{/1} – turkio spalvos, su užrašu „MILK“ ir japonišku tekstu. Patvarus, kokybiškas aksesuaras stilingai kolekcijai.
+fa2ecd|{1}Emalinis ženkliukas „Tingi juoda katė“{/1} su juokingu užrašu „Not Today“. Patvarus ir stilingas, puikiai tinka striukėms, krepšiams ir mieguistų kačių gerbėjams.
+2ac074|{1}Emalinis ženkliukas „Juoda katė – kepaliukas“{/1} su miela „void“ kate geltonomis akimis. Puikiai tinka striukėms ir rankinėms.
+caba3e|{1}Emalinis Kalėdų eglutės ženkliukas{/1} su kaspinu „I Love Christmas“, spalvingais žaisliukais ir auksine žvaigžde. Šventinis aksesuaras jūsų žiemos garderobui.
+f6407a|{1}Emalinis korgio ženkliukas{/1} su mielu šuniuku raudonoje liepsnoje ir užrašu „Hot Dog“. Patvarus ir juokingas aksesuaras šunų mylėtojams ir ženkliukų kolekcininkams.
+597fab|{1}Emalinis korgio ženkliukas „You're my honey bun“{/1} su dviem apvaliais korgių užpakaliukais ir žaismingu užrašu „You're my honey bun“. Patvarus ženkliukas – puiki dovana šunų mylėtojams.
+c97dab|{1}Emalinis korgio ženkliukas „Fun-Size“{/1} su užrašu „I'm Not Short, I'm Fun-Size!“. Kokybiškas aksesuaras, būtinas korgių gerbėjams ir gyvūnų mylėtojams.
+2961a5|Juokingas emalinis šuns ženkliukas: korgis su širdelės formos užpakaliuku. Kokybiškas emalis ir rožinis užrašas „I Love You“. Būtinas kiekvienam gyvūnų mylėtojui.
+3ee43e|Dydis nuotraukose gali skirtis nuo tikrojo gaminio.
+30ae95|Dydis nuotraukose gali skirtis nuo tikrojo ženkliuko.
+79ae92|Mažas {1}juodos gėlės ženkliukas{/1} su šešiais blizgiais {2}juodo emalio{/2} žiedlapiais, auksinės spalvos taškuotais kraštais ir išgaubtu viduriu. Elegantiškas akcentas paltams, megztiniams ir krepšiams, graži {3}maža dovana{/3}.
+ee6a5f|{1}Ženkliukas „Paukštis ant šakos“{/1} – minimalistinis matinis juodas paukštis ant šakelės. Santūrus {2}ženkliukas{/2} paltams, megztiniams ir medžiaginiams krepšiams, miela {3}dovana gamtos mylėtojams{/3}.
+78f434|{1}Emalinis besijuokiančio šuniuko ženkliukas{/1} – baltas šuniukas juodomis ausimis ir plačia rožine šypsena. Mielas {2}ženkliukas{/2} kuprinėms, striukėms ir megztiniams, linksma {3}dovana šunų mylėtojams{/3}.
+1f2be5|{1}Akinių formos ženkliukas{/1} – retro akiniai sendinto sidabro spalvos rėmeliais su spindinčiais kristalais. Žavus {2}ženkliukas{/2} kardiganams, švarkams ir rankinėms, graži {3}dovana knygų mylėtojams{/3} ir mokytojams.
+d3d1cc|{1}Emalinis takso ženkliukas{/1} – juodai baltas taksas pakelta uodega. Linksmas {2}ženkliukas{/2} megztiniams, striukėms ir kuprinėms, puiki {3}dovana taksų šeimininkams{/3}.
+1e5f54|{1}Juodos pelėdos ženkliukas{/1} – blizgi juodo metalo pelėda raudonų kristalų akimis. Gotikinis {2}ženkliukas{/2} paltams, švarkams ir kuprinėms, įsimintina {3}dovana{/3} paslapčių mėgėjams.
+5dbc13|{1}Emalinis citrinos skiltelės ženkliukas{/1} – geltona citrinos skiltelė su trimis žaliais lapeliais. Vasariškas {2}ženkliukas{/2} marškiniams, šiaudinėms skrybėlėms ir medžiaginiams krepšiams, linksma {3}dovana{/3} vaisių mėgėjams.
+6deab9|{1}Emalinis stalo teniso raketės ženkliukas{/1} – raudona raketė su auksinės spalvos kamuoliuku ir rankena. Sportiškas {2}ženkliukas{/2} treningams, kepurėms ir krepšiams, puiki {3}dovana stalo teniso žaidėjams{/3}.
+483abc|Dovanų ženkliukas su miela panda geltonoje šventinėje dėžutėje. Ryškios spalvos ir kokybiškas emalis – puiki šventinė dovana!
+aba3cb|{1}Emalinis pandos ir Kalėdų eglutės ženkliukas{/1} – būtinas gyvūnų ir švenčių mylėtojams. Miela panda apkabinusi papuoštą eglutę.
+298fd8|{1}Emalinis kalėdinės pandos ženkliukas{/1} bet kuriai aprangai suteikia šventinės nuotaikos. Miela panda dėvi Kalėdų Senelio kepurę ir laiko taškuotą dovanų maišelį.
+ce4342|{1}Emalinis kalėdinės pandos ženkliukas{/1} su linksma panda, dėvinčia Kalėdų Senelio kepurę ir apsivyniojusia spalvotomis lemputėmis. Kokybiškas aksesuaras šventinei aprangai.
+2678c3|{1}Emalinis kalėdinės pandos ženkliukas{/1} su linksma panda papuoštame Kalėdų vainike. Patvarus ir ryškus aksesuaras šventėms.
+5079e3|{1}Emalinis ženkliukas „Juoda katė galvoja apie peilį“{/1}: sėdinti juoda katė, o minčių debesėlyje – peilis. Drąsus ir juokingas aksesuaras jūsų striukei ar rankinei.
+b3fa18|{1}Emalinis geltono lėktuvo ženkliukas{/1} su ryškiu emaliu ir auksinės spalvos kraštais. Žaismingas aksesuaras kuprinėms, striukėms ir kepurėms.
+539cf7|{1}Emalinis raketos ženkliukas{/1}: raudona retro raketa su geltona liepsna. Tinka striukėms, krepšiams ir kepurėms. Patvarus minkštas emalis, auksinės spalvos apdaila.
+86b299|{1}Emalinis liūdnos pandos ženkliukas{/1} su ryškiai žalia languota kūgio formos kepure ir žavia melancholiška išraiška. Kokybiškas emalis kolekcininkams ir mielo, nostalgiško stiliaus gerbėjams.
+183df8|{1}Emalinis saulėgrąžos ženkliukas{/1} su languotu viduriu ir žaliais lapais. Ryškus, kokybiškas aksesuaras kiekvienam gėlių mėgėjui.
+b5f31b|{1}Emalinis šuniuko ženkliukas{/1} su mielu juodai baltu šuneliu ir auksinės spalvos metalu. Puikiai tinka striukėms, krepšiams ir dovanoms.
+3089c2|{1}Emalinis katės detektyvės ženkliukas{/1}: miela dėmėta katė laiko didinamąjį stiklą. Kokybiškas minkštas emalis, sidabrinės spalvos apdaila. Puikiai tinka detektyvų gerbėjams.
+955c4d|{1}Emalinis juodos katės ženkliukas{/1}: juokinga didžiaakė katė su šiaudeliu ir žuvų akvariumu. Originalus aksesuaras kačių mylėtojams ir ženkliukų kolekcininkams.
+920f4d|{1}Emalinis bezdančios juodos katės ženkliukas{/1}: žaisminga juoda katė ir baltas dujų debesėlis. Patvarus ir mielas aksesuaras, suteikiantis stiliui humoro.
+ab578e|{1}Emalinis alkanos juodos katės ženkliukas{/1} su juokinga geltona lentele. Patvarus, spalvingas – puiki dovana kiekvienam katės šeimininkui.
+22e214|{1}Emalinis juodos katės ženkliukas{/1}: grakštus siluetas ir ryškiai geltonos akys. Patvarus, stilingas aksesuaras kačių mylėtojams ir ženkliukų kolekcininkams.
+6266da|{1}Emalinis juodos katės ženkliukas{/1}: suirzusi išraiška ir ryškiai geltonos akys. Būtinas kačių mylėtojams ir ženkliukų kolekcininkams.
+8dd5ae|{1}Juokingas emalinis išsitiesusios katės ženkliukas{/1}: didžiaakė juoda katė, išsitiesusi visu ūgiu. Kokybiškas aksesuaras krepšiams, striukėms ir kepurėms.
+e4e948|{1}Juokingas emalinis besirąžančios katės ženkliukas{/1} su išlenktu U formos siluetu. Kokybiškas juodas emalis ir ryškios geltonos akys žaismingai išvaizdai.
+f3c1e6|{1}Kawaii katės ženkliukas{/1} su elegantišku tamsiu siluetu ir geltonomis akimis. Kokybiškas aksesuaras kiekvieno kačių mylėtojo striukei ar krepšiui.
+66bb04|{1}Emalinis kaktuso ženkliukas{/1} su ryškiu saguaro kaktusu. Kokybiškas auksinės spalvos metalas ir patvarus emalis jūsų mėgstamai striukei.
+b96d02|{1}Emalinis ananaso ženkliukas{/1}: ryškiai geltonas, su auksinės spalvos detalėmis. Suteiks tropikų nuotaikos bet kuriai aprangai ar krepšiui.
+ff9988|{1}Emalinis bok choy ženkliukas{/1}: minimalistiniai žali lapai, baltas pagrindas ir poliruotas auksinės spalvos metalas.
+c430b8|{1}Mėlynos natos kawaii ženkliukas{/1}: ryškiai mėlyna spalva ir drąsus minimalistinis siluetas. Patvarus ir žavus aksesuaras kiekvienam muzikos mėgėjui.
+88d638|{1}Emalinis Kalėdų eglutės ženkliukas{/1} su linksmais žvaigždės formos akiniais nuo saulės. Kokybiškas emalis, ryškios šventinės spalvos. Puiki dovana šventėms!
+54533f|{1}Emalinis Kalėdų eglutės ženkliukas{/1}: ryškiai žalia eglutė su auksine žvaigžde ir žaisliukais. Kokybiškas šventinis aksesuaras paltams, kepurėms ir kuprinėms.
+3e8c8e|{1}Emalinis Kalėdų eglutės ženkliukas{/1} su žvaigždėmis, kojinėmis ir Kalėdų Senelio kepure. Kokybiškas aksesuaras šventiniam laikotarpiui.
+51ac07|{1}Emalinis Lietuvos vėliavos ženkliukas{/1} su geltona, žalia ir raudona juostomis, poliruotu auksinės spalvos kraštu ir patikimu užsegimu.
+2e364d|Emalinis ženkliukas „Everything is fine“ su liepsnojančia juoda kate. Puikus sarkastiškas aksesuaras jūsų striukei ar krepšiui.
+e016ba|Juokingas emalinis ženkliukas: juoda katė su peiliu. Kokybiškas ir patvarus aksesuaras kačių mylėtojams ir memų gerbėjams.
+f39792|{1}Ženkliukas „Juoda katė ir vyno taurė“{/1}: miela apvali katė laiko taurę, kurioje plaukioja žuvis. Kokybiškas emalis kačių mylėtojams ir ženkliukų kolekcininkams.
+43b6d2|Emalinis ženkliukas „Astronauto širdis“: draugiškai mojuojantis astronautas baltu skafandru ir raudona širdis. Patvarus auksinės spalvos metalas ir patikimas užsegimas.
+d0f91f|{1}Emalinis kybančių gyvūnų ženkliukas{/1}: trys spalvingi draugai ant skersinio – ryškiai geltona katė, žalsvai mėlyna koala ir oranžinis tinginys. Būtinas kiekvienai kolekcijai.
+06ddeb|{1}Emalinis lūpų dažų ženkliukas{/1}: klasikinės raudona ir juoda spalvos ir auksinė širdelė. Stilingas aksesuaras makiažo ir mados mėgėjoms.
+aa7bee|{1}Emalinis baltos skrybėlės ženkliukas{/1} su ryškiai raudonu kaspinu ir auksinės spalvos apdaila. Stilingas retro akcentas jūsų striukei, kepurei ar krepšiui.
+e7a413|{1}Emalinis baterijos ženkliukas „Need Coffee“{/1} su senkančios baterijos simboliu ir ryškiu užrašu. Puikus aksesuaras tiems, kurie dieną pradeda nuo kavos.
+dedddb|{1}Emalinis klevo lapo ženkliukas{/1}: ryškiai raudonas, su auksinės spalvos kraštais. Patikimas „drugelio“ užsegimas lengvai tvirtinamas prie bet kurio drabužio ar aksesuaro.
+ff0d33|{1}Emalinis vyšnios ženkliukas{/1}: blizgus raudonas emalis ir auksinės spalvos lapelis. Patvarus ir stilingas aksesuaras kiekvienam kolekcininkui.
+37433c|{1}Emalinis lėktuvo ženkliukas{/1}: šiuolaikiškas baltas lėktuvas su spalvingomis detalėmis. Kokybiškas metalas ir patikimas užsegimas – puikiai tinka kelionių mėgėjams.
+a39ae8|{1}Emalinis futbolo ženkliukas{/1}: klasikinis juodai baltas kamuolys ir kokybiškas auksinės spalvos metalas. Būtinas kiekvienam futbolo gerbėjui ar žaidėjui.
+2cec0c|{1}Emalinis ženkliukas „Nėra nieko neįmanomo“{/1} – oranžinė taurė. Puikiai tinka atlapams, krepšiams ir kepurėms. Patvarus metalas ir ryškus emalis.
+5942f5|{1}Emalinis narvalo ženkliukas{/1}: mielas mėlynas narvalas su auksinės spalvos danga. Puikus aksesuaras jūros mylėtojams ir ženkliukų kolekcininkams.
+d78ce0|{1}Emalinis pandos Kalėdų eglutėje ženkliukas{/1} – mieliausias būdas švęsti. Linksma panda papuoštoje eglutėje su auksine žvaigžde.
+4cbf82|{1}Emalinis ženkliukas „Vaivorykštės debesys“{/1}: du besišypsantys balti debesys ir ryški vaivorykštė. Kokybiškas auksu dengtas ženkliukas suteiks linksmumo bet kuriai aprangai.
+7e758a|{1}Emalinis kelionių ženkliukas{/1}: dviejų spalvų kalnų viršūnės auksinės spalvos rėmelyje. Puikiai tinka gamtos mėgėjams ir suteikia minimalizmo jūsų striukei ar krepšiui.
+0861b1|{1}Emalinis žalio kaspino ženkliukas{/1}: sodri žalia spalva, kreminės detalės ir poliruotas auksinės spalvos rėmelis. Būtinas kiekvienam ženkliukų kolekcininkui.
+a3385c|{1}Emalinis snaigės ženkliukas{/1}: sidabru dengtas metalas ir patikimas „drugelio“ užsegimas. Puikiai tinka žiemos aprangai ir Kalėdų dovanai.
+7f2fd5|{1}Emalinis juodo triušio ženkliukas{/1}: elegantiška juoda spalva, auksiniai kontūrai ir ryškiai raudonas kaspinas. Būtinas kiekvienam ženkliukų mėgėjui.
+5a0029|{1}Emalinis balto zuikio ženkliukas{/1} su žaliu kario raiščiu ir auksiniais kontūrais. Mielas, bet drąsus zuikis papildys bet kurią kolekciją.
+ceb61b|{1}Mielas emalinis balto zuikio ženkliukas{/1}: ramiai miegantis veidukas, rožinės ausys ir auksu dengtas metalas. Puikiai tinka gyvūnų mylėtojams ir kolekcininkams.
+37154d|{1}Emalinis prancūzų buldogo ženkliukas{/1} su mielu juodai baltu šuniuku. Auksu dengtas metalas ir ryškios emalio spalvos visiems šunų mylėtojams.
+16df6b|{1}Emalinis pikselių stiliaus ženkliukas{/1} su stebuklingu vienaragiu. Auksinės spalvos metalas ir kokybiškas emalis – nostalgiška 8 bitų išvaizda.
+b4b741|{1}Emalinis vaivorykštės ženkliukas{/1}: šešių spalvų vaivorykštė ir purūs balti debesys. Kokybiškas aksesuaras „Pride“ ar estetinių ženkliukų kolekcijai.
+e336dd|{1}Emalinis bitės ženkliukas{/1} su persiko spalvos sparneliais ir auksu dengtomis detalėmis. Žavus gamtos tematikos kolekcijos papildymas.
+1cb5e3|{1}Emalinis muzikos ženkliukas{/1}: ryškiai raudonos sujungtos aštuntinės natos ir elegantiška auksinės spalvos apdaila. Būtinas kiekvienam muzikos mėgėjui.
+36f322|{1}Emalinis kawaii pandos ženkliukas{/1}: stropi panda su žalia knyga. Patvarus, kokybiškas aksesuaras striukėms, krepšiams ir kaklajuostėms.
+79c059|{1}Emalinis persiko ženkliukas{/1}: švelni pastelinė rožinė spalva ir auksinės spalvos kontūrai. Suteiks mielumo bet kuriai aprangai ar krepšiui.
+d857bc|{1}Emalinis korgio ženkliukas{/1}: mielas šuniukas žvelgia iš gėlių vazono. Puikiai tinka šunų mylėtojams ir kolekcininkams, norintiems pavasariškos nuotaikos.
+8e2f78|{1}Emalinis tingios pandos ženkliukas{/1}: mielas stilizuotas piešinys iš juodo ir balto emalio su poliruotu sidabrinės spalvos kraštu.
+583c81|{1}Emalinis prancūzų buldogo ženkliukas{/1}: mielas baltas šuniukas rožinėmis ausimis. Patvarus ir stilingas aksesuaras striukei, krepšiui ar kolekcijai.
+ba2766|{1}Siurrealistinis emalinis mergaitės ženkliukas{/1}: daugybė akių ir rožinė suknelė. Meniškas ženkliukas kolekcininkams ir meno mėgėjams, ieškantiems kažko kitokio.
+caa043|{1}Emalinis Totoro ženkliukas{/1}: auksu dengtas metalas ir juodas emalis. Klasikinis „Ghibli“ įkvėptas aksesuaras kolekcijai ar džinsinei striukei.
+5618f7|{1}Emalinis katės letenėlės ženkliukas{/1} su mielomis rožinėmis pagalvėlėmis ir baltu emaliu. Puiki dovana kačiukų gerbėjams ir augintinių šeimininkams.
+ee8d80|{1}Mėnulio ir debesies ženkliukas{/1}: ryškiai geltonas pusmėnulis ir purus baltas debesis su poliruotais auksiniais kraštais.
+fc37cd|{1}Emalinis Europos Sąjungos vėliavos ženkliukas{/1}: 12 žvaigždžių ant plevėsuojančios vėliavos. Elegantiška auksinės spalvos danga ir patikimas „drugelio“ užsegimas.
+9ac678|{1}Emalinis širdelių vaiduoklio ženkliukas{/1}: baltas emalis, raudonos širdelės ir auksinės spalvos danga. Mielas ir šiek tiek šiurpus kolekcijos papildymas.
+03ed03|Emalinis ženkliukas „Ragana zuikis“: baltas triušis mėlynu apsiaustu skrenda ant šluotos. Patvarus metalas ir ryškios spalvos patiks kiekvienam kolekcininkui.
+7d3415|{1}Emalinis vaivorykštės ženkliukas{/1} su įkvepiančia žinute. Spalvinga vaivorykštė ir debesys primena, kad geresnės dienos dar ateis.
+d1b2ac|{1}Emalinis vaivorykštės ženkliukas{/1} su penkiomis spalvingomis juostomis ir dviem šviesiai mėlynais debesėliais. Auksu dengtas aksesuaras kiekvienam ženkliukų mėgėjui.
+fbb648|{1}Emalinis triušio Mifės ženkliukas{/1}: klasikinis baltas triušis rožine raštuota suknele ir raudonais batais. Patvarus minkštas emalis ir auksinės spalvos danga.
+97ed29|{1}Emalinis mėlynojo banginio ženkliukas{/1}: elegantiška tamsiai mėlyna spalva ir auksinės spalvos danga. Patvarus aksesuaras jūros mylėtojams ir ženkliukų kolekcininkams.
+e7b607|{1}Emalinis dinozauro ženkliukas{/1}: ryškiai žalias tiranozauras, auksinės spalvos danga ir patikimas užsegimas. Puikiai tinka dinozaurų gerbėjams ir kolekcininkams.
+68d59c|{1}Emalinis grunge šypsenėlės ženkliukas{/1}: geltonas veidas, X formos akys ir banguota burna. Patvarus, ryškus aksesuaras dešimtojo dešimtmečio stiliui.
+bd6f4b|{1}Emaliniai juodos ir baltos katės ženkliukai{/1} su laimę nešančiomis boružėlėmis. Patvarūs, auksiniais kraštais – puikus aksesuaras kiekvienam gyvūnų mylėtojui.
+349bc3|{1}Emalinis korgio ženkliukas{/1} su mielu šuneliu ir juokinga fraze apie trumpas kojas. Puikiai tinka striukėms, krepšiams ir kepurėms. Peržiūrėkite naujausius aksesuarus šunų mylėtojams!
+1c4912|{1}Emalinis lapo ženkliukas{/1}: auksinės spalvos metalas ir penki lapeliai, pakaitomis mėlyni ir miško žalumo. Patvarus ir stilingas aksesuaras gamtos mylėtojams.
+fb3461|{1}Emalinis ženkliukas „Laimingas debesėlis“{/1} su miela šypsena ir rausvais skruostais. Kokybiškas baltos ir auksinės spalvos aksesuaras kiekvienam kolekcininkui.
+676314|{1}Emalinis arbūzo skiltelės ženkliukas{/1}: ryškios raudona ir žalia spalvos ir sidabrinės sėklos. Patvarus ir stilingas vaisių motyvo aksesuaras bet kuriai kolekcijai.
+98627e|{1}Emalinis keptos kiaušinienės ženkliukas{/1}: ryškiai geltonas trynys ir auksinės spalvos metalas. Kokybiškas pusryčių temos aksesuaras striukėms ir krepšiams.
+734042|{1}Emalinis keturlapio dobilo ženkliukas{/1}: ryškiai žalias, su auksinės spalvos detalėmis. Patvarus ir stilingas talismanas aprangai ar ženkliukų kolekcijai.
+500d56|99 % baterijos emalinis ženkliukas: elegantiškas baltas dizainas ir auksinės spalvos kraštai. Patvarus ir stilingas aksesuaras kuprinėms ir striukėms.
+efb0e9|{1}Emalinis lapės ženkliukas{/1}: miela ruda lapė siekia ryškiai geltonos žvaigždės. Kokybiškas ženkliukas suteiks charakterio jūsų striukei ar krepšiui.
+6d95d0|{1}Emalinis krepšinio ženkliukas{/1}: klasikinis oranžinis ir juodas kamuolys. Patvarus, poliruotas ženkliukas – puikus aksesuaras žaidėjams, treneriams ir sirgaliams.
+efe0ed|{1}Emalinis pandos ženkliukas{/1}: elegantiškas minimalistinis dizainas. Kokybiškas juodai baltas aksesuaras suteiks jūsų stiliui gamtos dvasios.
+0ca3ef|{1}Emalinis rožinio jūrų arkliuko ženkliukas{/1}: mielas piešinys ir ryškūs rožiniai atspalviai. Puikiai tinka jūros mylėtojams ir ženkliukų kolekcininkams.
+bada3c|{1}Emalinis žaibo ir debesies ženkliukas{/1}: ryškiai geltonas žaibas ant balto debesies. Patvarus metalas, tinka kuprinėms ir atlapams.
+fb243d|{1}Emalinis sakuros žiedo ženkliukas{/1}: švelnus rožinis žiedas, poliruoti auksu dengti kraštai ir patikimas metalinis užsegimas.
+9d2b31|{1}Emalinis ženkliukas „Skeleto ranka su širdelės ledinuku“{/1}: balta skeleto ranka laiko rožinį širdelės formos saldainį. Patvarus, stilingas, tinka prie alternatyvaus stiliaus.
+ca2e8f|Elegantiškas mėlynos ir auksinės spalvos debesies ženkliukas. Simboliška dovana svajotojams ir dangaus stebėtojams.
+f9551b|{1}Emalinis ženkliukas „Pandos užpakaliukas“{/1}: miela panda žvelgia atgal per petį. Kokybiškas auksu dengtas ženkliukas – žaismingas aksesuaras krepšiui ar striukei.
+6c70ed|{1}Emalinis tingios pandos ženkliukas{/1} su mielu miegančiu gyvūnėliu. Puikiai tinka gyvūnų mylėtojams ir minimalizmą vertinantiems kolekcininkams.
+7b2734|{1}Emalinis korgio ženkliukas{/1}: mielas šuniukas su rože ir žaismingu žodžių žaismu. Būtinas šunų mylėtojams ir ieškantiems romantiškos dovanos.
+175592|{1}Emalinis kavos ženkliukas{/1}: klasikinis baltas ir rudas kavos puodelis išsinešti su auksinės spalvos detalėmis. Puikiai tinka striukėms ir krepšiams.
+a8f6be|{1}Emalinis žaibo ženkliukas{/1}: ryškiai geltonas, auksinės spalvos metalu. Drąsus aksesuaras jūsų mėgstamai striukei ar kuprinei.
+668d95|{1}Emalinis akinių nuo saulės ženkliukas{/1}: prabangūs auksinės spalvos rėmeliai, apvalūs juodi lęšiai ir spindintys akcentai. Stilingas bet kurios kolekcijos papildymas.
+27d242|{1}Emalinis Mios ženkliukas{/1} su legendiniu šokio siluetu. Puikiai tinka striukėms ir krepšiams, būtinas kiekvienam kino mylėtojui.
+509420|{1}Emalinis balto zuikio ženkliukas{/1} su mielu raudonu kaspinu. Kokybiškas aksesuaras striukėms, krepšiams ir kuprinėms. Rasite „PinnPatch“ parduotuvėje!
+57e722|{1}Emalinis ženkliukas „Apsikabinusios katės“{/1}: juoda ir balta katės, kurių uodegos sudaro širdelę. Puiki dovana kačių mylėtojams ir ženkliukų kolekcininkams.
+b95914|{1}Emalinis besišypsančios saulės ženkliukas{/1} su mielu veiduku. Geltonas ir oranžinis aksesuaras kiekvienam, norinčiam suteikti garderobui džiaugsmo.
+8f58f2|{1}Emalinis ananaso ženkliukas{/1}: ryškiai geltonas, su auksinės spalvos kraštais. Puikus tropinis aksesuaras jūsų striukei ar kuprinei.
+2f8905|{1}Emalinis braškės ženkliukas{/1}: ryškiai raudona uoga ir žalias kotelis. Mielas aksesuaras džinsinėms striukėms, kepurėms ar krepšiams.
+3bccb1|{1}Emalinis pomidoro ženkliukas{/1}: ryškiai raudonas, su žaliu lapeliu. Patvarus metalinis ženkliukas striukėms, krepšiams ir kepurėms papuošti.
+641282|{1}Emalinis juodos katės ženkliukas{/1}: miela katė „su smokingu“ laiko geltoną žvaigždę. Patvarus, stilingas, puikiai tinka striukėms ar krepšiams.
+r|/(\{1\}[^{}]*vėliavų? antsiuvas\{\/1\}) yra mažas siuvinėtas (\{2\})(dvigubos )?širdelės antsiuvas(\{\/2\}) su juodu rėmeliu/u=>$1 – nedidelis siuvinėtas $2$3širdies formos antsiuvas$4 su juodu apvadu
+s|Ukrainos ir Vokietijos antsiuvas{/1} yra mažas siuvinėtas {2}širdelės antsiuvas{/2} su abiem vėliavomis ir juodu rėmeliu=>Ukrainos ir Vokietijos vėliavų antsiuvas{/1} – nedidelis siuvinėtas {2}širdies formos antsiuvas{/2} su abiem vėliavomis ir juodu apvadu
