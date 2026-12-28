@@ -1,5 +1,4 @@
 <?php global $wpdb; $T=sitr_tbl(); $h=file_get_contents('https://kabinam.lt/de/datenschutzerklarung/?x='.time()); $O=[]; preg_match_all('~<p>(Mūsų svetainė|Šioje svetainėje naudojame rek)(.*?)</p>~su',$h,$m); foreach($m[0] as $p){ $x=new Sitr_Page($p,'de'); foreach($x->need as $k=>$s) $O[]=$k.' '.$s.' => '.json_encode($wpdb->get_var($wpdb->prepare("select dst from $T where lang='de' and hash=%s",$k)),JSON_UNESCAPED_UNICODE).' get:'.json_encode(mb_substr((string)sitr_get($s,'de'),0,40)); }
 $s='Mūsų svetainė {1}https://kabinam.lt{/1} (toliau: „svetainė”)'; foreach($wpdb->get_results("select hash,src from $T where lang='de' and src like 'Mūsų svetainė {1}%'") as $r) $O[]="DB $r->hash ".$r->src;
 $O[]=json_encode($wpdb->get_results("select id,name,left(code,300) c from {$wpdb->prefix}snippets where code like '%cmplz%' and active=1"),JSON_UNESCAPED_UNICODE);
-$f=''; foreach(glob(WP_PLUGIN_DIR.'/complianz*/') as $d) $f.=shell_exec('grep -rn "Phone number" '.escapeshellarg($d).' --include=*.php | head -5'); $O[]=$f;
 file_put_contents(ABSPATH.'wp-content/uploads/zz-ilgiai.json',json_encode([$O],JSON_UNESCAPED_UNICODE)); echo count($O),"\n";
