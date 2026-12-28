@@ -34,7 +34,7 @@ function sitr_menu_versions() {
 /** Country of the flag: the owner's own, or from the locale (de_AT is Austria). */
 function sitr_flag_code($k) {
     $f = sitr_menu()['flags'][$k] ?? ''; if ($f !== '') return $f;
-    $x = $k === sitr_source() ? sitr_source_locale() : (sitr_langs()[$k]['locale'] ?? ''); if (!preg_match('~_([A-Z]{2})\b~', $x, $m)) $m = preg_match('~_([A-Z]{2})\b~', SITR_ALL[$k][1] ?? '', $n) ? $n : ['', ['fi' => 'FI', 'el' => 'GR', 'lv' => 'LV', 'et' => 'EE', 'uk' => 'UA', 'hr' => 'HR', 'ja' => 'JP', 'ga' => 'IE', 'mt' => 'MT'][substr($x, 0, 2)] ?? ''];
+    $x = $k === sitr_source() ? sitr_source_locale() : (sitr_langs()[$k]['locale'] ?? ''); if (!preg_match('~_([A-Z]{2})\b~', $x, $m)) $m = preg_match('~_([A-Z]{2})\b~', SITR_ALL[$k][1] ?? '', $n) ? $n : ['', ['fi' => 'FI', 'el' => 'GR', 'lv' => 'LV', 'et' => 'EE', 'uk' => 'UA', 'hr' => 'HR', 'ja' => 'JP', 'ga' => 'IE', 'mt' => 'MT'][substr($x ?: $k, 0, 2)] ?? ''];
     return $m[1];
 }
 function sitr_flag($k) { $c = sitr_flag_code($k); return $c !== '' && is_file(SITR_DIR . 'assets/flags/' . $c . '.svg') ? '<img class="sitr-flag" src="' . esc_url(SITR_URL . 'assets/flags/' . $c . '.svg') . '" width="21" height="14" alt="" data-sitr-keep>' : ''; }
