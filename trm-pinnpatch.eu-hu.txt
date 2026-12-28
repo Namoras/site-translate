@@ -1,0 +1,165 @@
+0a4f36|{1}Zománc kitűző űrhajóssal{/1} a {2}Space Pin kollekcióból{/2}: egy apró űrhajós zöld szkafanderben egy fényes {3}csillag{/3} felé nyúl. Lágy zománc aranyszínű fémen. Tökéletes {4}kiegészítő{/4} álmodozóknak.
+bd2bbd|{1}Zománc kitűző szivárvánnyal{/1} a {2}Pride kitűzőkollekcióból{/2}: hatszínű {3}szivárvány{/3} klasszikus ív formában, aranyszínű fémen. Lágy zománc. Vidám {4}kiegészítő{/4} optimistáknak.
+f7ded6|{1}Űrtémájú zománc kitűző{/1} egy {2}rakétán lovagló űrhajóssal{/2}, aki bolygók, üstökösök és csillagok mellett száguld el. Kerek {3}kitűző{/3} lágy zománcból, sötét fémen. Gyűjtői {4}kiegészítő{/4} az űr és a sci-fi rajongóinak.
+c33880|{1}Kitűző űrhajóssal az űrben{/1} a {2}Space Pin kollekcióból{/2}: narancssárga részletekkel díszített űrhajós lebeg a sötét {3}aszteroidák{/3} között. Lágy zománc {4}kitűző{/4} sötétszürke fémen. Merész {5}kiegészítő{/5} felfedezőknek.
+62c943|{1}Cuki rakétás kitűző{/1} a {2}Space Pin kollekcióból{/2}: vicces {3}rakéta{/3} nagy kék szemekkel, piros szárnyakkal és lángokkal. Lágy zománc aranyszínű fémen. Színes {4}kiegészítő{/4} minden korosztálynak.
+2f3b5b|{1}Zománc kitűző rakétával{/1} a {2}Space Pin kollekcióból{/2}: klasszikus {3}retró rakéta{/3} piros orral és sötét szárnyakkal. Lágy zománc aranyszínű fémen. Időtlen {4}kiegészítő{/4} minimalistáknak.
+516b7e|{1}Zománc kitűző Pride-zászlóval{/1} a {2}Pride kitűzőkollekcióból{/2}: hatszínű {3}szivárványos zászló{/3} téglalap alakban, aranyszínű kerettel. Lágy zománc. Időtlen {4}kiegészítő{/4} az egyenlőségért és a szeretetért.
+d91a0b|{1}Zománc kitűző szivárványos ceruzákkal{/1} a {2}Pride kitűzőkollekcióból{/2}: öt {3}színes ceruza{/3} a szivárvány színeiben, egymás mellett. Lágy zománc aranyszínű fémen. Eredeti {4}kiegészítő{/4} alkotóknak.
+991271|{1}„Love” zománc kitűző szivárvánnyal{/1} a {2}Pride kitűzőkollekcióból{/2}: élénkpiros {3}LOVE betűk{/3}, az O betűt {4}szivárvány{/4} tölti ki. Lágy zománc ezüstszínű fémen. Erőteljes {5}kiegészítő{/5} a szerelemről.
+7531f9|{1}Kitűző lobogó szivárványos zászlóval{/1} a {2}Pride kitűzőkollekcióból{/2}: hatszínű {3}Pride-zászló{/3} lobog egy ezüstszínű rúdon. Lágy zománc. Lendületes {4}kiegészítő{/4} büszke támogatóknak.
+28b6ed|{1}„Love Is Love” zománc kitűző{/1} a {2}Pride kitűzőkollekcióból{/2}: {3}szivárványszínű{/3} {4}szív{/4} fehér szalaggal és „Love Is Love” felirattal. Lágy zománc sötét fémen. Erős üzenetű {5}kiegészítő{/5}.
+ce27ed|{1}Pride kitűző szivárványos szívvel{/1} a {2}Pride kitűzőkollekcióból{/2}: hatszínű {3}szivárványos szív{/3} ezüstszínű kerettel. Lágy zománc. Visszafogott és szép {4}kiegészítő{/4} a szeretetért és az egyenlőségért.
+3ae5de|{1}Szivárványos kitűző szívvel{/1} a {2}Pride kitűzőkollekcióból{/2}: színes {3}szivárvány{/3}, amely egy lila {4}szívben{/4} végződik. Lágy zománc ezüstszínű fémen. A legédesebb Pride {5}kiegészítő{/5} szerelmeseknek.
+b73b4f|{1}Bubble tea zománc kitűző{/1} a {2}Kawaii Food kitűzőkollekcióból{/2}: kacsintó {3}boba{/3} teás pohár piros tápiókagyöngyökkel és szívószállal. Lágy zománc sötét fémen. A legédesebb {4}kiegészítő{/4} a boba kedvelőinek.
+7d41e4|{1}Kawaii szusi zománc kitűző{/1} a {2}Kawaii Food kitűzőkollekcióból{/2}: bájos lazacos {3}nigiri{/3} rózsaszín {4}szakuravirággal{/4} és két mosolygós arccal. Lágy zománc. Tökéletes japán stílusú {5}kiegészítő{/5}.
+dba1c0|{1}Cuki pizzás zománc kitűző{/1} a {2}Kawaii Food kitűzőkollekcióból{/2}: mosolygó {3}pepperonis pizzaszelet{/3} nagy szemekkel és kawaii arccal. Lágy zománc. A legfinomabb {4}kiegészítő{/4} pizzarajongóknak.
+028af9|{1}Kawaii sült krumplis zománc kitűző{/1} a {2}Kawaii Food kitűzőkollekcióból{/2}: aranysárga {3}sült krumpli{/3} élénkpiros dobozban, nagy szemekkel és {4}mosollyal{/4}. Lágy zománc. A legropogósabb {5}kiegészítő{/5}.
+cf9147|{1}Cuki hamburgeres zománc kitűző{/1} a {2}Kawaii Food kitűzőkollekcióból{/2}: kacsintó {3}sajtburger{/3} sajttal, salátával és húspogácsával. Lágy zománc sötét fémen. A legfinomabb kawaii {4}kiegészítő{/4}.
+a15468|{1}Kawaii popcornos zománc kitűző{/1} a {2}Kawaii Food kitűzőkollekcióból{/2}: kacsintó {3}popcornos{/3} vödör piros-sárga csíkokkal. Lágy zománc. A legropogósabb {4}kiegészítő{/4} filmes estére.
+3a8d20|Bájos margaréta fehér és sárga zománcból. A {1}fehér margarétás kitűző{/1} tökéletes választás az időtlen virágos kiegészítők kedvelőinek.
+66bb19|Vicces narancssárga-zöld répa. A {1}narancssárga répás kitűző{/1} tökéletes választás kertészeknek és az egyedi kiegészítők kedvelőinek.
+63bfbc|Élénkpiros szív aranyszínű fémmel. A {1}piros szíves kitűző{/1} klasszikus és szimbolikus kiegészítő minden stílushoz.
+929684|Elegáns fehér-arany lótusz. A {1}fehér lótuszvirágos kitűző{/1} szép jelkép azoknak, akik a tisztaságot és a stílust keresik.
+bb8ce6|Elegáns fehér-kék papírrepülő. A {1}papírrepülős zománc kitűző{/1} tökéletes választás álmodozóknak és utazóknak.
+1cbac4|Vicces piros-fehér szívecskés értesítés. Az {1}Instagram-lájkos zománc kitűző{/1} tökéletes választás a közösségi média kedvelőinek.
+ac051b|{1}Ajándékok könyvmolyoknak{/1}: az „I read banned books” zománc kitűző tökéletes mindenkinek, aki szereti a könyvtárakat. Aranyozott, strapabíró és stílusos.
+40912a|{1}Cuki zománc kitűzők{/1}: egy ilyen Mikulás egyszerűen hozzátartozik az ünnepekhez. A fényes felület és az aranyszínű kontúrok minden gyűjtőnek örömet szereznek.
+46414a|{1}Kawaii kitűzők{/1}: ennél a szellemcicánál nehéz cukibbat találni! A fehér zománc és az aranyszínű felület a kísérteties és az aranyos tökéletes keveréke a gyűjteményedbe.
+26a699|{1}Macskás zománc kitűzők{/1}: ez az alvó fehér cica játékos, cuki hangulatot ad kedvenc farmerdzsekidnek vagy hátizsákodnak.
+06a8f6|{1}Ajándékok gamereknek{/1}: ennél nosztalgikusabb már nem lehet. A retró konzol formájú zománc kitűző strapabíró, aranyszínű és tökéletes minden játékrajongónak.
+baa0c7|{1}Valentin-napi ajándékok{/1}: ez a cuki kitűző egy virágot tartó figurával tökéletes a szeretet kifejezésére. Strapabíró, stílusos és csupa szív.
+184572|{1}Cuki virágos zománc kitűzők{/1}: ez a fehér margaréta friss hangulatot ad a stílusodnak. Strapabíró fém, élénk fehér és sárga zománc.
+31676a|A {1}„You did it” zománc kitűző{/1} a legviccesebb módja a „legjobb” erőfeszítések jutalmazásának. Az élénksárga csillag strapabíró, és biztonságos gumizárral rögzíthető.
+74c747|{1}Banksy „Lány léggömbbel” kitűző{/1} – kiváló minőségű zománc kiegészítő, amelyet a legendás utcai művészet ihletett. Strapabíró, stílusos és tele van jelentéssel.
+46ad93|{1}Kawaii{/1} zománc kitűző egy animelánnyal, minimalista chibi stílusban. Fekete-fehér kiegészítő minden {2}zománc kitűző{/2} gyűjteménybe.
+dca899|{1}Kawaii cica{/1}: fényes fekete zománc kitűző nagy, kifejező sárga szemekkel. Cuki és eredeti darab minden gyűjteménybe.
+a06495|{1}Steve Irwin zománc kitűző{/1} meglepett arckifejezéssel és egy óriási zöld facipővel. Kiváló minőségű kiegészítő rajongóknak és az egyedi popkulturális kitűzők gyűjtőinek.
+d4ee34|{1}„Morcos kiscsibe” zománc kitűző{/1} egy sárga madárkával, aki mindenről ítéletet mond. A pimasz kiegészítő humort és karaktert ad a dzsekidnek vagy a táskádnak.
+169296|{1}„Fekete macska nasis zacskóval” zománc kitűző{/1}: egy elégedett fekete macska halas zacskót tart. Strapabíró, fényes és tökéletes minden gyűjtőnek.
+4a8980|{1}Zománc kitűző narancssárga gombával{/1}, élénk kalappal és aranyszínű részletekkel. Tökéletes ajándék a retró játékok rajongóinak és a kitűzőgyűjtőknek.
+ecdfa3|{1}„Lusta panda” zománc kitűző{/1} egy vicces, hátulról látható pandával. A strapabíró, fényes zománc kiegészítő humort visz a dzsekikre, táskákra és sapkákra.
+024173|{1}Pandás zománc kitűző{/1}, amelyen a panda hátulról látható. A cuki panda zöld kockás hátizsákot visel – kihagyhatatlan minden gyűjtőnek.
+06631d|{1}Jin-jang macskás zománc kitűző{/1} zsebtükör formájú keretben. A fekete-fehér macskák a harmóniát jelképezik, és minden dzsekihez illenek.
+f1a801|{1}„Fekete macska békajelmezben” zománc kitűző{/1}: gömbölyű fekete macska cuki zöld jelmezben. Strapabíró zománc és aranyszínű szemek. Ideális gyűjtőknek és ajándékba.
+8611c0|{1}„Everything is fine” kitűző fekete macskával{/1}: vicces macska tőrrel és egy táblával, amelyben bárki magára ismerhet. Strapabíró zománc és biztonságos rögzítés.
+48f211|{1}Tengeri csillagos zománc kitűző{/1} cuki mosollyal, a rózsaszín két árnyalatában. Ez a kiváló minőségű {2}zománc kitűző{/2} ideális a tenger szerelmeseinek és a gyűjtőknek.
+76adc8|{1}Virágos szellemes zománc kitűző{/1} gyönyörű botanikai mintával. Fehér-arany kiegészítő türkiz levelekkel és fényes felülettel.
+78d102|{1}Zománc kitűző fekete szemű fekete macskával{/1} és misztikus motívummal. Elegáns fekete-fehér kitűző a gótikus divat kedvelőinek és a gyűjtőknek.
+f39792|{1}Kitűző fekete macskával és borospohárral{/1}: cuki gömbölyű cica egy kelyhet tart, benne egy hallal. Kiváló minőségű zománc macskarajongóknak és gyűjtőknek.
+9d2b31|{1}„Csontvázkéz szíves nyalókával” zománc kitűző{/1}: fehér csontvázkéz rózsaszín szívet tart. Strapabíró, stílusos, tökéletes alternatív megjelenéshez.
+2ac074|{1}Zománc kitűző cipóvá gömbölyödött fekete macskával{/1}: cuki „void” macska sárga szemekkel. Tökéletes dzsekikre és táskákra.
+6bd9d8|A {1}„Stay Weird” felvarró{/1} egy kerek, 8 cm-es {2}hímzett felvarró{/2} stílusos fehér betűkkel és egy éber szemmel fekete alapon. ~3
+f96401|Félig összezavarodva, félig közömbösen – de teljesen őszintén. Az {1}„50% IDK 50% IDC” felvarró{/1} két sor fehér hímzésben foglalja össze a hangulatodat fekete alapon. {2}Vicces hímzett felvarró{/2}. ~3
+8867b6|Van, aki bűntényeket old meg. Te egyszerűen ki nem állhatod az idiótákat. A {1}„CSI Can't Stand Idiots” felvarró{/1} nagy krémszínű betűkkel mondja ki fekete alapon – {2}szarkasztikus hímzett felvarró{/2}. ~3
+47aad9|Lemondott programok? Tökéletes. Az {1}„Anti Social” felvarró{/1} egy {2}vicces felvarró introvertáltaknak{/2} nagy fehér betűkkel, fekete négyzeten – azoknak, akik egyedül töltődnek fel. ~3
+373ba0|Spórold meg mindenkinek a fáradságot. A {1}„Before You Ask The Answer Is No” felvarró{/1} már a kérdés előtt válaszol – {2}vicces felvarró{/2} jól olvasható fehér szöveggel, fekete alapon. ~3
+8424a5|Egyes kísérleteknek a YouTube-on a helyük, nem a konyhádban. Az {1}„I Tried It At Home” felvarró{/1} egy lángoló pálcikaembert ábrázol – {2}vicces felvarró{/2} azoknak, akiknek az otthoni barkácsolás nem egészen a terv szerint sikerült. ~3
+932bd2|Két dolog, amiből sosem elég. A {1}„Cats and Coffee” felvarró{/1} egy mosolygó macskát ábrázol zöld, kávézó stílusú emblémában – {2}cuki hímzett felvarró{/2} macska- és kávérajongóknak. ~3
+baf300|Nincs kifogás, nincs végtelen teendőlista – csak eredmény. A {1}„Get It Done” felvarrón{/1} három piros szó látható fekete alapon, egy kis rejtett poénnal. {2}Motivációs felvarró{/2}. ~3
+75c158|Úgy kezdődik, mint egy közérdekű hirdetés, és úgy végződik, mint egy bulimeghívó. A {1}„Don't Do Drugs Without Me” felvarró{/1} apró sárga betűkbe rejti a poént – {2}vicces, ironikus felvarró{/2}. ~3
+25e610|Bájosnak tűnik. Bajt jelent. Az {1}„I Choose Violence Duck” felvarró{/1} egy vigyorgó sárga kiskacsát ábrázol, aki készen áll a káoszra – {2}vicces mémes felvarró{/2} azoknak, akik kívül cukik, belül veszélyesek. ~3
+877480|Figyelmeztető jelzés, ami jól áll neked. A {1}„Biológiai veszély” felvarrón{/1} élénkzöld szimbólum látható fekete alapon – {2}kerek hímzett felvarró{/2} ipari, posztapokaliptikus hangulatban. ~3
+6fdacc|„Nem tudom, hogyan kell a koromhoz illően viselkedni – ilyen öreg még sosem voltam.” Az {1}„Act My Age” felvarró{/1} piros gyűrűkbe foglalja ezt az igazságot – {2}vicces születésnapi felvarró{/2} minden korosztálynak. ~3
+d65e17|Túl vad a pokolhoz. A {1}„Hell Was Full So I Came Back” felvarró{/1} a piros gótikus „HELL” szót fehér poénnal párosítja – {2}motoros felvarró{/2} bőrdzsekikre és farmermellényekre. ~3
+9fce0a|Egy liba. Egy kés. Semmi nyugalom. A {1}„Peace Was Never An Option” felvarró{/1} az internet legkaotikusabb madarát ábrázolja fekete körben – {2}„Silly Goose” mémes felvarró{/2} bajkeverőknek. ~3
+bc01e6|Beragadtál egy megbeszélésbe, egy hibába vagy egy hétfőbe? Nincs menekvés. A {1}„No Esc” felvarró{/1} olyan, mint egy 3D-s billentyű – {2}hímzett geek felvarró{/2} programozóknak, gamereknek és irodai túlélőknek. ~3
+c9fdcd|Panaszosztály? Zárva. A {1}„Don't Like My Attitude” felvarró{/1} olyan számot ad a kritikusoknak, amelyet nem szívesen hívnak – {2}vicces motoros felvarró{/2} aranyszínű szegéllyel és piros poénnal. ~3
+f94a7e|Bocsánatkérés, amit senki sem kért. A {1}„Sorry I'm High” felvarró{/1} laza fehér kézírást párosít nagy piros betűkkel – {2}vicces retró felvarró{/2} laza lelkeknek és fesztiválozóknak. ~3
+76cdda|Kérdőjelezz meg mindent. A {1}„Trust No One” felvarró{/1} egy mindent látó szemet ábrázol arany háromszögben, babérkoszorúval – {2}titokzatos hímzett felvarró{/2} szkeptikusoknak és az összeesküvés-filmek rajongóinak. ~3
+18d63a|Az egyetlen nyelv, amit sosem kellett megtanulnod. Az {1}„I Speak Fluent Sarcasm” felvarró{/1} három kézzel írt sorban mondja ki fekete alapon – {2}vicces hímzett felvarró{/2} szellemes embereknek. ~3
+77dd5b|Univerzális kifogás mindenre, ami félresikerült. Az {1}„In My Defense I Was Left Unsupervised” felvarró{/1} három letisztult sorban mondja ki – {2}vicces felvarró{/2} kreatív bajkeverőknek. ~3
+3921a0|„Az égi segítség szerintem egy mesterlövész a tetőn.” A {1}„Sniper on the Roof” felvarrón{/1} ez a szöveg egy célkeresztet ölel körül, {2}khaki{/2} vagy {3}piros{/3} színben, fekete alapon – {4}taktikai felvarró{/4} airsoftosoknak és a felszerelések kedvelőinek. ~5
+f60a46|„Ha azt hiszed, hogy utállak… valószínűleg igazad van.” Az {1}„If You Think I Hate You” felvarró{/1} fehér kézírással, piros utolsó sorral mondja ki – {2}szarkasztikus felvarró{/2} azoknak, akik nem kertelnek. ~3
+bf9cb0|Úti cél: ahová a mókus megy. Az {1}ADHD felvarró{/1} rockos betűket és egy villámot párosít a „Highway to hey look a squirrel” mondattal – {2}vicces hímzett felvarró{/2} könnyen elkalandozó elméknek. ~3
+6cb921|Két zászló, egy szív. A {1}litván–ukrán zászlós felvarró{/1} Ukrajna kékjét és sárgáját köti össze Litvánia sárgájával, zöldjével és pirosával – kis {2}szolidaritási felvarró{/2}, amely halkan, de világosan beszél. ~3
+4c90c1|Tömegtermelés? Soha. A {1}„Limited Edition” felvarró{/1} nagy aranysárga betűkkel mondja ki fekete alapon – {2}vicces feliratos felvarró{/2} egyedi embereknek. ~3
+d75767|Ugyanaz a rutin, ugyanaz a kávé, másik nap. Az {1}„SSDD” felvarró{/1} a klasszikus katonai szlenget viseli krémszínű betűkkel, fekete alapon – {2}vicces felvarró munkaruhára{/2}, sapkára, dzsekire és pulóverre. ~3
+fc248f|Van, aki udvariasan búcsúzik. Ez éget. A {1}„See You In Hell” felvarró{/1} narancssárga lángokba burkolja a fekete betűket – {2}motoros felvarró{/2} bőrdzsekikre, mellényekre és hátizsákokra. ~3
+72567e|Mindenkinek van célja – egyesek egyszerűen figyelmeztetésül szolgálnak. A {1}„Bad Example” felvarró{/1} büszkén mondja ki krémszínű betűkkel, fekete alapon. {2}Vicces szarkasztikus felvarró{/2} dzsekikre, pulóverekre és hátizsákokra. ~3
+d16c23|Számlák befizetve, vacsora kész, mosás elintézve? Érmet érdemelsz. Az {1}„Achievement in Adulting” felvarró{/1} egy kerek, {2}érdemjelvény stílusú felvarró{/2} hullócsillaggal. ~3
+9996e3|Az eredmény? Kétséges. A fáradozás? Határozottan megvolt. Az {1}„An Effort Was Made” felvarró{/1} egy kerek {2}aranycsillagos felvarró{/2} mindenkinek, aki legalább megpróbálta. ~3
+9e161e|Szabályok? Inkább javaslatok. A {1}„Menace To Society” felvarró{/1} egy kerek {2}lázadó felvarró{/2} piros-fekete figyelmeztető csíkokkal és nagy fehér betűkkel. ~3
+9e77d0|Vadonatúj elem, amelyet mindenki ismer. Az {1}„Um Confusion Periodic Table” felvarró{/1} egy négyzet alakú {2}kémiai felvarró{/2} 21-es rendszámmal, nagy „Um” felirattal és a „Confusion” névvel. ~3
+8cebf4|Fekete golyó fehér nyolcassal – klasszikus, ami sosem megy ki a divatból. A {1}„8 ball” felvarró{/1} egy kerek {2}biliárdgolyós felvarró{/2} a {3}rockabilly{/3} és a motoros stílus rajongóinak. ~4
+194086|Túl nagy a zaj a Földön? Ideje költözni. Az {1}„I'm Moving To Mars” felvarró{/1} egy kerek {2}űrös felvarró{/2} vörös bolygóval, apró rakétával és nagy sárga betűkkel. ~3
+24e553|Ember alkotta, nem algoritmus. A {1}„No AI” felvarró{/1} egy kerek {2}MI-ellenes felvarró{/2} piros vonallal áthúzott nagy fehér betűkkel. ~3
+c9d203|Cuki? Igen. Ártalmatlan? Nem egészen. A {1}„Kacsa késsel” felvarró{/1} egy mosolygó sárga kiskacsát ábrázol pengével, a rózsaszín „Don't Mess With Me” felirattal körülvéve. ~2
+9413bd|Hétfő reggel, és a tank máris üres. Az {1}üzemanyagjelzős felvarró{/1} egy piros mutatót ábrázol az „E” betűnél, egy fehér benzinkút mellett – {2}„Running on Empty” felvarró{/2} fáradt lelkeknek. ~3
+e76746|Nem vagy veszélyben – te vagy a veszély. Az {1}„I Am The Danger” felvarró{/1} egy rombusz alakú {2}figyelmeztető táblás felvarró{/2} nagy sárga-fekete betűkkel. ~3
+d1669d|Amikor semminek sincs értelme, de te azért bólogatsz. A {1}zavarodott libás felvarró{/1} egy fehér libát ábrázol három kérdőjellel – {2}„Silly Goose” felvarró{/2} összezavarodott lelkeknek. ~3
+5014b8|Az emberek kételkednek a földönkívüliekben – ez a földönkívüli az emberekben kételkedik. A {1}földönkívülis felvarró{/1} egy neonzöld fejet ábrázol „I Don't Believe In Humans” felirattal – {2}vicces sci-fi felvarró{/2}. ~3
+389697|Leszállt, körülnézett, és nem volt lenyűgözve. A {1}„This Planet Sucks” felvarró{/1} egy kerek {2}vicces földönkívülis felvarró{/2} neonzöld fejjel, fehér betűkkel és lila szegéllyel. ~3
+982f03|Amikor kitör az apokalipszis, te már a csapat tagja leszel. A {1}„Zombie Outbreak Response Team” felvarró{/1} egy kerek {2}biohazard felvarró{/2} zöld koponyával és nagy fehér betűkkel. ~3
+3dfd72|Furcsa hangok a padláson? Hívd a szakembert. A {1}„Paranormal Investigator” felvarró{/1} egy kerek {2}szellemvadász felvarró{/2} fehér szellemmel és nagy fehér betűkkel, fekete alapon. ~3
+b84f60|Néha egyetlen szó a legjobb válasz. A {1}„Whatever” felvarró{/1} egy kerek {2}minimalista feliratos felvarró{/2} fehér betűkkel, fekete alapon – igazi kilencvenes évek. ~3
+cbb77d|Édes külső, pimasz természet. A {1}„Cute But Psycho” felvarró{/1} egy {2}puha rózsaszín filc felvarró{/2} nagy sötét szilvaszínű betűkkel, három sorban. ~3
+04b262|Ne aggódj – bee happy! A {1}„Bee Happy” felvarró{/1} egy kerek {2}méhecskés felvarró puha filcből{/2}: mosolygó csíkos méhecske és fekete betűk türkiz alapon. ~3
+28c428|Nem mond semmit – csak bámul. A {1}bámuló libás felvarró{/1} egy kerek {2}libás mémes felvarró{/2}: narancssárga csőrű fehér liba fekete alapon. ~3
+4df297|Zene, amely sosem öregszik. A {1}bakelitlemezes felvarró{/1} egy kerek {2}retró zenés felvarró{/2} fekete lemezzel, piros címkével és szürke lejátszókarral. ~3
+3fc80f|Nyugi – ez természetes. A {1}kannabiszleveles felvarró{/1} egy kerek {2}raszta felvarró{/2} zöld levéllel, sárga betűkkel és piros szegéllyel, fekete alapon. ~3
+2edaa5|Minden, amit teszel, visszatér. A {1}karma felvarró{/1} egy négyzet alakú fekete {2}minimalista feliratos felvarró{/2} a „What goes around comes around” mondattal és nyilakkal. ~3
+32297d|Tökéletes nap egy kis nyugalomhoz. A {1}„Leave Me Alone” felvarró{/1} egy négyzet alakú fekete {2}vicces felvarró introvertáltaknak{/2} fehér és rózsaszín betűkkel. ~3
+7156fc|Gyorsabb a szád, mint az agyad? A {1}figyelmeztető felvarró{/1} egy téglalap alakú fekete {2}szarkasztikus felvarró{/2} biztonsági táblák piros oválisával és nagy piros betűkkel. ~3
+077ea0|Nem lusta vagyok – csak energiát takarítok meg. Az {1}„Energiatakarékos mód” felvarró{/1} egy téglalap alakú fekete {2}lemerült akkus felvarró{/2} fehér betűkkel és piros töltésjelzővel. ~3
+6020e2|Minek előbb gondolkodni, ha mindenkit meglephetsz? A {1}„Think Before I Speak” felvarró{/1} egy krémszínű {2}szarkasztikus felvarró{/2} fekete szöveggel, a „Think” és „Surprise” szavak pirosak. ~3
+f50cb5|A „normális” túlértékelt. A {1}„Not Normal Cat” felvarró{/1} egy kerek {2}fura macskás felvarró{/2}: háromszemű zöld macska és fekete betűk krémszínű alapon. ~3
+0c969e|Fogalmam sincs, de tele vagyok önbizalommal. A {1}„No Idea What I Am Doing” felvarró{/1} egy téglalap alakú {2}vicces figyelmeztető felvarró{/2} sárga biztonsági fejléccel és vastag fekete szöveggel. ~3
+7bccb8|Mosolyogj – lesz ez még rosszabb is. A {1}szarkasztikus smiley felvarró{/1} egy kerek {2}fekete humorú felvarró{/2} kacsintó sárga smiley-val és fekete betűkkel. ~3
+0a07db|A hangulatod még töltődik. A {1}„Current Mood” felvarró{/1} egy négyzet alakú fekete {2}vicces feliratos felvarró{/2} fehér betűkkel és egy töltésjelzővel, pont mint a képernyődön. ~3
+d2a371|Szabadság mód: bekapcsolva. A {1}„Freedom” felvarró{/1} egy téglalap alakú fekete {2}minimalista felvarró{/2} ezüstszínű betűkkel és egy piros „On” állásba kapcsolt gombbal. ~3
+1a7a86|Kialszanak a fények – felébred a szellem. A {1}sötétben világító szellemes felvarró{/1} egy kerek {2}halloweeni felvarró{/2} ragyogó zöld szellemmel és ezüstszínű „Paranormal Investigator” felirattal. ~3
+fb2e4c|Mindenki fél a földönkívüliektől, de ez az emberektől fél. A {1}földönkívüli macskás felvarró{/1} egy kerek {2}sötétben világító felvarró{/2} zöld macskával és az éjjel ragyogó „Humans Scare Me” felirattal. ~3
+90ba4d|Szörnyű ötlet? Szuper – mikor kezdjük? A {1}„Terrible Idea” felvarró{/1} egy téglalap alakú fekete {2}vicces idézetes felvarró{/2} nagy fehér betűkkel. ~3
+7212bb|A vércsoportod, mindig szem előtt. A {1}vércsoportos felvarró{/1} egy olívazöld {2}taktikai felvarró{/2}, amely mind a nyolc csoportban kapható: 0, A, B és AB, POS vagy NEG. ~3
+b13f52|Visszafogott, de jól olvasható. A {1}fekete vércsoportos felvarró{/1} egy {2}visszafogott taktikai felvarró{/2} khaki betűkkel, amely mind a nyolc csoportban kapható: 0, A, B és AB, POS vagy NEG. ~3
+84aaa6|Ma nincs hozzá kedvem. A {1}morcos pandás felvarró{/1} egy kerek {2}vicces állatos felvarró{/2}: közömbös panda és piros napsugarak. ~3
+0f01fd|Mancsokat fel, fejet fel! A {1}„Stay Pawsitive” felvarró{/1} egy kerek rózsaszín {2}macskamancsos felvarró{/2} felemelt szürke manccsal és puha párnácskákkal. ~3
+81a3bb|Kockázat nélkül nincs történet. A {1}„No Risk No Story” felvarró{/1} egy ovális fekete {2}idézetes felvarró{/2} játékos sárga betűkkel és lila szegéllyel. ~3
+999827|Nem minden szívnek kell kedvesnek lennie. A {1}„Stay Nasty” felvarró{/1} egy fekete {2}szív alakú felvarró{/2} piros szegéllyel és fehér betűkkel. ~3
+727713|Ábécé egy kis csavarral. Az {1}„abcdefu” felvarró{/1} egy téglalap alakú fekete {2}vicces felvarró{/2} fehér, egyetemi stílusú betűkkel. ~3
+8bfec3|Egyes macskák egyszerűen menőnek születnek. A {1}„Cool Cat” felvarró{/1} egy kerek {2}macskás felvarró{/2}: minimalista macska fekete napszemüvegben. ~3
+84e2bf|Ilyen az élet. A {1}„C'est La Vie” felvarró{/1} egy kerek fekete {2}idézetes felvarró{/2} fehér kézírással. ~3
+c87812|Rövid és világos tanács. A {1}„Don't Be Stupid” felvarró{/1} egy téglalap alakú fekete {2}vicces felvarró{/2} nagy fehér nyomtatott betűkkel. ~3
+61759e|Litvánia, közel a szívedhez. A {1}litván zászlós felvarró{/1} egy kis {2}trikolór szíves felvarró{/2} fekete szegéllyel. ~3
+fbfe16|Németország, közel a szívedhez. A {1}német zászlós felvarró{/1} egy kis fekete-piros-arany {2}szív alakú felvarró{/2} fekete szegéllyel. ~3
+e4bf73|Észtország, közel a szívedhez. Az {1}észt zászlós felvarró{/1} egy kis kék-fekete-fehér {2}szív alakú felvarró{/2} fekete szegéllyel. ~3
+f8e5b4|Néha nincs szükség szavakra. A {1}piros szíves felvarró{/1} egy klasszikus {2}szív alakú felvarró{/2} fekete szegéllyel ruhákra és táskákra. ~3
+1c4f9a|Kék, mint az ég, sárga, mint a búzamezők. Az {1}ukrán zászlós felvarró{/1} egy kis kék-sárga {2}szív alakú felvarró{/2} fekete szegéllyel. ~3
+910700|Két ország, egy szív. Az {1}ukrán–észt zászlós felvarró{/1} egy kis {2}szív alakú felvarró{/2} mindkét zászlóval és fekete szegéllyel. ~3
+fabe7f|Sárga, zöld és piros. A {1}litván zászlós felvarró{/1} egy klasszikus téglalap alakú {2}háromszínű felvarró{/2} fekete szegéllyel. ~3
+cda9bc|Több mint játék. A {1}kosárlabdás felvarró{/1} egy narancssárga {2}sportos felvarró{/2} fekete varrásokkal, két méretben. ~3
+c3b9d9|Van, aki edz, van, aki tacót eszik. A {1}tacós felvarró{/1} egy négyzet alakú fekete {2}vicces ételes felvarró{/2} három sárga tacóval, retró sportos stílusban. ~3
+b98368|Egy macska véleménye mindenről. Az {1}„I Don't Care Cat” felvarró{/1} egy kerek {2}vicces macskás felvarró{/2}: pimasz fehér macska nyelvet ölt. ~3
+d4e144|Buta liba, túlságosan közel. A {1}„Silly Goose” felvarró{/1} egy részletgazdag, kerek {2}libás mémes felvarró{/2}: fehér liba, amely narancssárga csőrével egyenesen rád mutat. ~3
+ec6876|Az út itt véget ér, a humor nem. A {1}„Dead End” felvarró{/1} egy fekete, rombusz alakú {2}közlekedési táblás felvarró{/2} nagy sárga betűkkel. ~3
+6850f3|Válasz, amelyhez nem kellenek szavak. A {1}„Do I Look Like” felvarró{/1} egy téglalap alakú fekete {2}szarkasztikus felvarró{/2} a „Do I Look Like I Give A Sh*t” szöveggel, nagy fehér betűkkel. ~3
+061ded|Rózsaszín madár fekete körben. A {1}flamingós felvarró{/1} nyárias hangulatot ad pólóknak, vászontáskáknak és pulóvereknek. ~2
+6d9fd1|Nyugodt liba oldalról, fekete körben. A {1}fehér libás felvarró{/1} egy csipet humort visz a hátizsákokra, pólókra és pulóverekre. ~2
+16fb7e|Két mancs, egy pacsi. A {1}macskamancsos felvarró{/1} cuki hangulatot ad pulóvereknek, vászontáskáknak és pólóknak. ~2
+eabb14|Van, akinek terápia kell – neked ott a motorod. A {1}motoros felvarró{/1} piros betűkkel illik bőrmellényekhez, pulóverekhez és hátizsákokhoz. ~2
+770e31|A {1}„Radioaktív” felvarró{/1} a klasszikus sárga-fekete {2}sugárveszély-jelzést{/2} ábrázolja. Illik pulóverekhez, dzsekikhez és hátizsákokhoz. ~3
+e2de3f|A {1}lajháros felvarró{/1} mindent elmond: {2}„Naps Are My Cardio”{/2}. Az álmos lajhár az ágán jól mutat pulóvereken, pólókon és hátizsákokon. ~3
+08fc33|A {1}középső ujjas macskás felvarrónak{/1} van stílusa. Egy fehér macska sárga halászsapkában és színezett szemüvegben pontosan megmutatja, mit gondol. ~2
+035678|Minden társaságban van egy ilyen. A {1}„Shenanigans Coordinator” felvarró{/1} hivatalos címet ad annak, aki minden csíny és terv mögött áll. ~2
+a22944|Őszinte figyelmeztetés mindenkinek, aki mögötted jön. A {1}„Don't Follow Me” felvarró{/1} az „I'm lost too” felirattal illik pulóverekhez, pólókhoz és hátizsákokhoz. ~2
+60ea58|Bocsáss meg és felejts… de vezess listát. A {1}„Forgive and Forget” felvarró{/1} csipetnyi szarkazmussal illik pulóverekhez, pólókhoz és hátizsákokhoz. ~2
+42f341|Annak, aki az egész káoszt kézben tartja. A {1}vicces „Supervisor” felvarró{/1} nagy fekete-fehér betűkkel illik pulóverekhez, pólókhoz és hátizsákokhoz. ~2
+8470be|A {1}mosolygós arcos felvarró{/1} kawaii arcot ábrázol ovális szemekkel, pirospozsgás orcákkal és apró piros mosollyal, fekete alapon. Illik táskákhoz, sapkákhoz és tolltartókhoz. ~2
+12a1c4|A {1}„This Is Fine” felvarró{/1} a híres mémes kutyát ábrázolja, amint nyugodtan ül a lángok között, és azt mondja: {2}„Estoy bien”{/2}. Illik vászontáskákhoz, dzsekikhez és laptoptokokhoz. ~3
+a2762f|A {1}rockos tacós felvarró{/1} a „TACO” szót mutatja fehér hard rock betűkkel, középen egy villámmal. Illik dzsekikhez, kötényekhez és gitártokokhoz. ~2
+73b87a|A {1}„Make Russia Small Again” felvarró{/1} Ukrajnát támogató felvarró piros-fehér betűkkel, fekete szöveten, hímzett szegéllyel. {2}Morált erősítő felvarró{/2} mindenkinek, aki kiáll Ukrajna mellett. ~3
+766ab3|A {1}„Mama Says I'm Special” felvarró{/1} anya ítéletét viszi a felszerelésedre jól olvasható nagybetűkkel. Kapható {2}fekete/olíva{/2}, {3}fekete/fehér{/3} vagy {4}zsálya/fekete{/4} színben. ~5
+7b1274|A {1}finn zászlós felvarró{/1} a kék északi keresztet ábrázolja fehér alapon, kék hímzett szegéllyel. Válaszd a {2}sima zászlót{/2} vagy a {3}FINLAND{/3} feliratos változatot. ~4
+54b1cb|Vidám {1}karácsonyi harangos zománc kitűző{/1}: fényes piros harang aranyszínű rénszarvasaganccsal és fekete nyelvvel. Ünnepi {2}kitűző{/2} kabátokra, pulóverekre és ajándékokra.
+9380a4|{1}„Csúnya karácsonyi hóember” zománc kitűző{/1} – fehér hóember piros sállal és aranyszínű bojtos sapkával. Vicces {2}karácsonyi kitűző{/2} kabátokra, sapkákra és csomagokra, és remek {3}titkos mikulásos ajándék{/3}.
+5b4ccf|{1}Tollas hajtókakitűző{/1} madárkarommal – antik bronz árnyalatú fém domború részletekkel. {2}Vintage{/2} hangulatú darab öltönyökre, kalapokra és farmerdzsekikre, és emlékezetes {3}ajándék neki{/3}.
+aff76b|{1}Vintage repülőgépes hajtókakitűző{/1} „588” – sárgaréz árnyalatú vadászgép a második világháború stílusában, gravírozott szárnyakkal. {2}Pilótás{/2} hangulatú darab bőrdzsekikre, zakókra és hátizsákokra, és remek {3}ajándék a repülés szerelmeseinek{/3}.
+559c28|{1}Fekete repülőgépes hajtókakitűző{/1} „588” – sötétszürke vadászgép a második világháború stílusában, gravírozott szárnyakkal. Visszafogott {2}pilótás{/2} hangulatú darab zakókra, bőrdzsekikre és hátizsákokra, és remek {3}ajándék a repülés szerelmeseinek{/3}.
+c5296c|{1}Zsebórás kitűző{/1} – vintage stílusú miniatűr óra antik sárgaréz árnyalatú tokkal és fehér számlappal. Klasszikus {2}kitűző{/2} mellényekre, zakókra és hátizsákokra, és figyelmes {3}ajándék a történelem kedvelőinek{/3}.
+dc7c77|{1}Koronás hajtókakitűző{/1} – fényes aranyszínű korona öt áttetsző kristállyal. Elegáns {2}kitűző{/2} zakókra, szmokingokra és kabátokra, és stílusos {3}ajándék férfiaknak{/3}.
+245aac|{1}Aranycsillagos kitűző{/1} két egymást átfedő csillagból: a nagyobbat {2}áttetsző kövek{/2} díszítik, a kisebb sima és fényes. Finom csillogás kabátokra, pulóverekre és táskákra, és szép {3}apró ajándék{/3}.
+088e24|{1}Ezüstszínű szemüveges kitűző{/1} kis kerek szemüveg formájában, {2}mintás vintage kerettel{/2}. Bájos részlet kabátokra, pulóverekre és táskákra, és mókás {3}ajándék könyvmolyoknak{/3}.
+634e34|{1}Meglepetés felvarrócsomag{/1}: {2}3 vagy 5 véletlenszerű hímzett felvarró{/2} a kínálatunkból. A minták meglepetések, és nem választhatók; a csomag minden felvarrója más. Felvarrható, vasalható vagy tépőzáras kivitelben – olcsóbban, mint darabonként.
+fff56a|{1}Hangjegyes hajtókakitűző{/1} bordó zománccal és áttetsző, csiszolt üvegkővel. Kicsi, elegáns {2}ajándék zenészeknek{/2}, énekeseknek és zenetanároknak. A képeken látható méret eltérhet a valóságostól.
+r|/“([^”]*)”/u=>„$1”

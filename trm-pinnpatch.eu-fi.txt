@@ -1,0 +1,165 @@
+0a4f36|{1}Emalipinssi astronautista{/1} {2}Space Pin -mallistosta{/2}: pieni kosmonautti vihreässä avaruuspuvussa kurottaa kohti kirkasta {3}tähteä{/3}. Pehmeä emali kullanvärisellä metallilla. Täydellinen {4}asuste{/4} unelmoijille.
+bd2bbd|{1}Emalipinssi sateenkaaresta{/1} {2}Pride-mallistosta{/2}: kuusivärinen {3}sateenkaari{/3} klassisessa kaarimuodossa kullanvärisellä metallilla. Pehmeä emali. Iloinen {4}asuste{/4} optimisteille.
+f7ded6|{1}Avaruusaiheinen emalipinssi{/1}, jossa {2}astronautti ratsastaa raketilla{/2} planeettojen, komeettojen ja tähtien ohi. Pyöreä {3}pinssi{/3} pehmeää emalia tummalla metallilla. Keräilijän {4}asuste{/4} avaruuden ja scifin ystäville.
+c33880|{1}Pinssi astronautista avaruudessa{/1} {2}Space Pin -mallistosta{/2}: kosmonautti oranssein yksityiskohdin leijuu tummien {3}asteroidien{/3} keskellä. Pehmeä emalinen {4}pinssi{/4} tummanharmaalla metallilla. Rohkea {5}asuste{/5} tutkimusmatkailijoille.
+62c943|{1}Söpö rakettipinssi{/1} {2}Space Pin -mallistosta{/2}: hauska {3}raketti{/3}, jolla on suuret siniset silmät, punaiset evät ja leiskuvat liekit. Pehmeä emali kullanvärisellä metallilla. Värikäs {4}asuste{/4} kaikenikäisille.
+2f3b5b|{1}Emalipinssi raketista{/1} {2}Space Pin -mallistosta{/2}: klassinen {3}retroraketti{/3}, jossa on punainen kärki ja tummat evät. Pehmeä emali kullanvärisellä metallilla. Ajaton {4}asuste{/4} minimalisteille.
+516b7e|{1}Emalipinssi Pride-lipusta{/1} {2}Pride-mallistosta{/2}: kuusivärinen {3}sateenkaarilippu{/3} suorakulmaisena, kullanvärisellä reunuksella. Pehmeä emali. Ajaton {4}asuste{/4} tasa-arvon ja rakkauden puolesta.
+d91a0b|{1}Emalipinssi sateenkaarikynistä{/1} {2}Pride-mallistosta{/2}: viisi {3}värikynää{/3} sateenkaaren väreissä vierekkäin. Pehmeä emali kullanvärisellä metallilla. Omaperäinen {4}asuste{/4} luoville.
+991271|{1}”Love”-emalipinssi sateenkaarella{/1} {2}Pride-mallistosta{/2}: kirkkaanpunaiset {3}kirjaimet LOVE{/3}, joiden O on täytetty {4}sateenkaarella{/4}. Pehmeä emali hopeanvärisellä metallilla. Voimakas {5}asuste{/5} rakkaudesta.
+7531f9|{1}Pinssi liehuvasta sateenkaarilipusta{/1} {2}Pride-mallistosta{/2}: kuusivärinen {3}Pride-lippu{/3} liehuu hopeanvärisessä tangossa. Pehmeä emali. Energinen {4}asuste{/4} ylpeille tukijoille.
+28b6ed|{1}”Love Is Love” -emalipinssi{/1} {2}Pride-mallistosta{/2}: {3}sateenkaaren{/3} värinen {4}sydän{/4}, jossa on valkoinen nauha ja teksti ”Love Is Love”. Pehmeä emali tummalla metallilla. Vahvan viestin {5}asuste{/5}.
+ce27ed|{1}Pride-pinssi sateenkaarisydämellä{/1} {2}Pride-mallistosta{/2}: kuusivärinen {3}sateenkaarisydän{/3} hopeanvärisellä reunuksella. Pehmeä emali. Hillitty ja kaunis {4}asuste{/4} rakkauden ja tasa-arvon puolesta.
+3ae5de|{1}Sateenkaaripinssi sydämellä{/1} {2}Pride-mallistosta{/2}: värikäs {3}sateenkaari{/3}, joka päättyy violettiin {4}sydämeen{/4}. Pehmeä emali hopeanvärisellä metallilla. Suloisin Pride-{5}asuste{/5} rakastuneille.
+b73b4f|{1}Bubble tea -emalipinssi{/1} {2}Kawaii Food -mallistosta{/2}: silmää iskevä {3}boba{/3}-muki, jossa on punaisia tapiokahelmiä ja pilli. Pehmeä emali tummalla metallilla. Suloisin {4}asuste{/4} boban ystäville.
+7d41e4|{1}Kawaii-sushi-emalipinssi{/1} {2}Kawaii Food -mallistosta{/2}: hurmaava lohi-{3}nigiri{/3}, vaaleanpunainen {4}sakurankukka{/4} ja kaksi hymyilevää kasvoa. Pehmeä emali. Täydellinen japanilaistyylinen {5}asuste{/5}.
+dba1c0|{1}Söpö pizza-emalipinssi{/1} {2}Kawaii Food -mallistosta{/2}: hymyilevä {3}pepperonipizzan{/3} pala suurine silmineen ja kawaii-kasvoineen. Pehmeä emali. Herkullisin {4}asuste{/4} pizzan ystäville.
+028af9|{1}Kawaii-ranskalaiset-emalipinssi{/1} {2}Kawaii Food -mallistosta{/2}: kullankeltaiset {3}ranskalaiset{/3} kirkkaanpunaisessa rasiassa, jossa on suuret silmät ja {4}hymy{/4}. Pehmeä emali. Rapein {5}asuste{/5}.
+cf9147|{1}Söpö hampurilais-emalipinssi{/1} {2}Kawaii Food -mallistosta{/2}: silmää iskevä {3}juustohampurilainen{/3}, jossa on juustoa, salaattia ja pihvi. Pehmeä emali tummalla metallilla. Herkullisin kawaii-{4}asuste{/4}.
+a15468|{1}Kawaii-popcorn-emalipinssi{/1} {2}Kawaii Food -mallistosta{/2}: silmää iskevä {3}popcorn{/3}-astia puna-keltaisin raidoin. Pehmeä emali. Rapein {4}asuste{/4} elokuvailtaan.
+3a8d20|Hurmaava päivänkakkara valkoista ja keltaista emalia. {1}Valkoinen päivänkakkarapinssi{/1} sopii täydellisesti ajattomien kukka-asusteiden ystäville.
+66bb19|Hauska oranssi ja vihreä porkkana. {1}Oranssi porkkanapinssi{/1} sopii täydellisesti puutarhureille ja omaperäisten asusteiden ystäville.
+63bfbc|Kirkkaanpunainen sydän kullanvärisellä metallilla. {1}Punainen sydänpinssi{/1} on klassinen ja symbolinen asuste jokaiseen tyyliin.
+929684|Tyylikäs valkoinen ja kullanvärinen lootus. {1}Valkoinen lootuskukkapinssi{/1} on kaunis symboli niille, jotka arvostavat puhtautta ja tyyliä.
+bb8ce6|Tyylikäs valkoinen ja sininen paperilennokki. {1}Paperilennokki-emalipinssi{/1} sopii täydellisesti unelmoijille ja matkailijoille.
+1cbac4|Hauska puna-valkoinen sydänilmoitus. {1}Instagram-tykkäys-emalipinssi{/1} sopii täydellisesti sosiaalisen median ystäville.
+ac051b|{1}Lahjat kirjojen ystäville{/1}: ”I read banned books” -emalipinssi sopii jokaiselle kirjastojen ystävälle. Kullattu, kestävä ja tyylikäs.
+40912a|{1}Söpöt emalipinssit{/1}: tällainen joulupukki kuuluu jouluun. Kiillotettu pinta ja kullanväriset ääriviivat ilahduttavat jokaista keräilijää.
+46414a|{1}Kawaii-pinssit{/1}: tätä kummituskissaa söpömpää on vaikea löytää! Valkoinen emali ja kullanvärinen pinta ovat täydellinen sekoitus pelottavaa ja suloista kokoelmaasi.
+26a699|{1}Kissa-emalipinssit{/1}: tämä nukkuva valkoinen kissanpentu tuo leikkisän ja söpön ilmeen farkkutakkiisi tai reppuusi.
+06a8f6|{1}Lahjat pelaajille{/1}: nostalgisemmaksi ei pääse. Retrokonsolin muotoinen emalipinssi on kestävä, kullanvärinen ja täydellinen jokaiselle pelien ystävälle.
+baa0c7|{1}Ystävänpäivälahjat{/1}: tämä söpö pinssi, jossa hahmo pitelee kukkaa, sopii täydellisesti kiintymyksen osoittamiseen. Kestävä, tyylikäs ja täynnä sydäntä.
+184572|{1}Söpöt kukka-emalipinssit{/1}: tämä valkoinen päivänkakkara tuo tyyliisi raikkautta. Kestävä metalli ja kirkas valkoinen ja keltainen emali.
+31676a|{1}”You did it” -emalipinssi{/1} on hauskin tapa palkita ”parhaat” yritykset. Kirkkaankeltainen tähti on kestävä ja siinä on varma kumikiinnitys.
+74c747|{1}Banksyn ”Tyttö ja ilmapallo” -pinssi{/1} – laadukas emaliasuste, jonka innoittajana on legendaarinen katutaide. Kestävä, tyylikäs ja merkityksellinen.
+46ad93|{1}Kawaii{/1}: emalipinssi animetytöstä minimalistiseen chibi-tyyliin. Mustavalkoinen asuste jokaiseen {2}emalipinssien{/2} kokoelmaan.
+dca899|{1}Kawaii-kissa{/1}: kiiltävän musta emalipinssi, jossa on suuret ja ilmeikkäät keltaiset silmät. Söpö ja omaperäinen lisä jokaiseen kokoelmaan.
+a06495|{1}Steve Irwin -emalipinssi{/1}, jossa on hämmästynyt ilme ja valtava vihreä puukenkä. Laadukas asuste faneille ja omaperäisten popkulttuuripinssien keräilijöille.
+d4ee34|{1}”Kärttyinen tipu” -emalipinssi{/1}, jossa keltainen lintu tuomitsee kaiken. Nenäkäs asuste tuo takkiisi tai laukkuusi huumoria ja luonnetta.
+169296|{1}”Musta kissa ja naposteltavat” -emalipinssi{/1}: tyytyväinen musta kissa pitelee kalapussia. Kestävä, kiillotettu ja täydellinen jokaiselle keräilijälle.
+4a8980|{1}Emalipinssi oranssista sienestä{/1}, jossa on kirkas lakki ja kullanväriset yksityiskohdat. Täydellinen lahja retropelien ystäville ja pinssien keräilijöille.
+ecdfa3|{1}”Laiska panda” -emalipinssi{/1}, jossa on hauska panda takaapäin. Kestävä asuste kiillotettua emalia tuo huumoria takkeihin, laukkuihin ja lippiksiin.
+024173|{1}Panda-emalipinssi{/1}, jossa panda näkyy takaapäin. Söpö panda kantaa vihreäruutuista reppua – pakollinen jokaiselle keräilijälle.
+06631d|{1}Yin Yang -kissat-emalipinssi{/1} taskupeilin muotoisessa kehyksessä. Mustavalkoiset kissat symboloivat harmoniaa ja sopivat jokaiseen takkiin.
+f1a801|{1}”Musta kissa sammakkoasussa” -emalipinssi{/1}: pyöreä musta kissa söpössä vihreässä asussa. Kestävä emali ja kullanväriset silmät. Sopii keräilijöille ja lahjaksi.
+8611c0|{1}”Everything is fine” -pinssi mustasta kissasta{/1}: hauska kissa, tikari ja kyltti, johon on helppo samaistua. Kestävä emali ja varma kiinnitys.
+48f211|{1}Meritähti-emalipinssi{/1}, jossa on söpö hymy kahdessa vaaleanpunaisen sävyssä. Tämä laadukas {2}emalipinssi{/2} sopii meren ystäville ja keräilijöille.
+76adc8|{1}Kukkakummitus-emalipinssi{/1}, jossa on kaunis kasviaihe. Valkoinen ja kullanvärinen asuste turkooseilla lehdillä ja kiillotetulla pinnalla.
+78d102|{1}Emalipinssi mustasilmäisestä mustasta kissasta{/1} ja mystisestä aiheesta. Tyylikäs mustavalkoinen pinssi goottimuodin ystäville ja keräilijöille.
+f39792|{1}Pinssi mustasta kissasta ja viinilasista{/1}: söpö pyöreä kissa pitelee lasia, jossa on kala. Laadukas emali kissojen ystäville ja keräilijöille.
+9d2b31|{1}”Luurangon käsi ja sydäntikkari” -emalipinssi{/1}: valkoinen luurangon käsi pitelee vaaleanpunaista sydäntä. Kestävä, tyylikäs ja täydellinen vaihtoehtoiseen tyyliin.
+2ac074|{1}Emalipinssi limpuksi käpertyneestä mustasta kissasta{/1}: söpö ”void”-kissa keltaisin silmin. Sopii takkeihin ja laukkuihin.
+6bd9d8|{1}”Stay Weird” -kangasmerkki{/1} on pyöreä, 8 cm:n {2}brodeerattu kangasmerkki{/2}, jossa on tyylikkäät valkoiset kirjaimet ja valpas silmä mustalla pohjalla. ~3
+f96401|Puoliksi hämmentynyt, puoliksi välinpitämätön – mutta täysin rehellinen. {1}”50% IDK 50% IDC” -kangasmerkki{/1} tiivistää mielialasi kahteen riviin valkoista brodeerausta mustalla. {2}Hauska brodeerattu kangasmerkki{/2}. ~3
+8867b6|Jotkut ratkaisevat rikoksia. Sinä et vain siedä idiootteja. {1}”CSI Can't Stand Idiots” -kangasmerkki{/1} sanoo sen suurin kermanvärisin kirjaimin mustalla – {2}sarkastinen brodeerattu kangasmerkki{/2}. ~3
+47aad9|Suunnitelmat peruttu? Täydellistä. {1}”Anti Social” -kangasmerkki{/1} on {2}hauska kangasmerkki introverteille{/2}: suuret valkoiset kirjaimet mustalla neliöllä – niille, jotka lataavat akkunsa yksin. ~3
+373ba0|Säästä kaikilta vaiva. {1}”Before You Ask The Answer Is No” -kangasmerkki{/1} vastaa ennen kuin kukaan ehtii kysyä – {2}hauska kangasmerkki{/2} selkeällä valkoisella tekstillä mustalla. ~3
+8424a5|Jotkin kokeet kuuluvat YouTubeen, eivät keittiöösi. {1}”I Tried It At Home” -kangasmerkki{/1} esittää liekehtivää tikku-ukkoa – {2}hauska kangasmerkki{/2} niille, joiden kotiprojektit eivät menneet aivan putkeen. ~3
+932bd2|Kaksi asiaa, joita ei voi koskaan olla liikaa. {1}”Cats and Coffee” -kangasmerkki{/1} esittää hymyilevää kissaa vihreässä kahvilatyylisessä merkissä – {2}söpö brodeerattu kangasmerkki{/2} kissojen ja kahvin ystäville. ~3
+baf300|Ei tekosyitä, ei loputtomia listoja – vain tuloksia. {1}”Get It Done” -kangasmerkissä{/1} on kolme punaista sanaa mustalla ja pieni piilotettu vitsi. {2}Motivoiva kangasmerkki{/2}. ~3
+75c158|Se alkaa kuin tiedote ja päättyy kuin kutsu juhliin. {1}”Don't Do Drugs Without Me” -kangasmerkki{/1} kätkee vitsinsä pikkuruisiin keltaisiin kirjaimiin – {2}hauska, ironinen kangasmerkki{/2}. ~3
+25e610|Näyttää suloiselta. Tietää ongelmia. {1}”I Choose Violence Duck” -kangasmerkki{/1} esittää virnistävää keltaista ankanpoikasta valmiina kaaokseen – {2}hauska meemikangasmerkki{/2} niille, jotka ovat ulkoa söpöjä ja sisältä vaarallisia. ~3
+877480|Varoitusmerkki, joka pukee sinua. {1}”Biologinen vaara” -kangasmerkissä{/1} on kirkkaanvihreä symboli mustalla – {2}pyöreä brodeerattu kangasmerkki{/2}, jossa on teollinen, postapokalyptinen tunnelma. ~3
+6fdacc|”En tiedä, miten ikäiseni käyttäytyy – en ole koskaan ennen ollut näin vanha.” {1}”Act My Age” -kangasmerkki{/1} kehystää totuuden punaisin renkain – {2}hauska syntymäpäiväkangasmerkki{/2} jokaiseen ikään. ~3
+d65e17|Liian villi helvettiin. {1}”Hell Was Full So I Came Back” -kangasmerkki{/1} yhdistää punaisen goottisanan ”HELL” ja valkoisen loppuvitsin – {2}motoristin kangasmerkki{/2} nahkatakkeihin ja farkkuliiveihin. ~3
+9fce0a|Yksi hanhi. Yksi veitsi. Nolla rauhaa. {1}”Peace Was Never An Option” -kangasmerkki{/1} esittää internetin kaoottisinta lintua mustassa ympyrässä – {2}”Silly Goose” -meemikangasmerkki{/2} rettelöitsijöille. ~3
+bc01e6|Jumissa kokouksessa, bugissa vai maanantaissa? Ulospääsyä ei ole. {1}”No Esc” -kangasmerkki{/1} näyttää 3D-näppäimeltä – {2}brodeerattu nörttikangasmerkki{/2} ohjelmoijille, pelaajille ja toimistosta selviytyneille. ~3
+c9fdcd|Valitusosasto? Suljettu. {1}”Don't Like My Attitude” -kangasmerkki{/1} antaa arvostelijoille numeron, johon he eivät halua soittaa – {2}hauska motoristin kangasmerkki{/2} kullanvärisellä reunuksella ja punaisella loppuvitsillä. ~3
+f94a7e|Anteeksipyyntö, jota kukaan ei pyytänyt. {1}”Sorry I'm High” -kangasmerkki{/1} yhdistää rennon valkoisen käsialan ja suuret punaiset kirjaimet – {2}hauska retrokangasmerkki{/2} rennoille sieluille ja festivaalikävijöille. ~3
+76cdda|Kyseenalaista kaikki. {1}”Trust No One” -kangasmerkki{/1} esittää kaikkinäkevää silmää kullanvärisessä kolmiossa laakeriseppeleen kanssa – {2}salaperäinen brodeerattu kangasmerkki{/2} skeptikoille ja salaliittoelokuvien ystäville. ~3
+18d63a|Ainoa kieli, jota sinun ei tarvinnut opetella. {1}”I Speak Fluent Sarcasm” -kangasmerkki{/1} sanoo sen kolmella käsin kirjoitetulla rivillä mustalla – {2}hauska brodeerattu kangasmerkki{/2} nokkeluuksien ystäville. ~3
+77dd5b|Yleispätevä tekosyy kaikkeen, mikä meni pieleen. {1}”In My Defense I Was Left Unsupervised” -kangasmerkki{/1} sanoo sen kolmella selkeällä rivillä – {2}hauska kangasmerkki{/2} luoville rettelöitsijöille. ~3
+3921a0|”Apu ylhäältä on minulle tarkka-ampuja katolla.” {1}”Sniper on the Roof” -kangasmerkissä{/1} teksti kiertää tähtäintä, värinä {2}khaki{/2} tai {3}punainen{/3} mustalla – {4}taktinen kangasmerkki{/4} airsoft-pelaajille ja varusteiden ystäville. ~5
+f60a46|”Jos luulet, että vihaan sinua… olet varmaan oikeassa.” {1}”If You Think I Hate You” -kangasmerkki{/1} sanoo sen valkoisella käsialalla ja punaisella viimeisellä rivillä – {2}sarkastinen kangasmerkki{/2} suorapuheisille. ~3
+bf9cb0|Määränpää: minne ikinä orava meneekin. {1}ADHD-kangasmerkki{/1} yhdistää rock-kirjaimet ja salaman lauseeseen ”Highway to hey look a squirrel” – {2}hauska brodeerattu kangasmerkki{/2} helposti harhautuville. ~3
+6cb921|Kaksi lippua, yksi sydän. {1}Liettuan ja Ukrainan lippujen kangasmerkki{/1} yhdistää Ukrainan sinisen ja keltaisen Liettuan keltaiseen, vihreään ja punaiseen – pieni {2}solidaarisuusmerkki{/2}, joka puhuu hiljaa mutta selvästi. ~3
+4c90c1|Massatuotantoa? Ei ikinä. {1}”Limited Edition” -kangasmerkki{/1} sanoo sen suurin kullankeltaisin kirjaimin mustalla – {2}hauska tekstikangasmerkki{/2} ainutlaatuisille ihmisille. ~3
+d75767|Sama rutiini, sama kahvi, eri päivä. {1}”SSDD”-kangasmerkki{/1} kantaa klassista armeijaslangia kermanvärisin kirjaimin mustalla – {2}hauska kangasmerkki työvaatteisiin{/2}, lippiksiin, takkeihin ja huppareihin. ~3
+fc248f|Jotkut hyvästit ovat kohteliaita. Tämä polttaa. {1}”See You In Hell” -kangasmerkki{/1} ympäröi mustat kirjaimet oransseilla liekeillä – {2}motoristin kangasmerkki{/2} nahkatakkeihin, liiveihin ja reppuihin. ~3
+72567e|Jokaisella on tarkoitus – jotkut toimivat vain varoituksena. {1}”Bad Example” -kangasmerkki{/1} sanoo sen ylpeästi kermanvärisin kirjaimin mustalla. {2}Hauska sarkastinen kangasmerkki{/2} takkeihin, huppareihin ja reppuihin. ~3
+d16c23|Laskut maksettu, ruoka laitettu ja pyykit pesty? Ansaitset mitalin. {1}”Achievement in Adulting” -kangasmerkki{/1} on pyöreä {2}ansiomerkin tyylinen kangasmerkki{/2}, jossa on tähdenlento. ~3
+9996e3|Tulos? Epäselvä. Yritys? Ehdottomasti tehty. {1}”An Effort Was Made” -kangasmerkki{/1} on pyöreä {2}kangasmerkki kultaisella tähdellä{/2} kaikille, jotka edes yrittivät. ~3
+9e161e|Säännöt? Pikemminkin ehdotuksia. {1}”Menace To Society” -kangasmerkki{/1} on pyöreä {2}kapinallinen kangasmerkki{/2}, jossa on punamustat varoitusraidat ja suuret valkoiset kirjaimet. ~3
+9e77d0|Upouusi alkuaine, jonka kaikki tuntevat. {1}”Um Confusion Periodic Table” -kangasmerkki{/1} on neliönmuotoinen {2}kemiakangasmerkki{/2}, jossa on järjestysluku 21, suuri ”Um” ja nimi ”Confusion”. ~3
+8cebf4|Musta pallo ja valkoinen kahdeksikko – klassikko, joka ei vanhene. {1}”8 ball” -kangasmerkki{/1} on pyöreä {2}biljardipallokangasmerkki{/2} {3}rockabillyn{/3} ja motoristityylin ystäville. ~4
+194086|Liikaa melua Maassa? Aika muuttaa. {1}”I'm Moving To Mars” -kangasmerkki{/1} on pyöreä {2}avaruuskangasmerkki{/2}, jossa on punainen planeetta, pieni raketti ja suuret keltaiset kirjaimet. ~3
+24e553|Ihmisen luoma, ei algoritmin. {1}”No AI” -kangasmerkki{/1} on pyöreä {2}tekoälyn vastainen kangasmerkki{/2}, jossa suuret valkoiset kirjaimet on yliviivattu punaisella. ~3
+c9d203|Söpö? Kyllä. Vaaraton? Ei aivan. {1}”Ankka ja veitsi” -kangasmerkki{/1} esittää hymyilevää keltaista ankanpoikasta, jolla on veitsi ja ympärillään vaaleanpunainen teksti ”Don't Mess With Me”. ~2
+9413bd|Maanantaiaamu, ja tankki on jo tyhjä. {1}Polttoainemittarikangasmerkki{/1} näyttää punaisen neulan E-kirjaimen kohdalla valkoisen pumpun vieressä – {2}”Running on Empty” -kangasmerkki{/2} väsyneille sieluille. ~3
+e76746|Et ole vaarassa – sinä olet vaara. {1}”I Am The Danger” -kangasmerkki{/1} on vinoneliön muotoinen {2}varoitusmerkkikangasmerkki{/2}, jossa on suuret kelta-mustat kirjaimet. ~3
+d1669d|Kun missään ei ole järkeä, mutta nyökkäät silti. {1}Hämmentynyt hanhi -kangasmerkki{/1} esittää valkoista hanhea ja kolmea kysymysmerkkiä – {2}”Silly Goose” -kangasmerkki{/2} hämmentyneille sieluille. ~3
+5014b8|Ihmiset epäilevät avaruusolentoja – tämä avaruusolento epäilee ihmisiä. {1}Avaruusolentokangasmerkki{/1} esittää neonvihreää päätä ja tekstiä ”I Don't Believe In Humans” – {2}hauska scifikangasmerkki{/2}. ~3
+389697|Se laskeutui, katsoi ympärilleen eikä vaikuttunut. {1}”This Planet Sucks” -kangasmerkki{/1} on pyöreä {2}hauska avaruusolentokangasmerkki{/2}, jossa on neonvihreä pää, valkoiset kirjaimet ja violetti reunus. ~3
+982f03|Kun maailmanloppu alkaa, olet jo tiimissä. {1}”Zombie Outbreak Response Team” -kangasmerkki{/1} on pyöreä {2}biohazard-kangasmerkki{/2}, jossa on vihreä pääkallo ja suuret valkoiset kirjaimet. ~3
+3dfd72|Outoja ääniä ullakolla? Soita asiantuntijalle. {1}”Paranormal Investigator” -kangasmerkki{/1} on pyöreä {2}aaveenmetsästäjän kangasmerkki{/2}, jossa on valkoinen aave ja suuret valkoiset kirjaimet mustalla. ~3
+b84f60|Joskus paras vastaus on yksi sana. {1}”Whatever”-kangasmerkki{/1} on pyöreä {2}minimalistinen tekstikangasmerkki{/2}, jossa on valkoiset kirjaimet mustalla – aitoa 90-luvun henkeä. ~3
+cbb77d|Suloinen ulkonäkö, nenäkäs asenne. {1}”Cute But Psycho” -kangasmerkki{/1} on {2}pehmeä vaaleanpunainen huopakangasmerkki{/2}, jossa on suuret tummat luumunväriset kirjaimet kolmella rivillä. ~3
+04b262|Ei huolta – bee happy! {1}”Bee Happy” -kangasmerkki{/1} on pyöreä {2}mehiläiskangasmerkki pehmeää huopaa{/2}: hymyilevä raidallinen mehiläinen ja mustat kirjaimet turkoosilla pohjalla. ~3
+28c428|Se ei sano mitään – se vain tuijottaa. {1}Tuijottava hanhi -kangasmerkki{/1} on pyöreä {2}hanhimeemikangasmerkki{/2}: valkoinen hanhi ja oranssi nokka mustalla pohjalla. ~3
+4df297|Musiikkia, joka ei vanhene. {1}Vinyylilevykangasmerkki{/1} on pyöreä {2}retromusiikkikangasmerkki{/2}, jossa on musta levy, punainen etiketti ja harmaa äänivarsi. ~3
+3fc80f|Rauhassa vain – se on luonnollista. {1}Kannabiksenlehtikangasmerkki{/1} on pyöreä {2}rastakangasmerkki{/2}, jossa on vihreä lehti, keltaiset kirjaimet ja punainen reunus mustalla. ~3
+2edaa5|Kaikki, mitä teet, palaa takaisin. {1}Karmakangasmerkki{/1} on neliönmuotoinen musta {2}minimalistinen tekstikangasmerkki{/2}, jossa on valkoinen teksti ”What goes around comes around” ja nuolet. ~3
+32297d|Täydellinen päivä rauhalle ja hiljaisuudelle. {1}”Leave Me Alone” -kangasmerkki{/1} on neliönmuotoinen musta {2}hauska kangasmerkki introverteille{/2}, jossa on valkoiset ja vaaleanpunaiset kirjaimet. ~3
+7156fc|Suu nopeampi kuin aivot? {1}Varoituskangasmerkki{/1} on suorakulmainen musta {2}sarkastinen kangasmerkki{/2}, jossa on turvakyltin punainen soikio ja suuret punaiset kirjaimet. ~3
+077ea0|En ole laiska – säästän vain energiaa. {1}”Virransäästötila”-kangasmerkki{/1} on suorakulmainen musta {2}tyhjän akun kangasmerkki{/2}, jossa on valkoiset kirjaimet ja punainen akkupalkki. ~3
+6020e2|Miksi miettiä ensin, kun voi yllättää kaikki? {1}”Think Before I Speak” -kangasmerkki{/1} on kermanvärinen {2}sarkastinen kangasmerkki{/2}, jossa on musta teksti ja punaiset sanat ”Think” ja ”Surprise”. ~3
+f50cb5|”Normaali” on yliarvostettua. {1}”Not Normal Cat” -kangasmerkki{/1} on pyöreä {2}outo kissa -kangasmerkki{/2}: vihreä kolmisilmäinen kissa ja mustat kirjaimet kermanvärisellä pohjalla. ~3
+0c969e|Ei aavistustakaan, mutta paljon itsevarmuutta. {1}”No Idea What I Am Doing” -kangasmerkki{/1} on suorakulmainen {2}hauska varoituskangasmerkki{/2}, jossa on turvakyltin keltainen otsikko ja paksu musta teksti. ~3
+7bccb8|Hymyile – kohta on pahempaa. {1}Sarkastinen hymiökangasmerkki{/1} on pyöreä {2}mustan huumorin kangasmerkki{/2}, jossa on silmää iskevä keltainen hymiö ja mustat kirjaimet. ~3
+0a07db|Mielialasi latautuu yhä. {1}”Current Mood” -kangasmerkki{/1} on neliönmuotoinen musta {2}hauska tekstikangasmerkki{/2}, jossa on valkoiset kirjaimet ja latauskuvake, aivan kuin näytölläsi. ~3
+d2a371|Vapaustila: päällä. {1}”Freedom”-kangasmerkki{/1} on suorakulmainen musta {2}minimalistinen kangasmerkki{/2}, jossa on hopeanväriset kirjaimet ja kytkin punaisessa ”On”-asennossa. ~3
+1a7a86|Valot sammuvat – aave herää. {1}Pimeässä hohtava aavekangasmerkki{/1} on pyöreä {2}halloween-kangasmerkki{/2}, jossa on hohtava vihreä aave ja hopeanvärinen teksti ”Paranormal Investigator”. ~3
+fb2e4c|Kaikki pelkäävät avaruusolentoja, mutta tämä pelkää ihmisiä. {1}Avaruuskissakangasmerkki{/1} on pyöreä {2}pimeässä hohtava kangasmerkki{/2}, jossa on vihreä kissa ja yöllä loistava teksti ”Humans Scare Me”. ~3
+90ba4d|Kamala idea? Mahtavaa – milloin aloitetaan? {1}”Terrible Idea” -kangasmerkki{/1} on suorakulmainen musta {2}hauska sanontakangasmerkki{/2} suurin valkoisin kirjaimin. ~3
+7212bb|Veriryhmäsi, aina näkyvillä. {1}Veriryhmäkangasmerkki{/1} on oliivinvihreä {2}taktinen kangasmerkki{/2}, saatavana kaikkina kahdeksana ryhmänä: 0, A, B ja AB, POS tai NEG. ~3
+b13f52|Huomaamaton mutta helppolukuinen. {1}Musta veriryhmäkangasmerkki{/1} on {2}hillitty taktinen kangasmerkki{/2} khakinvärisin kirjaimin, saatavana kaikkina kahdeksana ryhmänä: 0, A, B ja AB, POS tai NEG. ~3
+84aaa6|En ole tänään tuulella. {1}Kärttyinen panda -kangasmerkki{/1} on pyöreä {2}hauska eläinkangasmerkki{/2}: välinpitämätön panda ja punaiset auringonsäteet. ~3
+0f01fd|Tassut ylös, leuka pystyyn! {1}”Stay Pawsitive” -kangasmerkki{/1} on pyöreä vaaleanpunainen {2}kissantassukangasmerkki{/2}, jossa on kohotettu harmaa tassu ja pehmeät anturat. ~3
+81a3bb|Ilman riskiä ei ole tarinaa. {1}”No Risk No Story” -kangasmerkki{/1} on soikea musta {2}sanontakangasmerkki{/2}, jossa on leikkisät keltaiset kirjaimet ja violetti reunus. ~3
+999827|Kaikkien sydänten ei tarvitse olla kilttejä. {1}”Stay Nasty” -kangasmerkki{/1} on musta {2}sydänkangasmerkki{/2}, jossa on punainen reunus ja valkoiset kirjaimet. ~3
+727713|Aakkoset asenteella. {1}”abcdefu”-kangasmerkki{/1} on suorakulmainen musta {2}hauska kangasmerkki{/2} valkoisin college-tyylisin kirjaimin. ~3
+8bfec3|Jotkut kissat vain syntyvät siisteiksi. {1}”Cool Cat” -kangasmerkki{/1} on pyöreä {2}kissakangasmerkki{/2}: minimalistinen kissa mustissa aurinkolaseissa. ~3
+84e2bf|Sellaista elämä on. {1}”C'est La Vie” -kangasmerkki{/1} on pyöreä musta {2}sanontakangasmerkki{/2} valkoisella käsialalla. ~3
+c87812|Lyhyt ja selkeä neuvo. {1}”Don't Be Stupid” -kangasmerkki{/1} on suorakulmainen musta {2}hauska kangasmerkki{/2} suurin valkoisin versaalein. ~3
+61759e|Liettua, lähellä sydäntäsi. {1}Liettuan lipun kangasmerkki{/1} on pieni {2}kolmivärinen sydänkangasmerkki{/2} mustalla reunuksella. ~3
+fbfe16|Saksa, lähellä sydäntäsi. {1}Saksan lipun kangasmerkki{/1} on pieni musta-puna-kultainen {2}sydänkangasmerkki{/2} mustalla reunuksella. ~3
+e4bf73|Viro, lähellä sydäntäsi. {1}Viron lipun kangasmerkki{/1} on pieni sini-musta-valkoinen {2}sydänkangasmerkki{/2} mustalla reunuksella. ~3
+f8e5b4|Joskus sanoja ei tarvita. {1}Punainen sydänkangasmerkki{/1} on klassinen {2}sydämen muotoinen kangasmerkki{/2} mustalla reunuksella vaatteisiin ja laukkuihin. ~3
+1c4f9a|Sininen kuin taivas, keltainen kuin vehnäpellot. {1}Ukrainan lipun kangasmerkki{/1} on pieni sini-keltainen {2}sydänkangasmerkki{/2} mustalla reunuksella. ~3
+910700|Kaksi maata, yksi sydän. {1}Ukrainan ja Viron lippujen kangasmerkki{/1} on pieni {2}sydänkangasmerkki{/2}, jossa on molemmat liput ja musta reunus. ~3
+fabe7f|Keltainen, vihreä ja punainen. {1}Liettuan lipun kangasmerkki{/1} on klassinen suorakulmainen {2}kolmivärinen kangasmerkki{/2} mustalla reunuksella. ~3
+cda9bc|Enemmän kuin peli. {1}Koripallokangasmerkki{/1} on oranssi {2}urheilukangasmerkki{/2} mustin saumoin, saatavana kahdessa koossa. ~3
+c3b9d9|Jotkut treenaavat, toiset syövät tacoja. {1}Tacokangasmerkki{/1} on neliönmuotoinen musta {2}hauska ruokakangasmerkki{/2}, jossa on kolme keltaista tacoa retrourheilutyyliin. ~3
+b98368|Kissan mielipide kaikesta. {1}”I Don't Care Cat” -kangasmerkki{/1} on pyöreä {2}hauska kissakangasmerkki{/2}: röyhkeä valkoinen kissa näyttää kieltä. ~3
+d4e144|Hassu hanhi, aivan liian lähellä. {1}”Silly Goose” -kangasmerkki{/1} on yksityiskohtainen pyöreä {2}hanhimeemikangasmerkki{/2}: valkoinen hanhi osoittaa oranssilla nokallaan suoraan sinua. ~3
+ec6876|Tie päättyy tähän, huumori ei. {1}”Dead End” -kangasmerkki{/1} on musta vinoneliön muotoinen {2}liikennemerkkikangasmerkki{/2}, jossa on suuret keltaiset kirjaimet. ~3
+6850f3|Vastaus, joka ei tarvitse sanoja. {1}”Do I Look Like” -kangasmerkki{/1} on suorakulmainen musta {2}sarkastinen kangasmerkki{/2}, jossa lukee ”Do I Look Like I Give A Sh*t” suurin valkoisin kirjaimin. ~3
+061ded|Vaaleanpunainen lintu mustassa ympyrässä. {1}Flamingokangasmerkki{/1} tuo t-paitoihin, kangaskasseihin ja huppareihin kesäisen tunnelman. ~2
+6d9fd1|Rauhallinen hanhi sivulta mustassa ympyrässä. {1}Valkoinen hanhi -kangasmerkki{/1} tuo reppuihin, t-paitoihin ja huppareihin ripauksen huumoria. ~2
+16fb7e|Kaksi tassua, yksi yläfemma. {1}Kissantassukangasmerkki{/1} tuo huppareihin, kangaskasseihin ja t-paitoihin söpön ilmeen. ~2
+eabb14|Jotkut tarvitsevat terapiaa – sinulla on moottoripyöräsi. {1}Moottoripyöräkangasmerkki{/1} punaisin kirjaimin sopii nahkaliiveihin, huppareihin ja reppuihin. ~2
+770e31|{1}”Radioaktiivinen”-kangasmerkki{/1} esittää klassista kelta-mustaa {2}säteilyvaaran varoitussymbolia{/2}. Sopii huppareihin, takkeihin ja reppuihin. ~3
+e2de3f|{1}Laiskiaiskangasmerkki{/1} kertoo kaiken: {2}”Naps Are My Cardio”{/2}. Uninen laiskiainen oksallaan sopii huppareihin, t-paitoihin ja reppuihin. ~3
+08fc33|{1}Keskisormikissa-kangasmerkissä{/1} on asennetta. Valkoinen kissa keltaisessa kalastajahatussa ja tummennetuissa laseissa näyttää tarkalleen, mitä se ajattelee. ~2
+035678|Jokaisessa porukassa on yksi. {1}”Shenanigans Coordinator” -kangasmerkki{/1} antaa virallisen tittelin jokaisen kepposen ja suunnitelman takana olevalle. ~2
+a22944|Rehellinen varoitus kaikille takanasi. {1}”Don't Follow Me” -kangasmerkki{/1} tekstillä ”I'm lost too” sopii huppareihin, t-paitoihin ja reppuihin. ~2
+60ea58|Anna anteeksi ja unohda… mutta pidä listaa. {1}”Forgive and Forget” -kangasmerkki{/1} sarkastisella otteella sopii huppareihin, t-paitoihin ja reppuihin. ~2
+42f341|Sille, joka hallitsee koko kaaoksen. {1}Hauska ”Supervisor”-kangasmerkki{/1} suurin mustavalkoisin kirjaimin sopii huppareihin, t-paitoihin ja reppuihin. ~2
+8470be|{1}Hymynaamakangasmerkki{/1} esittää kawaii-kasvoja, joissa on soikeat silmät, punaiset posket ja pieni punainen hymy mustalla. Sopii laukkuihin, pipoihin ja penaaleihin. ~2
+12a1c4|{1}”This Is Fine” -kangasmerkki{/1} esittää kuuluisaa meemikoiraa, joka istuu rauhassa liekkien keskellä ja sanoo {2}”Estoy bien”{/2}. Sopii kangaskasseihin, takkeihin ja läppärikoteloihin. ~3
+a2762f|{1}Rockhenkinen tacokangasmerkki{/1} esittää sanan ”TACO” valkoisin hard rock -kirjaimin, keskellä salama. Sopii takkeihin, esiliinoihin ja kitaralaukkuihin. ~2
+73b87a|{1}”Make Russia Small Again” -kangasmerkki{/1} on Ukrainaa tukeva merkki puna-valkoisin kirjaimin mustalla kankaalla ja brodeeratulla reunuksella. {2}Moraalimerkki{/2} kaikille, jotka seisovat Ukrainan rinnalla. ~3
+766ab3|{1}”Mama Says I'm Special” -kangasmerkki{/1} tuo äidin tuomion varusteisiisi selkein versaalein. Saatavana väreissä {2}musta/oliivi{/2}, {3}musta/valkoinen{/3} tai {4}salvia/musta{/4}. ~5
+7b1274|{1}Suomen lipun kangasmerkki{/1} esittää sinistä ristiä valkoisella pohjalla ja sinistä brodeerattua reunusta. Valitse {2}pelkkä lippu{/2} tai versio, jossa on teksti {3}FINLAND{/3}. ~4
+54b1cb|Iloinen {1}joulukello-emalipinssi{/1} esittää kiiltävää punaista kelloa, jossa on kullanväriset poronsarvet ja musta kieli. Juhlava {2}pinssi{/2} takkeihin, neuleisiin ja lahjoihin.
+9380a4|{1}”Ruma joululumiukko” -emalipinssi{/1} – valkoinen lumiukko, jolla on punainen kaulaliina ja kullanvärinen tupsupipo. Hauska {2}joulupinssi{/2} takkeihin, pipoihin ja paketteihin sekä mainio {3}salainen joululahja{/3}.
+5b4ccf|{1}Rintapinssi sulalla{/1} ja linnunkynnellä – antiikkipronssin sävyinen metalli kohokuvioin. {2}Vintage{/2}-henkinen yksityiskohta pukuihin, hattuihin ja farkkutakkeihin sekä mieleenpainuva {3}lahja hänelle{/3}.
+aff76b|{1}Vintage-lentokonepinssi{/1} ”588” – messingin sävyinen hävittäjä toisen maailmansodan tyyliin, kaiverretuin siivin. {2}Lentäjähenkinen{/2} yksityiskohta nahkatakkeihin, bleisereihin ja reppuihin sekä mainio {3}lahja ilmailun ystäville{/3}.
+559c28|{1}Musta lentokonepinssi{/1} ”588” – tummanharmaa hävittäjä toisen maailmansodan tyyliin, kaiverretuin siivin. Hillitty {2}lentäjähenkinen{/2} yksityiskohta bleisereihin, nahkatakkeihin ja reppuihin sekä mainio {3}lahja ilmailun ystäville{/3}.
+c5296c|{1}Taskukellopinssi{/1} – vintagetyylinen pienoiskello, jossa on antiikkimessingin sävyinen kuori ja valkoinen kellotaulu. Klassinen {2}pinssi{/2} liiveihin, bleisereihin ja reppuihin sekä harkittu {3}lahja historian ystäville{/3}.
+dc7c77|{1}Kruunupinssi{/1} – kiillotettu kullanvärinen kruunu ja viisi kirkasta kristallia. Tyylikäs {2}pinssi{/2} bleisereihin, smokkeihin ja takkeihin sekä tyylikäs {3}lahja miehelle{/3}.
+245aac|{1}Kultatähtipinssi{/1} kahdesta limittäisestä tähdestä: isommassa on {2}kirkkaita kiviä{/2}, pienempi on sileä ja kiiltävä. Hillittyä kimallusta takkeihin, neuleisiin ja laukkuihin sekä kaunis {3}pieni lahja{/3}.
+088e24|{1}Hopeanvärinen silmälasipinssi{/1} pienten pyöreiden lasien muodossa, {2}kuvioiduilla vintagekehyksillä{/2}. Hurmaava yksityiskohta takkeihin, neuleisiin ja laukkuihin sekä hauska {3}lahja kirjojen ystäville{/3}.
+634e34|{1}Kangasmerkkien yllätyspakkaus{/1}: {2}3 tai 5 satunnaista brodeerattua kangasmerkkiä{/2} valikoimastamme. Aiheet ovat yllätys, eikä niitä voi valita; pakkauksen jokainen merkki on erilainen. Ommeltavina, silitettävinä tai tarranauhalla – edullisemmin kuin yksittäin.
+fff56a|{1}Nuottipinssi{/1} viininpunaista emalia ja kirkas viistehiottu lasikivi. Pieni, tyylikäs {2}lahja muusikoille{/2}, laulajille ja musiikinopettajille. Kuvien koko voi poiketa todellisesta.
+r|/“([^”]*)”/u=>”$1”
