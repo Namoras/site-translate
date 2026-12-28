@@ -1,14 +1,48 @@
 === Site Translate ===
-Tags: translation, multilingual, deepl, claude, language
+Tags: translation, multilingual, translate, language, hreflang
 Requires at least: 6.0
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.16.3
+Stable tag: 1.17.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Translates the whole site: click a text to edit it, or translate automatically with Claude or DeepL. Free.
+Translates the whole site: click a text to edit it, or translate automatically with Claude or DeepL and your own key. Free.
+
+== Description ==
+
+Every language has its own addresses (/de/...), texts are edited by clicking on them in the page, and missing texts can be translated automatically. All translations stay in the database of your site. There is no paid version.
+
+* Works with finished pages, so with any theme or page builder that prints its texts in the page
+* A new language is hidden until you show it
+* A monthly limit for every key, and a glossary for every language
+* Titles, descriptions, structured data, hreflang, sitemap and translated addresses for search engines
+* WooCommerce cart, checkout and e-mails, Contact Form 7 messages
+* Moving from TranslatePress in three steps, with a way back
+
+Make a backup and try it on a copy of your site first.
+
+== External services ==
+
+The plugin sends nothing until you enter a key of one of these services in Translations > Automatic translation. Then, when you press "Translate automatically" or a page with new texts is published, the texts of your pages, your glossary and your description of the site are sent to the service that you chose, together with your key. Orders, addresses and accounts of visitors are not sent.
+
+* Claude, by Anthropic (api.anthropic.com): [terms](https://www.anthropic.com/legal/commercial-terms), [privacy policy](https://www.anthropic.com/legal/privacy)
+* DeepL API (api.deepl.com, api-free.deepl.com): [terms](https://www.deepl.com/pro-license), [privacy policy](https://www.deepl.com/privacy)
+
+You pay the service directly, by its own prices.
+
+== Installation ==
+
+1. Upload the ZIP in Plugins > Add Plugin > Upload Plugin and activate it.
+2. Open Translations, check the language of the site and add a language.
+3. Press "Collect texts", then "Translate automatically", or translate by hand.
+4. Check the pages and press "Show to everyone".
 
 == Changelog ==
+
+= 1.17.0 =
+* What a customer typed for a product in the cart is never translated, also in labels for screen readers.
+* The readme lists the external services and what is sent to them.
 
 = 1.16.3 =
 * “Texts written by scripts” never change a part that must stay in the original (notranslate, your own list) or what a customer typed there.

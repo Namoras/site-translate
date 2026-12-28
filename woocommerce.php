@@ -76,9 +76,16 @@ add_filter('sitr_missing', function ($o, $miss, $L) {
     }
     $deep--; return $o;
 }, 10, 3);
+/** What the customer typed for the products in the cart ("NOAH" on a garland): it is never translated, even when the site has the same word. The values of a variation belong to the shop. */
+function sitr_typed() {
+    static $l = null; if ($l !== null) return $l;
+    if (!function_exists('WC') || !WC()->cart || !did_action('woocommerce_cart_loaded_from_session')) return [];
+    $l = []; foreach (WC()->cart->get_cart() as $i) { unset($i['data'], $i['variation'], $i['key'], $i['data_hash']); array_walk_recursive($i, function ($v) use (&$l) { if (is_string($v) && trim($v) !== '' && !is_numeric($v)) $l[trim($v)] = 1; }); }
+    return $l;
+}
 /** A name inside a sentence; "Goose patch - Iron-on" is the name of the product and of the variation. */
 function sitr_shop_word($s, $L) {
-    $one = function ($x) use ($L) { $t = sitr_t($x, $L); if ($t !== $x) return $t; $y = html_entity_decode(wptexturize($x), ENT_QUOTES | ENT_HTML5, 'UTF-8'); /* pages show “I’m”, a cart shows "I'm" */ $t = $y !== $x ? sitr_t($y, $L) : $x; return $t !== $y ? $t : $x; };
+    $one = function ($x) use ($L) { if (isset(sitr_typed()[trim($x)])) return $x; $t = sitr_t($x, $L); if ($t !== $x) return $t; $y = html_entity_decode(wptexturize($x), ENT_QUOTES | ENT_HTML5, 'UTF-8'); /* pages show “I’m”, a cart shows "I'm" */ $t = $y !== $x ? sitr_t($y, $L) : $x; return $t !== $y ? $t : $x; };
     $t = $one($s); if ($t !== $s) return $t;
     foreach ([' - ', ' – '] as $d) if (($i = strrpos($s, $d)) !== false && ($a = $one(substr($s, 0, $i))) !== substr($s, 0, $i)) return $a . $d . implode(', ', array_map($one, explode(', ', substr($s, $i + strlen($d)))));
     return $s;
