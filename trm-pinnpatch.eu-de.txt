@@ -1,0 +1,109 @@
+T|Zum Aufnähen|aufbügelbar|mit Klettverschluss|oder
+0a4f36|{1}Astronauten-Emaille-Pin{/1} aus der {2}Space-Pin-Kollektion{/2}: Ein kleiner Kosmonaut im grünen Raumanzug greift nach einem leuchtenden {3}Stern{/3}. Weichemaille auf goldfarbenem Metall. Das perfekte {4}Accessoire{/4} für Träumer.
+bd2bbd|{1}Emaille-Pin mit Regenbogen{/1} aus der {2}Pride-Pin-Kollektion{/2}: ein sechsfarbiger {3}Regenbogen{/3} in klassischer Bogenform auf goldfarbenem Metall. Weichemaille. Ein fröhliches {4}Accessoire{/4} für Optimisten.
+f7ded6|{1}Weltraum-Emaille-Pin{/1} mit einem {2}Astronauten auf einer Rakete{/2}, der an Planeten, Kometen und Sternen vorbeifliegt. Runder {3}Anstecker{/3} aus Weichemaille auf dunklem Metall. Ein {4}Accessoire{/4} für Weltraum- und Science-Fiction-Fans.
+c33880|{1}Astronauten-Pin{/1} aus der {2}Space-Pin-Kollektion{/2}: Ein Kosmonaut mit orangefarbenen Details schwebt zwischen dunklen {3}Asteroiden{/3}. {4}Anstecker{/4} aus Weichemaille auf dunkelgrauem Metall. Ein markantes {5}Accessoire{/5} für Entdecker.
+62c943|{1}Niedlicher Raketen-Pin{/1} aus der {2}Space-Pin-Kollektion{/2}: eine lustige {3}Rakete{/3} mit großen blauen Augen, roten Flossen und lodernden Flammen. Weichemaille auf goldfarbenem Metall. Ein farbenfrohes {4}Accessoire{/4} für jedes Alter.
+2f3b5b|{1}Raketen-Emaille-Pin{/1} aus der {2}Space-Pin-Kollektion{/2}: eine klassische {3}Retro-Rakete{/3} mit roter Spitze und dunklen Flossen. Weichemaille auf goldfarbenem Metall. Ein zeitloses {4}Accessoire{/4} für Minimalisten.
+516b7e|{1}Emaille-Pin mit Pride-Flagge{/1} aus der {2}Pride-Pin-Kollektion{/2}: die sechsfarbige {3}Regenbogenflagge{/3} im Rechteckformat mit goldfarbenem Rahmen. Weichemaille. Ein zeitloses {4}Accessoire{/4} für Gleichberechtigung und Liebe.
+d91a0b|{1}Emaille-Pin mit Regenbogenstiften{/1} aus der {2}Pride-Pin-Kollektion{/2}: fünf {3}Buntstifte{/3} in Regenbogenfarben nebeneinander. Weichemaille auf goldfarbenem Metall. Ein originelles {4}Accessoire{/4} für Kreative.
+991271|{1}„Love“-Emaille-Pin in Regenbogenfarben{/1} aus der {2}Pride-Pin-Kollektion{/2}: leuchtend rote {3}LOVE-Buchstaben{/3}, das O mit einem {4}Regenbogen{/4} gefüllt. Weichemaille auf silberfarbenem Metall. Ein starkes {5}Accessoire{/5} für die Liebe.
+7531f9|{1}Pin mit wehender Regenbogenflagge{/1} aus der {2}Pride-Pin-Kollektion{/2}: die sechsfarbige {3}Pride-Flagge{/3} weht an einem silberfarbenen Mast. Weichemaille. Ein {4}Accessoire{/4} voller Energie für alle, die stolz Flagge zeigen.
+28b6ed|{1}„Love Is Love“-Emaille-Pin{/1} aus der {2}Pride-Pin-Kollektion{/2}: ein {4}Herz{/4} in {3}Regenbogenfarben{/3} mit weißem Banner und der Aufschrift „Love Is Love“. Weichemaille auf dunklem Metall. Ein {5}Accessoire{/5} mit klarer Botschaft.
+ce27ed|{1}Pride-Pin mit Regenbogenherz{/1} aus der {2}Pride-Pin-Kollektion{/2}: ein sechsfarbiges {3}Regenbogenherz{/3} mit silberfarbenem Rahmen. Weichemaille. Ein dezentes, schönes {4}Accessoire{/4} für Liebe und Gleichberechtigung.
+3ae5de|{1}Regenbogen-Pin mit Herz{/1} aus der {2}Pride-Pin-Kollektion{/2}: ein bunter {3}Regenbogen{/3}, der in einem violetten {4}Herz{/4} endet. Weichemaille auf silberfarbenem Metall. Das schönste Pride-{5}Accessoire{/5} für Verliebte.
+b73b4f|{1}Bubble-Tea-Emaille-Pin{/1} aus der {2}Kawaii-Food-Pin-Kollektion{/2}: ein zwinkernder {3}Boba{/3}-Becher mit roten Tapioka-Perlen und Strohhalm. Weichemaille auf dunklem Metall. Das süßeste {4}Accessoire{/4} für alle Boba-Fans.
+7d41e4|{1}Kawaii-Sushi-Emaille-Pin{/1} aus der {2}Kawaii-Food-Pin-Kollektion{/2}: ein niedliches Lachs-{3}Nigiri{/3} mit rosa {4}Kirschblüte{/4} und zwei lächelnden Gesichtern. Weichemaille. Ein perfektes {5}Accessoire{/5} im japanischen Stil.
+dba1c0|{1}Niedlicher Pizza-Emaille-Pin{/1} aus der {2}Kawaii-Food-Pin-Kollektion{/2}: ein lächelndes Stück {3}Salamipizza{/3} mit großen Augen und Kawaii-Gesicht. Weichemaille. Das leckerste {4}Accessoire{/4} für Pizzafans.
+028af9|{1}Kawaii-Pommes-Emaille-Pin{/1} aus der {2}Kawaii-Food-Pin-Kollektion{/2}: goldgelbe {3}Pommes{/3} in einer knallroten Schachtel mit großen Augen und einem {4}Lächeln{/4}. Weichemaille. Das knusprigste {5}Accessoire{/5} überhaupt.
+cf9147|{1}Niedlicher Burger-Emaille-Pin{/1} aus der {2}Kawaii-Food-Pin-Kollektion{/2}: ein zwinkernder {3}Cheeseburger{/3} mit Käse, Salat und Patty. Weichemaille auf dunklem Metall. Das leckerste Kawaii-{4}Accessoire{/4} weit und breit.
+a15468|{1}Kawaii-Popcorn-Emaille-Pin{/1} aus der {2}Kawaii-Food-Pin-Kollektion{/2}: ein zwinkernder {3}Popcorn{/3}-Eimer mit rot-gelben Streifen. Weichemaille. Das knusprigste {4}Accessoire{/4} für den Filmabend.
+3a8d20|Ein bezaubernder Pin in Form einer Margerite aus weißer und gelber Emaille. Die {1}Anstecknadel mit weißer Gänseblümchenblüte{/1} ist perfekt für alle, die zeitlose Accessoires mit Blumenmotiven lieben.
+66bb19|Ein lustiger Pin in Form einer orange-grünen Möhre. Die {1}orangefarbene Möhren-Anstecknadel{/1} ist perfekt für Gärtner und Liebhaber ausgefallener Accessoires.
+63bfbc|Ein leuchtend rotes Herz mit goldfarbenem Metallrand. Die {1}Anstecknadel mit rotem Herz{/1} ist ein klassisches, symbolträchtiges Accessoire für jeden Stil.
+929684|Ein eleganter Pin in Form einer Lotusblüte in Weiß und Gold. Die {1}Anstecknadel mit weißer Lotusblüte{/1} ist ein schönes Symbol für alle, die Wert auf Reinheit und Stil legen.
+bb8ce6|Ein eleganter Pin in Form eines Papierfliegers in Weiß und Blau. Der {1}Emaille-Pin „Papierflieger“{/1} ist perfekt für Träumer und Reisende.
+1cbac4|Ein lustiger Pin mit rot-weißer Herz-Benachrichtigung. Der {1}Instagram-Like-Pin aus Emaille{/1} ist perfekt für Social-Media-Fans.
+ac051b|{1}Geschenke für Bücherfreunde{/1} wie dieser Emaille-Pin mit der Aufschrift „I read banned books“ passen perfekt zu allen, die Bibliotheken lieben. Vergoldet, robust und stilvoll.
+40912a|{1}Süße Emaille-Pins{/1} wie dieser Weihnachtsmann gehören zur Weihnachtszeit einfach dazu. Polierte Oberfläche und goldfarbene Konturen – ein Muss für Sammler.
+46414a|{1}Kawaii-Pins{/1} werden kaum niedlicher als diese Geisterkatze! Mit weißer Emaille und goldfarbener Beschichtung ist sie die perfekte Mischung aus gruselig und süß für Ihre Sammlung.
+26a699|{1}Emaille-Pins mit Katzen{/1} wie dieses schlafende weiße Kätzchen geben Ihrer liebsten Jeansjacke oder Ihrem Rucksack eine verspielte, niedliche Note.
+06a8f6|{1}Geschenke für Gamer{/1} könnten nostalgischer nicht sein. Unser Emaille-Pin im Retro-Konsolen-Design ist strapazierfähig, goldfarben beschichtet und das perfekte Accessoire für jeden Gaming-Fan.
+baa0c7|{1}Geschenke zum Valentinstag{/1} wie dieser niedliche Pin mit einer Figur, die eine Blume hält, zeigen Zuneigung auf charmante Art. Robust, stilvoll und voller Herz.
+31676a|{1}Der „You did it“-Emaille-Pin{/1} ist die lustigste Art, Ihre „besten“ Leistungen zu belohnen. Der leuchtend gelbe Stern ist strapazierfähig und hat einen sicheren Gummiverschluss.
+74c747|{1}Pin „Mädchen mit Ballon“ nach Banksy{/1} – ein hochwertiges Emaille-Accessoire, inspiriert von legendärer Street-Art. Robust, stilvoll und voller Bedeutung für Ihre Jacke oder Tasche.
+46ad93|{1}Kawaii{/1}-Emaille-Pin mit einem Anime-Mädchen im minimalistischen Chibi-Stil. Dieses schwarz-weiße Accessoire ergänzt jede Sammlung von {2}Emaille-Pins{/2} perfekt.
+dca899|{1}Kawaii-Katze{/1}: Emaille-Pin mit glänzend schwarzer Oberfläche und großen, ausdrucksstarken gelben Augen. Eine niedliche, originelle Ergänzung für jede Pin-Sammlung.
+a06495|{1}Steve-Irwin-Emaille-Pin{/1} mit schockiertem Gesichtsausdruck und einem riesigen grünen Clog. Ein hochwertiges Accessoire für Fans und Sammler ausgefallener Popkultur-Pins.
+d4ee34|{1}Emaille-Pin „Mürrisches Küken“{/1} mit einem gelben Vogel, der alles kritisch beäugt. Dieses freche Accessoire verleiht Ihrer Lieblingsjacke oder -tasche Humor und Charakter.
+169296|{1}Emaille-Pin „Schwarze Katze mit Snacktüte“{/1}: eine zufriedene schwarze Katze mit einer Tüte Fisch in der Pfote. Robust, poliert und perfekt für jeden Pin-Sammler.
+ecdfa3|{1}Emaille-Pin „Fauler Panda“{/1} mit einem witzigen Panda in Rückenansicht. Dieses strapazierfähige Accessoire aus polierter Emaille gibt Jacken, Taschen und Mützen einen Hauch Humor.
+024173|{1}Panda-Emaille-Pin{/1} in kreativer Rückenansicht. Der niedliche Panda trägt einen grün karierten Rucksack – ein Must-have für jeden Pin-Sammler.
+06631d|{1}Yin-Yang-Katzen-Emaille-Pin{/1} in einem Rahmen im Stil eines Taschenspiegels. Die schwarz-weißen Katzen stehen für Harmonie und sind die perfekte Ergänzung für jede Jacke.
+f1a801|{1}Emaille-Pin „Schwarze Katze als Frosch“{/1} mit einer runden schwarzen Katze in einem niedlichen grünen Froschkostüm. Robuste Emaille-Oberfläche mit goldenen Augen. Ideal für Sammler und als Geschenk.
+8611c0|{1}„Everything is fine“-Pin mit schwarzer Katze{/1}: eine lustige Katze mit Dolch und einem Schild, in dem sich viele wiederfinden. Strapazierfähige Emaille-Oberfläche und sicherer Verschluss.
+f96401|Halb verwirrt, halb gleichgültig – aber ganz ehrlich. Der {1}„50% IDK 50% IDC“-Aufnäher{/1} bringt Ihre Stimmung in zwei Zeilen mit kräftigen weißen Stichen auf Schwarz auf den Punkt. Ein {2}lustiger gestickter Aufnäher{/2}. ~3
+8867b6|Manche Leute lösen Verbrechen. Sie können Idioten einfach nicht ausstehen. Der {1}„CSI Can't Stand Idiots“-Aufnäher{/1} zeigt diese Haltung in kräftigen cremefarbenen Buchstaben auf Schwarz – ein {2}sarkastischer gestickter Aufnäher{/2}. ~3
+8424a5|Manche Experimente gehören auf YouTube und nicht in Ihre Küche. Der {1}„I Tried It At Home“-Aufnäher{/1} zeigt ein brennendes Strichmännchen – ein {2}lustiger Morale-Aufnäher{/2} für alle, deren Heimwerkerpläne nicht ganz aufgegangen sind. ~3
+baf300|Keine Ausreden, keine endlosen To-do-Listen – nur Ergebnisse. Der {1}„Get It Done“-Aufnäher{/1} zeigt drei kräftige rote Wörter auf Schwarz, mit einem frechen versteckten Extra. Ein {2}motivierender Morale-Aufnäher{/2}. ~3
+75c158|Es beginnt wie eine öffentliche Durchsage und endet wie eine Einladung zur Party. Der {1}„Don't Do Drugs Without Me“-Aufnäher{/1} versteckt seine Pointe in winzigen gelben Buchstaben – ein {2}lustiger, ironischer Aufnäher{/2}. ~3
+6fdacc|„Ich weiß nicht, wie man sich in meinem Alter benimmt – so alt war ich noch nie.“ Der {1}„Act My Age“-Aufnäher{/1} setzt diese Wahrheit in rote Ringe um eine kräftige Mitte – ein {2}lustiger Geburtstags-Aufnäher{/2} für jedes Alter. ~3
+9fce0a|Eine Gans. Ein Messer. Null Gelassenheit. Der {1}„Peace Was Never An Option“-Aufnäher{/1} zeigt den chaotischsten Vogel des Internets auf rundem schwarzem Grund – ein {2}„Silly Goose“-Meme-Aufnäher{/2} für Unruhestifter. ~3
+c9fdcd|Beschwerdestelle? Geschlossen. Der {1}„Don't Like My Attitude“-Aufnäher{/1} nennt Kritikern eine Hotline, die sie ungern anrufen werden – ein {2}lustiger Biker-Aufnäher{/2} mit goldenem Rand und roter Pointe. ~3
+bc01e6|Sie sitzen in einer Besprechung, in einem Bug oder im Montag fest? Es gibt kein Entkommen. Der {1}„No Esc“-Aufnäher{/1} sieht aus wie eine 3D-Tastaturtaste – ein {2}gestickter Geek-Aufnäher{/2} für Programmierer, Gamer und Büro-Überlebende. ~3
+18d63a|Die einzige Sprache, die Sie nie lernen mussten. Der {1}„I Speak Fluent Sarcasm“-Aufnäher{/1} sagt es in drei handgeschriebenen Zeilen auf Schwarz – ein {2}lustiger gestickter Aufnäher{/2} für Schlagfertige. ~3
+3921a0|„Hilfe von oben ist für mich ein Scharfschütze auf dem Dach.“ Beim {1}„Sniper on the Roof“-Aufnäher{/1} läuft dieser Spruch um ein Fadenkreuz, in {2}Khaki{/2} oder {3}Rot{/3} auf Schwarz – ein {4}taktischer Morale-Aufnäher{/4} für Airsoft-Spieler und Ausrüstungsfans. ~5
+f60a46|„Wenn du denkst, dass ich dich hasse … dann stimmt das wahrscheinlich.“ Der {1}„If You Think I Hate You“-Aufnäher{/1} zeigt diese Ehrlichkeit in weißer Schreibschrift mit roter Schlusszeile – ein {2}sarkastischer Aufnäher{/2} für alle, die kein Blatt vor den Mund nehmen. ~3
+6cb921|Zwei Flaggen, ein Herz. Der {1}Flaggen-Aufnäher Litauen–Ukraine{/1} verbindet das Blau und Gelb der Ukraine mit dem Gelb, Grün und Rot Litauens – ein kleiner {2}Solidaritäts-Aufnäher{/2}, der leise, aber deutlich spricht. ~3
+4c90c1|Massenware? Niemals. Der {1}„Limited Edition“-Aufnäher{/1} sagt es in kräftigen goldgelben Buchstaben auf Schwarz – ein {2}lustiger Aufnäher mit Schriftzug{/2} für einzigartige Menschen. ~3
+d75767|Dieselbe Routine, derselbe Kaffee, ein anderer Tag. Der {1}„SSDD“-Aufnäher{/1} trägt den klassischen Armee-Slang in cremefarbenen Buchstaben auf Schwarz – ein {2}lustiger Aufnäher für Arbeitskleidung{/2}, Mützen, Jacken und Hoodies. ~3
+fc248f|Manche Abschiede sind höflich. Dieser brennt. Der {1}„See You In Hell“-Aufnäher{/1} hüllt schwarze Buchstaben in orangefarbene Flammen – ein {2}Biker-Aufnäher{/2} für Lederjacken, Westen und Rucksäcke. ~3
+d16c23|Rechnungen bezahlt, Abendessen gekocht und an die Wäsche gedacht? Dafür gibt es eine Medaille. Der {1}„Achievement in Adulting“-Aufnäher{/1} ist ein runder {2}Aufnäher im Stil eines Verdienstabzeichens{/2} mit Sternschnuppe. ~3
+9996e3|Das Ergebnis? Unklar. Die Mühe? Auf jeden Fall vorhanden. Der {1}„An Effort Was Made“-Aufnäher{/1} ist ein runder {2}Aufnäher mit goldenem Stern{/2} für alle, die es wenigstens versucht haben. ~3
+c9d203|Niedlich? Ja. Harmlos? Nicht ganz. Der {1}Aufnäher „Ente mit Messer“{/1} zeigt ein lächelndes gelbes Entchen mit einer Klinge, umrahmt vom rosa Schriftzug „Don't Mess With Me“. ~2
+9413bd|Montagmorgen, und der Tank ist schon leer. Der {1}Tankanzeigen-Aufnäher{/1} zeigt eine rote Nadel auf „E“ neben einer weißen Zapfsäule – ein {2}„Running on Empty“-Aufnäher{/2} für müde Seelen. ~3
+5014b8|Menschen zweifeln an Außerirdischen – dieser Außerirdische zweifelt an Menschen. Der {1}Alien-Aufnäher{/1} zeigt einen neongrünen Alienkopf mit der Aufschrift „I Don't Believe In Humans“ – ein {2}lustiger Sci-Fi-Aufnäher{/2}. ~3
+28c428|Sie sagt nichts – sie starrt nur. Der {1}Aufnäher „Starrende Gans“{/1} ist ein runder {2}Aufnäher mit Gänse-Meme{/2}: eine weiße Gans mit orangefarbenem Schnabel auf Schwarz. ~3
+32297d|Ein perfekter Tag für etwas Ruhe und Frieden. Der {1}„Leave Me Alone“-Aufnäher{/1} ist ein quadratischer schwarzer {2}lustiger Aufnäher für Introvertierte{/2} mit weißer und rosa Schrift. ~3
+7156fc|Ist der Mund schneller als das Gehirn? Der {1}Warn-Aufnäher{/1} ist ein rechteckiger schwarzer {2}sarkastischer Aufnäher{/2} mit rotem Warnschild-Oval und kräftiger roter Schrift. ~3
+077ea0|Nicht faul – ich spare nur Energie. Der {1}Aufnäher „Energiesparmodus“{/1} ist ein rechteckiger schwarzer {2}Aufnäher mit leerem Akku{/2}, weißer Schrift und rotem Ladebalken. ~3
+6020e2|Warum erst nachdenken, wenn man alle überraschen kann? Der {1}„Think Before I Speak“-Aufnäher{/1} ist ein cremefarbener {2}sarkastischer Aufnäher{/2} mit schwarzem Text und den roten Wörtern „Think“ und „Surprise“. ~3
+0c969e|Keine Ahnung, aber volle Zuversicht. Der {1}„No Idea What I Am Doing“-Aufnäher{/1} ist ein rechteckiger {2}lustiger Warn-Aufnäher{/2} mit gelber Warnschild-Überschrift und kräftiger schwarzer Schrift. ~3
+90ba4d|Eine furchtbare Idee? Großartig – wann fangen wir an? Der {1}„Terrible Idea“-Aufnäher{/1} ist ein rechteckiger schwarzer {2}Aufnäher mit lustigem Spruch{/2} in kräftiger weißer Schrift. ~3
+d2a371|Freiheitsmodus: an. Der {1}„Freedom“-Aufnäher{/1} ist ein rechteckiger schwarzer {2}minimalistischer Aufnäher{/2} mit silberfarbener Schrift und einem Schalter, der auf ein rotes „On“ gestellt ist. ~3
+b13f52|Unauffällig, aber gut lesbar. Der {1}schwarze Blutgruppen-Aufnäher{/1} ist ein {2}dezenter taktischer Aufnäher{/2} mit khakifarbener Schrift, erhältlich in allen acht Gruppen: 0, A, B und AB, POS oder NEG. ~3
+6850f3|Eine Antwort, die keine Worte braucht. Der {1}„Do I Look Like“-Aufnäher{/1} ist ein rechteckiger schwarzer {2}sarkastischer Aufnäher{/2} mit dem Spruch „Do I Look Like I Give A Sh*t“ in kräftigen weißen Buchstaben. ~3
+eabb14|Manche brauchen eine Therapie – Sie haben Ihr Motorrad. Der {1}Motorrad-Aufnäher{/1} mit roter Schrift passt zu Lederwesten, Hoodies und Rucksäcken. ~2
+770e31|Der {1}Radioaktiv-Aufnäher{/1} zeigt das klassische gelb-schwarze {2}Strahlenwarnzeichen{/2}. Er passt zu Hoodies, Jacken und Rucksäcken. ~3
+e2de3f|Der {1}Faultier-Aufnäher{/1} sagt alles: {2}„Naps Are My Cardio“{/2}. Das schläfrige Faultier auf seinem Ast passt zu Hoodies, T-Shirts und Rucksäcken. ~3
+08fc33|Der {1}Aufnäher mit Mittelfinger-Katze{/1} hat jede Menge Charakter. Eine weiße Katze mit gelbem Fischerhut und getönter Brille zeigt genau, was sie denkt. ~2
+a22944|Eine ehrliche Warnung an alle hinter Ihnen. Der {1}„Don't Follow Me“-Aufnäher{/1} mit dem Zusatz „I'm lost too“ passt zu Hoodies, T-Shirts und Rucksäcken. ~2
+60ea58|Vergeben und vergessen … aber eine Liste führen. Der {1}„Forgive and Forget“-Aufnäher{/1} mit sarkastischer Note passt zu Hoodies, T-Shirts und Rucksäcken. ~2
+42f341|Für den Menschen, der das ganze Chaos im Griff hat. Der {1}lustige Supervisor-Aufnäher{/1} mit kräftiger schwarz-weißer Schrift passt zu Hoodies, T-Shirts und Rucksäcken. ~2
+8470be|Der {1}Aufnäher mit Smiley{/1} zeigt ein süßes Kawaii-Gesicht mit ovalen Augen, geröteten Wangen und kleinem roten Lächeln auf Schwarz. Er passt zu Taschen, Mützen und Beuteln. ~2
+12a1c4|Der {1}„This Is Fine“-Aufnäher{/1} zeigt den berühmten Meme-Hund, der ruhig zwischen Flammen sitzt und sagt: {2}„Estoy bien“{/2}. Er passt zu Tragetaschen, Jacken und Laptoptaschen. ~3
+73b87a|Der {1}„Make Russia Small Again“-Aufnäher{/1} ist ein Ukraine-Aufnäher mit rot-weißer Schrift auf schwarzem Stoff und gesticktem Rand. Ein {2}Morale-Aufnäher{/2} für alle, die zur Ukraine stehen. ~3
+766ab3|Der {1}„Mama Says I'm Special“-Aufnäher{/1} bringt Mamas Urteil in klaren Großbuchstaben auf Ihre Ausrüstung. Erhältlich in {2}Schwarz/Oliv{/2}, {3}Schwarz/Weiß{/3} oder {4}Salbei/Schwarz{/4}. ~5
+7b1274|Der {1}Finnland-Flaggen-Aufnäher{/1} zeigt das blaue nordische Kreuz auf Weiß mit blauem gesticktem Rand. Erhältlich als {2}einfache Flagge{/2} oder mit dem Schriftzug {3}FINLAND{/3}. ~4
+54b1cb|Dieser fröhliche {1}Emaille-Pin mit Weihnachtsglocke{/1} zeigt eine glänzende rote Glocke mit goldenem Rentiergeweih und schwarzem Klöppel. Ein festlicher {2}Anstecker{/2} für Mäntel, Pullover und Geschenke.
+5b4ccf|{1}Anstecknadel mit Feder{/1} und Vogelkralle – ein Metall-Pin in Altbronze-Optik mit erhabenen Reliefdetails. Ein {2}Vintage{/2}-Akzent für Anzüge, Hüte und Jeansjacken und ein unvergessliches {3}Geschenk für ihn{/3} oder für sie.
+aff76b|{1}Anstecknadel mit Vintage-Flugzeug{/1} „588“ – ein messingfarbenes Jagdflugzeug im Stil des Zweiten Weltkriegs mit gravierten Tragflächen. Ein {2}Flieger{/2}-Akzent für Lederjacken, Blazer und Rucksäcke und ein tolles {3}Geschenk für Luftfahrtfans{/3}.
+559c28|{1}Schwarze Flugzeug-Anstecknadel{/1} „588“ – ein dunkelgraues Jagdflugzeug im Stil des Zweiten Weltkriegs mit gravierten Tragflächen. Ein dezenter {2}Flieger{/2}-Akzent für Sakkos, Lederjacken und Rucksäcke und ein tolles {3}Geschenk für Luftfahrtfans{/3}.
+c5296c|{1}Taschenuhr-Anstecknadel{/1} – eine Miniaturuhr im Vintage-Stil mit messingfarbenem Gehäuse und weißem Zifferblatt. Ein klassischer {2}Anstecker{/2} für Westen, Sakkos und Rucksäcke und ein durchdachtes {3}Geschenk für Geschichtsfans{/3}.
+dc7c77|{1}Anstecknadel mit Krone{/1} – eine polierte, goldfarbene Krone mit fünf klaren Kristallen. Ein eleganter {2}Anstecker{/2} für Blazer, Smokings und Mäntel und ein stilvolles {3}Geschenk für ihn{/3}.
+245aac|{1}Goldfarbene Stern-Anstecknadel{/1} aus zwei sich überlappenden Sternen – der größere mit {2}klaren Steinen{/2} besetzt, der kleinere glatt und glänzend. Ein dezentes Funkeln für Mäntel, Pullover und Taschen und ein schönes {3}kleines Geschenk{/3}.
+088e24|{1}Silberfarbene Brillen-Anstecknadel{/1} in Form einer kleinen runden Brille mit {2}strukturiertem Vintage-Rahmen{/2} und offenen Gläsern. Ein charmantes Detail für Mäntel, Pullover und Taschen und ein lustiges {3}Geschenk für Bücherfreunde{/3}.
+634e34|{1}Überraschungspaket mit Aufnähern{/1}: {2}3 oder 5 zufällige gestickte Aufnäher{/2} aus unserem Sortiment. Die Motive sind eine Überraschung und nicht wählbar; jeder Aufnäher im Paket ist anders. Zum Aufnähen, Aufbügeln oder mit Klettverschluss – günstiger als einzeln.
+fff56a|{1}Musiknoten-Pin{/1} mit bordeauxroter Emaille und klarem, facettiertem Glasstein. Ein kleines, elegantes {2}Geschenk für Musiker{/2}, Sänger und Musiklehrer. Die Größe auf den Fotos kann von der tatsächlichen abweichen.
+cbb77d|Süßer Look, freche Art. Der {1}„Cute But Psycho“-Aufnäher{/1} ist ein {2}weicher rosa Filz-Aufnäher{/2} mit kräftiger dunkelvioletter Schrift in drei Zeilen. ~3
+s|Strapazierfähiges Weichemaille=>Strapazierfähige Weichemaille
+s|Hochwertiges Weichemaille=>Hochwertige Weichemaille
+s|Hochwertiges schwarzes Emaille=>Hochwertige schwarze Emaille
+s|schwarzem Emaille.=>schwarzer Emaille.
+s|{/2} das leise=>{/2}, das leise
+r|/“([^”„]*)”/u=>„$1“
+r|/\{1\}Roter Herz-Aufnäher\{\/1\} ist/u=>Der {1}rote Herz-Aufnäher{/1} ist
+r|/\{1\}Sarkastischer Smiley-Aufnäher\{\/1\} ist/u=>Der {1}sarkastische Smiley-Aufnäher{/1} ist
+r|/\{1\}Im Dunkeln leuchtender Geister-Aufnäher\{\/1\} ist/u=>Der {1}im Dunkeln leuchtende Geister-Aufnäher{/1} ist
+r|/(?<!Der |Die |Das |Ein |A )\{1\}([^{}]*(?:Aufnäher|Patch|aufnäher)[^{}]*)\{\/1\} – dieser Aufnäher /u=>Der {1}$1{/1} 
+r|/(?<!Der |Die |Das |Ein |A )\{1\}([^{}]*(?:Aufnäher|Patch|aufnäher)[^{}]*)\{\/1\} ist ein/u=>Der {1}$1{/1} ist ein
