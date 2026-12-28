@@ -2,7 +2,7 @@
 $AK=['round','rectangular black','square black','rectangular','round pink','small','small embroidered','red triangle','cream','olive','oval black','round black','black','square','orange','detailed round','diamond-shaped','black diamond','classic','classic rectangular'];
 $al=['black rectangular'=>1,'black square'=>2];
 $TK=['soft felt bee','low battery','funny text','funny warning','cat paw','space','Halloween','heart','anti AI','goose meme','minimalist text','funny introvert','funny alien','ghost hunter','rasta','dog harness','double heart','retro music','sarcastic','tricolour heart','tactical','funny','dark humour','quote','funny animal','cat','billiard ball','funny quote','biohazard','gold star','rebel','chemistry','funny cat','funny food','sports','merit badge','minimalist','warning sign','road sign','weird cat','love heart','tricolour','glow in the dark'];
-$Z=explode("\n",trim(file_get_contents(__DIR__.'/formos.txt'))); $D=[]; for($i=0;$i<count($Z);$i+=3){ [$l,$lead,$n]=explode(';',$Z[$i]); $D[$l]=[$lead,$n,explode('|',$Z[$i+1]),explode('|',$Z[$i+2])]; }
+$Z=explode("\n",trim(file_get_contents(getenv('HOME').'/irankiai-vertimai/formos.txt'))); $D=[]; for($i=0;$i<count($Z);$i+=3){ [$l,$lead,$n]=explode(';',$Z[$i]); $D[$l]=[$lead,$n,explode('|',$Z[$i+1]),explode('|',$Z[$i+2])]; }
 $c=[];$O=[];$n=0;$bad=[]; $f=fopen(getenv('HOME').'/atsargine-pinnpatch-eu/pries-formos.jsonl','a');
 foreach($wpdb->get_results("select lang,src,dst from $T where dst<>'' and src like '%patch%'") as $r){ $l=$r->lang; if(!isset($D[$l])||!preg_match('~\{/1\} is an? ([^{}.]{3,40}) \{2\}([^{}]*) patch\{/2\}~',$r->src,$a)) continue;
  $ai=$al[$a[1]]??array_search($a[1],$AK,true); $ti=array_search($a[2],$TK,true); if($ai===false||$ti===false) continue;
