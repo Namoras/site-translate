@@ -71,6 +71,7 @@ function sitr_text_attrs($tag, $name) {
     foreach (['alt', 'title', 'placeholder', 'aria-label', 'data-title'] as $a) if (stripos($tag, $a . '=') !== false && ($a !== 'alt' || sitr_on('alt'))) $r[] = $a;
     /* texts that wait in the tag until a script shows them: <button data-text="All prices">. A single word may be a key for the script, so only two words and more are taken. */
     if (stripos($tag, ' data-') !== false) foreach (apply_filters('sitr_data_attributes', ['text', 'label', 'subtitle', 'heading', 'caption', 'tooltip', 'tip', 'note', 'word', 'name', 'link', 'description', 'desc', 'message']) as $a) if (stripos($tag, ' data-' . $a . '=') !== false && preg_match('~^[^{\[<#./][^{}<>=]*\p{L}{2}[^{}<>=]* [^{}<>=]*$~u', (string) sitr_attr($tag, 'data-' . $a))) $r[] = 'data-' . $a;
+    if (stripos($tag, ' data-thumb-alt=') !== false && sitr_on('alt')) $r[] = 'data-thumb-alt'; /* WooCommerce gallery: a script makes the small pictures from it */
     if (strpos($tag, 'data-order_button_text=') !== false) $r[] = 'data-order_button_text'; /* WooCommerce puts these on the order button by a script */
     if (strpos($tag, 'place_order') !== false) $r[] = 'data-value';
     if ($name === 'input' && preg_match('/^(submit|button|reset)$/i', (string) sitr_attr($tag, 'type'))) $r[] = 'value';
@@ -93,7 +94,7 @@ class Sitr_Page {
             if (in_array($t[2], ['nav', 'aside', 'header', 'footer'], true)) $this->side = max(0, $this->side + ($t[0] === 'o' ? 1 : -1)); /* menus are the same everywhere: they do not count as the text of the page */
             if ($t[2] === 'title') $this->title = $t[0] === 'o' && !$this->body;
             if ($t[2] === 'textarea' && $t[0] === 'x' && preg_match('~^<textarea(?:[^>"\']|"[^"]*"|\'[^\']*\')*>~i', $t[1], $m)) { $this->p[] = $this->tag(['o', $m[0], 'textarea']); $this->p[] = substr($t[1], strlen($m[0])); continue; } /* what a visitor has written there stays, the hint in the empty field is translated */
-            $this->p[] = $t[0] === 'o' || $t[0] === 'v' ? $this->tag($t) : ($t[2] === 'script' ? ['s', $t[1]] : $t[1]);
+            $this->p[] = $t[0] === 'o' || $t[0] === 'v' ? $this->tag($t) : ($t[2] === 'script' || $t[2] === 'template' && strpos($t[1], 'woocommerce-product-gallery') !== false ? ['s', $t[1]] : $t[1]);
         }
         $this->run($run);
         if ($this->tt !== '') $this->words[$this->tt] = max($this->words[$this->tt], (int) ceil(array_sum($this->words) * .2)); /* without its title a page is never ready */
@@ -197,7 +198,17 @@ class Sitr_Page {
             return $m[1] . wp_json_encode($j, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP);
         }, $s) ?? $s;
     }
+    /** WooCommerce keeps a second copy of the product gallery in the page and puts it back when a variation is chosen or cleared. */
+    private function gallery($s) {
+        $L = $this->lang; if ($L === '' || !sitr_on('alt')) return $s;
+        if (preg_match('~^(<template[^>]*>)(.*)(</template\s*>)$~is', $s, $m)) return $m[1] . sitr_html($m[2], $L) . $m[3];
+        return preg_replace_callback('~(\[\d+\]\s*=\s*)("(?:[^"\\\\]++|\\\\.)*+")~s', function ($m) use ($L) {
+            $h = json_decode($m[2]); if (!is_string($h) || strpos($h, 'woocommerce-product-gallery') === false) return $m[0];
+            return $m[1] . wp_json_encode(sitr_html($h, $L), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP);
+        }, $s) ?? $s;
+    }
     private function script($s) {
+        if (strncasecmp($s, '<template', 9) === 0 || strpos($s, 'wc_variation_gallery_defaults') !== false) return $this->gallery($s);
         if (strpos($s, '"page_links":{') !== false) return $this->banner($s);
         if (!preg_match('~^(<script[^>]*application/ld\+json[^>]*>)(.*)(</script\s*>)$~is', $s, $m)) return $s;
         $j = json_decode($m[2], true);
