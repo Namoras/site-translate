@@ -22,7 +22,7 @@ $up=fn($s)=>preg_replace_callback('~^([„»«”“‘]?\s?)(\p{Ll})~u',fn($m)=
 $n=0;$c=[];$O=[];$L=[]; $f=fopen(getenv('HOME').'/atsargine-pinnpatch-eu/pries-vardai.jsonl','a');
 foreach($wpdb->get_results("select lang,src,dst from $T where dst<>'' and src like '%patch%'") as $r){ $l=$r->lang; if(!isset($V[$l])) continue; $d=$r->dst;
  if(!preg_match_all('~\{(\d)\}([^{}]*?)[ -]patch(es)?\{/\1\}~iu',$r->src,$m,PREG_SET_ORDER)) continue;
- foreach($m as $x){ if(!preg_match('~\{'.$x[1].'\}([^{}]*)\{/'.$x[1].'\}~u',$d,$y)) continue; $o=$y[1]; $k=str_replace("'",'’',mb_strtolower(trim($x[2]))); $z=$o; $flag=!preg_match($ok,$o)||preg_match($bad,$o); if(!$flag&&!isset($G[$l])) continue;
+ foreach($m as $x){ if(!preg_match('~\{'.$x[1].'\}([^{}]*)\{/'.$x[1].'\}~u',$d,$y)) continue; $o=$y[1]; $k=str_replace("'",'’',mb_strtolower(trim($x[2]))); $z=$o; $flag=!preg_match($ok,$o)||preg_match($bad,$o)||(in_array($k,['no ai','no esc'],true)&&stripos($o,'No ')===false); if(!$flag&&!isset($G[$l])) continue;
   if($flag&&isset($S[$k])) $z=str_replace('X',$S[$k],$V[$l][1]);
   elseif($flag&&isset($E[$k.(!empty($x[3])?'#':'')])) $z=str_replace(['~','%'],[$D[$l][0],$V[$l][2]],$V[$l][$E[$k.(!empty($x[3])?'#':'')]]);
   elseif($flag&&empty($x[3])&&isset($TI[$k])) $z=str_replace('~',$D[$l][0],$D[$l][1][$TI[$k]]);
