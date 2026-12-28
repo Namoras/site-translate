@@ -1,16 +1,16 @@
 # Site Translate
 
-A free WordPress plugin that translates the whole site. Every language has its own addresses (`/de/...`), texts are edited by clicking on them in the page, and missing texts can be translated automatically with Claude or DeepL.
+A free WordPress plugin that translates the whole site. Every language has its own addresses (`/de/...`), texts are edited by clicking on them in the page, and missing texts can be translated automatically with Claude, ChatGPT or DeepL.
 
 There is no paid version. You pay only the translation service, with your own key. All translations stay in your database.
 
-> **Early version.** Used on three live sites so far. Automatic translation was tested with real keys of Claude and DeepL. Make a backup and try it on a copy of your site first.
+> **Early version.** Used on three live sites so far. Automatic translation was tested with real keys of Claude and DeepL; ChatGPT was not tested with a real key yet. Make a backup and try it on a copy of your site first.
 
 ## What it does
 
 - Translates finished pages, so it works with any theme or page builder that prints its texts in the page.
 - **Translate in the page**: click a text and change its translation at the side.
-- **Claude and DeepL** (API Free and API Pro). One is the main translator, the other takes over when the first cannot work. You can choose a translator for each language.
+- **Claude, ChatGPT (OpenAI API) and DeepL** (API Free and API Pro). One is the main translator, the next one with a key takes over when the first cannot work. You can choose a translator for each language.
 - A monthly limit for each key, and a glossary for each language.
 - When a key has no credit or there is an error, the text stays untranslated and is tried again later. The original is never saved as a translation because of an error.
 - A translation checked by a person is never replaced by an automatic one.
@@ -29,7 +29,7 @@ WordPress 6.0 or later, PHP 7.4 or later, pretty permalinks.
 1. Download the ZIP of the latest release and upload it in **Plugins → Add Plugin → Upload Plugin**.
 2. Open **Translations**, check the language of the site and add a language.
 3. Press **Collect texts**.
-4. Enter a Claude or DeepL key and press **Translate automatically**, or translate by hand.
+4. Enter a Claude, ChatGPT or DeepL key and press **Translate automatically**, or translate by hand.
 5. Check the pages and press **Show to everyone**.
 
 Language switcher (a drop-down menu, also fit for twenty languages): choose the place in the tab “Language menu” – header, footer, menu of the site, floating button, or your own place by clicking in the page – with names, flags or a globe. Or use the shortcode `[site_languages]`, or `<?php echo sitr_switcher(); ?>` in a theme.
@@ -38,6 +38,7 @@ Keys can also be set in `wp-config.php`:
 
 ```php
 define('SITR_CLAUDE_KEY', '...');
+define('SITR_OPENAI_KEY', '...');
 define('SITR_DEEPL_KEY', '...');
 ```
 
@@ -91,7 +92,7 @@ It provides `$TRP_LANGUAGE`, the filter `trp_translated_html` and `TRP_Translate
 
 Texts are collected only the way a visitor without an account sees your site. What a signed-in person sees (orders, addresses, the account) is not collected.
 
-Without a key nothing leaves your site. With a key, the texts of your pages, the glossary and the description of the site are sent to the service you chose (Anthropic or DeepL).
+Without a key nothing leaves your site. With a key, the texts of your pages, the glossary and the description of the site are sent to the service you chose (Anthropic, OpenAI or DeepL).
 
 ## For developers
 
@@ -108,4 +109,4 @@ Without a key nothing leaves your site. With a key, the texts of your pages, the
 
 ## License
 
-GPL-2.0-or-later. Not connected with WordPress, Anthropic, DeepL or TranslatePress.
+GPL-2.0-or-later. Not connected with WordPress, Anthropic, OpenAI, DeepL or TranslatePress.

@@ -3,7 +3,7 @@
 if (!defined('WP_UNINSTALL_PLUGIN')) exit;
 global $wpdb;
 wp_clear_scheduled_hook('sitr_work');
-foreach (['sitr_key', 'sitr_key_deepl', 'sitr_scan_key', 'sitr_queue', 'sitr_error', 'sitr_deepl_glossary'] as $o) delete_option($o);
+foreach (['sitr_key', 'sitr_key_deepl', 'sitr_key_openai', 'sitr_scan_key', 'sitr_queue', 'sitr_error', 'sitr_deepl_glossary'] as $o) delete_option($o);
 if (!(defined('SITR_DELETE_ALL') && SITR_DELETE_ALL) && !get_option('sitr_delete_all')) return;
 $wpdb->query("DROP TABLE IF EXISTS {$wpdb->prefix}sitr, {$wpdb->prefix}sitr_pages");
 $wpdb->query("DELETE FROM $wpdb->options WHERE option_name LIKE 'sitr\\_%'");

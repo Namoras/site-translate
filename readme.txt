@@ -3,11 +3,11 @@ Tags: translation, multilingual, translate, language, hreflang
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.17.0
+Stable tag: 1.18.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Translates the whole site: click a text to edit it, or translate automatically with Claude or DeepL and your own key. Free.
+Translates the whole site: click a text to edit it, or translate automatically with Claude, ChatGPT or DeepL and your own key. Free.
 
 == Description ==
 
@@ -27,6 +27,7 @@ Make a backup and try it on a copy of your site first.
 The plugin sends nothing until you enter a key of one of these services in Translations > Automatic translation. Then, when you press "Translate automatically" or a page with new texts is published, the texts of your pages, your glossary and your description of the site are sent to the service that you chose, together with your key. Orders, addresses and accounts of visitors are not sent.
 
 * Claude, by Anthropic (api.anthropic.com): [terms](https://www.anthropic.com/legal/commercial-terms), [privacy policy](https://www.anthropic.com/legal/privacy)
+* ChatGPT, by OpenAI (api.openai.com): [terms](https://openai.com/policies/services-agreement/), [privacy policy](https://openai.com/policies/privacy-policy/)
 * DeepL API (api.deepl.com, api-free.deepl.com): [terms](https://www.deepl.com/pro-license), [privacy policy](https://www.deepl.com/privacy)
 
 You pay the service directly, by its own prices.
@@ -39,6 +40,9 @@ You pay the service directly, by its own prices.
 4. Check the pages and press "Show to everyone".
 
 == Changelog ==
+
+= 1.18.0 =
+* ChatGPT (OpenAI API) as a third translator, with its own key, model and monthly limit.
 
 = 1.17.0 =
 * What a customer typed for a product in the cart is never translated, also in labels for screen readers.

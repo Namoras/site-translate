@@ -178,13 +178,19 @@ msgstr ""
 msgid "Claude: the answer is not complete."
 msgstr ""
 
+msgid "ChatGPT: the monthly limit is reached."
+msgstr ""
+
+msgid "ChatGPT: the answer is not complete."
+msgstr ""
+
 msgid "DeepL: the character limit of the account is reached."
 msgstr ""
 
 msgid "DeepL: the monthly limit is reached."
 msgstr ""
 
-msgid "Enter a Claude or DeepL key first."
+msgid "Enter a Claude, ChatGPT or DeepL key first."
 msgstr ""
 
 msgid "Translate page"
@@ -214,7 +220,7 @@ msgstr ""
 msgid "Everyone"
 msgstr ""
 
-msgid "Collects the texts of all pages and translates those that have no translation yet. Texts corrected by a person are not changed. This costs money at Claude or DeepL; the monthly limit is in the tab “Automatic translation”. Keep the page open until it ends."
+msgid "Collects the texts of all pages and translates those that have no translation yet. Texts corrected by a person are not changed. This costs money at Claude, ChatGPT or DeepL; the monthly limit is in the tab “Automatic translation”. Keep the page open until it ends."
 msgstr ""
 
 msgid "Opens every page once, as a visitor does, and writes down its texts. It translates nothing and costs nothing. Press it after changes in the settings or in the theme."
@@ -277,13 +283,16 @@ msgstr ""
 msgid "When this much is used in a month, automatic translation stops until the next month. Translations that are ready stay. Empty means no limit, so better write a number."
 msgstr ""
 
-msgid "The translator that is asked first. Claude takes into account your description, the glossary and the length of titles; DeepL is a classic translator. A language can have its own translator in the tab “Glossary”."
+msgid "The translator that is asked first. Claude and ChatGPT take into account your description, the glossary and the length of titles; DeepL is a classic translator. A language can have its own translator in the tab “Glossary”."
 msgstr ""
 
-msgid "If the main translator does not answer or its limit is reached, the other one goes on, when its key is entered too. Switch it off if you want all texts from one translator."
+msgid "If the main translator does not answer or its limit is reached, the next one goes on, when its key is entered too. Switch it off if you want all texts from one translator."
 msgstr ""
 
 msgid "Sonnet: good quality for most sites. Opus: for difficult texts, about two times more expensive. Haiku: the cheapest, for simple texts."
+msgstr ""
+
+msgid "Sol: good quality for most sites. Astra: the strongest, about four times more expensive. Terra: half the price of Sol. Luna: the cheapest, for simple texts."
 msgstr ""
 
 msgid "On: a published or changed page is translated by itself in a few minutes, only its new texts. Off: new texts stay in the original language until you press “Translate automatically”."
@@ -325,7 +334,7 @@ msgstr ""
 msgid "Makes addresses from the translated titles for the pages that have none. Nothing changes on the site until you press “Save”."
 msgstr ""
 
-msgid "Automatic: translated by Claude or DeepL and not looked at. Checked by a person: written or corrected by hand; automatic translation never changes these."
+msgid "Automatic: translated by Claude, ChatGPT or DeepL and not looked at. Checked by a person: written or corrected by hand; automatic translation never changes these."
 msgstr ""
 
 msgid "For a translator who works outside the site: download the file, give it to the translator and upload it back. Translations from the file replace the automatic ones; those checked by a person stay."
@@ -400,7 +409,7 @@ msgstr ""
 msgid "Returns the settings to how they were after the installation, with the glossaries. Translations are not touched."
 msgstr ""
 
-msgid "Deletes what Claude or DeepL translated into this language, so that you can translate again. Pages of this language are not shown until they are translated, and translating again costs money."
+msgid "Deletes what Claude, ChatGPT or DeepL translated into this language, so that you can translate again. Pages of this language are not shown until they are translated, and translating again costs money."
 msgstr ""
 
 msgid "Decides what happens when you delete the plugin in the list of plugins. Deactivating it never deletes anything."
@@ -412,7 +421,7 @@ msgstr ""
 msgid "How visitors change the language: where the menu is and how it looks."
 msgstr ""
 
-msgid "Translation by Claude or DeepL with your own key and your own spending limit."
+msgid "Translation by Claude, ChatGPT or DeepL with your own key and your own spending limit."
 msgstr ""
 
 msgid "Words that the translator must use, and words that it must leave alone."
@@ -439,7 +448,7 @@ msgstr ""
 msgid "Enter a key"
 msgstr ""
 
-msgid "From Claude or DeepL, with a monthly limit. Without a key you can translate by hand."
+msgid "From Claude, ChatGPT or DeepL, with a monthly limit. Without a key you can translate by hand."
 msgstr ""
 
 msgid "Translate"
@@ -694,6 +703,9 @@ msgstr ""
 msgid "Get a key at platform.claude.com."
 msgstr ""
 
+msgid "Get a key at platform.openai.com. A ChatGPT subscription does not include it."
+msgstr ""
+
 msgid "Get a key at deepl.com (API Free or API Pro)."
 msgstr ""
 
@@ -703,10 +715,13 @@ msgstr ""
 msgid "Main translator"
 msgstr ""
 
-msgid "use the other one when this one cannot work"
+msgid "use another one when this one cannot work"
 msgstr ""
 
 msgid "Claude model"
+msgstr ""
+
+msgid "ChatGPT model"
 msgstr ""
 
 msgid "New texts"

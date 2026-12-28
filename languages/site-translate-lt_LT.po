@@ -178,14 +178,20 @@ msgstr "Claude: pasiekta mėnesio riba."
 msgid "Claude: the answer is not complete."
 msgstr "Claude: gautas nepilnas atsakymas."
 
+msgid "ChatGPT: the monthly limit is reached."
+msgstr "ChatGPT: pasiekta mėnesio riba."
+
+msgid "ChatGPT: the answer is not complete."
+msgstr "ChatGPT: gautas nepilnas atsakymas."
+
 msgid "DeepL: the character limit of the account is reached."
 msgstr "DeepL: pasiekta paskyros ženklų riba."
 
 msgid "DeepL: the monthly limit is reached."
 msgstr "DeepL: pasiekta mėnesio riba."
 
-msgid "Enter a Claude or DeepL key first."
-msgstr "Pirma įveskite Claude arba DeepL raktą."
+msgid "Enter a Claude, ChatGPT or DeepL key first."
+msgstr "Pirma įveskite „Claude“, „ChatGPT“ arba „DeepL“ raktą."
 
 msgid "Translate page"
 msgstr "Versti puslapį"
@@ -214,8 +220,8 @@ msgstr "Tik jūs"
 msgid "Everyone"
 msgstr "Visi"
 
-msgid "Collects the texts of all pages and translates those that have no translation yet. Texts corrected by a person are not changed. This costs money at Claude or DeepL; the monthly limit is in the tab “Automatic translation”. Keep the page open until it ends."
-msgstr "Surenka visų puslapių tekstus ir išverčia tuos, kurie dar neišversti. Žmogaus pataisyti tekstai nekeičiami. Už vertimą moka jūsų „Claude“ arba „DeepL“ paskyra; mėnesio riba nustatoma skirtuke „Automatinis vertimas“. Kol verčiama, neuždarykite puslapio."
+msgid "Collects the texts of all pages and translates those that have no translation yet. Texts corrected by a person are not changed. This costs money at Claude, ChatGPT or DeepL; the monthly limit is in the tab “Automatic translation”. Keep the page open until it ends."
+msgstr "Surenka visų puslapių tekstus ir išverčia tuos, kurie dar neišversti. Žmogaus pataisyti tekstai nekeičiami. Už vertimą moka jūsų „Claude“, „ChatGPT“ arba „DeepL“ paskyra; mėnesio riba nustatoma skirtuke „Automatinis vertimas“. Kol verčiama, neuždarykite puslapio."
 
 msgid "Opens every page once, as a visitor does, and writes down its texts. It translates nothing and costs nothing. Press it after changes in the settings or in the theme."
 msgstr "Vieną kartą atidaro kiekvieną puslapį kaip lankytojas ir užsirašo jo tekstus. Nieko neverčia ir nieko nekainuoja. Paspauskite pakeitę nustatymus arba svetainės temą."
@@ -277,14 +283,17 @@ msgstr "Raktas susieja svetainę su jūsų paskyra pas vertėją. Vertėjui moka
 msgid "When this much is used in a month, automatic translation stops until the next month. Translations that are ready stay. Empty means no limit, so better write a number."
 msgstr "Kai per mėnesį išnaudojama tiek, automatinis vertimas sustoja iki kito mėnesio. Jau išversti tekstai lieka. Tuščias laukas reiškia, kad ribos nėra, todėl geriau įrašykite skaičių."
 
-msgid "The translator that is asked first. Claude takes into account your description, the glossary and the length of titles; DeepL is a classic translator. A language can have its own translator in the tab “Glossary”."
-msgstr "Vertėjas, į kurį kreipiamasi pirmiausia. „Claude“ atsižvelgia į jūsų aprašymą, žodynėlį ir pavadinimų ilgį; „DeepL“ yra įprastas vertėjas. Atskirai kalbai kitą vertėją galima parinkti skirtuke „Žodynėlis“."
+msgid "The translator that is asked first. Claude and ChatGPT take into account your description, the glossary and the length of titles; DeepL is a classic translator. A language can have its own translator in the tab “Glossary”."
+msgstr "Vertėjas, į kurį kreipiamasi pirmiausia. „Claude“ ir „ChatGPT“ atsižvelgia į jūsų aprašymą, žodynėlį ir pavadinimų ilgį; „DeepL“ yra įprastas vertėjas. Atskirai kalbai kitą vertėją galima parinkti skirtuke „Žodynėlis“."
 
-msgid "If the main translator does not answer or its limit is reached, the other one goes on, when its key is entered too. Switch it off if you want all texts from one translator."
+msgid "If the main translator does not answer or its limit is reached, the next one goes on, when its key is entered too. Switch it off if you want all texts from one translator."
 msgstr "Jei pagrindinis vertėjas neatsako arba pasiekta jo riba, darbą tęsia kitas, jei įvestas ir jo raktas. Išjunkite, jei norite, kad visus tekstus verstų vienas vertėjas."
 
 msgid "Sonnet: good quality for most sites. Opus: for difficult texts, about two times more expensive. Haiku: the cheapest, for simple texts."
 msgstr "Sonnet: gera kokybė daugumai svetainių. Opus: sudėtingiems tekstams, maždaug dvigubai brangesnis. Haiku: pigiausias, paprastiems tekstams."
+
+msgid "Sol: good quality for most sites. Astra: the strongest, about four times more expensive. Terra: half the price of Sol. Luna: the cheapest, for simple texts."
+msgstr "Sol: gera kokybė daugumai svetainių. Astra: stipriausias, apie keturis kartus brangesnis. Terra: perpus pigesnis už Sol. Luna: pigiausias, paprastiems tekstams."
 
 msgid "On: a published or changed page is translated by itself in a few minutes, only its new texts. Off: new texts stay in the original language until you press “Translate automatically”."
 msgstr "Įjungta: paskelbtas ar pakeistas puslapis po kelių minučių išverčiamas pats, tik nauji jo tekstai. Išjungta: nauji tekstai lieka originalo kalba, kol nepaspaudžiate „Versti automatiškai“."
@@ -325,8 +334,8 @@ msgstr "Paskutinė puslapio adreso dalis šia kalba. Ją mato lankytojai ir paie
 msgid "Makes addresses from the translated titles for the pages that have none. Nothing changes on the site until you press “Save”."
 msgstr "Iš išverstų pavadinimų sudaro adresus puslapiams, kurie jų dar neturi. Svetainėje niekas nepasikeičia, kol nepaspaudžiate „Išsaugoti“."
 
-msgid "Automatic: translated by Claude or DeepL and not looked at. Checked by a person: written or corrected by hand; automatic translation never changes these."
-msgstr "Automatiniai: išversti „Claude“ arba „DeepL“ ir neperžiūrėti. Patikrinti žmogaus: parašyti ar pataisyti ranka; automatinis vertimas jų niekada nekeičia."
+msgid "Automatic: translated by Claude, ChatGPT or DeepL and not looked at. Checked by a person: written or corrected by hand; automatic translation never changes these."
+msgstr "Automatiniai: išversti „Claude“, „ChatGPT“ arba „DeepL“ ir neperžiūrėti. Patikrinti žmogaus: parašyti ar pataisyti ranka; automatinis vertimas jų niekada nekeičia."
 
 msgid "For a translator who works outside the site: download the file, give it to the translator and upload it back. Translations from the file replace the automatic ones; those checked by a person stay."
 msgstr "Vertėjui, kuris dirba ne svetainėje: atsisiųskite failą, perduokite vertėjui ir įkelkite atgal. Vertimai iš failo pakeičia automatinius; žmogaus patikrinti lieka."
@@ -400,8 +409,8 @@ msgstr "Nustatymų ir žodynėlių kopija kitai svetainei arba prieš didelį pa
 msgid "Returns the settings to how they were after the installation, with the glossaries. Translations are not touched."
 msgstr "Grąžina nustatymus ir žodynėlius į tokią būseną, kokia buvo įdiegus. Vertimai neliečiami."
 
-msgid "Deletes what Claude or DeepL translated into this language, so that you can translate again. Pages of this language are not shown until they are translated, and translating again costs money."
-msgstr "Ištrina tai, ką į šią kalbą išvertė „Claude“ arba „DeepL“, kad galėtumėte versti iš naujo. Kol neišversta, šios kalbos puslapiai nerodomi, o pakartotinis vertimas vėl kainuoja."
+msgid "Deletes what Claude, ChatGPT or DeepL translated into this language, so that you can translate again. Pages of this language are not shown until they are translated, and translating again costs money."
+msgstr "Ištrina tai, ką į šią kalbą išvertė „Claude“, „ChatGPT“ arba „DeepL“, kad galėtumėte versti iš naujo. Kol neišversta, šios kalbos puslapiai nerodomi, o pakartotinis vertimas vėl kainuoja."
 
 msgid "Decides what happens when you delete the plugin in the list of plugins. Deactivating it never deletes anything."
 msgstr "Nustato, kas nutinka ištrynus įskiepį įskiepių sąraše. Įskiepį tik išjungus, niekas neištrinama."
@@ -412,8 +421,8 @@ msgstr "Jūsų svetainės kalbos: kiek išversta ir kas jas mato."
 msgid "How visitors change the language: where the menu is and how it looks."
 msgstr "Kaip lankytojai keičia kalbą: kur yra meniu ir kaip jis atrodo."
 
-msgid "Translation by Claude or DeepL with your own key and your own spending limit."
-msgstr "Vertimas su „Claude“ arba „DeepL“: jūsų raktas ir jūsų išlaidų riba."
+msgid "Translation by Claude, ChatGPT or DeepL with your own key and your own spending limit."
+msgstr "Vertimas su „Claude“, „ChatGPT“ arba „DeepL“: jūsų raktas ir jūsų išlaidų riba."
 
 msgid "Words that the translator must use, and words that it must leave alone."
 msgstr "Žodžiai, kuriuos vertėjas turi vartoti, ir žodžiai, kurių neturi versti."
@@ -439,8 +448,8 @@ msgstr "Šio puslapio apačioje. Iš pradžių ją matote tik jūs."
 msgid "Enter a key"
 msgstr "Įveskite raktą"
 
-msgid "From Claude or DeepL, with a monthly limit. Without a key you can translate by hand."
-msgstr "„Claude“ arba „DeepL“, su mėnesio riba. Be rakto galite versti ranka."
+msgid "From Claude, ChatGPT or DeepL, with a monthly limit. Without a key you can translate by hand."
+msgstr "„Claude“, „ChatGPT“ arba „DeepL“, su mėnesio riba. Be rakto galite versti ranka."
 
 msgid "Translate"
 msgstr "Išverskite"
@@ -694,6 +703,9 @@ msgstr "Sunaudota šį mėnesį: %s"
 msgid "Get a key at platform.claude.com."
 msgstr "Raktą gausite platform.claude.com."
 
+msgid "Get a key at platform.openai.com. A ChatGPT subscription does not include it."
+msgstr "Raktą gausite platform.openai.com. „ChatGPT“ prenumerata jo neapima."
+
 msgid "Get a key at deepl.com (API Free or API Pro)."
 msgstr "Raktą gausite deepl.com (API Free arba API Pro)."
 
@@ -703,11 +715,14 @@ msgstr "%s raktas"
 msgid "Main translator"
 msgstr "Pagrindinis vertėjas"
 
-msgid "use the other one when this one cannot work"
+msgid "use another one when this one cannot work"
 msgstr "naudoti kitą, kai šis negali dirbti"
 
 msgid "Claude model"
 msgstr "Claude modelis"
+
+msgid "ChatGPT model"
+msgstr "ChatGPT modelis"
 
 msgid "New texts"
 msgstr "Nauji tekstai"

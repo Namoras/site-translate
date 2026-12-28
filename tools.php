@@ -24,7 +24,7 @@ function sitr_roles() { $o = []; foreach (wp_roles()->roles as $k => $r) if (!em
 /* ---------- Settings in a file ---------- */
 /** Settings that may go to another site. Keys never do. */
 function sitr_setting_names() {
-    $o = ['source_locale', 'langs', 'off', 'roles', 'types_off', 'skip', 'skip_el', 'js_text', 'sisters', 'keep', 'formal', 'engine', 'engine_lang', 'fallback', 'model', 'auto', 'about', 'limits', 'menu', 'places', 'float', 'detect', 'slug_auto', 'numbers', 'delete_all'];
+    $o = ['source_locale', 'langs', 'off', 'roles', 'types_off', 'skip', 'skip_el', 'js_text', 'sisters', 'keep', 'formal', 'engine', 'engine_lang', 'fallback', 'model', 'model_openai', 'auto', 'about', 'limits', 'menu', 'places', 'float', 'detect', 'slug_auto', 'numbers', 'delete_all'];
     foreach (sitr_langs() as $k => $_) $o[] = 'terms_' . $k;
     return $o;
 }
@@ -38,7 +38,7 @@ function sitr_settings_in($j) {
     $lists = ['off', 'roles', 'types_off', 'formal', 'engine_lang', 'limits', 'menu', 'places']; $late = ['keep', 'formal', 'about', 'limits', 'engine_lang', 'types_off'];
     foreach (sitr_setting_names() as $n) if (array_key_exists($n, $s) && $n !== 'langs') {
         $v = $clean($s[$n]); if (in_array($n, $lists, true) !== is_array($v) && $n !== 'float') continue;
-        if ($n === 'engine' && !isset(SITR_ENGINES[$v]) || $n === 'model' && !isset(SITR_MODELS[$v]) || $n === 'source_locale' && !in_array($v, array_column(SITR_ALL, 1), true)) continue;
+        if ($n === 'engine' && !isset(SITR_ENGINES[$v]) || $n === 'model' && !isset(SITR_MODELS[$v]) || $n === 'model_openai' && !isset(SITR_GPT[$v]) || $n === 'source_locale' && !in_array($v, array_column(SITR_ALL, 1), true)) continue;
         if ($n === 'roles') $v = array_values(array_intersect($v, array_keys(sitr_roles())));
         if ($n === 'off') $v = array_values(array_intersect($v, ['slug', 'seo', 'alt', 'data', 'mail', 'hreflang', 'sitemap']));
         if (is_array($v) && $n === 'float') foreach (['bg', 'text', 'line'] as $c) $v[$c] = sanitize_hex_color((string) ($v[$c] ?? '')) ?: ['bg' => '#ffffff', 'text' => '#222222', 'line' => '#cccccc'][$c];

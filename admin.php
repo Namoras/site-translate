@@ -66,6 +66,7 @@ add_action('admin_post_sitr', function () {
         update_option('sitr_limits', $lim, false);
         if (isset(SITR_ENGINES[$_POST['engine'] ?? ''])) update_option('sitr_engine', $_POST['engine']);
         if (isset(SITR_MODELS[$_POST['model'] ?? ''])) update_option('sitr_model', $_POST['model']);
+        if (isset(SITR_GPT[$_POST['model_openai'] ?? ''])) update_option('sitr_model_openai', $_POST['model_openai']);
         update_option('sitr_fallback', empty($_POST['fallback']) ? 0 : 1); update_option('sitr_auto', empty($_POST['auto']) ? 0 : 1);
         update_option('sitr_about', sanitize_textarea_field(wp_unslash($_POST['about'] ?? '')), false); delete_option('sitr_error'); $to = 'sitr-auto';
     } elseif ($do === 'keep') { update_option('sitr_keep', sanitize_textarea_field(wp_unslash($_POST['keep'] ?? '')), false); $to = 'sitr-glossary&lang=' . sanitize_key($_POST['back'] ?? ''); }

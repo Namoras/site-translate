@@ -1,16 +1,17 @@
 <?php
 /**
- * Automatic translation: Claude and DeepL. One is the main one, the other takes over when the first cannot work.
+ * Automatic translation: Claude, ChatGPT (OpenAI) and DeepL. One is the main one, the next one with a key takes over when the first cannot work.
  * A text is saved only when a real translation came back. After an error or a reached limit it stays untranslated and waits.
- * Keys are kept in this site, or in wp-config.php: define('SITR_CLAUDE_KEY', '...'); define('SITR_DEEPL_KEY', '...');
+ * Keys are kept in this site, or in wp-config.php: define('SITR_CLAUDE_KEY', '...'); define('SITR_OPENAI_KEY', '...'); define('SITR_DEEPL_KEY', '...');
  */
 if (!defined('ABSPATH')) exit;
-const SITR_ENGINES = ['claude' => 'Claude', 'deepl' => 'DeepL'];
+const SITR_ENGINES = ['claude' => 'Claude', 'openai' => 'ChatGPT', 'deepl' => 'DeepL'];
 /* name, USD per million input tokens, USD per million output tokens (price list of December 2026) */
 const SITR_MODELS = ['claude-sonnet-5-6' => ['Claude Sonnet 5.6', 2, 10], 'claude-opus-5-6' => ['Claude Opus 5.6', 4, 20], 'claude-haiku-5-5' => ['Claude Haiku 5.5', .1, .5]];
+const SITR_GPT = ['gpt-6.2-sol' => ['GPT-6.2 Sol', 2, 10], 'gpt-6.3-astra' => ['GPT-6.3 Astra', 8, 40], 'gpt-6.1-terra' => ['GPT-6.1 Terra', 1, 5], 'gpt-6-luna' => ['GPT-6 Luna', .1, .5]];
 
 function sitr_key($engine = '') {
-    if ($engine === '') return sitr_key('claude') !== '' ? sitr_key('claude') : sitr_key('deepl');
+    if ($engine === '') { foreach (SITR_ENGINES as $e => $_) if (sitr_key($e) !== '') return sitr_key($e); return ''; }
     $c = 'SITR_' . strtoupper($engine) . '_KEY';
     if (defined($c)) return (string) constant($c);
     return (string) get_option($engine === 'claude' ? 'sitr_key' : 'sitr_key_' . $engine, '');
@@ -19,11 +20,11 @@ function sitr_key($engine = '') {
 function sitr_order($lang) {
     $l = get_option('sitr_engine_lang', []); $first = $l[$lang] ?? ''; if (!isset(SITR_ENGINES[$first])) $first = (string) get_option('sitr_engine', 'claude');
     $o = [$first]; if (get_option('sitr_fallback', 1)) foreach (SITR_ENGINES as $k => $_) if ($k !== $first) $o[] = $k;
-    if (strtolower(substr(sitr_langs()[$lang]['locale'] ?? '', 0, 2)) === sitr_source()) $o = ['claude']; /* DeepL does not translate English into English */
+    if (strtolower(substr(sitr_langs()[$lang]['locale'] ?? '', 0, 2)) === sitr_source()) $o = array_merge(array_values(array_diff($o, ['deepl'])), array_diff(['claude', 'openai'], $o)); /* DeepL does not translate English into English */
     return array_values(array_filter($o, function ($k) { return isset(SITR_ENGINES[$k]) && sitr_key($k) !== ''; }));
 }
 
-/* ---------- Usage and monthly limits: USD for Claude, characters for DeepL ---------- */
+/* ---------- Usage and monthly limits: USD for Claude and ChatGPT, characters for DeepL ---------- */
 function sitr_use($what, $add) {
     $m = gmdate('Y-m'); $u = get_option('sitr_usage', []); if (!is_array($u)) $u = [];
     foreach ($add as $i => $n) $u[$m][$what][$i] = ($u[$m][$what][$i] ?? 0) + (int) $n;
@@ -32,12 +33,12 @@ function sitr_use($what, $add) {
 function sitr_used($engine, $month = '') {
     $u = (array) (get_option('sitr_usage', [])[$month ?: gmdate('Y-m')] ?? []);
     if ($engine === 'deepl') return (int) ($u['deepl'][0] ?? 0);
-    $s = 0; foreach (SITR_MODELS as $m => $p) $s += (($u[$m][0] ?? 0) * $p[1] + ($u[$m][1] ?? 0) * $p[2]) / 1e6;
+    $s = 0; foreach ($engine === 'openai' ? SITR_GPT : SITR_MODELS as $m => $p) $s += (($u[$m][0] ?? 0) * $p[1] + ($u[$m][1] ?? 0) * $p[2]) / 1e6;
     return $s;
 }
 function sitr_limit($engine) { return (float) (get_option('sitr_limits', [])[$engine] ?? 0); }
 
-/* ---------- Claude ---------- */
+/* ---------- Claude and ChatGPT: the same rules and the same form of the answer ---------- */
 /** Words that stay as they are in every language. */
 function sitr_keep_words() { return array_values(array_unique(array_filter(array_map('trim', preg_split('/\R/', (string) get_option('sitr_keep', '')))))); }
 function sitr_prompt($lang) {
@@ -57,20 +58,45 @@ function sitr_prompt($lang) {
 }
 function sitr_with_claude($lang, array $texts, array $max_len = []) {
     $max = sitr_limit('claude'); if ($max > 0 && sitr_used('claude') >= $max) return new WP_Error('sitr_limit', __('Claude: the monthly limit is reached.', 'site-translate'));
-    $in = []; foreach ($texts as $n => $t) $in[] = ['id' => $n + 1, 'text' => $t] + (isset($max_len[$n]) ? ['max' => $max_len[$n]] : []);
     $model = (string) get_option('sitr_model', 'claude-sonnet-5-6'); if (!isset(SITR_MODELS[$model])) $model = 'claude-sonnet-5-6';
-    $item = ['type' => 'object', 'additionalProperties' => false, 'required' => ['id', 'text'], 'properties' => ['id' => ['type' => 'integer'], 'text' => ['type' => 'string']]];
     $a = wp_remote_post('https://api.anthropic.com/v1/messages', ['timeout' => 110, 'headers' => ['content-type' => 'application/json', 'x-api-key' => sitr_key('claude'), 'anthropic-version' => '2023-06-01'], 'body' => wp_json_encode([
         'model' => $model, 'max_tokens' => 32000, 'system' => sitr_prompt($lang),
-        'messages' => [['role' => 'user', 'content' => wp_json_encode($in, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)]],
-        'output_config' => ['format' => ['type' => 'json_schema', 'schema' => ['type' => 'object', 'additionalProperties' => false, 'required' => ['items'], 'properties' => ['items' => ['type' => 'array', 'items' => $item]]]]],
+        'messages' => [['role' => 'user', 'content' => sitr_ask($texts, $max_len)]],
+        'output_config' => ['format' => ['type' => 'json_schema', 'schema' => sitr_schema()]],
     ])]);
     if (is_wp_error($a)) return $a;
     $j = json_decode(wp_remote_retrieve_body($a), true); $code = (int) wp_remote_retrieve_response_code($a);
     if ($code !== 200) return new WP_Error('sitr_api', 'Claude (' . $code . '): ' . sanitize_text_field($j['error']['message'] ?? ''));
     sitr_use($model, [$j['usage']['input_tokens'] ?? 0, $j['usage']['output_tokens'] ?? 0]);
     $t = ''; foreach ((array) ($j['content'] ?? []) as $b) if (($b['type'] ?? '') === 'text') $t = $b['text'];
-    $x = json_decode($t, true); if (!is_array($x)) return new WP_Error('sitr_api', __('Claude: the answer is not complete.', 'site-translate'));
+    return sitr_answer($t) ?? new WP_Error('sitr_api', __('Claude: the answer is not complete.', 'site-translate'));
+}
+function sitr_with_openai($lang, array $texts, array $max_len = []) {
+    $max = sitr_limit('openai'); if ($max > 0 && sitr_used('openai') >= $max) return new WP_Error('sitr_limit', __('ChatGPT: the monthly limit is reached.', 'site-translate'));
+    $model = (string) get_option('sitr_model_openai', 'gpt-6.2-sol'); if (!isset(SITR_GPT[$model])) $model = 'gpt-6.2-sol';
+    $body = ['model' => $model, 'max_output_tokens' => 32000, 'store' => false, 'reasoning' => ['effort' => 'low'], 'instructions' => sitr_prompt($lang), 'input' => sitr_ask($texts, $max_len),
+        'text' => ['format' => ['type' => 'json_schema', 'name' => 'translations', 'strict' => true, 'schema' => sitr_schema()]]];
+    $send = function ($body) { return wp_remote_post('https://api.openai.com/v1/responses', ['timeout' => 110, 'headers' => ['Content-Type' => 'application/json', 'Authorization' => 'Bearer ' . sitr_key('openai')], 'body' => wp_json_encode($body)]); };
+    $a = $send($body);
+    if ((int) wp_remote_retrieve_response_code($a) === 400 && strpos(wp_remote_retrieve_body($a), 'reasoning') !== false) { unset($body['reasoning']); $a = $send($body); } /* a model without this setting */
+    if (is_wp_error($a)) return $a;
+    $j = json_decode(wp_remote_retrieve_body($a), true); $code = (int) wp_remote_retrieve_response_code($a);
+    if ($code !== 200) return new WP_Error('sitr_api', 'ChatGPT (' . $code . '): ' . sanitize_text_field($j['error']['message'] ?? ''));
+    sitr_use($model, [$j['usage']['input_tokens'] ?? 0, $j['usage']['output_tokens'] ?? 0]);
+    $t = ''; foreach ((array) ($j['output'] ?? []) as $o) if (($o['type'] ?? '') === 'message') foreach ((array) ($o['content'] ?? []) as $b) if (($b['type'] ?? '') === 'output_text') $t .= $b['text'];
+    return sitr_answer($t) ?? new WP_Error('sitr_api', __('ChatGPT: the answer is not complete.', 'site-translate'));
+}
+function sitr_ask(array $texts, array $max_len) {
+    $in = []; foreach ($texts as $n => $t) $in[] = ['id' => $n + 1, 'text' => $t] + (isset($max_len[$n]) ? ['max' => $max_len[$n]] : []);
+    return wp_json_encode($in, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+}
+function sitr_schema() {
+    $item = ['type' => 'object', 'additionalProperties' => false, 'required' => ['id', 'text'], 'properties' => ['id' => ['type' => 'integer'], 'text' => ['type' => 'string']]];
+    return ['type' => 'object', 'additionalProperties' => false, 'required' => ['items'], 'properties' => ['items' => ['type' => 'array', 'items' => $item]]];
+}
+/** [number of the text => translation], or null when the answer was cut off. */
+function sitr_answer($t) {
+    $x = json_decode($t, true); if (!is_array($x)) return null;
     $got = []; foreach ((array) ($x['items'] ?? []) as $i) if (isset($i['id'], $i['text'])) $got[(int) $i['id'] - 1] = (string) $i['text'];
     return $got;
 }
@@ -140,7 +166,7 @@ function sitr_left($lang) { global $wpdb; return (int) $wpdb->get_var($wpdb->pre
 /** Translates one group of missing texts. Returns ['done' => n, 'left' => n, 'bad' => n] or an error, and then nothing was changed. */
 function sitr_auto($lang) {
     global $wpdb; $order = sitr_order($lang);
-    if (!$order) return new WP_Error('sitr', __('Enter a Claude or DeepL key first.', 'site-translate'));
+    if (!$order) return new WP_Error('sitr', __('Enter a Claude, ChatGPT or DeepL key first.', 'site-translate'));
     $rows = []; $len = 0;
     foreach ($wpdb->get_results($wpdb->prepare('SELECT hash, src FROM ' . sitr_tbl() . " WHERE lang = %s AND dst = '' AND st < 9 ORDER BY st, upd, hash LIMIT 60", $lang)) as $r) { if ($rows && $len + strlen($r->src) > 7000) break; $rows[] = $r; $len += strlen($r->src); }
     if (!$rows) return ['done' => 0, 'left' => 0, 'bad' => 0];
