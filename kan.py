@@ -139,4 +139,97 @@ Ao escolher um presente entre os nossos [mais vendidos], está a escolher qualid
 Обираючи подарунок серед наших [бестселерів], ви обираєте якість і стиль.
 Kad odaberete poklon među našim [najprodavanijim proizvodima], birate kvalitetu i stil.
 Rinkdamiesi dovaną iš mūsų [populiariausių prekių], renkatės kokybę ir stilių.''')
+
+K['Sew-on, iron-on or hook backing.']=m("""Sew-on, iron-on or hook backing.
+Zum Aufnähen, Aufbügeln oder mit Klettverschluss.
+À coudre, thermocollant ou à fixer par velcro.
+Para coser, para planchar o con cierre autoadherente.
+Da cucire, termoadesiva o con chiusura a strappo.
+Opnaaibaar, opstrijkbaar of met klittenband.
+Do przyszycia, do naprasowania lub z rzepem.
+K našití, nažehlení nebo se suchým zipem.
+Na prišitie, nažehlenie alebo so suchým zipsom.
+Til påsyning, påstrygning eller med burrebånd.
+Att sy fast, stryka på eller fästa med kardborre.
+Ommeltava, silitettävä tai tarranauhalla kiinnitettävä.
+Õmmeldav, triigitav või takjakinnitusega.
+Piešujams, uzgludināms vai ar līplenti.
+Felvarrható, felvasalható vagy tépőzáras.
+De cusut, de călcat sau cu scai.
+За зашиване, за залепване с ютия или с велкро.
+Για ράψιμο, σιδέρωμα ή με βέλκρο.
+Za prišitje, za likanje ali z ježkom.
+Para coser, passar a ferro ou com fecho de contacto.
+Пришивна, термоклейова або на липучці.
+Za prišivanje, za glačanje ili s čičkom.
+Prisiuvamas, prilyginamas arba su lipuku.""")
+K['3 backing options.']=m("""3 backing options.
+3 Befestigungsarten.
+3 types de fixation.
+3 opciones de fijación.
+3 tipi di fissaggio.
+3 bevestigingsopties.
+3 rodzaje mocowania.
+3 způsoby upevnění.
+3 spôsoby upevnenia.
+3 fastgørelsesmuligheder.
+3 fästalternativ.
+3 kiinnitysvaihtoehtoa.
+3 kinnitusviisi.
+3 stiprinājuma veidi.
+3 rögzítési mód.
+3 variante de prindere.
+3 начина на закрепване.
+3 τρόποι στερέωσης.
+3 načini pritrditve.
+3 opções de fixação.
+3 варіанти кріплення.
+3 načina pričvršćivanja.
+3 tvirtinimo būdai.""")
+K['Perfect for jackets, bags and hats.']=m("""Perfect for jackets, bags and hats.
+Perfekt für Jacken, Taschen und Mützen.
+Parfait pour vestes, sacs et casquettes.
+Perfecto para chaquetas, bolsos y gorras.
+Ideale per giacche, borse e cappelli.
+Perfect voor jassen, tassen en petten.
+Idealny dodatek do kurtek, toreb i czapek.
+Skvělý doplněk na bundy, tašky a čepice.
+Skvelý doplnok na bundy, tašky a čiapky.
+Perfekt til jakker, tasker og kasketter.
+Perfekt för jackor, väskor och mössor.
+Sopii takkeihin, laukkuihin ja hattuihin.
+Sobib jakile, kotile ja mütsile.
+Lieliski piemērots jakām, somām un cepurēm.
+Tökéletes dzsekire, táskára és sapkára.
+Ideal pentru jachete, genți și șepci.
+Чудесен аксесоар за якета, чанти и шапки.
+Ιδανικό αξεσουάρ για μπουφάν, τσάντες και καπέλα.
+Odličen dodatek za jakne, torbe in kape.
+Ideal para casacos, malas e chapéus.
+Чудовий аксесуар для курток, сумок і шапок.
+Savršen dodatak za jakne, torbe i kape.
+Puikiai tinka prie striukės, rankinės ar kepurės.""")
+K['A cute small gift.']=m("""A cute small gift.
+Ein süßes kleines Geschenk.
+Un joli petit cadeau.
+Un regalito encantador.
+Un piccolo regalo carino.
+Een leuk klein cadeautje.
+Uroczy mały prezent.
+Roztomilý malý dárek.
+Roztomilý malý darček.
+En sød lille gave.
+En söt liten present.
+Suloinen pieni lahja.
+Armas väike kingitus.
+Mīļa, neliela dāvana.
+Aranyos kis ajándék.
+Un cadou mic și drăguț.
+Сладък малък подарък.
+Ένα χαριτωμένο μικρό δώρο.
+Prikupno majhno darilo.
+Um presentinho giro.
+Милий маленький подарунок.
+Simpatičan mali poklon.
+Miela maža dovana.""")
 json.dump(K,open('kan.json','w'),ensure_ascii=False)
