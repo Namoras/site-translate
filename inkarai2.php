@@ -1,0 +1,11 @@
+<?php global $wpdb; $T=sitr_tbl(); $n=0; $O=[]; $f=fopen(getenv('HOME').'/atsargine-kabinam-lt/pries-inkarai.jsonl','a');
+$P=['el'=>['~Αυτή η \{(\d)\}Αυτή η ~u'=>'{$1}Αυτή η ','~τη συλλογή \{(\d)\}τη συλλογή~u'=>'{$1}τη συλλογή'],
+'pl'=>['~(Szukasz \{1\})(drobne )?prezenty (urodzinowe|świąteczne)~u'=>'$1$2prezentów $3','~(Szukasz \{1\}prezentów) urodzinowe~u'=>'$1 urodzinowych','~(Szukasz \{1\}prezentów) świąteczne~u'=>'$1 świątecznych','~Szukasz \{1\}drobne prezenty~u'=>'Szukasz {1}drobnych prezentów','~Szukasz \{1\}prezenty~u'=>'Szukasz {1}prezentów','~Szukasz \{1\}pomysły~u'=>'Szukasz {1}pomysłów'],
+'hr'=>['~Tražite li \{1\}[Pp]okloni~u'=>'Tražite li {1}poklone','~Tražite li \{1\}rođendanski pokloni~u'=>'Tražite li {1}rođendanske poklone','~Tražite li \{1\}[Bb]ožićni pokloni~u'=>'Tražite li {1}božićne poklone','~Tražite li \{1\}darovi~u'=>'Tražite li {1}darove','~Ovaj\. \{1\}Privjesak~u'=>'Ovaj {1}privjesak'],
+'hu'=>['~Keresel \{1\}(születésnapi ajándék|karácsonyi apró ajándék|ajándék)ok\b~u'=>'Keresel {1}$1ot','~Keresel \{1\}ajándékötlet ~u'=>'Keresel {1}ajándékötletet '],
+'et'=>['~Otsite \{1\}(kingitus|sünnipäevakingitus|jõulukingitus)ed~u'=>'Otsite {1}$1i'],
+'fi'=>['~Etsitkö \{1\}(lahj|syntymäpäivälahj|joululahj)at~u'=>'Etsitkö {1}$1oja'],
+'sk'=>['~oteja~u'=>'otca'],'cs'=>['~Tento \{1\}klíčenka~u'=>'Tato {1}klíčenka'],'bg'=>['~Това \{(\d)\}ключодържател~u'=>'Този {$1}ключодържател'],'de'=>['~Diese \{1\}You~u'=>'Dieser {1}You']];
+foreach($P as $l=>$p) foreach($wpdb->get_results($wpdb->prepare("select lang,src,dst from $T where lang=%s and dst like '%%{1}%%'",$l)) as $r){ $d=preg_replace(array_keys($p),array_values($p),$r->dst); if($d===$r->dst||!sitr_same_tags($r->src,$d)) continue; fwrite($f,json_encode($r,JSON_UNESCAPED_UNICODE)."\n"); if(sitr_save($l,$r->src,$d,2)) $n++; }
+$R=[]; foreach($wpdb->get_results("select lang,src,dst from $T where lang<>'ru' and src regexp '(Ieškote|Ieškai|ieškote|ieškai|Renki|Renkate) [^{]{0,25}[{]1[}]' and src not like 'Ieškote {1}%'") as $r) $R[md5($r->src)]['src']=$r->src and $R[md5($r->src)][$r->lang]=mb_substr($r->dst,0,280);
+file_put_contents(ABSPATH.'wp-content/uploads/zz-ilgiai.json',json_encode(array_values($R),JSON_UNESCAPED_UNICODE)); echo "$n ".count($R)."\n";
