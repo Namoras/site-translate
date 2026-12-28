@@ -3,7 +3,7 @@ Tags: translation, multilingual, translate, language, hreflang
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.21.0
+Stable tag: 1.21.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -42,6 +42,9 @@ If you enter an address in “Languages on another site” and WooCommerce is ac
 4. Check the pages and press "Show to everyone".
 
 == Changelog ==
+
+= 1.21.1 =
+* Moving from TranslatePress: a site with only one language, whose addresses begin with that language (/lt/), can be moved too. All its addresses stay.
 
 = 1.21.0 =
 * Languages on another site (example.lt, example.it, example.fr): from a product the menu leads to the same product there. Products are matched by SKU; the list is read once a day from the public WooCommerce list of that site, which does not need the plugin.
