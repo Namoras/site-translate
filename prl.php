@@ -1,0 +1,13 @@
+<?php // prielinksnių ir giminės taisymai: hr s→sa, sl z/s, sk s→so, zo→z, cs s→se, pl z→ze; sk/cs giminė prie „odznak“; hr „pineta“
+global $wpdb; $go=($args[0]??'')==='go'; $T=sitr_tbl(); $s=basename(dirname(ABSPATH)); $bk=fopen(getenv('HOME')."/atsargine-".str_replace('.','-',$s)."/pries-prl.jsonl",'a'); $n=[]; $o=[];
+$q='((?:\{\d+\})?["„“«»‘’\'(]?)'; $b='(?<![\p{L}\p{N}\'’&.-])';
+$R=['hr'=>["/{$b}s $q(?=[sšzž]\p{L})/u"=>'sa $1',"/{$b}S $q(?=[sšzž]\p{L})/u"=>'Sa $1','/pinetu od emajla/u'=>'emajliranu značku','/pineta od emajla/u'=>'emajlirana značka','/pinet(a|u|e|i|om)(?!\p{L})/u'=>fn($m)=>['a'=>'značka','u'=>'značku','e'=>'značke','i'=>'znački','om'=>'značkom'][$m[1]]],
+'sl'=>["/{$b}z $q(?=[ptksšcčfh]\p{L})/u"=>'s $1',"/{$b}Z $q(?=[ptksšcčfh]\p{L})/u"=>'S $1',"/{$b}s $q(?=[abdegijlmnoruvzž]\p{L})/u"=>'z $1'],
+'sk'=>["/{$b}s $q(?=[sšzž]\p{L})/u"=>'so $1',"/{$b}zo $q(?=[abcčdefghijklmnoprtuv]\p{L})/u"=>'z $1',"/{$b}Zo $q(?=[abcčdefghijklmnoprtuv]\p{L})/u"=>'Z $1',
+ '/((?:\p{L}+(?:u|ú|iu)\s+)+)((?:smaltovaný\s+)?odznak)(?!\p{L})/u'=>function($m){ $w=preg_split('/\s+/u',trim($m[1])); $z=['našu'=>'náš','túto'=>'tento','tú'=>'ten','svoju'=>'svoj','vašu'=>'váš','jednu'=>'jeden']; foreach($w as &$v){ $k=mb_strtolower($v); if(isset($z[$k])) $v=$z[$k]; elseif(preg_match('/(ej)?šiu$/u',$v)) $v=preg_replace('/šiu$/u','ší',$v); elseif(preg_match('/ú$/u',$v)) $v=preg_replace('/ú$/u','ý',$v); else return $m[0]; } return implode(' ',$w).' '.$m[2]; }],
+'cs'=>["/{$b}s $q(?=[sšzž]\p{L})/u"=>'se $1','/(\p{L}+ou )odznáčku(?!\p{L})/u'=>'$1brož','/(\p{L}+ou )odznak(?!\p{L})/u'=>'$1brož'],
+'pl'=>["/{$b}z $q(?=(?:s|ś|z|ź|ż|sz)[bcćdfghjklłmnńprstwz]\p{L})(?!$q(?:sz|si|zi)[aeiouyąęó])/u"=>'ze $1']];
+foreach($R as $l=>$r){ if(!isset(sitr_langs()[$l])&&!in_array($l,sitr_langs(),true)) continue; $sm=[]; foreach($wpdb->get_results($wpdb->prepare("select src,dst from $T where lang=%s and char_length(dst)>8",$l)) as $x){ if(preg_match('#^https?:|^/#',$x->dst)) continue; $d=$x->dst; foreach($r as $p=>$v) $d=is_string($v)?preg_replace($p,$v,$d):preg_replace_callback($p,$v,$d); if($d===null||$d===$x->dst||!sitr_same_tags($x->dst,$d)) continue; $n[$l]=($n[$l]??0)+1;
+ $A=explode(' ',$x->dst); $B=explode(' ',$d); if(count($A)===count($B)) foreach($A as $i=>$w) if($w!==$B[$i]){ $k=$w.' '.($A[$i+1]??'').' → '.$B[$i].' '.($B[$i+1]??''); $sm[$k]=($sm[$k]??0)+1; }
+ if($go){ fwrite($bk,json_encode([$l,$x->src,$x->dst],JSON_UNESCAPED_UNICODE)."\n"); sitr_save($l,$x->src,$d,2); } } arsort($sm); foreach(array_slice($sm,0,90) as $k=>$c) $o[]="$l $c $k"; }
+file_put_contents(ABSPATH.'wp-content/uploads/zz-prl.json',json_encode($o,JSON_UNESCAPED_UNICODE)); echo "$s ".json_encode($n)."\n";
