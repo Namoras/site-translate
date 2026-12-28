@@ -101,9 +101,10 @@ s|Hochwertiges Weichemaille=>Hochwertige Weichemaille
 s|Hochwertiges schwarzes Emaille=>Hochwertige schwarze Emaille
 s|schwarzem Emaille.=>schwarzer Emaille.
 s|{/2} das leise=>{/2}, das leise
-r|/“([^”„]*)”/u=>„$1“
+r|/(?<![\p{L}\p{P}])“([^”„“]*)”/u=>„$1“
 r|/\{1\}Roter Herz-Aufnäher\{\/1\} ist/u=>Der {1}rote Herz-Aufnäher{/1} ist
 r|/\{1\}Sarkastischer Smiley-Aufnäher\{\/1\} ist/u=>Der {1}sarkastische Smiley-Aufnäher{/1} ist
 r|/\{1\}Im Dunkeln leuchtender Geister-Aufnäher\{\/1\} ist/u=>Der {1}im Dunkeln leuchtende Geister-Aufnäher{/1} ist
 r|/(?<!Der |Die |Das |Ein |A )\{1\}([^{}]*(?:Aufnäher|Patch|aufnäher)[^{}]*)\{\/1\} – dieser Aufnäher /u=>Der {1}$1{/1} 
 r|/(?<!Der |Die |Das |Ein |A )\{1\}([^{}]*(?:Aufnäher|Patch|aufnäher)[^{}]*)\{\/1\} ist ein/u=>Der {1}$1{/1} ist ein
+r|/Wähle (?=\{)/u=>Wählen Sie 
