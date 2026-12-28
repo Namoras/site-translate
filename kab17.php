@@ -1,0 +1,4 @@
+<?php global $wpdb; $n=0; $s='Kosmosas | Kabinam'; $o=get_option('wpseo_taxonomy_meta')?:[]; $o['product_tag'][129]['wpseo_title']=$s; update_option('wpseo_taxonomy_meta',$o); $wpdb->query($wpdb->prepare("update {$wpdb->prefix}yoast_indexable set title=%s where object_type='term' and object_id=129",$s));
+wp_update_term(129,'product_tag',['name'=>'Kosmosas','slug'=>'space']);
+foreach(['eng'=>'Space','de'=>'Weltraum','fr'=>'Espace','es'=>'Espacio','uk'=>'Космос','cs'=>'Vesmír','hr'=>'Svemir','nl'=>'Ruimte','et'=>'Kosmos','lv'=>'Kosmoss','pl'=>'Kosmos','it'=>'Spazio','pt'=>'Espaço','sl'=>'Vesolje','sv'=>'Rymden','ro'=>'Spațiu cosmic','bg'=>'Космос','da'=>'Rummet','fi'=>'Avaruus','el'=>'Διάστημα','hu'=>'Világűr','sk'=>'Vesmír'] as $l=>$w){ $n+=(int)sitr_save($l,'Kosmosas',$w,2)+(int)sitr_save($l,$s,"$w | Kabinam",2); }
+foreach(glob(ABSPATH.'wp-content/uploads/zz-*') as $x) echo basename($x),' '; echo "$n\n";
