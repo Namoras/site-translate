@@ -1,0 +1,5 @@
+<?php // sakiniai su sugadintais žodžiais (ctx.txt): kalba<TAB>žodžiai; tik skaito
+global $wpdb; $T=sitr_tbl(); $h=parse_url(home_url(),PHP_URL_HOST); $o=[]; $dec=fn($s)=>html_entity_decode($s,ENT_QUOTES|ENT_HTML5,'UTF-8');
+foreach(file(__DIR__.'/ctx.txt',FILE_IGNORE_NEW_LINES) as $x){ if(!strpos($x,"\t")) continue; [$l,$w]=explode("\t",$x,2); $re='/(?<!\p{L})(?:'.implode('|',array_map(fn($a)=>str_replace(['\*'],['\p{L}*'],preg_quote($a,'/')),preg_split('/\s+/u',trim($w)))).')(?!\p{L})/u';
+ foreach($wpdb->get_results($wpdb->prepare("select src,dst from $T where lang=%s and dst<>''",$l)) as $r){ $d=$dec($r->dst); if(!preg_match_all($re,$d,$m)) continue; $S=preg_split('/(?<=[.!?…])\s+/u',$d); $q=preg_split('/(?<=[.!?…])\s+/u',$dec($r->src)); $eq=count($S)===count($q); foreach($S as $i=>$s) if(preg_match($re,$s)){ $k="$l|$s"; if(isset($o[$k])){ $o[$k][3]++; continue; } $o[$k]=[$l,$s,$eq?$q[$i]:mb_substr($dec($r->src),0,220),1]; } } }
+$o=array_values($o); file_put_contents(ABSPATH.'wp-content/uploads/zz-ctx.json',json_encode($o,JSON_UNESCAPED_UNICODE)); $c=[]; foreach($o as $r) $c[$r[0]]=($c[$r[0]]??0)+1; echo "$h ".json_encode($c)."\n";
