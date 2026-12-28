@@ -42,6 +42,7 @@ You pay the service directly, by its own prices.
 == Changelog ==
 
 = 1.20.0 =
+* Statistics: a visitor whom the site opened in his language is counted by the address that he came from (Google, ChatGPT…), not as a visit from the site itself.
 * Language menu: “Languages on another site”. A shop with its Lithuanian version at another address has all languages in one menu, on both sites. A site without translations of its own can have the menu too. Filter `sitr_out_url` for leading to the same product.
 
 = 1.19.6 =

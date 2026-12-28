@@ -89,6 +89,10 @@ add_action('wp_head', function () {
     foreach ($o as $k => $u) echo '<link rel="alternate" hreflang="' . esc_attr($k === sitr_source() ? $k : sitr_code($k)) . '" href="' . esc_url($u) . "\" data-sitr-keep>\n";
     echo '<link rel="alternate" hreflang="x-default" href="' . esc_url($o[sitr_source()]) . "\" data-sitr-keep>\n";
 }, 2);
+/** After that opening the page before is this site itself. Statistics (Google Analytics and others) would count the visitor as one who was here already, so the page gives them the address that he really came from. */
+add_action('wp_head', function () {
+    if (get_option('sitr_detect') && !sitr_can()) echo '<script data-no-optimize="1" data-no-defer="1">(function(){try{var r=sessionStorage.getItem("sitr-ref");if(r===null)return;sessionStorage.removeItem("sitr-ref");r=JSON.parse(r);if(r[1]===location.pathname)Object.defineProperty(document,"referrer",{configurable:true,get:function(){return r[0]}})}catch(e){}})()</script>' . "\n";
+}, 0);
 /**
  * Opens the site in the language of the visitor (setting, off by default). The language of the browser is used and not the country: a German in Lithuania reads German, and search engines keep seeing every page.
  * It works only for a visitor who comes to a page in the original language from outside. A language chosen in the menu always wins.
@@ -96,7 +100,7 @@ add_action('wp_head', function () {
 add_action('wp_head', function () {
     if (!get_option('sitr_detect') || sitr_lang() !== '' || sitr_own_lang() !== '' || sitr_can()) return;
     $v = sitr_versions(); $to = []; foreach ($v as $k => $u) if ($k !== sitr_source()) $to[$k] = [sitr_code($k), $u]; if (!$to) return;
-    echo '<script>(function(s,v,z){try{if(document.referrer&&new URL(document.referrer).host===location.host)return;if(/bot|crawl|spider|slurp|inspection|lighthouse/i.test(navigator.userAgent))return;var c=null;try{c=localStorage.getItem("sitr-lang")}catch(x){}var go=function(k){location.replace(v[k][1]+location.search+location.hash)};if(c){if(v[c])go(c);return}var l=navigator.languages||[navigator.language||""];for(var i=0;i<l.length;i++){var x=l[i].toLowerCase(),b=x.split("-")[0];if(b==="nb"||b==="nn")b="no";if(b===s){for(var q in v)if(i===0&&v[q][0]===x&&(!z[q]||z[q].indexOf(Intl.DateTimeFormat().resolvedOptions().timeZone)>-1)){go(q);return}return}for(var k in v)if(v[k][0]===x){go(k);return}for(k in v){var y=v[k][0].split("-")[0];if((y==="nb"?"no":y)===b){go(k);return}}}}catch(e){}})(' . wp_json_encode(sitr_source()) . ',' . wp_json_encode($to, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) . ',' . wp_json_encode((object) sitr_zones(), JSON_UNESCAPED_SLASHES) . ")</script>\n";
+    echo '<script>(function(s,v,z){try{if(document.referrer&&new URL(document.referrer).host===location.host)return;if(/bot|crawl|spider|slurp|inspection|lighthouse/i.test(navigator.userAgent))return;var c=null;try{c=localStorage.getItem("sitr-lang")}catch(x){}var go=function(k){try{sessionStorage.setItem("sitr-ref",JSON.stringify([document.referrer,new URL(v[k][1],location.href).pathname]))}catch(x){}location.replace(v[k][1]+location.search+location.hash)};if(c){if(v[c])go(c);return}var l=navigator.languages||[navigator.language||""];for(var i=0;i<l.length;i++){var x=l[i].toLowerCase(),b=x.split("-")[0];if(b==="nb"||b==="nn")b="no";if(b===s){for(var q in v)if(i===0&&v[q][0]===x&&(!z[q]||z[q].indexOf(Intl.DateTimeFormat().resolvedOptions().timeZone)>-1)){go(q);return}return}for(var k in v)if(v[k][0]===x){go(k);return}for(k in v){var y=v[k][0].split("-")[0];if((y==="nb"?"no":y)===b){go(k);return}}}}catch(e){}})(' . wp_json_encode(sitr_source()) . ',' . wp_json_encode($to, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) . ',' . wp_json_encode((object) sitr_zones(), JSON_UNESCAPED_SLASHES) . ")</script>\n";
 }, 1);
 
 /** Texts that scripts write into the page; the owner lists them in the settings, one in a line. */
