@@ -77,7 +77,8 @@ function sitr_move_menu() {
 /** Shows the languages and switches TranslatePress off. If a language does not open, everything goes back by itself. */
 function sitr_move_go() {
     if (is_multisite()) return new WP_Error('sitr', __('On a network of sites deactivate TranslatePress by hand.', 'site-translate'));
-    $off = sitr_move_plugins(); $show = sitr_move_shown(); if (!$off || !$show) return new WP_Error('sitr', __('TranslatePress is not active or shows no languages.', 'site-translate'));
+    $off = sitr_move_plugins(); if ($off && !sitr_trp_langs()) sitr_trp_add(); /* a site in one language whose addresses begin with /lt/: only that part is kept */
+    $show = sitr_move_shown(); if (!$off || !$show && sitr_prefix() === '') return new WP_Error('sitr', __('TranslatePress is not active or shows no languages.', 'site-translate'));
     $look = ['float' => get_option('sitr_float'), 'menu' => get_option('sitr_menu')]; /* a menu that the owner has already placed is left as it is */
     if (sitr_float()['on'] === '' && sitr_menu()['place'] === '' && !array_filter(array_column(sitr_places(), 'on'))) { update_option('sitr_menu', sitr_move_menu()); update_option('sitr_float', sitr_move_float()); }
     $was = $l = sitr_langs(true); foreach ($show as $k) { $l[$k]['public'] = 1; $l[$k]['keep'] = 1; }
@@ -87,7 +88,7 @@ function sitr_move_go() {
     /* Yoast remembers the address of a page as it was when somebody opened it first: with TranslatePress it may be /eng/x/ or /et/x/. Emptied, it is made again. */
     if (function_exists('YoastSEO')) try { YoastSEO()->helpers->indexable->reset_permalink_indexables(); } catch (Throwable $e) { unset($e); }
     sitr_move_flush(); $bad = [];
-    foreach ($show as $k) { $x = sitr_move_get(sitr_address('/', $k)); if (is_wp_error($x) || wp_remote_retrieve_response_code($x) !== 200) $bad[] = $k; }
+    foreach ($show ?: [''] as $k) { $x = sitr_move_get($k === '' ? sitr_site('/' . sitr_prefix() . '/') : sitr_address('/', $k)); if (is_wp_error($x) || wp_remote_retrieve_response_code($x) !== 200) $bad[] = $k ?: sitr_prefix(); }
     if ($bad) { sitr_move_back(); /* translators: %s: languages */ return new WP_Error('sitr', sprintf(__('These languages did not open, so TranslatePress was switched on again: %s', 'site-translate'), implode(', ', $bad))); }
     foreach ($show as $k) do_action('sitr_changed', $k);
     return ['langs' => $show, 'plugins' => $off];
