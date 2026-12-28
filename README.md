@@ -4,7 +4,7 @@ A free WordPress plugin that translates the whole site. Every language has its o
 
 There is no paid version. You pay only the translation service, with your own key. All translations stay in your database.
 
-> **Early version.** Used on three live sites so far. Automatic translation was tested with real keys of Claude and DeepL; ChatGPT was not tested with a real key yet. Make a backup and try it on a copy of your site first.
+> **Early version.** Used on four live sites so far. Automatic translation was tested with real keys of Claude and DeepL; ChatGPT was not tested with a real key yet. Make a backup and try it on a copy of your site first.
 
 ## What it does
 
