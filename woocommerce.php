@@ -91,6 +91,8 @@ function sitr_shop_word($s, $L) {
     return $s;
 }
 foreach (['error', 'success', 'notice'] as $f) add_filter('woocommerce_add_' . $f, function ($x) { $L = sitr_shop_lang(); if ($L === '' || !is_string($x)) return $x; $GLOBALS['sitr_notice'] = 1; $x = sitr_piece($x, $L); unset($GLOBALS['sitr_notice']); return $x; }, 99);
+/* The browser keeps the small cart of the header: every language its own, or the Polish page gets the German one with links to the German cart */
+foreach (['fragment_name', 'hash_key'] as $f) add_filter('woocommerce_cart_' . $f, function ($x) { $L = sitr_lang(); return $L !== '' ? $x . '_' . $L : $x; });
 add_filter('woocommerce_update_order_review_fragments', function ($f) { $L = sitr_shop_lang(); if ($L !== '' && is_array($f)) foreach ($f as $k => $h) $f[$k] = sitr_piece($h, $L); return $f; }, 99);
 add_filter('gettext_woocommerce', function ($t, $s) { return $s === 'The following problems were found:' && ($L = sitr_shop_lang()) !== '' ? sitr_t($t, $L) : $t; }, 99, 2);
 /* Names of the address fields: a script changes them for every country */
