@@ -92,7 +92,7 @@ s2=rychlé řešení
 s3=na výstroj se suchým zipem
 see=Podívejte se také na
 key=klíčenky na
-cart=přidejte ji do košíku ještě dnes!
+cart=přidejte do košíku ještě dnes!
 @hr
 p1=Dobro se slaže uz
 p2=Više dizajna
