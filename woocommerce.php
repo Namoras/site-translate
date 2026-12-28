@@ -64,14 +64,18 @@ function sitr_shop_lang() { return sitr_lang() ?: (wp_doing_ajax() || isset($_GE
 /* Sentences with a name or a number in them. They are looked for only where the shop speaks with one customer: other pages are scanned whole. */
 add_filter('sitr_missing', function ($o, $miss, $L) {
     static $all = [], $deep = 0;
-    if ($deep > 1 || !(wp_doing_ajax() || isset($_GET['wc-ajax']) || !empty($GLOBALS['sitr_notice']) || !empty(end($GLOBALS['sitr_mail'])) || did_action('wp') && sitr_always(sitr_path()))) return $o;
+    if ($deep > 1 || !(wp_doing_ajax() || isset($_GET['wc-ajax']) || !empty($GLOBALS['sitr_notice']) || !empty(end($GLOBALS['sitr_mail'])) || did_action('wp') && (sitr_always(sitr_path()) || is_search()))) return $o;
     if (!isset($all[$L])) { global $wpdb; $all[$L] = $wpdb->get_results($wpdb->prepare('SELECT src, dst FROM ' . sitr_tbl() . " WHERE lang = %s AND dst <> '' AND INSTR(src, %s) > 0", $L, '%')); usort($all[$L], function ($a, $b) { return strlen($b->src) - strlen($a->src); }); /* the most exact one first */ }
     $word = function ($y) use ($L) { if (strpos($y, '{') === false && ($t = sitr_shop_word(trim($y), $L)) !== trim($y)) return str_replace(trim($y), $t, $y); return preg_match('~^([\s"“”„«»\'‘’(]*(?:\{\d+\})?[\s"“”„«»\'‘’(]*)(.+?)([\s"“”„«»\'‘’):*]*(?:\{/\d+\})?[\s"“”„«»\'‘’):*]*)$~u', $y, $m) ? $m[1] . sitr_shop_word($m[2], $L) . $m[3] : $y; };
     $deep++; foreach ($miss as $h => $s) if (sitr_has_words($s)) foreach ($all[$L] as $r) if (($t = sitr_fit($s, $r->src, $r->dst, $word)) !== null) { $o[$h] = $t; break; }
     foreach ($miss as $h => $s) if (!isset($o[$h]) && strpos($s, '{') === false && sitr_has_words($s) && ($t = $word($s)) !== $s) $o[$h] = $t;
     /* "Order notes {1}(optional){/1}": put together from its pieces when they are translated; a short word such as "optional" may be the same in both languages */
     foreach ($miss as $h => $s) if (!isset($o[$h]) && strpos($s, '{') !== false) {
-        $t = ''; $yes = $no = 0; foreach (preg_split('~(\{/?\d+/?\})~', $s, -1, PREG_SPLIT_DELIM_CAPTURE) as $x) { if ($x === '' || $x[0] === '{' || !sitr_has_words($x)) { $t .= $x; continue; } $y = $word($x); if ($y === $x) $no += strlen($x); else $yes += strlen($x); $t .= $y; }
+        $t = ''; $yes = $no = 0; foreach (preg_split('~(\{/?\d+/?\})~', $s, -1, PREG_SPLIT_DELIM_CAPTURE) as $x) { if ($x === '' || $x[0] === '{' || !sitr_has_words($x)) { $t .= $x; continue; } $y = $word($x); if ($y === $x && preg_match('~^([\s/›»|·]*)(.*?)([\s/›»|·]*)$~su', $x, $c)) { /* " / Search results for “cat”" in the path of a page */
+                $y = $word($c[2]); if ($y === $c[2]) foreach ($all[$L] as $r) if (($q = sitr_fit($c[2], $r->src, $r->dst, $word)) !== null) { $y = $q; break; }
+                $y = $c[1] . $y . $c[3];
+            }
+            if ($y === $x) $no += strlen($x); else $yes += strlen($x); $t .= $y; }
         if ($yes > $no && ($no < 15 || $yes > 4 * $no) && sitr_same_tags($s, $t)) $o[$h] = $t;
     }
     $deep--; return $o;
