@@ -31,7 +31,7 @@ function sitr_attr($tag, $a) { return preg_match('~\s' . $a . '\s*=\s*(?:"([^"]*
 function sitr_set_attr($tag, $a, $v) { return preg_replace_callback('~(\s' . $a . '\s*=\s*)(?:"[^"]*"|\'[^\']*\'|[^\s>"\']+)~i', function ($m) use ($v) { return $m[1] . '"' . htmlspecialchars($v, ENT_COMPAT | ENT_HTML5, 'UTF-8', true) . '"'; }, $tag, 1); }
 /** [sign between thousands, language], or null when the language writes numbers as English does. */
 function sitr_number_style($lang) {
-    $l = strtolower(substr(sitr_langs()[$lang]['locale'] ?? '', 0, 2)); $dot = ['de', 'it', 'es', 'nl', 'da', 'pt', 'ro', 'el', 'tr', 'sl', 'hr']; $gap = ['fr', 'pl', 'cs', 'sk', 'hu', 'fi', 'sv', 'no', 'nb', 'bg', 'uk', 'lt', 'lv', 'et'];
+    $l = strtolower(substr(sitr_langs()[$lang]['locale'] ?? '', 0, 2)); $dot = ['de', 'it', 'es', 'nl', 'da', 'pt', 'ro', 'el', 'tr', 'sl', 'hr', 'id', 'vi']; $gap = ['fr', 'pl', 'cs', 'sk', 'hu', 'fi', 'sv', 'no', 'nb', 'bg', 'uk', 'lt', 'lv', 'et'];
     return in_array($l, $dot, true) ? ['.', $l] : (in_array($l, $gap, true) ? ["\u{A0}", $l] : null);
 }
 /** Prices of WooCommerce: the sign of the currency has its own element there, so the number and its sign are put right together. "€8.50" is "8,50 €" in German. */
