@@ -123,7 +123,7 @@ function sitr_trp_import($k) {
         foreach (sitr_trp_rows($t, $def, $loc) as $r) foreach (array_keys(sitr_trp_origs($r)) as $orig) {
             if ((int) $r->status === 0 || trim((string) $r->translated) === '') continue;
             if (strpos($orig, '<') !== false && preg_match('~<[a-z][^>]*>~i', $orig)) { /* a translation block: the whole paragraph with its tags */
-                $pair = sitr_trp_pair($orig, $r->translated, $k); if ($pair && array_key_exists($h = md5($pair[0]), $want) && $pair[0] !== $pair[1]) { if (!$want[$h]) $has++; $want[$h] = [$pair[1], (int) $r->status === 2 ? 2 : 1, 2]; }
+                $pair = sitr_trp_pair($orig, $r->translated, $k); if ($pair && array_key_exists($h = md5($pair[0]), $want) && $pair[0] !== $pair[1] && !($want[$h] && $want[$h][1] > ((int) $r->status === 2 ? 2 : 1))) { /* a text checked by hand is not replaced by an automatic one */ if (!$want[$h]) $has++; $want[$h] = [$pair[1], (int) $r->status === 2 ? 2 : 1, 2]; }
                 continue;
             }
             $h = md5($o = sitr_trp_same($orig)); if (!array_key_exists($h, $want)) continue;
