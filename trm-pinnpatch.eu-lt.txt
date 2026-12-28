@@ -286,5 +286,5 @@ b95914|{1}Emalinis besišypsančios saulės ženkliukas{/1} su mielu veiduku. Ge
 2f8905|{1}Emalinis braškės ženkliukas{/1}: ryškiai raudona uoga ir žalias kotelis. Mielas aksesuaras džinsinėms striukėms, kepurėms ar krepšiams.
 3bccb1|{1}Emalinis pomidoro ženkliukas{/1}: ryškiai raudonas, su žaliu lapeliu. Patvarus metalinis ženkliukas striukėms, krepšiams ir kepurėms papuošti.
 641282|{1}Emalinis juodos katės ženkliukas{/1}: miela katė „su smokingu“ laiko geltoną žvaigždę. Patvarus, stilingas, puikiai tinka striukėms ar krepšiams.
-r|/(\{1\}[^{}]*vėliavų? antsiuvas\{\/1\}) yra mažas siuvinėtas (\{2\})(dvigubos )?širdelės antsiuvas(\{\/2\}) su juodu rėmeliu/u=>$1 – nedidelis siuvinėtas $2$3širdies formos antsiuvas$4 su juodu apvadu
+r|/(\{1\}[^{}]*vėliav(?:os|ų) antsiuvas\{\/1\}) yra mažas siuvinėtas (\{2\})(dvigubos )?širdelės antsiuvas(\{\/2\}) su juodu rėmeliu/u=>$1 – nedidelis siuvinėtas $2$3širdies formos antsiuvas$4 su juodu apvadu
 s|Ukrainos ir Vokietijos antsiuvas{/1} yra mažas siuvinėtas {2}širdelės antsiuvas{/2} su abiem vėliavomis ir juodu rėmeliu=>Ukrainos ir Vokietijos vėliavų antsiuvas{/1} – nedidelis siuvinėtas {2}širdies formos antsiuvas{/2} su abiem vėliavomis ir juodu apvadu
