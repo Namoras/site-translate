@@ -77,3 +77,4 @@ s|atslēgu gredzens=>atslēgu piekariņš
 s|Atslēgu gredzens=>Atslēgu piekariņš
 
 ff0b97|Sudraba krāsas atslēgu piekariņš ar laimes spēļu kauliņu. Ideāla dāvana un veiksmes simbols.
+r|/„([^„”“]+)”/u=>„$1“

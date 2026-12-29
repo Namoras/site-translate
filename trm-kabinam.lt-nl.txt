@@ -82,3 +82,4 @@ ad7e20|Een geëmailleerde pandapin – een stevig metalen accessoire voor kinder
 67a7db|Een vrolijke pin met een corgi en het opschrift ‘I woof you!’ – een schattig en origineel accessoire voor corgi-liefhebbers of een bijzonder cadeau.
 ff0d90|Een kleurrijke pin met een schattige corgi en een grappig opschrift – een uitstekende keuze voor alle corgi-liefhebbers en iedereen die van humor houdt.
 009ece|Een grappige pin met een corgi en een positieve tekst – de perfecte keuze voor iedereen die samen met corgi’s van het leven geniet.
+r|/„([^„”“]+)”/u=>‘$1’

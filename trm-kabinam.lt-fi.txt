@@ -76,3 +76,4 @@ s|avainriipus=>avaimenperä
 s|avainperä=>avaimenperä
 
 ff0b97|Hopeanvärinen avaimenperä, jossa on onnennoppa. Täydellinen lahja ja onnen symboli.
+r|/„([^„”“]+)”/u=>”$1”

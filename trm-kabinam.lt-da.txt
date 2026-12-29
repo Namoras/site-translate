@@ -86,3 +86,4 @@ r|/\bEn romantisk vedhæng/u=>Et romantisk vedhæng
 r|/\bEn elegant vedhæng/u=>Et elegant vedhæng
 r|/\bEn metalvedhæng/u=>Et metalvedhæng
 r|/Graveret, rund metalvedhæng/u=>Graveret, rundt metalvedhæng
+r|/„([^„”“]+)”/u=>»$1«

@@ -63,3 +63,4 @@ ff0d90|Värvikas märk armsa corgi ja vaimuka kirjaga – suurepärane valik kõ
 s| - => – 
 
 ff0b97|Hõbedane võtmehoidja õnnetäringuga. Ideaalne kingitus ja õnne sümbol.
+r|/„([^„”“]+)”/u=>„$1“

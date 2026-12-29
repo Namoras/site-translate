@@ -87,3 +87,4 @@ ad7e20|Emaljerad pandapin – ett tillbehör i robust metall för barn, perfekt 
 67a7db|En rolig pin med en corgi och texten ”I woof you!” – ett gulligt och originellt tillbehör för corgifans eller en unik present.
 009ece|En humoristisk pin med en corgi och en positiv text – det perfekta valet för alla som njuter av livet med sina corgis.
 59b274|Ett guldfärgat hänge i form av den gyllene kvicken – en unik present till Harry Potter-fans och ett symboliskt smycke med magisk betydelse.
+r|/„([^„”“]+)”/u=>”$1”

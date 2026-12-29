@@ -63,3 +63,4 @@ ad7e20|Smaltovaný odznak ve tvaru pandy – odolný kovový doplněk pro děti,
 54f4d8|Kovový přívěsek na klíče ve tvaru nože ve čtyřech jedinečných provedeních, která připomínají nože z populárních počítačových her.
 
 ff0b97|Stříbrný přívěsek na klíče s hrací kostkou pro štěstí. Ideální dárek a symbol štěstí.
+r|/„([^„”“]+)”/u=>„$1“

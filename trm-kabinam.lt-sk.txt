@@ -45,3 +45,4 @@ a53f49|Výrazný odznak v tvare blesku – skvelá voľba pre aktívnych a štý
 6d4508|Textilný prívesok na motorku s varovným nápisom – praktická a jedinečná voľba pre motorkárov.
 
 ff0b97|Strieborný prívesok na kľúče s hracou kockou pre šťastie. Ideálny darček a symbol šťastia.
+r|/„([^„”“]+)”/u=>„$1“
