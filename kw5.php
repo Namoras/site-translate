@@ -1,0 +1,9 @@
+<?php // kw5.php – tik skaitymas: duomenys likusiems raktažodžių taisymams
+error_reporting(E_ERROR); global $wpdb; $T=sitr_tbl(); $h=parse_url(home_url(),PHP_URL_HOST); $o=[];
+foreach($wpdb->get_results("select option_name n,length(option_value) l from $wpdb->options where option_name like 'sitr%slug%'") as $r) $o[]="$r->n $r->l";
+$o[]=print_r(array_slice((array)get_option('sitr_slugs_de'),0,3,true),true).print_r(array_slice((array)get_option('sitr_slugs_old_de'),0,3,true),true);
+foreach($wpdb->get_results("select src,dst from $T where lang='uk' and (dst like '%гравійован%' or dst like '%натхненн%') order by char_length(dst) limit 60") as $r) $o[]='UK '.mb_substr($r->dst,0,160).' || '.mb_substr($r->src,0,120);
+$g=fn($l,$s)=>$wpdb->get_var($wpdb->prepare("select dst from $T where lang=%s and hash=%s",$l,md5(sitr_norm(html_entity_decode($s,ENT_QUOTES|ENT_HTML5,'UTF-8')))));
+$ids=$h==='kabinam.lt'?[4592,4258,4199,4195,4151,4132,3804,3875,3947,3944,3390]:[4190,4227,4191]; foreach($ids as $i){ $d=(string)get_post_meta($i,'_yoast_wpseo_metadesc',true); $o[]="$i ".get_the_title($i)." | ".get_post($i)->post_name." | $d | F:".get_post_meta($i,'_yoast_wpseo_focuskw',true); foreach(['eng','fi','bg','de'] as $l) $o[]="   $l: ".$g($l,get_post($i)->post_title).' | '.$g($l,$d).' | '.(sitr_slugs($l)[get_post($i)->post_name]??''); }
+if($h==='pinnpatch.eu'){ foreach(get_posts(['post_type'=>['product','page'],'numberposts'=>-1]) as $p) $o[]='S '.$p->post_name; foreach([59,60,61,62,19,20] as $t){ $x=get_term($t); $o[]="$t $x->slug $x->name $x->count ".get_term_link($x); } foreach(array_keys(sitr_langs()) as $l) $o[]="$l T19 ".$g($l,get_term(19)->name)." T20 ".$g($l,get_term(20)->name); }
+file_put_contents(ABSPATH.'wp-content/uploads/zz-kw5.txt',"\xEF\xBB\xBF".implode("\n",$o)); echo "$h ".count($o)."\n";
