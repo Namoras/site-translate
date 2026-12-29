@@ -6,18 +6,21 @@ foreach(wc_get_products(['limit'=>-1,'status'=>'publish']) as $p){ if($p->get_id
  foreach($rp->getValue($x) as $w) if(is_array($w)&&$w[0]==='w'&&strpos($x->need[$w[1]]??$w[1],'{1}')!==false){ $k=$w[1]; $need[md5($k)]=$k; foreach($w[2] as $t=>$g) if($t[1]!=='/'){ $u=is_array($g)&&$g[2]==='a'?(string)sitr_attr($g[1],'href'):''; $K[md5($k)][trim($t,'{/}')]=$u; } } }
 sitr_load($need,$l);
 $name=function($u) use($l){ static $c=[]; if(isset($c[$u])) return $c[$u]; $r=''; if(!preg_match('~^(?:https?:)?//(?:www\.)?([^/]+)(/[^?#]*)?~',$u,$m)) $m=[0,parse_url(home_url(),PHP_URL_HOST),strtok($u,'?#')]; $pt=trim($m[2]??'','/'); if($pt==='') $r=$m[1]; elseif($m[1]===parse_url(home_url(),PHP_URL_HOST)){ $t=get_term_by('slug',basename($pt),'product_cat')?:get_term_by('slug',basename($pt),'product_tag'); if($t){ $q=[md5($t->name)=>$t->name]; sitr_load($q,$l); $r=sitr_get($t->name,$l)??''; } } elseif(strpos($m[1],'kabinam')!==false||strpos($m[1],'pinnpatch')!==false) $r=$m[1]; return $c[$u]=$r; };
-$sp=function($t){ $o=[]; $b=''; foreach(preg_split('~(?<=[.!?…;])(?<!\d\.)(?:\{/\d+\})?\K\s+(?=[\p{Lu}{"“„«»”¿¡\'‘’0-9])~u',$t) as $q){ $b=$b===''?$q:$b.' '.$q; preg_match_all('~\{\d+\}~',$b,$x); preg_match_all('~\{/\d+\}~',$b,$y); if(count($x[0])===count($y[0])){ $o[]=$b; $b=''; } } if($b!=='') $o[]=$b; return $o; };
+$sp=function($t){ $o=[]; $b=''; foreach(preg_split('~(?<=[.!?…])(?<!\d\.)(?:\{/\d+\})?\K\s+(?=[\p{Lu}{"“„«»”¿¡\'‘’0-9])~u',$t) as $q){ $b=$b===''?$q:$b.' '.$q; preg_match_all('~\{\d+\}~',$b,$x); preg_match_all('~\{/\d+\}~',$b,$y); if(count($x[0])===count($y[0])){ $o[]=$b; $b=''; } } if($b!=='') $o[]=$b; return $o; };
 $al=function($q){ preg_match_all('~\{(\d+)\}~',$q,$m); return $m[1]; };
 $o=''; $n=0; $em=0; $c=''; $bad=0;
 foreach($need as $h=>$s){ $t=sitr_get($s,$l); if($t===null||$t===''){ $em++; continue; } $L=$K[$h]??[]; $drop=[]; $out=[]; $bk=[]; $ch=false;
  if(preg_match('~^\{1\}Style:?\{/1\}:? .*\{2\}~',$s)&&preg_match('~^\{1\}(.*?)\{/1\}~',$t,$m0)){ preg_match_all('~\{(\d+)\}([^{}]*)\{/\1\}~u',$t,$m,PREG_SET_ORDER); $a=[]; $z=''; foreach($m as $x){ if($x[1]==='1') continue; if(preg_match('~\{'.$x[1].'\}([\w-]+)\{/~',$s,$y)&&count($m)>3&&$x[1]===end($m)[1]) $z='{'.$x[1].'}{/'.$x[1].'}'; else $a[]=trim($x[0]); } $new='{1}'.$m0[1].'{/1} '.implode(', ',$a).$z; if(!preg_match('~:\{/1\}|:$|: ~u',$new)) $new='{1}'.rtrim($m0[1],': ').':{/1} '.implode(', ',$a).$z; $out=[$new]; $ch=$new!==$t; $t2=$new; }
  else { $S=$sp($s); $T=$sp($t);
-  foreach($T as $i=>$q){ $tg=$al($q); $fr=preg_replace('~\{(\d+)\}.*?\{/\1\}~u','[]',$q); while(preg_match('~\{/?\d~',$fr)&&($g=preg_replace('~\{(\d+)\}.*?\{/\1\}~u','[]',$fr))!==$fr) $fr=$g; $fr=preg_replace('~\{/?\d+\}~','',$fr);
+  $see='';
+  foreach($T as $i=>$q){ if(mb_strpos($q,rtrim($SEE).':')===0||mb_strpos($q,$SEE.':')===0){ if($see===''){ $see=preg_replace('~\.$~u','',$q); continue; } $see.='; '.trim(preg_replace('~^[^:]*:\s*|\.$~u','',$q)); continue; } $tg=$al($q); $fr=preg_replace('~\{(\d+)\}.*?\{/\1\}~u','[]',$q); while(preg_match('~\{/?\d~',$fr)&&($g=preg_replace('~\{(\d+)\}.*?\{/\1\}~u','[]',$fr))!==$fr) $fr=$g; $fr=preg_replace('~\{/?\d+\}~','',$fr);
    if(!$tg){ if(preg_match('~^\p{Ll}~u',$q)&&$i>0){ $ch=true; continue; } $out[]=$q; continue; }
-   $c1=count(array_filter(preg_split('~\[\]~',$fr)))>=0?substr_count($fr,'[]'):0;
+   $c1=substr_count($fr,'[]'); $src0=''; foreach($S as $x) if(array_intersect($al($x),$tg)){ $src0=$x; break; }
+   if($c1===1&&preg_match('~^\[\]\.?$~',trim($fr))&&($L[$tg[0]]??'')!==''){ $ch=true; preg_match('~\{(\d+)\}((?:\{\d+\})*)([^{}]*)((?:\{/\d+\})*)\{/\1\}~u',$q,$x); if($x) { $drop[]=[$x[1],$L[$x[1]]??$L[$tg[0]],$x]; continue; } }
+   $fragm=$c1===1&&preg_match('~^\[\] (?![–—-])~u',$fr)&&$src0!==''&&!preg_match('~^(?:\w+(?: \w+)? )?\{\d~',$src0)&&!preg_match('~\{\d\}[^{}]*[!?:.]\{/~u',$q);
    if($c1===1&&preg_match('~^\[\]\s*(?:[–—:-]|[:!?.]?\s*$)~u',$fr)) { $out[]=$q; continue; }
    if($c1===1&&preg_match('~^\{1\}[^{}]*[:!?.]\s*\{/1\}~u',$q)) { $out[]=$q; continue; }
-   if($c1===1&&strpos($fr,'[] ')===0&&!preg_match('~^\[\] \p{Lu}~u',$fr)) { $out[]=$q; continue; }
+   if($c1===1&&!$fragm&&strpos($fr,'[] ')===0&&!preg_match('~^\[\] \p{Lu}~u',$fr)) { $out[]=$q; continue; }
    if(preg_match('~^[^\[\]]{0,60}: ?\[\](?:(?:[,;]|\s\p{L}{1,4})?\s*\[\])*\.?$~u',$fr)||preg_match('~^[^\[]{2,60}: [^\[]{2,30}\[\]; \[\]\.?$~u',$fr)) { $out[]=$q; continue; }
    $src=''; foreach($S as $x) if(array_intersect($al($x),$tg)){ $src=$x; break; }
    $ch=true;
@@ -32,7 +35,7 @@ foreach($need as $h=>$s){ $t=sitr_get($s,$l); if($t===null||$t===''){ $em++; con
   }
   if($bk){ $y=[]; foreach(['s','i','h'] as $z) if(isset($bk[$z])){ $w=$B[$z][0]; if($y) $w=$l==='de'?$w:$w; else $w=mb_strtoupper(mb_substr($w,0,1)).mb_substr($w,1); $y[]='{'.$bk[$z].'}'.$w.'{/'.$bk[$z].'} – '.$B[$z][1]; } $out[]=implode('; ',$y).'.'; }
   $ls=[]; $em2=''; foreach($drop as $d){ $x=$d[2]??null; $id=$d[0]; $txt=$x[3]??''; if(($L[$id]??'')!==''&&$d[1]==='') $d[1]=$L[$id]; if($d[1]!==''){ $nm=$name($d[1]); if($nm==='') $nm=mb_strtoupper(mb_substr($txt,0,1)).mb_substr($txt,1); $ls[]='{'.$id.'}'.($x[2]??'').$nm.($x[4]??'').'{/'.$id.'}'; } else $em2.='{'.$id.'}'.($x[2]??'').($x[4]??'').'{/'.$id.'}'; }
-  if($ls) $out[]=$SEE.': '.implode('; ',$ls).'.';
+  if($see!==''&&$ls){ $out[]=$see.'; '.implode('; ',$ls).'.'; } elseif($see!=='') $out[]=$see.'.'; elseif($ls) $out[]=$SEE.': '.implode('; ',$ls).'.';
   $t2=implode(' ',$out).$em2; $t2=trim(preg_replace('~\s{2,}~u',' ',$t2));
   if(sitr_plain($t2)===''){ preg_match_all('~\{(\d+)\}[^{}]+\{/\1\}~u',$t,$m); $t2=implode(', ',array_unique($m[0])).'.'; }
  }
