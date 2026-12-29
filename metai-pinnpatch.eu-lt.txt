@@ -98,7 +98,6 @@
 105 „Kawaii“ anime merginos emalio ženkliukas – juodai baltas „chibi“ dizainas anime gerbėjams. Puikiai tinka prie striukės, rankinės ar kepurės.
 106 Baltos vasarinės skrybėlės emalio ženkliukas su raudonu kaspinu ir auksiniu kraštu. Puikiai tinka prie striukės, rankinės ar kepurės.
 107 Emalio ženkliukas „Need Coffee“ su baterijos piktograma – juodai baltas ženkliukas kavos mėgėjams. Siuntimas visoje ES su sekimu.
-108 Klevo lapo emalio ženkliukas – ryškiai raudonas emalis ir poliruota auksinė apdaila. Puikiai tinka prie striukės, rankinės ar kepurės. Siuntimas visoje ES su sekimu.
 109 Vyšnių emalio ženkliukas su blizgiu raudonu emaliu ir aukso danga – mielas aksesuaras prie striukės ar rankinės. Siuntimas visoje ES su sekimu.
 110 Lėktuvo emalio ženkliukas – baltas keleivinis lėktuvas su ryškiomis detalėmis. Dovana pilotams ir keliautojams.
 111 Futbolo emalio ženkliukas – klasikinis juodai baltas kamuolys su auksiniu kraštu, puiki dovana futbolo gerbėjams. Siuntimas visoje ES su sekimu.
@@ -171,11 +170,9 @@
 183 Antsiuvas „Don't Like My Attitude“ – juokingas baikerių antsiuvas su įžūliu telefono numeriu striukėms ir krepšiams.
 184 Antsiuvas „Sorry I'm High“ – juokingas retro antsiuvas baltomis ir raudonomis raidėmis striukėms ir kepurėms. 3 tvirtinimo būdai.
 185 Antsiuvas „Trust No One“ – apvalus antsiuvas su viską matančia akimi ir auksiniu trikampiu. Prisiuvamas, prilyginamas arba su lipuku.
-186 Antsiuvas „I Speak Fluent Sarcasm“ – juokingas juodai baltas siuvinėtas antsiuvas striukėms, krepšiams ir marškinėliams. Prisiuvamas, prilyginamas arba su lipuku.
 187 Antsiuvas „In My Defense I Was Left Unsupervised“ – juokingas antsiuvas kuprinėms, kepurėms ir striukėms. Prisiuvamas, prilyginamas arba su lipuku.
 188 Antsiuvas „Sniper on the Roof“ – apvalus taktinis antsiuvas, chaki arba raudonos spalvos. Prisiuvamas, prilyginamas arba su lipuku.
 189 Antsiuvas „If You Think I Hate You“ – tikriausiai taip ir yra. Sarkastiškas antsiuvas džemperiams, striukėms ir krepšiams. 3 tvirtinimo būdai.
-190 Antsiuvas „ADHD – Highway to Hey Look a Squirrel“ – juokingas roko stiliaus antsiuvas kuprinėms ir džinsinėms striukėms. Prisiuvamas, prilyginamas arba su lipuku.
 191 Lietuvos ir Ukrainos vėliavų antsiuvas – maža siuvinėta širdelė, reiškianti solidarumą su Ukraina. Prisiuvamas, prilyginamas arba su lipuku.
 192 Antsiuvas „Limited Edition“ – ryškiai geltonos siuvinėtos raidės juodame fone džinsinėms striukėms, kuprinėms ir kepurėms.
 193 Antsiuvas „SSDD“ – klasikinis kariškių žargonas kreminėmis raidėmis juodame fone. Prisiuvamas, prilyginamas arba su lipuku.
@@ -276,3 +273,6 @@
 293 Juodos gėlės segė blizgiais emalio žiedlapiais ir auksiniu karoliukų kraštu – elegantiška detalė paltams ir megztiniams.
 297 Ukrainos ir Vokietijos vėliavų antsiuvas – siuvinėta širdelė su abiem vėliavomis. Prisiuvamas, prilyginamas arba su lipuku. Siuntimas visoje ES su sekimu.
 304 Staigmenų antsiuvų rinkinys: 3 arba 5 atsitiktiniai siuvinėti antsiuvai, kiekvienas skirtingas. Prisiuvami, prilyginami arba su lipuku.
+108 Klevo lapo emalio ženkliukas – ryškiai raudonas emalis ir poliruota auksinė apdaila. Tinka prie striukės, rankinės ar kepurės. Siuntimas visoje ES su sekimu.
+186 Antsiuvas „I Speak Fluent Sarcasm“ – juokingas juodai baltas antsiuvas striukėms, krepšiams ir marškinėliams. Prisiuvamas, prilyginamas arba su lipuku.
+190 Antsiuvas „ADHD – Highway to Hey Look a Squirrel“ – juokingas roko stiliaus antsiuvas kuprinėms ir striukėms. Prisiuvamas, prilyginamas arba su lipuku.

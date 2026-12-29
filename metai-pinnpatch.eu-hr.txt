@@ -100,7 +100,6 @@
 128 Emajlirana značka crne mačke koja pije iz akvarija – neobičan poklon za ljubitelje mačaka. Savršen dodatak za jakne, torbe i kape.
 131 Najslađa crna mačka u zelenoj žabljoj kapuljači – kvalitetna emajlirana značka. Dostava s praćenjem unutar EU-a.
 133 Emajlirana značka gladne crne mačke sa smiješnim natpisom „Feed Me Meow Hooman“. Savršen dodatak za jakne, torbe i kape. Dostava s praćenjem unutar EU-a.
-134 Crna mačka „Everything Is Fine“ – emajlirana značka s crnim humorom za ljubitelje mačaka. Savršen dodatak za jakne, torbe i kape. Dostava s praćenjem unutar EU-a.
 138 Zabavna emajlirana značka izdužene crne mačke s jarko žutim očima. Dostava s praćenjem unutar EU-a.
 139 Emajlirana značka crne mačke koja se proteže, s jarko žutim očima, za jakne i torbe. Dostava s praćenjem unutar EU-a.
 140 Kawaii značka s mačkom – minimalistička crna mačka s velikim žutim očima, jedna od najprodavanijih. Kvalitetan meki emajl.
@@ -223,3 +222,4 @@
 299 Zakrpa sa zastavom Švicarske: vezeno srce s bijelim križem na crvenoj podlozi i crnim obrubom. Za prišivanje, za glačanje ili s čičkom.
 300 Zakrpa sa zastavom Norveške: vezeno srce s plavim križem na crvenoj podlozi i crnim obrubom. Za prišivanje, za glačanje ili s čičkom.
 303 Zakrpa sa zastavom Italije: malo vezeno srce u zelenoj, bijeloj i crvenoj boji s crnim obrubom. Za prišivanje, za glačanje ili s čičkom.
+134 Crna mačka „Everything Is Fine“ – emajlirana značka s crnim humorom za ljubitelje mačaka. Za jakne, torbe i kape. Dostava s praćenjem unutar EU-a.
