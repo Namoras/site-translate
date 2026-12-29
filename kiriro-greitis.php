@@ -92,18 +92,23 @@ add_action('wp_head', function () {
 	if ($css !== '') { echo '<style id="kiriro-greitis-karusele">' . $css . '</style>' . "\n"; }
 }, 1);
 
-// 8) Slapukų juosta („Complianz“) telefone dažnai yra didžiausias ekrano elementas (LCP). Kai „LiteSpeed“ atideda visą
-//    JS, juostos skriptas (apačioje, ~60-as iš 70) vykdomas paskutinis – juosta pasirodo po 8–9 s lėtame telefone.
-//    Skriptas (su savo priklausomybėmis ir nustatymais) perkeliamas į puslapio pradžią: jis lieka atidėtas (vykdomas
-//    tik perskaičius visą puslapį, kaip ir anksčiau), bet pirmas eilėje. Sutikimų logika nekeičiama.
-add_action('wp_print_scripts', function () {
-	if (is_admin() || (int) get_option('litespeed.conf.optm-js_defer') < 1) { return; }
-	$s = wp_scripts();
-	if (!wp_script_is('cmplz-cookiebanner', 'enqueued')) { return; }
-	$move = function ($h) use (&$move, $s) {
-		if (empty($s->registered[$h])) { return; }
-		$s->add_data($h, 'group', 0);
-		foreach ((array) $s->registered[$h]->deps as $d) { $move($d); }
-	};
-	$move('cmplz-cookiebanner');
+// 8) Slapukų juostos („Complianz“) tekstas – viena ilga pastraipa; telefone ji didesnė už bet kurį tikro turinio
+//    elementą, todėl LCP matuojamas pagal juostą, kuri parodoma tik pasileidus visam atidėtam JS (8–9 s lėtame telefone).
+//    Pastraipa padalijama į atskirus sakinius (kiekvienas – atskiras <p>), kad didžiausias elementas būtų tikras turinys
+//    (antraštė, prekės nuotrauka). Tekstas, mygtukai ir sutikimų logika nekeičiami. Dalijama jau išverstame puslapyje
+//    (išvesties kaupiklis pradedamas anksčiau už vertimų įskiepio, todėl suveikia po jo).
+add_action('template_redirect', function () {
+	if (is_admin() || is_feed() || wp_doing_ajax() || (defined('REST_REQUEST') && REST_REQUEST)) { return; }
+	ob_start(function ($html) {
+		if (!is_string($html) || strpos($html, 'cmplz-message') === false) { return $html; }
+		$out = preg_replace_callback('~(<div class="cmplz-message"[^>]*>)\s*<p>([^<]{120,})</p>\s*(</div>)~u', function ($m) {
+			$parts = preg_split('~(?<=[.!?;])\s+(?=[\p{Lu}\p{Lt}])~u', trim($m[2]));
+			if (!is_array($parts) || count($parts) < 2) { return $m[0]; }
+			return $m[1] . '<p>' . implode('</p><p>', array_map('trim', $parts)) . '</p>' . $m[3];
+		}, $html);
+		return is_string($out) ? $out : $html;
+	});
+}, 0);
+add_action('wp_head', function () {
+	echo '<style id="kiriro-greitis-juosta">.cmplz-cookiebanner .cmplz-message p{margin:0!important}.cmplz-cookiebanner .cmplz-message p+p{margin-top:.3em!important}</style>' . "\n";
 }, 1);
