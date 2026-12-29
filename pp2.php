@@ -1,0 +1,32 @@
+<?php // pp2.php [go]: pinnpatch.eu parduotuvės puslapio (id 314) meta aprašymas buvo raktažodžių sąrašas (t59: „Brave“ jį rodo paieškoje) – keičiamas sakiniu ir rankiniais vertimais 22 kalboms. Visose svetainėse be „go“: sąrašas meta aprašymų, kurie atrodo kaip raktažodžių sąrašas, ir pristatymo šalys.
+error_reporting(E_ERROR); ini_set('memory_limit','1024M'); $go=($args[0]??'')==='go'; global $wpdb; $D=getenv('HOME').'/irankiai-vertimai'; $code=file_get_contents("$D/kw3.php"); $cut=strpos($code,'$C=[];$B=[]'); eval(str_replace('__DIR__',var_export($D,true),substr($code,5,$cut-5))); // $I,$V,$src,$h,$M
+$o=[]; $n=0; foreach($I as $x){ $m=trim((string)($x[5]??'')); if($m==='') continue; if(substr_count($m,',')>=4&&!preg_match('/[.!?:–-]\s/u',$m.' ')){ $n++; $o[]="SĄRAŠAS {$x[0]} {$x[1]} lank. ".($V[($src==='lt'?'lt':'eng')."|{$x[0]}"]??0)." | {$x[3]} | $m"; } } $o[]="$h: meta aprašymų, panašių į raktažodžių sąrašą: $n";
+$cc=[]; if(class_exists('WC_Shipping_Zones')) foreach(WC_Shipping_Zones::get_zones() as $z){ $c=[]; foreach($z['zone_locations'] as $loc) if($loc->type==='country') $c[]=$loc->code; $ms=[]; foreach($z['shipping_methods'] as $m) if($m->enabled==='yes') $ms[]=$m->title.' '.($m->cost??($m->min_amount??'')); $cc=array_merge($cc,$c); $o[]="ZONA {$z['zone_name']}: ".implode(',',$c).' | '.implode(' ; ',$ms); } $cc=array_unique($cc); sort($cc); $EU=explode(',','AT,BE,BG,HR,CY,CZ,DK,EE,FI,FR,DE,GR,HU,IE,IT,LV,LT,LU,MT,NL,PL,PT,RO,SK,SI,ES,SE'); $o[]="ŠALIŲ ".count($cc).": ".implode(',',$cc).' | ES šalių trūksta: '.implode(',',array_diff($EU,$cc)).' | ne ES: '.implode(',',array_diff($cc,$EU));
+if($h==='pinnpatch.eu'){ $pid=314; $old=(string)get_post_meta($pid,'_yoast_wpseo_metadesc',true);
+ $new='All our enamel pins and embroidered patches in one place: iron-on, sew-on and hook-backed patches, lapel pins and brooches. Shipping across the EU.';
+ $T=['de'=>'Alle Pins, Anstecker und Patches an einem Ort: Patches zum Aufbügeln, Aufnähen oder mit Klett, Emaille-Pins und Broschen. Versand in die ganze EU.',
+ 'fr'=>'Tous nos pin\'s émaillés et écussons brodés au même endroit : écussons thermocollants, à coudre ou à scratch, pin\'s et broches. Livraison dans toute l\'UE.',
+ 'es'=>'Todos nuestros pins esmaltados y parches bordados en un solo lugar: parches termoadhesivos, para coser o con velcro, pins y broches. Envío a toda la UE.',
+ 'uk'=>'Усі наші емалеві значки та вишиті нашивки в одному місці: нашивки на термоклею, для пришивання або на липучці, значки та брошки. Доставка по всьому ЄС.',
+ 'cs'=>'Všechny naše smaltované odznaky a vyšívané nášivky na jednom místě: nažehlovací, přišívací i na suchý zip, odznaky a brože. Doprava po celé EU.',
+ 'hr'=>'Svi naši emajlirani bedževi i vezene zakrpe na jednom mjestu: zakrpe za glačanje, šivanje ili s čičkom, pinsi i broševi. Dostava u cijelu EU.',
+ 'nl'=>'Al onze emaille pins en geborduurde patches op één plek: opstrijkbaar, opnaaibaar of met klittenband, pins en broches. Verzending binnen de hele EU.',
+ 'et'=>'Kõik meie emailitud märgid ja tikitud embleemid ühes kohas: triigitavad, õmmeldavad või takjakinnitusega embleemid, pins-märgid ja prossid. Tarne kogu ELi.',
+ 'lv'=>'Visas mūsu emaljētās nozīmītes un izšūtās uzšuves vienuviet: gludināmas, šujamas vai ar līplenti, nozīmītes (pins) un piespraudes. Piegāde visā ES.',
+ 'lt'=>'Visi mūsų emalio ženkliukai (pinai) ir siuvinėti antsiuvai vienoje vietoje: užlyginami, prisiuvami ar su lipuku, ženkliukai ir sagės. Pristatymas visoje ES.',
+ 'pl'=>'Wszystkie nasze przypinki emaliowane i naszywki haftowane w jednym miejscu: termoprzylepne, do przyszycia lub na rzep, przypinki i broszki. Wysyłka do całej UE.',
+ 'it'=>'Tutte le nostre spille smaltate e toppe ricamate in un unico posto: toppe termoadesive, da cucire o con velcro, pin e spille. Spedizione in tutta l\'UE.',
+ 'pt'=>'Todos os nossos pins esmaltados e patches bordados num só lugar: patches termoadesivos, de coser ou com velcro, pins e broches. Envio para toda a UE.',
+ 'sl'=>'Vse naše emajlirane značke in vezeni našitki na enem mestu: našitki za likanje, šivanje ali z ježkom, značke in broške. Dostava po vsej EU.',
+ 'sv'=>'Alla våra emaljpins och broderade tygmärken på ett ställe: märken att stryka på, sy på eller med kardborre, pins och broscher. Leverans inom hela EU.',
+ 'ro'=>'Toate insignele emailate și peticele brodate într-un singur loc: petice termoadezive, de cusut sau cu arici, insigne și broșe. Livrare în toată UE.',
+ 'bg'=>'Всички наши емайлирани значки и бродирани нашивки на едно място: нашивки за гладене, за шиене или с велкро, значки и брошки. Доставка в целия ЕС.',
+ 'da'=>'Alle vores emaljepins og broderede strygemærker samlet ét sted: mærker til at stryge på, sy på eller med velcro, pins og brocher. Levering i hele EU.',
+ 'fi'=>'Kaikki emalipinssimme ja kangasmerkkimme yhdessä paikassa: silitettävät, ommeltavat ja tarrakiinnitteiset merkit, pinssit ja rintaneulat. Toimitus koko EU:n alueelle.',
+ 'el'=>'Όλα τα pins από σμάλτο και τα κεντημένα patches μας σε ένα μέρος: θερμοκόλλητα, για ράψιμο ή με βέλκρο, pins και καρφίτσες. Αποστολή σε όλη την ΕΕ.',
+ 'hu'=>'Minden zománc kitűzőnk és hímzett felvarrónk egy helyen: vasalható, rávarrható vagy tépőzáras felvarrók, kitűzők és brossok. Szállítás az egész EU-ba.',
+ 'sk'=>'Všetky naše smaltované odznaky a vyšívané nášivky na jednom mieste: nažehľovacie, našívacie aj na suchý zips, odznaky a brošne. Doprava do celej EÚ.'];
+ $pub=[]; foreach(sitr_langs() as $l=>$c) if(!empty($c['public'])) $pub[]=$l; $o[]="SENAS (".mb_strlen($old)."): $old"; $o[]="NAUJAS (".mb_strlen($new)."): $new"; $bad=0;
+ foreach($pub as $l){ if(!isset($T[$l])){ $o[]="NĖRA VERTIMO $l"; $bad++; continue; } $len=mb_strlen($T[$l]); if($len>165){ $o[]="PER ILGAS $l $len"; $bad++; } $o[]="$l ($len): {$T[$l]}"; }
+ if($go&&!$bad&&$old!==$new){ $bd=getenv('HOME').'/atsargine-pinnpatch-eu'; if(file_put_contents("$bd/pries-pp2.jsonl",json_encode(['meta',$pid,'_yoast_wpseo_metadesc',$old],JSON_UNESCAPED_UNICODE)."\n",FILE_APPEND)===false) die("KOPIJA NEĮRAŠYTA\n"); update_post_meta($pid,'_yoast_wpseo_metadesc',$new); foreach($pub as $l) sitr_save($l,$new,$T[$l],2); $o[]="ĮRAŠYTA: meta ir ".count($pub)." vertimai"; } elseif($go) $o[]="NEĮRAŠYTA: klaidų $bad arba jau įrašyta"; }
+$u=ABSPATH.'../../kabinam.lt/public_html/wp-content/uploads/zz-kwp'; @mkdir($u); file_put_contents("$u/pp2-$h.txt",implode("\n",$o)."\n"); echo "$h: ".count($o)." eil.; ".end($o)."\n";
