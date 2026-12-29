@@ -66,7 +66,6 @@
 134 ”Everything is fine”-pin med svart katt – en emaljpin med svart humor för kattälskare som trivs i kaos. Spårbar frakt inom EU.
 154 Emaljpin med raket – elegant retroraket med röd noskon och guldfärgad bas. En minimalistisk klassiker från Space Pin-kollektionen.
 157 Emaljpin ”Love” med regnbåge – stora röda LOVE-bokstäver med ett regnbågsfärgat O på silverfärgad bas. Från Pride Pin-kollektionen.
-161 Regnbågspin med hjärta – en färgglad regnbåge som mynnar ut i ett lila hjärta på silverfärgad bas. Från Pride Pin-kollektionen. Spårbar frakt inom EU.
 163 Emaljpin med kawaii-sushi – en bedårande laxnigiri med sakurablomma och ett leende ansikte på mörk bakgrund. Från Kawaii Food Pin.
 165 Emaljpin ”Kawaii fries” – leende gyllene pommes frites i en röd låda med ett gulligt ansikte på mörk bakgrund. Från Kawaii Food Pin.
 167 Emaljpin med kawaii-popcorn – en blinkande popcornbägare med röda och gula ränder på mörk bakgrund. Från Kawaii Food Pin.
@@ -105,3 +104,4 @@
 280 Vintagepin med flygplan 588 – ett stridsflygplan i mässingston för läderjackor och kavajer. En present till flygintresserade.
 281 Svart flygplanspin 588 – ett mörkt stålgrått jaktplan i vintagestil för kavajer och skinnjackor. Present till flygintresserade.
 283 Emaljpin: fickur – en miniatyrklocka i vintage mässingston för västar, kavajer och ryggsäckar. En present till historieälskare.
+161 Regnbågspin med hjärta – en färgglad regnbåge som slutar i ett lila hjärta på silverfärgad bas. Från Pride Pin-kollektionen. Spårbar frakt inom EU.

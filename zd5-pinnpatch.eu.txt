@@ -18,7 +18,8 @@
 9|da|/regnbuebue/u=>regnbue
 9|da|/lysegule øjne/u=>knaldgule øjne
 9|da|/lysegule kronblade/u=>klargule kronblade
-9|da|/([Ee])malje-(pins?)\b/u=>$1maljepin$3
+9|da|/([Ee])malje-pin/u=>$1maljepin
+9|da|/([Ee])maljepin[’'‘]en/u=>$1maljepinnen
 9|da|/^Emaljepin\. /u=>Emaljepin: 
 9|da|/krogebagside/u=>burrebåndsbagside
 9|da|/burrebåndbagside/u=>burrebåndsbagside
