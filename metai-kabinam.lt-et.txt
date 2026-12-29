@@ -23,7 +23,6 @@
 50 Metallist värvipüstoli kujuline võtmehoidja – sobib ideaalselt autohuvilistele ja maalritele.
 52 Kingitus insenerile või meistrile: töötav metallist nihik – võtmehoidja ja praktiline tööriist. Tellige veebilehelt kabinam.lt.
 55 Võtmehoidja „Mehaanik“ – metallist käigukasti kujuline aksessuaar autohuvilisele.
-62 Õnnetäringu võtmehoidja „Lucky Dice“ – hõbedane õnne sümbol ja suurepärane kingitus igaks puhuks!
 63 Autorehvi kujuline võtmehoidja: detailne, alumiiniumist, stiilne ja vastupidav. Tellige veebilehelt kabinam.lt.
 66 NOS-ballooni kujuline võtmehoidja: stiilne ja vastupidav aksessuaar auto- ja mootorrattavõtmetele.
 67 Astronaudi võtmehoidja „Space Bear“ – stiilne ja sümboolne kosmoseteemaline aksessuaar.
@@ -95,3 +94,4 @@
 279 Pidulik panda emailmärk – armas aksessuaar jõulude ja loomade sõpradele.
 281 Häid jõule! Jõulupanda emailmärk kõigile pühade ja armsate loomade sõpradele.
 349 Revolvri kujuline võtmehoidja veskiga – metallist silinder kuulide motiivi ja kolmeosalise veskiga. Saadaval kahes värvis.
+62 Õnnetäringuga võtmehoidja „Lucky Dice“ – hõbedast värvi õnne sümbol ja tore kingitus igaks puhuks.
