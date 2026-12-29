@@ -1,0 +1,5 @@
+<?php // pašaliniai likučiai aprašymuose: liku.php [go]
+global $wpdb; $go=($args[0]??'')==='go'; $re='/SEO Metadata|Focus keyword|Meta (title|description)\s*:|as an AI|Here(’|\')s (a|the) (revised|optimized)|Word count|\[insert/iu';
+foreach($wpdb->get_results("select ID,post_type,post_content c,post_excerpt e from {$wpdb->posts} where post_status='publish' and post_type in ('product','post','page')") as $p){ foreach(['c','e'] as $f) if(preg_match($re,$p->$f,$m,PREG_OFFSET_CAPTURE)) echo "$p->ID $p->post_type $f ".str_replace("\n",' ',substr(strip_tags($p->$f),0,0).substr($p->$f,max(0,$m[0][1]-60),160))."\n";
+ if($go){ $y=preg_replace('~\s*<hr[^>]*>\s*<h2[^>]*>SEO Metadata</h2>\s*$~u','',$p->c); if($y!==null&&$y!==$p->c){ wp_update_post(wp_slash(['ID'=>$p->ID,'post_content'=>$y])); echo "$p->ID pataisyta\n"; } } }
+$o=get_option('sitr_settings')?:get_option('sitr'); if(is_array($o)) foreach($o as $k=>$v) if(preg_match('/lang|publ|hid/i',$k)) echo "$k: ".substr(wp_json_encode($v),0,700)."\n";
