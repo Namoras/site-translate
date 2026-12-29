@@ -12,20 +12,20 @@ e|el|p6136|Y|Patch με χαμογελαστό πρόσωπο | Pin and Patch
 e|el|t58|T|Patches Ουκρανία
 e|el|t58|D|Κεντητά patches Ουκρανίας από την ΕΕ: καρδιά με την ουκρανική σημαία, σημαίες φιλίας και Make Russia Small Again. Ράψιμο, σιδέρωμα ή σκρατς.
 e|el|t19|D|Δημοφιλή κεντημένα patches και σμάλτινες καρφίτσες – εύκολες ιδέες για δώρα για μπουφάν, τσάντες και καπέλα. Αποστολή με παρακολούθηση στην ΕΕ.
-e|el|t20|D|Τα πιο πρόσφατα κεντημένα patches και σμάλτινες καρφίτσες από την Pin and Patch – νέα, αστεία σχέδια με ζώα και σημαίες που προστίθενται τακτικά. Αποστολή με παρακολούθηση στην ΕΕ.
+e|el|t20|D|Τα πιο πρόσφατα κεντημένα patches και σμάλτινες καρφίτσες από την Pin and Patch – νέα, αστεία σχέδια με ζώα και σημαίες. Αποστολή με παρακολούθηση στην ΕΕ.
 e|fi|p6263|T|”Mama Says I’m Special” -kangasmerkki – hauska kannustusmerkki, saatavana 3 värissä
 e|fi|p5914|T|”Älä seuraa minua” -kangasmerkki – ”Minäkin olen eksynyt” -liikennemerkki
 e|fi|p5914|Y|”Älä seuraa minua” -kangasmerkki – Minäkin olen eksynyt | Pin and Patch
 e|fi|p5914|D|”Don’t follow me” -kangasmerkki, jossa on hauska ”I’m Lost Too” -teksti mustalla, vinoneliön muotoisella liikennemerkillä. Sopii huppareihin, reppuihin ja takkeihin.
 e|fi|p5293|Y|Hauska varoituskangasmerkki – Suu vs. aivot | Pin and Patch
 e|fi|t40|D|Ruokapinssit: sushi, kahvi, hedelmät, välipalat ja makeiset. Söpöjä kawaii-ruokapinssejä reppuihin ja takkeihin.
-e|fi|t51|D|Hauskoja brodeerattuja kangasmerkkejä, joissa on sarkastisia lainauksia ja meemejä. Valitse ommeltava, silitettävä tai tarranauhalla kiinnitettävä malli – reppuihin ja takkeihin.
+e|fi|t51|D|Hauskoja brodeerattuja kangasmerkkejä, joissa on sarkastisia lainauksia ja meemejä. Ommeltava, silitettävä tai tarranauhalla kiinnitettävä.
 e|fi|t55|Y|Pimeässä hohtavat kangasmerkit | Pin and Patch
 e|fi|t55|D|Pimeässä hohtavat kangasmerkit – brodeerattuja kangasmerkkejä, jotka loistavat yöllä. Sopivat erinomaisesti halloweeniin, reppuihin ja huppareihin.
 e|fi|t39|D|Hauskoja pinssejä, joissa on meemejä, sarkasmia ja nokkelia lainauksia. Emalipinssejä aikuisille – reppuun, työlaukkuun tai vitsilahjaksi ystävälle.
 e|fi|t41|D|Avaruusaiheiset pinssit Space Pin -kokoelmastamme: astronautit, planeetat, Kuu ja raketit. Emalipinssejä avaruuden ja tieteen ystäville.
 e|fi|t19|D|Suosittuja brodeerattuja kangasmerkkejä ja emalipinssejä – helppoja lahjaideoita takkeihin, laukkuihin ja hattuihin. Seurattava toimitus EU-alueella.
-e|fi|t20|D|Pin and Patchin uusimmat brodeeratut kangasmerkit ja emalipinssit – valikoimaan lisätään säännöllisesti uusia hauskoja eläin- ja lippuaiheita. Seurattava toimitus EU-alueella.
+e|fi|t20|D|Pin and Patchin uusimmat brodeeratut kangasmerkit ja emalipinssit – uusia hauskoja eläin- ja lippuaiheita säännöllisesti. Seurattava toimitus EU-alueella.
 e|it|p5272|Y|Toppa con foglia di cannabis – È biologica | Pin and Patch
 e|ro|p5230|Y|Petic „Paranormal Investigator” – Fantomă | Pin and Patch
 e|ro|p5066|Y|Petic „Sniper on the Roof” | Pin and Patch
@@ -109,7 +109,7 @@ k|bg|p5129|Y|Значка „Астронавт“ върху ракета – �
 k|et|p5375|Y|Kellukesega jõulumärk põhjapõdra sarvedega | kabinam.lt
 k|es|p4614|D|Este pin esmaltado con forma de panda y un sombrero de bambú es un accesorio imprescindible para los amantes del estilo kawaii y de la estética asiática.
 k|bg|p4545|Y|Значка „Peace Sign“ със сърце за астронавти | kabinam.lt
-k|fr|p4251|D|Emportez l'art de rue avec vous ! Ce pin's en émail de Banksy représentant « La petite fille au ballon » est un accessoire de grande qualité, emblématique et chargé de sens.
+k|fr|p4251|D|Emportez l'art de rue avec vous ! Ce pin's en émail Banksy « La petite fille au ballon » est un accessoire emblématique et chargé de sens.
 k|bg|p4256|T|Аниме значка | Момичето в пастелни цветове – „Soft Dream“
 k|bg|p4256|Y|Аниме значка | Момичето в пастелни цветове – „Soft Dream“
 k|bg|p4256|D|Добавете малко мечтателност към стила си! Тази значка с момиче от аниме с обемна прическа е уникален и нежен аксесоар за всеки почитател на изкуството и аниме.
@@ -148,7 +148,7 @@ k|nl|p2857|D|Paracord-sleutelhanger Skeleton Rider – een metalen schedel met h
 k|fi|p2857|D|Skeleton Rider -paracord-avaimenperä – metallinen kallo kypärällä ja tukeva paracord-runko. Ainutlaatuinen lisävaruste avaimillesi!
 k|de|p2877|T|Metall-Schlüsselanhänger „Rainbow Cat“ – ein Geschenk für Katzenliebhaber
 k|de|p2877|Y|Metall-Schlüsselanhänger „Rainbow Cat“ – ein Geschenk für Katzenliebhaber
-k|de|p2877|D|Metall-Schlüsselanhänger „Rainbow Cat“ – eine farbenfrohe Katze in den Farben des Regenbogens. Ein tolles Geschenk für Katzenliebhaber. Bestellen Sie unter kabinam.lt.
+k|de|p2877|D|Metall-Schlüsselanhänger „Rainbow Cat“ – eine Katze in den Farben des Regenbogens. Ein tolles Geschenk für Katzenliebhaber. Bestellen Sie unter kabinam.lt.
 k|eng|p2822|D|Fabric motorcycle keychain with embroidered motifs – a unique accessory for motorcycle enthusiasts.
 k|nl|p2809|D|Sleutelhanger ‘Breaking News I Don’t Care’ – een accessoire van zwarte stof met rode en gele accenten en een geborduurde tekst. Een unieke keuze voor je sleutels!
 k|nl|p2785|D|Sleutelhanger Ride Or Die – accessoire voor motorsleutels met de gegraveerde tekst "RIDE OR DIE". Een stevige en stijlvolle keuze!
