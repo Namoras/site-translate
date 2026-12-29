@@ -1,0 +1,8 @@
+<?php // pp17.php [go]: t62 D13 – kabinam.lt kodo fragmentai #13 ir #12: jų trumpas <script> (rodo arba slepia viršutinę juostą pagal datą) „LiteSpeed“ atidedamas, todėl juosta pirma parodoma, o tada paslepiama ir visas puslapis pašoka (CLS 0,22). Prie <script> pridedama data-no-defer, kad veiktų iš karto. Daugiau niekas nekeičiama. Be „go“ – tik bandymas.
+error_reporting(E_ERROR); $go=($args[0]??'')==='go'; $h=parse_url(home_url(),PHP_URL_HOST); if($h!=='kabinam.lt') die("$h: netaikoma\n"); $bd=getenv('HOME').'/atsargine-kabinam-lt';
+$old="echo '<script>(function(){var n=Date.now()/1000,"; $new="echo '<script data-no-defer=\"1\" data-no-optimize=\"1\">(function(){var n=Date.now()/1000,";
+foreach([13,12] as $id){ $s=\Code_Snippets\get_snippet($id); if(!$s||!$s->id){ echo "#$id: nerastas\n"; continue; } $c=(string)$s->code; $k=substr_count($c,$old); $k2=substr_count($c,'data-no-defer');
+ if($k!==1||$k2!==0){ echo "#$id „{$s->name}“: PRALEISTA (frazė rasta $k k., data-no-defer jau $k2)\n"; continue; }
+ $nc=str_replace($old,$new,$c); try{ token_get_all("<?php\n".$nc,TOKEN_PARSE); }catch(\Throwable $e){ echo "#$id: SINTAKSĖS KLAIDA po keitimo – nerašoma: ".$e->getMessage()."\n"; continue; }
+ echo "#$id „{$s->name}“ aktyvus=".(int)$s->active.": bus pakeista 1 vieta (ilgis ".strlen($c)." → ".strlen($nc).")\n";
+ if($go){ if(file_put_contents("$bd/pries-pp17-fragmentas-$id.php.txt",$c)===false) die("KOPIJA NEĮRAŠYTA\n"); $s->code=$nc; $r=\Code_Snippets\save_snippet($s); $s2=\Code_Snippets\get_snippet($id); echo "  ĮRAŠYTA: dabar data-no-defer ".substr_count((string)$s2->code,'data-no-defer')." k., aktyvus=".(int)$s2->active."\n"; } }
