@@ -1,0 +1,5 @@
+<?php // pataisytos eilutės: fix.php [go]; fix-<svetainė>.txt: kalba|hash8|naujas tekstas
+global $wpdb; $T=sitr_tbl(); $go=($args[0]??'')==='go'; $site=basename(dirname(ABSPATH)); $Q=[]; $c=''; $n=$z=$s=0;
+foreach(file(__DIR__."/fix-$site.txt",FILE_IGNORE_NEW_LINES|FILE_SKIP_EMPTY_LINES) as $x){ [$l,$h,$t]=explode('|',$x,3); $Q[$l][$h]=$t; }
+foreach($Q as $l=>$q){ foreach($wpdb->get_results($wpdb->prepare("select src,dst from $T where lang=%s",$l)) as $r){ $h=substr(md5($r->src),0,8); if(!isset($q[$h])) continue; $t=$q[$h]; unset($q[$h]); if($t===$r->dst){$s++;continue;} if(!sitr_same_tags($r->src,$t)){$z++; echo "ŽYMĖS $l $h\n"; continue;} $n++; if($go){ $c.=wp_json_encode([$l,$r->src,$r->dst],JSON_UNESCAPED_UNICODE)."\n"; sitr_save($l,$r->src,$t,2);} } if($q) echo "$l nerasta ".count($q).': '.implode(' ',array_slice(array_keys($q),0,8))."\n"; }
+if($c) file_put_contents(getenv('HOME').'/atsargine-'.str_replace('.','-',$site).'/pries-fix.jsonl',$c,FILE_APPEND); echo "$site keičiama $n, tokių pat $s, blogos žymės $z".($go?' ĮRAŠYTA':'')."\n";
