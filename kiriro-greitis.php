@@ -1,34 +1,41 @@
 <?php
 /**
  * Plugin Name: Kiriro greitis
- * Description: Prekės puslapis telefone: pagrindinė nuotrauka rodoma iš karto (nelaukia JavaScript ir „lazy load“), papildomos galerijos nuotraukos neužima vietos, kol karuselė nepasiruošusi, o miniatiūroms vieta paliekama iš anksto. Mažina LCP ir CLS. MB Kiriro, 2026-12-29 (t62 D13).
+ * Description: Prekės puslapis telefone: pagrindinė nuotrauka rodoma iš karto (nelaukia JavaScript ir „lazy load“), o galerija nuo pirmo kadro užima tiek vietos, kiek užims paleista karuselė su miniatiūromis. Mažina LCP ir CLS. MB Kiriro, 2026-12-29 (t62 D13).
  */
 if (!defined('ABSPATH')) { exit; }
 
 add_action('wp_head', function () {
 	if (!function_exists('is_product') || !is_product()) { return; }
 	// 1) WooCommerce galeriją paslepia (opacity:0), kol nepasileidžia jos JS – todėl pagrindinė nuotrauka (LCP) vėluoja.
-	// 2) Iki karuselės paleidimo visos nuotraukos sudėtos viena po kita ir stumia turinį žemyn (CLS);
-	//    paleista karuselė skaidrėms pati nustato display:block (inline), o .flex-viewport taisyklė – atsarginė.
-	$css = '.woocommerce-product-gallery{opacity:1!important}'
-		. '.woocommerce-product-gallery__wrapper>.woocommerce-product-gallery__image:nth-child(n+2){display:none}'
-		. '.flex-viewport>.woocommerce-product-gallery__wrapper>.woocommerce-product-gallery__image:nth-child(n+2){display:block}';
-	// 3) Miniatiūrų eilutes karuselė įterpia vėliau ir nustumia aprašymą žemyn – vieta paliekama iš anksto
-	//    (eilučių skaičius × stulpelio plotis + tarpai .9em, kaip „Astra“ temoje), kol miniatiūrų dar nėra.
+	$css = '.woocommerce-product-gallery{opacity:1!important}';
+	$ns  = '';
 	$product = function_exists('wc_get_product') ? wc_get_product(get_queried_object_id()) : null;
-	if ($product && $product->get_image_id()) {
+	$slider  = (bool) apply_filters('woocommerce_single_product_flexslider_enabled', get_theme_support('wc-product-gallery-slider'));
+	if ($slider && $product && $product->get_image_id()) {
 		$n    = 1 + count(array_filter((array) $product->get_gallery_image_ids()));
 		$cols = max(1, (int) apply_filters('woocommerce_product_thumbnails_columns', 4));
 		if ($n > 1) {
 			$rows = (int) ceil($n / $cols);
+			$img  = '.woocommerce-product-gallery__wrapper>.woocommerce-product-gallery__image';
+			// 2) Kol karuselė skaidrėms nenustatė savo stiliaus (float), rodoma tik pirma nuotrauka. Kitaip papildomos
+			//    nuotraukos užima vietą, o paleidimo metu (karuselė 100 ms laiko skaidres nesurikiuotas 200 % × skaidrių
+			//    pločio juostoje) galerija trumpam išsipučia ir visas turinys pašoka (CLS).
+			$css .= $img . ':nth-child(n+2):not([style*="float"]){display:none!important}';
+			// 3) Tuo pačiu 100 ms tarpu pirma skaidrė turi būti lygiai galerijos pločio.
+			$css .= '.flex-viewport>' . $img . ':first-child:not([style*="float"]){width:calc(100% / ' . (2 * $n) . ')!important}';
+			// 4) Miniatiūrų eilutėms vieta paliekama iš anksto (eilutės × stulpelio plotis + tarpai .9em, kaip „Astra“),
+			//    kol karuselė jų neįterpė – tada aprašymas po galerija nebejuda.
 			$css .= '.woocommerce-product-gallery:not(:has(.flex-control-thumbs))::after{content:"";display:block;'
 				. 'padding-top:calc(' . $rows . ' * ' . round(100 / $cols, 4) . '% + .9em * (1 + ' . $rows . ' / ' . $cols . '))}';
+			// Be JavaScript – įprastas WooCommerce vaizdas (visos nuotraukos, be paliktos vietos).
+			$ns = '<noscript><style>' . $img . ':nth-child(n+2){display:inline-block!important}.woocommerce-product-gallery::after{display:none!important}</style></noscript>';
 		}
 	}
-	echo '<style id="kiriro-greitis">' . $css . '</style>' . "\n";
+	echo '<style id="kiriro-greitis">' . $css . '</style>' . $ns . "\n";
 }, 1);
 
-// 4) Pagrindinės prekės nuotraukos (LCP) neatidėti: „LiteSpeed“ lazy load ją praleidžia, kai yra data-no-lazy.
+// 5) Pagrindinės prekės nuotraukos (LCP) neatidėti: „LiteSpeed“ lazy load ją praleidžia, kai yra data-no-lazy.
 add_filter('woocommerce_gallery_image_html_attachment_image_params', function ($params, $attachment_id = 0, $image_size = '', $main_image = false) {
 	if ($main_image && is_array($params)) { $params['data-no-lazy'] = '1'; }
 	return $params;
