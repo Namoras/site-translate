@@ -223,3 +223,12 @@
 5|fr|des agrafes=>des pin's
 5|it|una fibbia con=>una spilla con
 5|uk|Жовта наклейка=>Жовтий значок
+5|sv|/\b([Pp])innen\b/u=>$1insen
+5|sv|/Den här pinsen ”/u=>Pinsen ”
+9|pt|este pin para o cabelo com a cara de menina=>este pin com a cara de menina
+9|sl|edinstvene halloweenske značke, značke, dodatke v obliki značk in nakit=>edinstvene značke za noč čarovnic, dodatke in nakit
+9|sl|{1}Obeski kot ideje za darila{/1} je vedno praktična izbira=>{1}Obeski kot ideje za darila{/1} so vedno praktična izbira
+9|sl|{1}Obeski kot ideje za darila{/1} je odlična izbira=>{1}Obeski kot ideje za darila{/1} so odlična izbira
+9|it|bottoni in metallo {1}nella=>spille in metallo {1}nella
+9|hu|/\b([Ee])z az zománc/u=>$1z a zománc
+9|fi|/\b([Aa])vainperä/u=>$1vaimenperä
