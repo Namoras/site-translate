@@ -1,0 +1,4 @@
+<?php error_reporting(E_ERROR); require_once __DIR__.'/kwz.php'; $h=parse_url(home_url(),PHP_URL_HOST); $re=$h==='pinnpatch.eu'?'patch|\bpins?\b|badge|key ?chain|gift':'antsiuv|emblem|patch|aplikac|lop|zenkliuk|sag|seg|brosk|smeigtuk|\bpin|rakt|pakabuk|dovan'; $o=[];$n=0;
+foreach(get_posts(['post_type'=>['product','page','post'],'numberposts'=>-1,'post_status'=>'publish']) as $p){ $n++; $f=(string)get_post_meta($p->ID,'_yoast_wpseo_focuskw',true); if($f===''||!preg_match("/$re/u",kwn($f))) $o[]="$p->ID {$p->post_type}: [$f] {$p->post_title}"; }
+$yt=get_option('wpseo_taxonomy_meta',[]); foreach(['product_cat','product_tag'] as $x) foreach(get_terms(['taxonomy'=>$x,'hide_empty'=>true]) as $t){ $n++; $f=$yt[$x][$t->term_id]['wpseo_focuskw']??''; if($f===''||!preg_match("/$re/u",kwn($f))) $o[]="t$t->term_id: [$f] $t->name"; }
+echo "$h $n, be zodzio ".count($o)."\n".implode("\n",$o)."\n";
