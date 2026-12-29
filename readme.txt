@@ -3,7 +3,7 @@ Tags: translation, multilingual, translate, language, hreflang
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.21.5
+Stable tag: 1.21.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -43,7 +43,7 @@ If you enter an address in “Languages on another site” and WooCommerce is ac
 
 == Changelog ==
 
-= Next =
+= 1.21.6 =
 * WooCommerce: descriptions of the small pictures in the product gallery, and of the gallery that comes back when a variation is chosen, are in the language of the page.
 * Texts of the search page (“Search Results for “%s””, “Nothing found”, “%d results”) are collected with all the others. The word that a visitor looks for is never saved and never translated.
 
