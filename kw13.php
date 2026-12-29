@@ -30,7 +30,7 @@ foreach($tags as $id){ $x=$by[$id]??null; if(!$x){ $out[]="B $id: NERASTA"; cont
  if($pick===null){ usort($top,fn($a,$b)=>get_term($a)->count<=>get_term($b)->count); $pick=$top[0]; } $cats=[$pick];
  $cn=array_map(fn($c)=>trim(preg_replace('/\s*\([^)]*\)/u','',$by['t'.$c][3])),$cats); $out[]="B $id „{$t0}“ | SEO „{$y0}“ | prekių ".count($pids).' | parinkta: '.implode(', ',$cn).' | iš: '.implode(', ',array_map(fn($c)=>$by['t'.$c][3],$top));
  [, $suf0]=$cut2($y0); $ynew=$t0.' – '.implode(', ',$cn).$suf0; $vs=$V["$src|$id"]??0; $srcOk=$has($src,$y0); $plan=[]; $block=false;
- foreach($L as $l){ if($l===$src) continue; $tl=$g($l,$t0)?:$t0; $cur=$g($l,$y0); $cl=[]; foreach($cn as $c){ $q=trim(preg_replace('/\s*\([^)]*\)/u','',$g($l,$c))); if($q!=='') $cl[]=$q; } $v=$V["$l|$id"]??0;
+ foreach($L as $l){ if($l===$src) continue; $tl=$g($l,$t0)?:$t0; $cur=$g($l,$y0); $cl=[]; foreach($cats as $c){ $q=trim(preg_replace('/\s*\([^)]*\)/u','',$g($l,$by['t'.$c][3]))); if($q!=='') $cl[]=$q; } $v=$V["$l|$id"]??0;
   if($cur!==''&&$has($l,$cur)){ $plan[$l]=[$cur,$cur,'jau yra']; continue; }
   if(!$cl){ $out[]="B $l $id: nėra kategorijos vertimo – praleista"; if($v>0&&$cur==='') $block=true; $plan[$l]=[$cur,$cur,'nėra']; continue; }
   if($cur!==''){ [$base,$suf]=$cut2($cur); if($suf==='') $suf=$suf0; } else { $base=$tl; $suf=$suf0; }
