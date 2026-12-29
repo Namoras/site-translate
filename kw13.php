@@ -10,7 +10,8 @@ $A=$h==='kabinam.lt'?[
  'et'=>['p2681'=>[['/^Graveeritud ripats/u','Graveeritud võtmehoidja']],'p2538'=>[['/^Graveeritud ripats/u','Graveeritud võtmehoidja']]],
  'bg'=>['p2300'=>[['/връв за ключове/u','връзка за ключове']]],
  'hr'=>['p5141'=>[['/emajlirani pin'.$E.'/u','emajlirani bedž (pin)']]],
-]:($h==='pinnpatch.eu'?['pt'=>['t62'=>[['/^Patch /u','Patches ']],'t59'=>[['/^Patch /u','Patches ']]]]:[]);
+ 'nl'=>['p5729'=>[['/^Muzieknoot-pin met/u','Muzieknoot – speldje (pin) met']],'p4659'=>[['/^Verrassingspin \| /u','Emaille pin | ']]],
+]:($h==='pinnpatch.eu'?['pt'=>['t62'=>[['/^Patch /u','Patches ']],'t59'=>[['/^Patch /u','Patches ']]],'nl'=>['t62'=>[['/^Pro-Oekraïne-patch(?= )/u','Pro-Oekraïne-patches']],'t59'=>[['/^Oekraïne-patch(?= )/u','Oekraïne-patches']]]]:[]);
 $S=$h==='kabinam.lt'?[
  'hu'=>['p3787'=>['/^.*$/','piros-szivecske-kituzo']],
  'lv'=>['p3096'=>['/atslegas-pakari/','atslegu-piekarini'],'p2662'=>['/pakaramais/','atslegu-piekarins'],'p2131'=>['/atslegu-gredzeni/','atslegu-piekarini']],
