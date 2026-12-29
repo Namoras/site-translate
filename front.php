@@ -120,7 +120,7 @@ function sitr_js_watch() {
 add_action('template_redirect', function () { if (sitr_collecting() && sitr_path() === '/') foreach (sitr_js_list() as $n) if (sitr_has_words($n)) $GLOBALS['sitr_extra'][md5($n)] = $n; }, 2);
 
 /* A translation is often longer than the original: "Punktwolkenwerkzeuge" in a narrow table. On a phone long words are divided, so that the page does not become wider than the screen. */
-add_action('wp_head', function () { if (sitr_lang() !== '' && apply_filters('sitr_divide_words', true)) echo "<style>@media(max-width:600px){h1,h2,h3,h4,h5,h6,p,li,dt,dd,th,td{hyphens:auto;overflow-wrap:break-word}th,td{overflow-wrap:anywhere}}</style>\n"; }, 3);
+add_action('wp_head', function () { if (sitr_lang() !== '' && apply_filters('sitr_divide_words', true)) echo "<style>@media(max-width:600px){h1,h2,h3,h4,h5,h6,p,li,dt,dd,th,td{hyphens:auto;overflow-wrap:break-word}th,td{overflow-wrap:anywhere}}" . (sitr_lang() === 'ko' ? 'html:lang(ko) body{word-break:keep-all;overflow-wrap:break-word}' : '') . "</style>\n"; }, 3); /* Korean: a line ends between words, not in the middle of one */
 
 /* ---------- Sitemap of WordPress ---------- */
 add_action('init', function () {
