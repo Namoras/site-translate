@@ -5,7 +5,7 @@
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-add_action( 'template_redirect', function () {
+function kiriro_404_run( $early ) {
 	if ( ! is_404() || is_admin() ) { return; }
 	if ( ! in_array( isset( $_SERVER['REQUEST_METHOD'] ) ? $_SERVER['REQUEST_METHOD'] : '', array( 'GET', 'HEAD' ), true ) ) { return; }
 	$uri  = isset( $GLOBALS['sitr_uri'] ) ? (string) $GLOBALS['sitr_uri'] : (string) ( isset( $_SERVER['REQUEST_URI'] ) ? $_SERVER['REQUEST_URI'] : '' ); // tikrasis lankytojo adresas
@@ -29,6 +29,8 @@ add_action( 'template_redirect', function () {
 		$rest = array_slice( $seg, 1 ); $go( $to( '/' . ( $rest ? implode( '/', array_map( 'rawurlencode', $rest ) ) . '/' : '' ) ) );
 	}
 
+	if ( $early ) { return; }
+
 	$wc = (array) get_option( 'woocommerce_permalinks' ); $cb = trim( ! empty( $wc['category_base'] ) ? $wc['category_base'] : 'product-category', '/' ); $pb = trim( ! empty( $wc['product_base'] ) ? $wc['product_base'] : 'product', '/' ); $tb = trim( ! empty( $wc['tag_base'] ) ? $wc['tag_base'] : 'product-tag', '/' );
 	$bases = array( $pb, $cb, $tb, 'product', 'product-category', 'product-tag', 'brand', 'gamintojas' );
 
@@ -50,4 +52,6 @@ add_action( 'template_redirect', function () {
 		$shop = wc_get_page_id( 'shop' );
 		if ( $shop > 0 && 'publish' === get_post_status( $shop ) ) { $go( $to( '/' . get_page_uri( $shop ) . '/' ) ); }
 	}
-}, 99 ); // po WordPress senų adresų ir kanoninių nukreipimų (10)
+}
+add_action( 'template_redirect', function () { kiriro_404_run( true ); }, 9 );   // pašalintos kalbos – prieš „WordPress“ spėjimą pagal panašų adresą
+add_action( 'template_redirect', function () { kiriro_404_run( false ); }, 99 ); // visa kita – po „WordPress“ senų adresų ir kanoninių nukreipimų (10)
