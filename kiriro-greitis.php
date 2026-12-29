@@ -91,3 +91,19 @@ add_action('wp_head', function () {
 	$walk(parse_blocks((string) $post->post_content));
 	if ($css !== '') { echo '<style id="kiriro-greitis-karusele">' . $css . '</style>' . "\n"; }
 }, 1);
+
+// 8) Slapukų juosta („Complianz“) telefone dažnai yra didžiausias ekrano elementas (LCP). Kai „LiteSpeed“ atideda visą
+//    JS, juostos skriptas (apačioje, ~60-as iš 70) vykdomas paskutinis – juosta pasirodo po 8–9 s lėtame telefone.
+//    Skriptas (su savo priklausomybėmis ir nustatymais) perkeliamas į puslapio pradžią: jis lieka atidėtas (vykdomas
+//    tik perskaičius visą puslapį, kaip ir anksčiau), bet pirmas eilėje. Sutikimų logika nekeičiama.
+add_action('wp_print_scripts', function () {
+	if (is_admin() || (int) get_option('litespeed.conf.optm-js_defer') < 1) { return; }
+	$s = wp_scripts();
+	if (!wp_script_is('cmplz-cookiebanner', 'enqueued')) { return; }
+	$move = function ($h) use (&$move, $s) {
+		if (empty($s->registered[$h])) { return; }
+		$s->add_data($h, 'group', 0);
+		foreach ((array) $s->registered[$h]->deps as $d) { $move($d); }
+	};
+	$move('cmplz-cookiebanner');
+}, 1);
