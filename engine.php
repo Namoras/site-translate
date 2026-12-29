@@ -221,8 +221,13 @@ class Sitr_Page {
             elseif (in_array($k, ['url', 'item', 'mainEntityOfPage', '@id'], true)) { if (strpos($v, '/#website') === false) $v = sitr_url(sitr_no_lang($v), $L); }
             elseif ($k === 'inLanguage' && $L !== '') $v = sitr_code($L);
         };
-        $all = []; array_walk_recursive($j, function ($v, $k) use (&$all) { if (is_string($v) && sitr_has_words($v)) { $n = sitr_norm($v); $all[md5($n)] = $n; } });
-        if ($all && $L !== '' && sitr_on('data')) sitr_load($all, $L); /* a text that is only in the structured data of this page, but was translated on another one */
+        if ($L !== '' && sitr_on('data')) { /* a text that is only in the structured data of this page, but was translated on another one */
+            $all = []; $pick = function ($v, $k) use (&$pick, &$all) {
+                if (is_array($v)) { foreach ($v as $a => $b) $pick($b, is_int($a) ? $k : (string) $a); return; }
+                if (is_string($v) && in_array($k, ['name', 'headline', 'description', 'text', 'articleSection'], true) && sitr_has_words($v)) { $n = sitr_norm($v); $all[md5($n)] = $n; }
+            };
+            $pick($j, ''); if ($all) sitr_load($all, $L);
+        }
         $was = $j; $walk($j, ''); if ($j === $was) return $s;
         return $m[1] . wp_json_encode($j, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) . $m[3];
     }
