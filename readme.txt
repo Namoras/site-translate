@@ -3,7 +3,7 @@ Tags: translation, multilingual, translate, language, hreflang
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.21.6
+Stable tag: 1.21.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -42,6 +42,9 @@ If you enter an address in “Languages on another site” and WooCommerce is ac
 4. Check the pages and press "Show to everyone".
 
 == Changelog ==
+
+= 1.21.7 =
+* A language clicked in the menu is remembered for the next visit only when it is a language of the visitor's browser or of the place where he is (time zone). Before, one click on Polish opened the site in Polish for ever.
 
 = 1.21.6 =
 * WooCommerce: descriptions of the small pictures in the product gallery, and of the gallery that comes back when a variation is chosen, are in the language of the page.
