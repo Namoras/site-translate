@@ -27,3 +27,14 @@
 9|fi|/^Brodeerattu kangasmerkki\. /u=>Brodeerattu kangasmerkki: 
 9|fi|/^Emalipinssi\. /u=>Emalipinssi: 
 9|fi|/hymyilevä kasvot/u=>hymyilevät kasvot
+9|hu|/Vásárolj meg (?=(a|az|ezt|ezeket|egy)\b)/u=>Vásárolja meg 
+9|hu|/Szerezd be/u=>Szerezze be
+9|hu|/Fedezd fel/u=>Fedezze fel
+9|hu|/Vásárolj most!/u=>Vásároljon most!
+9|bg|/Praid/u=>Pride
+9|bg|/кавайна/u=>каваи
+9|bg|/([Кк])авай(?=\s)/u=>$1аваи
+9|bg|/([Дд])ъгообразно сърце/u=>$1ъгово сърце
+9|bg|/(гладене|ютия) или (с лента с кукички|с лента с куки|с куки и бримки|с кукички и бримки|със закопчаване кука и бримка)/u=>$1 или с велкро
+9|bg|/суитчъри/u=>суичъри
+9|bg|/котаджкор/u=>cottagecore
