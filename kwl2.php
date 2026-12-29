@@ -1,0 +1,2 @@
+<?php // kwl2.php – sujungia svetaines, rašo po failą kalbai skaitymui naršyklėje
+$dir=getenv('HOME').'/kwl'; $a=[]; foreach(glob("$dir/out-*.json") as $f) foreach(json_decode(file_get_contents($f),true) as $l=>$m) foreach($m as $p=>$n) $a[$l][$p]=1; $o=''; foreach($a as $l=>$m){ $k=array_map('strval',array_keys($m)); sort($k); file_put_contents(ABSPATH."wp-content/uploads/zz-kwp-$l.txt","\xEF\xBB\xBF".implode("\n",$k)); $o.="$l ".count($k).' '; } echo $o."\n";
