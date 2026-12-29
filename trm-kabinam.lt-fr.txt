@@ -1,5 +1,25 @@
-2526fa|Un badge en métal en forme de bouton « J’aime » : un cadeau amusant et plein de sens pour un ami, qui exprime soutien et bonne humeur.
-4c4400|Un pied à coulisse en métal fonctionnel : un porte-clés original et un cadeau pratique pour un homme.
-1e0371|{1}Un cadeau pour un ingénieur{/1} ou un bricoleur : un pied à coulisse en métal fonctionnel – un porte-clés et un outil pratique.
-b1730b|Porte-clés en verre à symboles : boussole, yin et yang, animaux.
-cb11a1|Un porte-clés solide au style robuste : un mousqueton en métal aux détails dorés, pour les clés ou les objets plus lourds.
+955986|Porte-clés lapin en plastique : mignon, léger et coloré. Bleu ou violet. Une excellente petite attention.
+1796fb|Un adorable porte-clés lapin en plastique : un super cadeau.
+1bd44f|Porte-clés canard en caoutchouc : l’un de ces cadeaux rigolos entre amis qui met toujours de bonne humeur.
+5616e9|Porte-clés canard en caoutchouc : un accessoire jaune, original et joyeux pour vos clés.
+2a11db|Lanière tressée en cuir PU pour clés : solide, élégante, disponible en plusieurs couleurs.
+7f2af9|Porte-clés bouteille NOS turbo : un superbe accessoire en métal pour les fans d’autos et de motos. Solide, élégant et durable.
+6a87c1|Une broche exceptionnelle en métal en forme de fleur de cerisier : l’élégance et la qualité réunies.
+fcd4a8|Un pin’s chat avec deux chatons dans un cœur : un accessoire élégant et plein de sens.
+b2e364|Un élégant porte-clés moto en métal avec l’inscription « Dangerous Machine » et un crâne, pour les audacieux.
+f9c625|Porte-clés moto rose avec l’inscription percutante « I’m too clumsy to be around fragile masculinity ». Pour les motards audacieux !
+1ecbef|Porte-clés en tissu « I, MYSELF, AM ANXIOUS + CONFUSED » : un accessoire original et solide pour clés de moto, texte manuscrit noir sur fond blanc.
+de17d9|Porte-clés « Ride Or Die » : un accessoire original en tissu noir avec inscription pour clés de moto, symbole de liberté et de courage.
+be04c3|Porte-clés « Eat Sleep Fly » : un accessoire en tissu noir avec inscription, idéal pour les passionnés d’aviation.
+dd1183|Un porte-clés manette de jeu tendance au design PlayStation, idéal pour les clés ou le sac à dos.
+3e4906|Porte-clés en métal : une jante en aluminium miniature. Un cadeau pour les passionnés d’automobile.
+6b48bb|Porte-clés jante en aluminium : un accessoire unique qui affiche votre passion pour la culture auto et moto.
+4059e7|Porte-clés décapsuleur marteau de Thor couleur bronze : un accessoire élégant, solide et pratique pour tous les trousseaux.
+909399|Pin’s lunettes de soleil rétro à verres noirs : une touche ludique pour un style original.
+e18011|Un pin’s ananas émaillé et coloré : une touche ludique pour ton style.
+157e00|Un solide porte-clés piston de moteur en métal avec pièces mobiles : un super cadeau pour les passionnés de mécanique.
+73d78b|Porte-clés en métal « Sablier » : il pivote sur deux axes, un accessoire solide et élégant pour les clés ou à offrir.
+c8f7fc|Porte-clés disque de musculation en métal : un excellent choix pour les sportifs et les adeptes de la musculation.
+3dce09|« Spinner » en métal : un porte-clés unique en forme de roue de voiture avec une jante qui tourne.
+7ec0ae|Un porte-clés robot unique, fait de vis et d’écrous, avec des bras et des jambes mobiles.
+r|/„ ?([^”“„]*?) ?[”“]/u=>« $1 »

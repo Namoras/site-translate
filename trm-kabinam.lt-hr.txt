@@ -1,11 +1,25 @@
-2526fa|Metalna značka u obliku gumba „Sviđa mi se” – zabavan i smislen poklon za prijatelja koji izražava podršku i pozitivnost.
-52c95c|{1}Poklon za igrača{/1}: privjesak za ključeve u obliku kontrolera za PlayStation 5. Zabavan i kvalitetan dodatak.
-829f03|{1}Poklon za ljubitelja automobila{/1}: funkcionalan metalni privjesak za ključeve u obliku amortizera. Čvrst i detaljan.
-06cde5|{1}Privjesak za auto{/1}: detaljan privjesak za ključeve u obliku aluminijskog kotača. Elegantan i čvrst.
-a453ef|{1}Poklon za ženu{/1}: elegantan metalni privjesak s ugraviranom siluetom žene. Suptilan i profinjen.
-0193e3|{1}Poklon za putnika{/1}: mali privjesak kornjača „Travel Turtle” – simbol svakog putovanja. Divan mali poklon.
-4c4400|Funkcionalno metalno pomično mjerilo – originalan privjesak i praktičan poklon za muškarca.
-1e0371|{1}Poklon za inženjera{/1} ili majstora: funkcionalno metalno pomično mjerilo – privjesak za ključeve i praktičan alat.
-b1730b|Stakleni privjesci za ključeve sa simbolima: kompas, yin i yang, životinje.
-cb11a1|Čvrst i elegantan privjesak robusnog stila – metalni karabiner sa zlatnim detaljima za ključeve ili teže predmete.
-673c1e|Privjesak za ključeve usnuli medvjedić s kapom, od PVC-a – sladak, moderan i praktičan dodatak za vaše ključeve.
+955986|Plastični privjesak zečić – sladak, lagan i šaren. Plavi ili ljubičasti. Odličan mali poklon.
+1796fb|Sladak plastični privjesak zečić – odličan poklon.
+1bd44f|Privjesak gumena patkica – jedan od onih smiješnih poklona za prijatelje koji uvijek popravljaju raspoloženje.
+5616e9|Privjesak gumena patkica – originalan i veseo žuti dodatak za vaše ključeve.
+2a11db|Pletena vrpca za ključeve od PU kože – čvrsta, elegantna, u raznim bojama.
+7f2af9|Privjesak boca NOS turbo – odličan metalni dodatak za ljubitelje automobila i motocikala. Čvrst, elegantan i dugotrajan.
+6a87c1|Posebna metalna značka s trešnjinim cvijetom – elegancija i kvaliteta u jednom.
+fcd4a8|Značka s mačkom i dva mačića u srcu – elegantan dodatak sa značenjem.
+b2e364|Elegantan metalni privjesak za motocikl s natpisom „Dangerous Machine” i lubanjom – za hrabre i odlučne.
+f9c625|Ružičasti privjesak za ključeve motocikla s upečatljivim natpisom „I’m too clumsy to be around fragile masculinity”. Za hrabre motocikliste!
+1ecbef|Platneni privjesak „I, MYSELF, AM ANXIOUS + CONFUSED” – originalan i čvrst dodatak za ključeve motocikla, crni rukopis na bijeloj podlozi.
+de17d9|Privjesak „Ride Or Die” – originalan dodatak od crne tkanine s natpisom za ključeve motocikla, izraz slobode i hrabrosti.
+be04c3|Privjesak „Eat Sleep Fly” – dodatak od crne tkanine s natpisom, idealan za ljubitelje zrakoplovstva.
+dd1183|Moderan privjesak u obliku igraćeg kontrolera s dizajnom PlayStation, idealan za ključeve ili ruksak.
+3e4906|Metalni privjesak – minijaturni aluminijski naplatak. Poklon za ljubitelja automobila.
+6b48bb|Metalni privjesak aluminijski naplatak – poseban dodatak koji pokazuje vašu ljubav prema automobilima i motociklima.
+4059e7|Privjesak otvarač za boce Thorov čekić u brončanoj boji – elegantan, izdržljiv i praktičan dodatak svakom svežnju ključeva.
+909399|Značka retro naočale s crnim staklima – razigran detalj za originalan stil.
+e18011|Šarena emajlirana značka ananas – razigran detalj za tvoj stil.
+157e00|Čvrst metalni privjesak klip motora s pomičnim dijelovima – odličan poklon za ljubitelje tehnike.
+73d78b|Metalni privjesak „Pješčani sat” – okreće se oko dvije osi, čvrst i elegantan dodatak za ključeve ili poklon.
+c8f7fc|Metalni privjesak uteg za šipku – odličan izbor za sportaše i ljubitelje treninga snage.
+3dce09|Metalni „Spinner” – jedinstven privjesak u obliku kotača automobila s okretnim naplatkom.
+7ec0ae|Jedinstven metalni privjesak robot od vijaka i matica, s pomičnim rukama i nogama.
+r|/„ ?([^”“„]*?) ?[”“]/u=>„$1”

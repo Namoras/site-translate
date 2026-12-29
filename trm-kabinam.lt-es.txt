@@ -1,5 +1,25 @@
-2526fa|Una chapa metálica con la forma del botón «Me gusta»: un regalo divertido y con significado para un amigo, que transmite apoyo y optimismo.
-4c4400|Un calibre de metal funcional: un llavero original y un regalo práctico para un hombre.
-1e0371|{1}Un regalo para un ingeniero{/1} o un manitas: un calibre de metal que funciona, llavero y herramienta práctica.
-b1730b|Llaveros de cristal con símbolos: brújula, yin y yang, animales.
-cb11a1|Un llavero resistente de estilo robusto: un mosquetón de metal con detalles dorados para llaves u objetos más pesados.
+955986|Llavero de conejito de plástico: bonito, ligero y colorido. Azul o morado. Un pequeño regalo ideal.
+1796fb|Un bonito llavero de conejito de plástico: un regalo estupendo.
+1bd44f|Llavero de patito de goma: uno de esos regalos divertidos para los amigos que siempre levantan el ánimo.
+5616e9|Llavero de patito de goma: un accesorio amarillo, original y alegre para tus llaves.
+2a11db|Correa trenzada de piel PU para llaves: resistente, elegante y en varios colores.
+7f2af9|Llavero de botella NOS turbo: un magnífico accesorio metálico para fans de los coches y las motos. Resistente, elegante y duradero.
+6a87c1|Un broche metálico exclusivo con forma de flor de cerezo: elegancia y calidad en uno.
+fcd4a8|Un pin de gato con dos gatitos en un corazón: un accesorio elegante y con significado.
+b2e364|Un elegante llavero metálico de moto con el texto «Dangerous Machine» y una calavera, para valientes y decididos.
+f9c625|Llavero rosa para moto con el llamativo texto «I’m too clumsy to be around fragile masculinity». ¡Para moteros atrevidos!
+1ecbef|Llavero de tela «I, MYSELF, AM ANXIOUS + CONFUSED»: un accesorio original y resistente para llaves de moto, con texto manuscrito negro sobre blanco.
+de17d9|Llavero «Ride Or Die»: un accesorio original de tela negra con texto para las llaves de la moto, símbolo de libertad y valentía.
+be04c3|Llavero «Eat Sleep Fly»: un accesorio de tela negra con texto, ideal para aficionados a la aviación.
+dd1183|Un moderno llavero de mando de videojuegos con diseño PlayStation, ideal para las llaves o la mochila.
+3e4906|Llavero metálico: una llanta de aleación en miniatura. Un regalo para amantes de los coches.
+6b48bb|Llavero metálico de llanta de aleación: un accesorio especial que muestra tu pasión por la cultura del motor.
+4059e7|Llavero abridor martillo de Thor en color bronce: un accesorio elegante, resistente y práctico para cualquier juego de llaves.
+909399|Pin de gafas de sol retro con cristales negros: un toque divertido para un estilo original.
+e18011|Un colorido pin esmaltado de piña: un toque divertido para tu estilo.
+157e00|Un resistente llavero metálico de pistón de motor con piezas móviles: un gran regalo para fans de la mecánica.
+73d78b|Llavero metálico «Reloj de arena»: gira sobre dos ejes, un accesorio resistente y elegante para las llaves o para regalar.
+c8f7fc|Llavero metálico de disco de pesas: una gran elección para deportistas y fans del entrenamiento de fuerza.
+3dce09|«Spinner» metálico: un llavero único con diseño de rueda de coche y llanta giratoria.
+7ec0ae|Un llavero único de robot hecho con tornillos y tuercas, con brazos y piernas móviles.
+r|/„ ?([^”“„]*?) ?[”“]/u=>«$1»

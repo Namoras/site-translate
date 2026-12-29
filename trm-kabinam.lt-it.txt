@@ -1,5 +1,25 @@
-2526fa|Una spilla in metallo a forma di pulsante «Mi piace»: un regalo divertente e significativo per un amico, che trasmette sostegno e positività.
-4c4400|Un calibro in metallo funzionante: un portachiavi originale e un regalo pratico per un uomo.
-1e0371|{1}Un regalo per un ingegnere{/1} o un artigiano: un calibro in metallo funzionante, portachiavi e strumento pratico.
-b1730b|Portachiavi in vetro con simboli: bussola, yin e yang, animali.
-cb11a1|Un portachiavi resistente dallo stile robusto: un moschettone in metallo con dettagli dorati per chiavi o oggetti più pesanti.
+955986|Portachiavi coniglietto in plastica: carino, leggero e colorato. Blu o viola. Un ottimo piccolo regalo.
+1796fb|Un grazioso portachiavi coniglietto in plastica: un regalo perfetto.
+1bd44f|Portachiavi paperella di gomma: uno di quei regali divertenti per gli amici che mettono sempre di buon umore.
+5616e9|Portachiavi paperella di gomma: un accessorio giallo, originale e allegro per le tue chiavi.
+2a11db|Laccio intrecciato in ecopelle PU per chiavi: resistente, elegante, in vari colori.
+7f2af9|Portachiavi bombola NOS turbo: un ottimo accessorio in metallo per gli appassionati di auto e moto. Robusto, elegante e durevole.
+6a87c1|Un’esclusiva spilla in metallo a forma di fiore di ciliegio: eleganza e qualità in una.
+fcd4a8|Una spilla gatto con due gattini in un cuore: un accessorio elegante e ricco di significato.
+b2e364|Un elegante portachiavi da moto in metallo con la scritta «Dangerous Machine» e un teschio, per chi è audace e deciso.
+f9c625|Portachiavi rosa da moto con la scritta d’effetto «I’m too clumsy to be around fragile masculinity». Per motociclisti audaci!
+1ecbef|Portachiavi in tessuto «I, MYSELF, AM ANXIOUS + CONFUSED»: un accessorio originale e resistente per le chiavi della moto, con testo nero scritto a mano su sfondo bianco.
+de17d9|Portachiavi «Ride Or Die»: un accessorio originale in tessuto nero con scritta per le chiavi della moto, simbolo di libertà e coraggio.
+be04c3|Portachiavi «Eat Sleep Fly»: un accessorio in tessuto nero con scritta, perfetto per gli appassionati di aviazione.
+dd1183|Un portachiavi controller alla moda con design PlayStation, perfetto per le chiavi o lo zaino.
+3e4906|Portachiavi in metallo: un cerchio in lega in miniatura. Un regalo per chi ama le auto.
+6b48bb|Portachiavi cerchio in lega: un accessorio speciale che mostra la tua passione per la cultura dei motori.
+4059e7|Portachiavi apribottiglie martello di Thor color bronzo: un accessorio elegante, resistente e pratico per ogni mazzo di chiavi.
+909399|Spilla con occhiali da sole retrò dalle lenti nere: un tocco giocoso per uno stile originale.
+e18011|Una colorata spilla smaltata a forma di ananas: un tocco giocoso per il tuo stile.
+157e00|Un robusto portachiavi pistone in metallo con parti mobili: un ottimo regalo per gli appassionati di meccanica.
+73d78b|Portachiavi in metallo «Clessidra»: ruota su due assi, un accessorio robusto ed elegante per le chiavi o da regalare.
+c8f7fc|Portachiavi disco per bilanciere in metallo: un’ottima scelta per gli sportivi e chi ama l’allenamento con i pesi.
+3dce09|«Spinner» in metallo: un portachiavi unico a forma di ruota d’auto con cerchio girevole.
+7ec0ae|Un portachiavi robot unico, fatto di viti e dadi, con braccia e gambe mobili.
+r|/„ ?([^”“„]*?) ?[”“]/u=>“$1”

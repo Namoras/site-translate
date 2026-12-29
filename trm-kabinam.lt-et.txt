@@ -1,4 +1,24 @@
-4c4400|Töötav metallist nihik – omapärane võtmehoidja ja praktiline kingitus mehele.
-1e0371|{1}Kingitus insenerile{/1} või meistrimehele: töötav metallist nihik – võtmehoidja ja praktiline tööriist.
-b1730b|Klaasist võtmehoidjad sümbolitega: kompass, jin ja jang, loomad.
-cb11a1|Tugev ja stiilne karmi välimusega võtmehoidja – kuldsete detailidega metallkarabiin võtmetele või raskematele esemetele.
+955986|Plastist jänku võtmehoidja – armas, kerge ja värviline. Sinine või lilla. Tore väike kingitus.
+1796fb|Armas plastist jänku võtmehoidja – tore kingitus.
+1bd44f|Kummipardi võtmehoidja – üks neist naljakatest kingitustest sõpradele, mis tõstab alati tuju.
+5616e9|Kummipardi võtmehoidja – omapärane ja rõõmus kollane aksessuaar sinu võtmetele.
+2a11db|Punutud PU-nahast võtmepael – vastupidav, stiilne, eri värvides.
+7f2af9|NOS turbo ballooni võtmehoidja – suurepärane metallist aksessuaar auto- ja mootorrattasõpradele. Tugev, stiilne ja kauakestev.
+6a87c1|Eriline metallist kirsiõiega märk – elegants ja kvaliteet ühes.
+fcd4a8|Kassimärk kahe kassipojaga südames – stiilne ja tähendusrikas aksessuaar.
+b2e364|Stiilne metallist mootorratta võtmehoidja kirjaga „Dangerous Machine“ ja pealuuga – julgetele ja otsustavatele.
+f9c625|Roosa mootorratta võtmehoidja ilmeka kirjaga „I’m too clumsy to be around fragile masculinity“. Julgetele motomeestele ja -naistele!
+1ecbef|Riidest võtmehoidja „I, MYSELF, AM ANXIOUS + CONFUSED“ – omapärane ja vastupidav aksessuaar mootorratta võtmetele, must käsikirjaline tekst valgel taustal.
+de17d9|Võtmehoidja „Ride Or Die“ – omapärane mustast riidest kirjaga aksessuaar mootorratta võtmetele, vabaduse ja julguse sümbol.
+be04c3|Võtmehoidja „Eat Sleep Fly“ – mustast riidest kirjaga aksessuaar, sobib lennundushuvilistele.
+dd1183|Moodne mängupuldi kujuline võtmehoidja PlayStationi kujundusega, sobib võtmetele või seljakotile.
+3e4906|Metallist võtmehoidja – valuvelje miniatuur. Kingitus autosõbrale.
+6b48bb|Metallist valuvelje võtmehoidja – eriline aksessuaar, mis näitab sinu armastust autode ja mootorrataste vastu.
+4059e7|Pudeliavajaga võtmehoidja „Thori haamer“ pronksitoonis – stiilne, vastupidav ja praktiline aksessuaar igale võtmekimbule.
+909399|Retro päikeseprillidega märk mustade klaasidega – mänguline detail omapärasele stiilile.
+e18011|Värviline ananassikujuline emailmärk – mänguline detail sinu stiilile.
+157e00|Tugev metallist mootorikolvi võtmehoidja liikuvate osadega – suurepärane kingitus tehnikasõpradele.
+73d78b|Metallist võtmehoidja „Liivakell“ – pöörleb ümber kahe telje, tugev ja elegantne aksessuaar võtmetele või kingituseks.
+c8f7fc|Metallist kangiketta võtmehoidja – suurepärane valik spordi- ja jõutreeningu sõpradele.
+3dce09|Metallist „Spinner“ – ainulaadne autoratta kujuline võtmehoidja pöörleva veljega.
+7ec0ae|Ainulaadne metallist robot-võtmehoidja poltidest ja mutritest, liikuvate käte ja jalgadega.

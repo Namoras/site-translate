@@ -1,6 +1,24 @@
-4c4400|Toimiva metallinen työntömitta – omaperäinen avaimenperä ja käytännöllinen lahja miehelle.
-1e0371|{1}Lahja insinöörille{/1} tai nikkarille: toimiva metallinen työntömitta – avaimenperä ja kätevä työkalu.
-b1730b|Lasisia avaimenperiä, joissa on symboleja: kompassi, jin ja jang, eläimiä.
-cb11a1|Vahva ja tyylikäs avaimenperä rouheaan tyyliin – metallinen karabiinihaka kultaisin yksityiskohdin avaimille tai painavammille esineille.
-723ccd|{1}Mandalorian-avaimenperä{/1} ”This Is The Way” – kestävä avaimenperä Star Wars -faneille.
-c14b3e|Mandalorian-avaimenperä ”This Is The Way” – kestävä ja tyylikäs asuste Star Wars -faneille.
+955986|Muovinen pupu-avaimenperä – suloinen, kevyt ja värikäs. Sininen tai violetti. Kiva pieni lahja.
+1796fb|Suloinen muovinen pupu-avaimenperä – kiva lahja.
+1bd44f|Kumiankka-avaimenperä – yksi niistä hauskoista lahjoista ystäville, jotka piristävät aina.
+5616e9|Kumiankka-avaimenperä – omaperäinen ja iloinen keltainen asuste avaimillesi.
+2a11db|Punottu avainnauha PU-nahkaa – kestävä, tyylikäs, eri väreissä.
+7f2af9|NOS-turbopullo-avaimenperä – hieno metalliasuste autojen ja moottoripyörien ystäville. Tukeva, tyylikäs ja kestävä.
+6a87c1|Erityinen metallinen kirsikankukkapinssi – tyyliä ja laatua yhdessä.
+fcd4a8|Kissapinssi, jossa on kaksi kissanpentua sydämessä – tyylikäs ja merkityksellinen asuste.
+b2e364|Tyylikäs metallinen moottoripyöräavaimenperä, jossa on teksti ”Dangerous Machine” ja pääkallo – rohkeille ja päättäväisille.
+f9c625|Vaaleanpunainen moottoripyöräavaimenperä, jossa on iskevä teksti ”I’m too clumsy to be around fragile masculinity”. Rohkeille motoristeille!
+1ecbef|Kankainen avaimenperä ”I, MYSELF, AM ANXIOUS + CONFUSED” – omaperäinen ja kestävä asuste moottoripyörän avaimiin, musta käsin kirjoitettu teksti valkoisella pohjalla.
+de17d9|Avaimenperä ”Ride Or Die” – omaperäinen mustasta kankaasta tehty tekstillinen asuste moottoripyörän avaimiin, vapauden ja rohkeuden merkki.
+be04c3|Avaimenperä ”Eat Sleep Fly” – mustasta kankaasta tehty tekstillinen asuste, sopii ilmailun ystäville.
+dd1183|Trendikäs peliohjaimen muotoinen avaimenperä PlayStation-tyyliin, sopii avaimiin tai reppuun.
+3e4906|Metallinen avaimenperä – alumiinivanteen pienoismalli. Lahja autojen ystävälle.
+6b48bb|Metallinen alumiinivanne-avaimenperä – erityinen asuste, joka kertoo rakkaudestasi autoihin ja moottoripyöriin.
+4059e7|Pullonavaaja-avaimenperä Thorin vasara pronssin sävyssä – tyylikäs, kestävä ja kätevä lisä jokaiseen avainnippuun.
+909399|Retroaurinkolasipinssi mustilla linsseillä – leikkisä yksityiskohta omaperäiseen tyyliin.
+e18011|Värikäs ananas-emalipinssi – leikkisä yksityiskohta tyyliisi.
+157e00|Tukeva metallinen moottorin mäntä -avaimenperä liikkuvilla osilla – hieno lahja tekniikan ystäville.
+73d78b|Metallinen avaimenperä ”Tiimalasi” – pyörii kahden akselin ympäri, tukeva ja tyylikäs asuste avaimiin tai lahjaksi.
+c8f7fc|Metallinen levypaino-avaimenperä – loistava valinta urheilun ja voimaharjoittelun ystäville.
+3dce09|Metallinen ”Spinner” – ainutlaatuinen auton pyörän muotoinen avaimenperä, jossa on pyörivä vanne.
+7ec0ae|Ainutlaatuinen metallinen robotti-avaimenperä pulteista ja muttereista, kädet ja jalat liikkuvat.

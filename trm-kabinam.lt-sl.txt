@@ -1,6 +1,25 @@
-2526fa|Kovinska značka v obliki gumba »Všeč mi je« – zabavno in pomenljivo darilo za prijatelja, ki izraža podporo in dobro voljo.
-4c4400|Delujoče kovinsko kljunasto merilo – izviren obesek in praktično darilo za moškega.
-1e0371|{1}Darilo za inženirja{/1} ali mojstra: delujoče kovinsko kljunasto merilo – obesek za ključe in praktično orodje.
-b1730b|Stekleni obeski za ključe s simboli: kompas, jin in jang, živali.
-cb11a1|Trden in eleganten obesek za ključe v robustnem slogu – kovinski karabin z zlatimi podrobnostmi za ključe ali težje predmete.
+955986|Plastični obesek zajček – prikupen, lahek in pisan. Moder ali vijoličen. Odlično majhno darilo.
+1796fb|Prikupen plastični obesek zajček – odlično darilo.
+1bd44f|Obesek gumijasta račka – eno tistih zabavnih daril za prijatelje, ki vedno dvignejo razpoloženje.
+5616e9|Obesek gumijasta račka – izviren in vesel rumen dodatek za vaše ključe.
+2a11db|Pleten pašček za ključe iz PU-usnja – trden, eleganten, v različnih barvah.
+7f2af9|Obesek jeklenka NOS turbo – odličen kovinski dodatek za ljubitelje avtomobilov in motorjev. Trden, eleganten in vzdržljiv.
+6a87c1|Izjemna kovinska značka s češnjevim cvetom – eleganca in kakovost v enem.
+fcd4a8|Značka z mačko in dvema mucama v srcu – eleganten dodatek s pomenom.
+b2e364|Eleganten kovinski motoristični obesek z napisom »Dangerous Machine« in lobanjo – za pogumne in odločne.
+f9c625|Rožnat obesek za ključe motorja z izrazitim napisom »I’m too clumsy to be around fragile masculinity«. Za pogumne motoriste!
+1ecbef|Obesek iz blaga »I, MYSELF, AM ANXIOUS + CONFUSED« – izviren in trden dodatek za ključe motorja, črno ročno besedilo na beli podlagi.
+de17d9|Obesek »Ride Or Die« – izviren dodatek iz črnega blaga z napisom za ključe motorja, izraz svobode in poguma.
+be04c3|Obesek »Eat Sleep Fly« – dodatek iz črnega blaga z napisom, idealen za ljubitelje letalstva.
+dd1183|Moden obesek igralni plošček z motivom PlayStation, idealen za ključe ali nahrbtnik.
+3e4906|Kovinski obesek – miniaturno aluminijasto platišče. Darilo za ljubitelja avtomobilov.
+6b48bb|Kovinski obesek aluminijasto platišče – poseben dodatek, ki pokaže vašo ljubezen do avtomobilov in motorjev.
+4059e7|Obesek odpirač Thorovo kladivo v bronasti barvi – eleganten, vzdržljiv in praktičen dodatek vsakemu šopu ključev.
+909399|Značka retro očala s črnimi stekli – igriv poudarek za izviren slog.
+e18011|Pisana emajlirana značka ananas – igriv poudarek tvojega sloga.
+157e00|Trden kovinski obesek bat motorja s premičnimi deli – odlično darilo za ljubitelje tehnike.
 73d78b|Kovinski obesek »Peščena ura« – vrti se okoli dveh osi, trden in eleganten dodatek za ključe ali darilo.
+c8f7fc|Kovinski obesek utežni kolut – odlična izbira za športnike in ljubitelje vadbe za moč.
+3dce09|Kovinski »Spinner« – edinstven obesek v obliki avtomobilskega kolesa z vrtljivim platiščem.
+7ec0ae|Edinstven kovinski obesek robot iz vijakov in matic, s premičnimi rokami in nogami.
+r|/„ ?([^”“„]*?) ?[”“]/u=>»$1«
