@@ -1,0 +1,49 @@
+bg|Saulės ženkliukas – laimingos saulės emalio pin | Kabinam|Значка слънце – усмихнато слънце, емайл | Kabinam
+bg|Europos Sąjungos vėliavos ženkliukas – ES segė | Kabinam|Значка със знамето на Европейския съюз | Kabinam
+bg|Arbūzo ženkliukas „Sweet Summer“ – vasaros emalio pin | Kabinam|Значка диня „Sweet Summer“ – лятна емайлирана значка | Kabinam
+bg|NOS baliono raktų pakabukas – automobilių mėgėjui | Kabinam|Ключодържател бутилка NOS – за любител на колите | Kabinam
+bg|Graviruotas raktų pakabukas moteriai – dovana | Kabinam|Гравиран ключодържател за жена – подарък | Kabinam
+bg|Raktų pakabukai su planetomis – stikliniai rutuliukai | Kabinam|Ключодържатели с планети – стъклени топчета | Kabinam
+cs|Raktų pakabukas – mini proteino talpa | Kabinam|Přívěsek na klíče – mini dóza na protein | Kabinam
+da|Amortizatoriaus raktų pakabukas su spyruokle | Kabinam|Nøglering støddæmper med fjeder | Kabinam
+de|Arbūzo ženkliukas „Sweet Summer“ – vasaros emalio pin | Kabinam|Wassermelonen-Pin „Sweet Summer“ – Emaille-Pin | Kabinam
+de|NOS baliono raktų pakabukas – automobilių mėgėjui | Kabinam|Schlüsselanhänger NOS-Flasche – für Autofans | Kabinam
+el|Šviečiantis raktų pakabukas – kosminis gyvūnėlis su LED | Kabinam|Φωτεινό μπρελόκ – διαστημικό ζωάκι με LED | Kabinam
+el|Kalnų ženkliukas „Minimal Peak“ – emalio pin | Kabinam|Καρφίτσα βουνά «Minimal Peak» – εμαγιέ pin | Kabinam
+eng|Dinozauro ženkliukas – žalias T-Rex „Mini Dino“ | Kabinam|Dinosaur pin – green T-Rex “Mini Dino” | Kabinam
+eng|Europos Sąjungos vėliavos ženkliukas – ES segė | Kabinam|European Union flag pin – EU enamel pin | Kabinam
+eng|Harley Quinn raktų pakabukas – beisbolo lazda | Kabinam|Harley Quinn keychain – baseball bat | Kabinam
+eng|Kino ženkliukas – filmo veikėjo emalio pin | Kabinam|Movie pin – film character enamel pin | Kabinam
+eng|Baterijos ženkliukas „Full Energy“ 99 % – emalio pin | Kabinam|Battery pin “Full Energy” 99% – enamel pin | Kabinam
+es|Triušis su rožine suknele – ženkliukas „Happy Bunny“ | Kabinam|Pin conejita con vestido rosa «Happy Bunny» | Kabinam
+es|Saulės ženkliukas – laimingos saulės emalio pin | Kabinam|Pin de sol sonriente – pin esmaltado | Kabinam
+es|Amortizatoriaus raktų pakabukas su spyruokle | Kabinam|Llavero amortiguador con muelle | Kabinam
+es|Natos segė su „deimančiuku“ – dovana muzikui | Kabinam|Pin nota musical con «diamante» – regalo para músicos | Kabinam
+es|Harley Quinn raktų pakabukas – beisbolo lazda | Kabinam|Llavero Harley Quinn – bate de béisbol | Kabinam
+es|Triušis ant šluotos – emalio ženkliukas „Magic Bunny“ | Kabinam|Pin conejo en escoba «Magic Bunny» – esmaltado | Kabinam
+es|Raktų pakabukas muzikantui – metalinis robotukas | Kabinam|Llavero para músicos – robot de metal «Muzika» | Kabinam
+et|Plastikinis raktų pakabukas zuikutis | Kabinam|Plastist jänku – võtmehoidja | Kabinam
+et|Bitės ženkliukas – auksinė emalio segė | Kabinam|Mesilase märk – kuldne emailmärk | Kabinam
+fr|Natos segė su „deimančiuku“ – dovana muzikui | Kabinam|Broche note de musique avec « diamant » – pin's | Kabinam
+fr|Kanapės lapas – metalinis raktų pakabukas | Kabinam|Feuille de chanvre – porte-clés en métal | Kabinam
+fr|Guminis raktų pakabukas – rudas meškiukas „Coolso“ | Kabinam|Porte-clés en caoutchouc – ourson brun « Coolso » | Kabinam
+fr|Pandos ženkliukas „Panda Explorer“ – emalio pin | Kabinam|Pin's panda « Panda Explorer » – émail | Kabinam
+hr|Triušiukas su raudonu kaspinu – emalio ženkliukas | Kabinam|Zečić s crvenom vrpcom – emajlirana značka | Kabinam
+hr|Kabinam.lt|Kabinam.lt
+hu|Harley Quinn raktų pakabukas – beisbolo lazda | Kabinam|Harley Quinn kulcstartó – baseballütő | Kabinam
+it|Kanapės lapas – metalinis raktų pakabukas | Kabinam|Foglia di canapa – portachiavi in metallo | Kabinam
+it|Šviečiantis raktų pakabukas – kosminis gyvūnėlis su LED | Kabinam|Portachiavi luminoso – animaletto spaziale con LED | Kabinam
+lv|Europos Sąjungos vėliavos ženkliukas – ES segė | Kabinam|Eiropas Savienības karoga nozīmīte – ES piespraude | Kabinam
+lv|Amortizatoriaus raktų pakabukas su spyruokle | Kabinam|Amortizatora atslēgu piekariņš ar atsperi | Kabinam
+lv|Plastikinis raktų pakabukas zuikutis | Kabinam|Plastmasas zaķītis – atslēgu piekariņš | Kabinam
+lv|Ananaso ženkliukas – spalvingas emalio pin | Kabinam|Ananāsa nozīmīte – krāsaina emaljas nozīmīte | Kabinam
+lv|Bitės ženkliukas – auksinė emalio segė | Kabinam|Bites nozīmīte – zeltaina emaljas piespraude | Kabinam
+lv|Thor raktų pakabukas – kirvis „Stormbreaker“ | Kabinam|Tora atslēgu piekariņš – cirvis „Stormbreaker“ | Kabinam
+nl|Natos segė su „deimančiuku“ – dovana muzikui | Kabinam|Muzieknoot-pin met ‘diamantje’ – cadeau voor muzikant | Kabinam
+nl|Pandos emalio ženkliukas – smulki dovana moteriai | Kabinam|Emaille pandapin – klein cadeautje voor haar | Kabinam
+pl|Raktų pakabukas vyrams „Hoonigan“ – siuvinėtas key tag | Kabinam|Brelok do kluczy dla mężczyzn „Hoonigan” – haftowany | Kabinam
+pl|Juokinga dovana vyrui – raktų pakabukas „Panty Dropper“ | Kabinam|Śmieszny prezent dla mężczyzny – brelok „Panty Dropper” | Kabinam
+pt|Raktų pakabukas baikeriui „4 wheels move the body“ | Kabinam|Porta-chaves para motard «4 wheels move the body» | Kabinam
+pt|Prancūzų buldogo ženkliukas „Minimalist Frenchie“ | Kabinam|Pin de bulldog francês «Minimalist Frenchie» | Kabinam
+pt|Natos segė su „deimančiuku“ – dovana muzikui | Kabinam|Pin nota musical com «diamante» – prenda para músicos | Kabinam
+sl|Plastikinis raktų pakabukas zuikutis | Kabinam|Plastični zajček – obesek za ključe | Kabinam
