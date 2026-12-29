@@ -6,7 +6,7 @@ foreach(wc_get_products(['limit'=>-1,'status'=>'publish']) as $p){ if($p->get_id
  foreach($rp->getValue($x) as $w) if(is_array($w)&&$w[0]==='w'&&strpos($x->need[$w[1]]??$w[1],'{1}')!==false){ $k=$w[1]; $need[md5($k)]=$k; foreach($w[2] as $t=>$g) if($t[1]!=='/'){ $u=is_array($g)&&$g[2]==='a'?(string)sitr_attr($g[1],'href'):''; $K[md5($k)][trim($t,'{/}')]=$u; } } }
 sitr_load($need,$l);
 $name=function($u) use($l){ static $c=[]; if(isset($c[$u])) return $c[$u]; $r=''; if(!preg_match('~^(?:https?:)?//(?:www\.)?([^/]+)(/[^?#]*)?~',$u,$m)) $m=[0,parse_url(home_url(),PHP_URL_HOST),strtok($u,'?#')]; $pt=trim($m[2]??'','/'); if($pt==='') $r=$m[1]; elseif($m[1]===parse_url(home_url(),PHP_URL_HOST)){ $t=get_term_by('slug',basename($pt),'product_cat')?:get_term_by('slug',basename($pt),'product_tag'); if($t){ $q=[md5($t->name)=>$t->name]; sitr_load($q,$l); $r=sitr_get($t->name,$l)??''; } } elseif(strpos($m[1],'kabinam')!==false||strpos($m[1],'pinnpatch')!==false) $r=$m[1]; return $c[$u]=$r; };
-$sp=function($t){ return preg_split('~(?<=[.!?…;])(?<!\d\.)(?:\{/\d+\})?\K\s+(?=[\p{Lu}{"“„«»”¿¡\'‘’0-9])~u',$t); };
+$sp=function($t){ $o=[]; $b=''; foreach(preg_split('~(?<=[.!?…;])(?<!\d\.)(?:\{/\d+\})?\K\s+(?=[\p{Lu}{"“„«»”¿¡\'‘’0-9])~u',$t) as $q){ $b=$b===''?$q:$b.' '.$q; preg_match_all('~\{\d+\}~',$b,$x); preg_match_all('~\{/\d+\}~',$b,$y); if(count($x[0])===count($y[0])){ $o[]=$b; $b=''; } } if($b!=='') $o[]=$b; return $o; };
 $al=function($q){ preg_match_all('~\{(\d+)\}~',$q,$m); return $m[1]; };
 $o=''; $n=0; $em=0; $c=''; $bad=0;
 foreach($need as $h=>$s){ $t=sitr_get($s,$l); if($t===null||$t===''){ $em++; continue; } $L=$K[$h]??[]; $drop=[]; $out=[]; $bk=[]; $ch=false;
