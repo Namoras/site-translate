@@ -28,6 +28,8 @@ add_action('wp_head', function () {
 			//    kol karuselė jų neįterpė – tada aprašymas po galerija nebejuda.
 			$css .= '.woocommerce-product-gallery:not(:has(.flex-control-thumbs))::after{content:"";display:block;'
 				. 'padding-top:calc(' . $rows . ' * ' . round(100 / $cols, 4) . '% + .9em * (1 + ' . $rows . ' / ' . $cols . '))}';
+			// 5) Miniatiūros gauna matmenis tik įsikėlusios – iki tol joms paliekamas kvadratas, kad eilutė nešokinėtų.
+			$css .= '.flex-control-thumbs li img{aspect-ratio:auto 1/1}';
 			// Be JavaScript – įprastas WooCommerce vaizdas (visos nuotraukos, be paliktos vietos).
 			$ns = '<noscript><style>' . $img . ':nth-child(n+2){display:inline-block!important}.woocommerce-product-gallery::after{display:none!important}</style></noscript>';
 		}
@@ -35,7 +37,7 @@ add_action('wp_head', function () {
 	echo '<style id="kiriro-greitis">' . $css . '</style>' . $ns . "\n";
 }, 1);
 
-// 5) Pagrindinės prekės nuotraukos (LCP) neatidėti: „LiteSpeed“ lazy load ją praleidžia, kai yra data-no-lazy.
+// 6) Pagrindinės prekės nuotraukos (LCP) neatidėti: „LiteSpeed“ lazy load ją praleidžia, kai yra data-no-lazy.
 add_filter('woocommerce_gallery_image_html_attachment_image_params', function ($params, $attachment_id = 0, $image_size = '', $main_image = false) {
 	if ($main_image && is_array($params)) { $params['data-no-lazy'] = '1'; }
 	return $params;
