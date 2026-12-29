@@ -8,7 +8,7 @@ $R=['es'=>[['/ – pin'.$E.'/u',' – pin de solapa']],
  'da'=>[['/ – pin'.$E.'/u',' – DAPIN'],['/^Musiknode-pin med/u','Musiknode – DAPIN med']],
  'el'=>[['/κεντημένο σήμα/u','κεντητό σήμα'],['/Κεντημένο σήμα/u','Κεντητό σήμα'],['/^Patch /u','Κεντητό σήμα (patch) ']],
  'hr'=>[['/^Emajlirana brošica /u','Emajlirana značka ']]];
-$NL=$args[1]??''; $DA=$args[2]??''; foreach(['nl'=>['NLPIN',$NL],'da'=>['DAPIN',$DA]] as $l=>[$ph,$v]){ if($v==='') unset($R[$l]); else foreach($R[$l] as &$r) $r[1]=str_replace($ph,str_replace('_',' ',$v),$r[1]); unset($r); }
+$NL=$args[1]??'reversspeld_(pin)'; $DA=$args[2]??'reversnål_(pin)'; foreach(['nl'=>['NLPIN',$NL],'da'=>['DAPIN',$DA]] as $l=>[$ph,$v]){ if($v==='') unset($R[$l]); else foreach($R[$l] as &$r) $r[1]=str_replace($ph,str_replace('_',' ',$v),$r[1]); unset($r); }
 $by=[]; foreach(sitr_langs() as $kk=>$x) $by[$x['locale']]=$kk; $V=[]; foreach($wpdb->get_results("select t,obj,lang,sum(n) n from {$wpdb->prefix}kiriro_stat where src<>'Vidinis' group by t,obj,lang") as $r){ $l=$by[$r->lang]??$r->lang; $V["$l|$r->t$r->obj"]=($V["$l|$r->t$r->obj"]??0)+(int)$r->n; }
 $I=[]; foreach(get_posts(['post_type'=>['product','page'],'numberposts'=>-1,'post_status'=>'publish']) as $p) $I[]=['p'.$p->ID,$p->post_title,wpseo_replace_vars((string)get_post_meta($p->ID,'_yoast_wpseo_title',true)?:'%%title%%',$p)];
 $yt=get_option('wpseo_taxonomy_meta',[]); foreach(['product_cat','product_tag'] as $tx) foreach((array)get_terms(['taxonomy'=>$tx,'hide_empty'=>true]) as $t){ if(!is_object($t)) continue; $y=$yt[$tx][$t->term_id]??[]; $I[]=['t'.$t->term_id,html_entity_decode($t->name),wpseo_replace_vars($y['wpseo_title']??$t->name,$t)]; }
