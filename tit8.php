@@ -1,0 +1,8 @@
+<?php // tit8.php [go]: pavadinimai, kuriuos ilgų aprašymų darbas pakeitė (bendras raktas su antrašte), atstatomi iš atsarginės kopijos
+error_reporting(E_ERROR); global $wpdb; $go=($args[0]??'')==='go'; $T=sitr_tbl(); $h=parse_url(home_url(),PHP_URL_HOST); $d=getenv('HOME').'/atsargine-'.str_replace('.','-',$h); $P=[];
+foreach(get_posts(['post_type'=>'product','numberposts'=>-1,'post_status'=>'publish']) as $p) foreach([$p->post_title,wptexturize($p->post_title)] as $c) $P[md5(sitr_norm(html_entity_decode($c,ENT_QUOTES|ENT_HTML5,'UTF-8')))]=$p->ID;
+$B=[]; foreach(file("$d/pries-fix.jsonl",FILE_IGNORE_NEW_LINES) as $x){ $r=json_decode($x,true); if(!$r) continue; $k=md5(sitr_norm($r[1])); if(isset($P[$k])) $B[$r[0].'|'.$r[1]][]=$r[2]; }
+$sl=[]; foreach(json_decode(file_get_contents(ABSPATH.'wp-content/uploads/zz-slg6.json'),true)[0] as $l=>$r) foreach($r as $x){ [$s,$b]=explode(' > ',$x); $sl[$l][$b]=$s; }
+$o="\xEF\xBB\xBF"; $n=0; $kw4=[]; foreach(file(__DIR__.'/kw4.txt') as $x){ [$s,$l,$id,$f]=explode('|',$x); if($f==='T') $kw4["$l|".substr($id,1)]=1; }
+foreach($B as $k=>$ch){ [$l,$src]=explode('|',$k,2); $id=$P[md5(sitr_norm($src))]; $cur=$wpdb->get_var($wpdb->prepare("select dst from $T where lang=%s and hash=%s",$l,md5(sitr_norm($src)))); $c=array_merge($ch,[$cur]); $o.="$l|$id|".implode(' => ',$c)."\n"; $n++; }
+file_put_contents(ABSPATH.'wp-content/uploads/zz-tit8.txt',$o); echo "$h pavadinimų su istorija $n; гравійован: ".$wpdb->get_var("select count(*) from $T where lang='uk' and dst like '%гравійован%'").", гравірован: ".$wpdb->get_var("select count(*) from $T where lang='uk' and dst like '%гравірован%'")."\n";

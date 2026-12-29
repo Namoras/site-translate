@@ -1,0 +1,4 @@
+<?php // atst7.php [go]: grąžina visus paskutinio slg6 pakeistus adresus, išskyrus nurodytas prekes
+error_reporting(E_ERROR); $go=($args[0]??'')==='go'; $j=json_decode(file_get_contents(ABSPATH.'wp-content/uploads/zz-slg6.json'),true)[0]; $keep=array_filter(array_map(fn($i)=>rawurldecode((string)get_post_field('post_name',$i)),parse_url(home_url(),PHP_URL_HOST)==='kabinam.lt'?[2300,2153]:[])); $n=$k=0;
+foreach($j as $l=>$r){ $U=array_flip(sitr_slugs($l)); $new=[]; foreach($r as $x){ [$s,$b]=explode(' > ',$x); $a=$U[$b]??null; if($a===null){ echo "nerasta $l $b\n"; continue; } if(in_array($a,$keep,true)){$k++;continue;} $new[$a]=$s; } $n+=count($new); if($go&&$new&&($no=sitr_set_slugs($l,$new))) echo "$l neleista ".json_encode($no,JSON_UNESCAPED_UNICODE)."\n"; }
+echo "grąžinama $n, palikta $k".($go?' ĮRAŠYTA':'')."\n";
