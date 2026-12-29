@@ -14,7 +14,7 @@
 9|fi|Spineris=>Spinner
 9|hu|Spineris=>Spinner
 9|el|Spineris=>Spinner
-9|hu|/(?<!kabinam)\.lt oldalon\.?/u=>
+9|hu|/(?<![Kk]abinam)\.lt oldalon\.?/u=>
 9|hu|Fontos bőr=>Fonott bőr
 6|hu|/bőr nyaklánc/u=>bőr kulcstartó
 9|cs|na klíče na klíče=>na klíče
@@ -36,9 +36,9 @@
 9|da|/\ben motorstempel/u=>et motorstempel
 9|da|/(?<= af) -(fælgen)/u=> $1
 9|nl|/(?<=van een) -velg/u=> velg
-9|nl|/\b([Zz])warte beertje/u=>$1wart beertje
-9|nl|/\b([Bb])ruine beertje/u=>$1ruin beertje
-9|nl|/\b([Bb])lauwe rubberen beertje/u=>$1lauw rubberen beertje
+9|nl|/(?<!het )(?<!Het )\b([Zz])warte beertje\b/u=>$1wart beertje
+9|nl|/(?<!het )(?<!Het )\b([Bb])ruine beertje\b/u=>$1ruin beertje
+9|nl|/(?<!het )(?<!Het )\b([Bb])lauwe rubberen beertje\b/u=>$1lauw rubberen beertje
 9|fi|/([Aa])vainrenkaan avaimenperä/u=>$1vaimenperä
 9|fi|/Avainavaimenperä/u=>Avaimenperä
 9|pt|/\bum banana\b/u=>uma banana
@@ -51,3 +51,6 @@
 9|uk|сучасною гравіюванням=>сучасним гравіюванням
 9|ro|Brățări elegante din piele=>Brelocuri elegante din piele
 9|ro|un carabină=>o carabină
+9|sv|/högkvalitativt(, slitstark| och hållbar) metall/u=>högkvalitativ$1 metall
+9|sv|Ett starkt och hållbar metall=>En stark och hållbar metall
+9|sv|Hjärtformad hänge=>Hjärtformat hänge
