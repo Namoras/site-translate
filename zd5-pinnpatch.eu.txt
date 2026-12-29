@@ -88,3 +88,13 @@
 7|it|il retro con gancio ti permette=>il retro in velcro ti permette
 7|es|la pegatina contiene=>el parche contiene
 5|da|en robust metalclips brochen=>et robust metallås pinnen
+5|hr|/\b(jedan|ovaj|taj) (\{\d+\})(emajlirana|metalna) značka/u=>jednu $2$3 značku
+5|hr|/\bovo (\{\d+\})popkornova značka od emajla/u=>ovu $1emajliranu značku s kokicama
+5|hr|odaberete jednu =>odaberete neku 
+5|hr|Naš ghost pin se=>Naša značka s duhom se
+5|hr|većina ghostova jednostavna=>većina duhova jednostavna
+5|sl|En {1}emajlirana značka=>Ena {1}emajlirana značka
+5|sl|. Lahko ga pripnete na ovratnik, pritrd=>. Lahko jo pripnete na ovratnik, pritrd
+5|sv|/\b([Dd])en här pinnen/u=>$1en här pinsen
+5|sv|/\b([Pp])innen\b/u=>$1insen
+9|ro|Designul peticului=>Designul emblemei
