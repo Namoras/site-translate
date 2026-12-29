@@ -29,23 +29,25 @@ add_action( 'template_redirect', function () {
 		$go( $to( '/' . implode( '/', array_slice( $rs, 1 ) ) . ( count( $rs ) > 1 ? '/' : '' ), '' ) );
 	}
 
+	$wc = (array) get_option( 'woocommerce_permalinks' ); $cb = trim( ! empty( $wc['category_base'] ) ? $wc['category_base'] : 'product-category', '/' ); $pb = trim( ! empty( $wc['product_base'] ) ? $wc['product_base'] : 'product', '/' ); $tb = trim( ! empty( $wc['tag_base'] ) ? $wc['tag_base'] : 'product-tag', '/' );
+	$bases = array( $pb, $cb, $tb, 'product', 'product-category', 'product-tag', 'brand', 'gamintojas' );
+
 	// 2. Puslapiavimas ir /feed/: tas pats sąrašas, pirmas puslapis.
 	$n = count( $seg ); $cut = 0;
 	if ( $n >= 1 && 'feed' === strtolower( $seg[ $n - 1 ] ) ) { $cut = 1; }
 	elseif ( $n >= 2 && 'feed' === strtolower( $seg[ $n - 2 ] ) && preg_match( '/^[a-z0-9-]+$/i', $seg[ $n - 1 ] ) ) { $cut = 2; }
-	elseif ( $n >= 2 && preg_match( '/^\d{1,4}$/', $seg[ $n - 1 ] ) && preg_match( '/^[^\d\-_]{2,14}$/u', $seg[ $n - 2 ] ) ) { $cut = 2; }
+	elseif ( $n >= 2 && preg_match( '/^\d{1,4}$/', $seg[ $n - 1 ] ) && preg_match( '/^[^\d\-_]{2,14}$/u', $seg[ $n - 2 ] ) && ! ( 2 === $n && in_array( $seg[0], $bases, true ) ) ) { $cut = 2; }
 	if ( $cut ) { $rest = array_slice( $seg, 0, $n - $cut ); $go( $to( '/' . ( $rest ? implode( '/', array_map( 'rawurlencode', $rest ) ) . '/' : '' ) ) ); }
 
 	// 3. Sena kategorijų bazė /product-category/.
-	$wc = (array) get_option( 'woocommerce_permalinks' ); $cb = trim( ! empty( $wc['category_base'] ) ? $wc['category_base'] : 'product-category', '/' ); $pb = trim( ! empty( $wc['product_base'] ) ? $wc['product_base'] : 'product', '/' ); $tb = trim( ! empty( $wc['tag_base'] ) ? $wc['tag_base'] : 'product-tag', '/' );
 	if ( $n >= 2 && 'product-category' === $seg[0] && 'product-category' !== $cb ) { $go( $to( '/' . $cb . '/' . implode( '/', array_map( 'rawurlencode', array_slice( $seg, 1 ) ) ) . '/' ) ); }
 
 	// 4. Senas išverstas pradžios puslapio adresas (/es/inicio/): kalbos pradžia.
 	if ( '' !== $lang && 1 === $n && in_array( $seg[0], (array) get_option( 'kiriro_404_home_slugs', array() ), true ) ) { $go( $to( '/' ) ); }
 
 	// 5. Dingusi prekė, kategorija, žyma ar prekės ženklas: parduotuvės puslapis ta pačia kalba.
-	if ( $n >= 2 && in_array( $seg[0], array( $pb, $cb, $tb, 'product', 'product-category', 'product-tag', 'brand', 'gamintojas' ), true ) && function_exists( 'wc_get_page_id' ) ) {
+	if ( $n >= 2 && in_array( $seg[0], $bases, true ) && function_exists( 'wc_get_page_id' ) ) {
 		$shop = wc_get_page_id( 'shop' );
 		if ( $shop > 0 && 'publish' === get_post_status( $shop ) ) { $go( $to( '/' . get_page_uri( $shop ) . '/' ) ); }
 	}
-}, 1 );
+}, 99 ); // po WordPress senų adresų ir kanoninių nukreipimų (10)
