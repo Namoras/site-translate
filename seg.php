@@ -1,6 +1,43 @@
-<?php global $wpdb; $T=sitr_tbl(); $n=0; $bk=fopen(getenv('HOME').'/atsargine-kabinam-lt/pries-seg.jsonl','a');
-$M=['Patvarus'=>['de'=>'Langlebig','eng'=>'Durable','et'=>'Vastupidav'],'Simbolika'=>['et'=>'Sümboolika'],'Sportuojantys'=>['eng'=>'Active people'],'Simbolinis'=>['de'=>'Symbolisch','eng'=>'Symbolic','et'=>'Sümboolne'],'Tinginys (Sloth):'=>['de'=>'Faultier:','lv'=>'Sliņķis:'],'Tvirtinimas:'=>['et'=>'Kinnitus:'],'minimalistiniu'=>['et'=>'minimalistliku','lv'=>'minimālistisku'],'maksimaliu'=>['et'=>'maksimaalse','lv'=>'maksimālu'],'Korgis'=>['cs'=>'Corgi','de'=>'Corgi','et'=>'Korgi','fi'=>'Corgi','hu'=>'Corgi','pl'=>'Corgi','sk'=>'Corgi','sl'=>'Corgi'],'iconas'=>['fi'=>'ikoni'],'Aksesuarai:'=>['de'=>'Accessoires:'],'Apranga:'=>['de'=>'Kleidung:','et'=>'Riided:'],'Pritaikymas:'=>['de'=>'Verwendung:','et'=>'Kasutus:','lv'=>'Lietošana:'],'„Pin“ Kolekcionieriai:'=>['lv'=>'Nozīmīšu kolekcionāri:'],'Kolekcijoje:'=>['de'=>'In der Sammlung:'],'Pirkiniams'=>['de'=>'Zum Einkaufen','et'=>'Ostlemiseks'],'Nedvejokite!'=>['de'=>'Zögern Sie nicht!'],'Nepasiduokite!'=>['de'=>'Geben Sie nicht auf!','et'=>'Ära anna alla!','lv'=>'Nepadodieties!'],'Unikalumas:'=>['eng'=>'Uniqueness:','lv'=>'Unikalitāte:'],'Unikalumas'=>['eng'=>'Uniqueness','lv'=>'Unikalitāte'],'Kolekcionavimui'=>['et'=>'Kogumiseks'],'jaukumas'=>['de'=>'Gemütlichkeit'],'Kuprinei'=>['cs'=>'Na batoh','lv'=>'Mugursomai'],'Patogumas'=>['et'=>'Mugavus'],'Keliaujantys'=>['eng'=>'Travellers'],'Konstrukcija:'=>['lv'=>'Konstrukcija:'],'Privacy Policy'=>[],'raketa'=>[]];
-foreach($wpdb->get_results("select lang,src,dst from $T where dst<>'' and src like '%{1}%'") as $r){ $d=$r->dst; foreach($M as $a=>$x) if(isset($x[$r->lang])) $d=preg_replace('~(\{\d+\})'.preg_quote($a,'~').'(\{/\d+\})~u','${1}'.str_replace('$','\$',$x[$r->lang]).'$2',$d); if($r->lang==='de') $d=str_replace('Buchen Sie dies {2}Motivationspokal{/2} Heute – lassen Sie die Welt wissen, dass Sie {3}Nichts ist unmöglich{/3}!','Bestellen Sie diesen {2}Motivationspokal{/2} noch heute und zeigen Sie der Welt, dass für Sie {3}nichts unmöglich ist{/3}!',$d);
-$d=preg_replace(['~(\{1\}Dieser Anstecker „[^{}]*“\{/1\}) perfekt für diejenigen, die bereits bereit sind \{2\}für die festliche Jahreszeit\{/2\} für die Saison und liebt \{3\}süße Tiere\{/3\}!~u','~(\{1\}Dieser Anstecker „[^{}]*“\{/1\}) perfekt für diejenigen, die bereits bereit sind \{2\}für die festliche Jahreszeit\{/2\} für die Betriebsamkeit und die Bewunderung \{3\}Weihnachten\{/3\}!~u'],['$1 ist perfekt für alle, die sich auf die {2}festliche{/2} Zeit freuen und {3}süße Tiere{/3} lieben!','$1 ist perfekt für alle, die sich auf den {2}festlichen{/2} Trubel freuen und {3}Weihnachten{/3} lieben!'],$d);
-if($d!==$r->dst){ fwrite($bk,json_encode([$r->lang,$r->src,$r->dst],256)."\n"); if(sitr_save($r->lang,$r->src,$d,2)===true) $n++; else echo "NE $r->lang $d\n"; } }
-foreach($M as $a=>$x) foreach($x as $k=>$b) if($wpdb->get_var($wpdb->prepare("select count(*) from $T where lang=%s and hash=%s and binary dst=binary src",$k,md5($a)))) $n+=sitr_save($k,$a,$b,2)===true; echo "seg $n\n";
+<?php // senų prekių ilgi aprašymai: sakiniai su žymėmis, versti gabalais, perrašomi saugiais rėmais. seg.php <kalba> [go]
+global $wpdb; $l=$args[0]; $go=($args[1]??'')==='go'; $s0=basename(dirname(ABSPATH)); $LIM=(int)($args[2]??6140);
+$FR=[]; foreach(file(__DIR__.'/seg-remai.txt',FILE_IGNORE_NEW_LINES|FILE_SKIP_EMPTY_LINES) as $x){[$k,$a,$b]=explode('|',$x); $FR[$k]=[$a,$b];} [$SEE,$CART]=$FR[$l];
+$rp=new ReflectionProperty('Sitr_Page','p'); $rp->setAccessible(true); $need=[]; $K=[]; $first=[];
+foreach(wc_get_products(['limit'=>-1,'status'=>'publish']) as $p){ if($p->get_id()>$LIM) continue; $h=$p->get_description(); if(trim($h)==='') continue; $x=new Sitr_Page(apply_filters('the_content',$h),$l);
+ foreach($rp->getValue($x) as $w) if(is_array($w)&&$w[0]==='w'&&strpos($x->need[$w[1]]??$w[1],'{1}')!==false){ $k=$w[1]; $need[md5($k)]=$k; foreach($w[2] as $t=>$g) if($t[1]!=='/'){ $u=is_array($g)&&$g[2]==='a'?(string)sitr_attr($g[1],'href'):''; $K[md5($k)][trim($t,'{/}')]=$u; } } }
+sitr_load($need,$l);
+$name=function($u) use($l){ static $c=[]; if(isset($c[$u])) return $c[$u]; $r=''; if(preg_match('~//(?:www\.)?(kabinam\.lt|pinnpatch\.lt|pinnpatch\.eu)~',$u,$m)&&!preg_match('~/product~',$u)) $r=$m[1];
+ if(preg_match('~/product-category/(?:[^/]+/)*([^/?#]+)/?~',$u,$m)){ $t=get_term_by('slug',$m[1],'product_cat'); if($t){ sitr_load([md5($t->name)=>$t->name],$l); $r=sitr_get($t->name,$l)??''; if($r==='') $r=$t->name; } } return $c[$u]=$r; };
+$sp=function($t){ return preg_split('~(?<=[.!?…;])(?<!\d\.)(?:\{/\d+\})?\K\s+(?=[\p{Lu}{"“„«»”¿¡\'‘’0-9])~u',$t); };
+$al=function($q){ preg_match_all('~\{(\d+)\}~',$q,$m); return $m[1]; };
+$o=''; $n=0; $em=0; $c=''; $bad=0;
+foreach($need as $h=>$s){ $t=sitr_get($s,$l); if($t===null||$t===''){ $em++; continue; } $L=$K[$h]??[]; $drop=[]; $out=[]; $ch=false;
+ if(preg_match('~^\{1\}Style:?\{/1\}:? .*\{2\}~',$s)&&preg_match('~^\{1\}(.*?)\{/1\}~',$t,$m0)){ preg_match_all('~\{(\d+)\}([^{}]*)\{/\1\}~u',$t,$m,PREG_SET_ORDER); $a=[]; $z=''; foreach($m as $x){ if($x[1]==='1') continue; if(preg_match('~\{'.$x[1].'\}([\w-]+)\{/~',$s,$y)&&count($m)>3&&$x[1]===end($m)[1]) $z='{'.$x[1].'}{/'.$x[1].'}'; else $a[]=trim($x[0]); } $new='{1}'.$m0[1].'{/1} '.implode(', ',$a).$z; if(!preg_match('~:\{/1\}|:$|: ~u',$new)) $new='{1}'.rtrim($m0[1],': ').':{/1} '.implode(', ',$a).$z; $out=[$new]; $ch=$new!==$t; $t2=$new; }
+ else { $S=$sp($s); $T=$sp($t);
+  foreach($T as $i=>$q){ $tg=$al($q); $fr=preg_replace('~\{(\d+)\}.*?\{/\1\}~u','[]',$q); while(preg_match('~\{/?\d~',$fr)&&($g=preg_replace('~\{(\d+)\}.*?\{/\1\}~u','[]',$fr))!==$fr) $fr=$g; $fr=preg_replace('~\{/?\d+\}~','',$fr);
+   if(!$tg){ if(preg_match('~^\p{Ll}~u',$q)&&$i>0){ $ch=true; continue; } $out[]=$q; continue; }
+   $c1=count(array_filter(preg_split('~\[\]~',$fr)))>=0?substr_count($fr,'[]'):0;
+   if($c1===1&&preg_match('~^\[\]\s*(?:[–—:-]|[:!?.]?\s*$)~u',$fr)) { $out[]=$q; continue; }
+   if($c1===1&&preg_match('~^\{1\}[^{}]*[:!?.]\s*\{/1\}~u',$q)) { $out[]=$q; continue; }
+   if($c1===1&&strpos($fr,'[] ')===0&&!preg_match('~^\[\] \p{Lu}~u',$fr)) { $out[]=$q; continue; }
+   if(preg_match('~^[^\[\]]{0,60}: ?\[\](?:(?:[,;]|\s\p{L}{1,4})?\s*\[\])*\.?$~u',$fr)||preg_match('~^[^\[]{2,60}: [^\[]{2,30}\[\]; \[\]\.?$~u',$fr)) { $out[]=$q; continue; }
+   $src=''; foreach($S as $x) if(array_intersect($al($x),$tg)){ $src=$x; break; }
+   $ch=true;
+   if(preg_match('~\{1\}.*gift idea\{/2\}~',$src)&&preg_match('~\{1\}(.*?)\{/1\}.*?\{2\}(.*)$~us',$q,$m)){ $out[]='{1}'.$m[1].'{/1} – {2}'.$m[2]; continue; }
+   if(preg_match('~^\{1\}[^{}]*\{/1\} from the \{2\}[^{}]*\{/2\} ~',$src)&&preg_match('~^\{1\}(.*?)\{/1\}.*?\{2\}.*?\{/2\}(\s*[–-])?\s+(.*)$~us',$q,$m)&&!preg_match('~\{\d~',$m[3])){ $out[]='{1}'.$m[1].'{/1} '.$m[3]; $drop[]=['2','']; continue; }
+   preg_match_all('~\{(\d+)\}((?:\{\d+\})*)([^{}]*)((?:\{/\d+\})*)\{/\1\}~u',$q,$m,PREG_SET_ORDER); $k=0;
+   $cart=preg_match('~\b(order|add|put|grab|get)\b.*(today|cart|basket)~i',$src);
+   foreach($m as $x){ $id=$x[1]; $lk=$L[$id]??''; preg_match_all('~\{(\d+)\}~',$x[2],$in); foreach($in[1] as $z) if(($L[$z]??'')!=='') $lk=$L[$z];
+    if($cart&&$lk===''&&!$k&&mb_strlen($x[3])>5&&!preg_match('~[!?:.]$~u',$x[3])){ $k=1; $out[]=$x[0].' – '.$CART; continue; }
+    if($lk===''&&preg_match('~[!?:.]$~u',$x[3])&&strpos($q,$x[0])===0&&$x[3]!==''){ $out[]=$x[0]; continue; }
+    $drop[]=[$id,$lk,$x]; }
+  }
+  $ls=[]; $em2=''; foreach($drop as $d){ $x=$d[2]??null; $id=$d[0]; $txt=$x[3]??''; if(($L[$id]??'')!==''&&$d[1]==='') $d[1]=$L[$id]; if($d[1]!==''){ $nm=$name($d[1]); if($nm==='') $nm=mb_strtoupper(mb_substr($txt,0,1)).mb_substr($txt,1); $ls[]='{'.$id.'}'.($x[2]??'').$nm.($x[4]??'').'{/'.$id.'}'; } else $em2.='{'.$id.'}'.($x[2]??'').($x[4]??'').'{/'.$id.'}'; }
+  if($ls) $out[]=$SEE.': '.implode('; ',$ls).'.';
+  $t2=implode(' ',$out).$em2; $t2=trim(preg_replace('~\s{2,}~u',' ',$t2));
+  if(sitr_plain($t2)===''){ $t2=''; }
+ }
+ if(!$ch||$t2===$t) continue;
+ if($t2===''||!sitr_same_tags($s,$t2)){ $bad++; $o.="BLOGA|$s|~|$t|~|$t2\n"; continue; }
+ $n++; $o.="$s|~|$t|~|$t2\n"; if($go){ $c.=wp_json_encode([$l,$s,$t],JSON_UNESCAPED_UNICODE)."\n"; sitr_save($l,$s,$t2,2); } }
+if($c) file_put_contents(getenv('HOME').'/atsargine-'.str_replace('.','-',$s0).'/pries-seg.jsonl',$c,FILE_APPEND);
+file_put_contents(WP_CONTENT_DIR."/uploads/zz-seg-$l.txt",$o); echo "$s0 $l eilučių ".count($need)." keičiama $n, blogų $bad, tuščių $em".($go?' ĮRAŠYTA':'')."\n";

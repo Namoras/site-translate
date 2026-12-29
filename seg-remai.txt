@@ -1,0 +1,24 @@
+bg|Вижте също|добавете в количката още днес!
+cs|Podívejte se také na|přidejte do košíku ještě dnes!
+da|Se også|læg i kurven allerede i dag!
+de|Siehe auch|noch heute in den Warenkorb!
+el|Δείτε επίσης|προσθέστε το στο καλάθι σήμερα!
+es|Ver también|¡añádelo hoy al carrito!
+et|Vaata ka|lisa juba täna ostukorvi!
+fi|Katso myös|lisää ostoskoriin jo tänään!
+fr|Voir aussi |ajoutez-le au panier dès aujourd'hui !
+ga|Féach freisin|cuir sa chairt inniu é!
+hr|Pogledajte i|dodajte u košaricu još danas!
+hu|Lásd még|tegye a kosárba még ma!
+it|Vedi anche|nel carrello già oggi!
+lt|Taip pat žiūrėkite|įdėkite į krepšelį jau šiandien!
+lv|Skatiet arī|pievienojiet grozam jau šodien!
+mt|Ara wkoll|żidha fil-karrettun illum!
+nl|Bekijk ook|vandaag nog in je winkelmandje!
+pl|Zobacz także|dodaj do koszyka już dziś!
+pt|Veja também|adicione ao carrinho ainda hoje!
+ro|Vezi și|adaugă în coș chiar azi!
+sk|Pozrite si aj|pridajte do košíka ešte dnes!
+sl|Oglejte si tudi|dodajte v košarico še danes!
+sv|Se även|lägg i varukorgen redan idag!
+uk|Дивіться також|додайте до кошика вже сьогодні!
