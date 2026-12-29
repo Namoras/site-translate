@@ -24,9 +24,9 @@ add_action( 'template_redirect', function () {
 
 	// 1. Pašalinta kalba: tas pats puslapis originalo kalba.
 	if ( $has && '' !== $lang && function_exists( 'sitr_public' ) && ! sitr_public( $lang ) ) { $go( $to( $orig, '' ) ); }
-	$rs = array_values( array_filter( explode( '/', trim( $real, '/' ) ), 'strlen' ) );
-	if ( '' === $lang && $rs && in_array( strtolower( $rs[0] ), array( 'mt', 'ga', 'nn', 'ru', 'no', 'de_at', 'en_gb', 'en_us' ), true ) && ( ! $has || ! isset( sitr_langs()[ strtolower( $rs[0] ) ] ) ) ) {
-		$go( $to( '/' . implode( '/', array_slice( $rs, 1 ) ) . ( count( $rs ) > 1 ? '/' : '' ), '' ) );
+	$gone = array( 'mt', 'ga', 'nn', 'ru', 'no', 'de_at', 'en_gb', 'en_us' );
+	if ( $seg && in_array( strtolower( $seg[0] ), $gone, true ) && ( ! $has || ! isset( sitr_langs()[ strtolower( $seg[0] ) ] ) || ! sitr_public( strtolower( $seg[0] ) ) ) ) {
+		$rest = array_slice( $seg, 1 ); $go( $to( '/' . ( $rest ? implode( '/', array_map( 'rawurlencode', $rest ) ) . '/' : '' ) ) );
 	}
 
 	$wc = (array) get_option( 'woocommerce_permalinks' ); $cb = trim( ! empty( $wc['category_base'] ) ? $wc['category_base'] : 'product-category', '/' ); $pb = trim( ! empty( $wc['product_base'] ) ? $wc['product_base'] : 'product', '/' ); $tb = trim( ! empty( $wc['tag_base'] ) ? $wc['tag_base'] : 'product-tag', '/' );
