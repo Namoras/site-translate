@@ -1,0 +1,5 @@
+<?php // atst6.php [go]: grąžina slg6 pakeistus adresus, jei senajame ieškomas žodis buvo, o naujame nebėra
+error_reporting(E_ERROR); $go=($args[0]??'')==='go'; $code=file_get_contents(__DIR__.'/kw3.php'); preg_match('/^\$H=\[.*?\]\];$/ms',$code,$m); require_once __DIR__.'/kwz.php'; eval($m[0]); $H['eng']=$H['eng']??['patch','\bpins?\b|badge','key ?chain|key ?ring'];
+$j=json_decode(file_get_contents(ABSPATH.'wp-content/uploads/zz-slg6.json'),true)[0]; $n=0; $ot="\xEF\xBB\xBF";
+foreach($j as $l=>$r){ $M=sitr_slugs($l); $U=array_flip($M); $new=[]; foreach($r as $x){ [$s,$b]=explode(' > ',$x); $t=fn($q)=>preg_match('/'.implode('|',$H[$l]).'/u',kwn(str_replace('-',' ',$q))); if($t($s)&&!$t($b)&&isset($U[$b])){ $new[$U[$b]]=$s; } else $ot.="$l $x\n"; } $n+=count($new); if($go&&$new){ $no=sitr_set_slugs($l,$new); if($no) echo "$l neleista ".json_encode($no,JSON_UNESCAPED_UNICODE)."\n"; } if($new) echo "$l grąžinama ".count($new)."\n"; }
+if(!$go) file_put_contents(ABSPATH.'wp-content/uploads/zz-atst.txt',$ot); echo "$n".($go?' ĮRAŠYTA':'')."\n";
