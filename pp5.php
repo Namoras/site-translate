@@ -1,0 +1,8 @@
+<?php // pp5.php [go]: t62 – įdiegia mu-plugin kiriro-404.php ir atnaujina kiriro-llms.php; iš „TranslatePress“ lentelių surašo senus išverstus pradžios puslapio adresus į nustatymą kiriro_404_home_slugs. Be „go“ – tik parodo.
+error_reporting(E_ERROR); global $wpdb; $go=($args[0]??'')==='go'; $h=preg_replace('/^www\./','',parse_url(home_url(),PHP_URL_HOST)); $D=getenv('HOME').'/irankiai-vertimai'; $o=[];
+$front=(int)get_option('page_on_front'); $fs=$front?get_post_field('post_name',$front):''; $list=[]; $t1=$wpdb->prefix.'trp_slug_originals'; $t2=$wpdb->prefix.'trp_slug_translations';
+if($fs!==''&&$wpdb->get_var("show tables like '$t1'")&&$wpdb->get_var("show tables like '$t2'")) $list=array_values(array_unique(array_filter($wpdb->get_col($wpdb->prepare("select t.translated from $t2 t join $t1 o on o.id=t.original_id where o.original=%s",$fs)),fn($x)=>$x!==''&&$x!==$fs)));
+$o[]="pradžios puslapis $front [$fs]; senų išverstų adresų ".count($list).": ".implode(', ',$list);
+$wc=(array)get_option('woocommerce_permalinks'); $o[]="bazės: prekė ".($wc['product_base']??'').", kategorija ".($wc['category_base']??'').", žyma ".($wc['tag_base']??'')."; parduotuvė /".get_page_uri(wc_get_page_id('shop'))."/; sitr_prefix [".(function_exists('sitr_prefix')?sitr_prefix():'-')."]";
+if($go){ update_option('kiriro_404_home_slugs',$list,false); foreach(['kiriro-404.php']+(in_array($h,['pinnpatch.eu','pinnpatch.lt'],true)?[1=>'kiriro-llms.php']:[]) as $f){ if(!copy("$D/$f",WPMU_PLUGIN_DIR."/$f")) die("NENUKOPIJUOTA $f\n"); $o[]="įdiegta $f"; } delete_transient('kiriro_llms_txt'); }
+echo "$h: ".implode(' | ',$o)."\n";

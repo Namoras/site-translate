@@ -20,7 +20,7 @@ function kiriro_llms_plain( $html ) {
 
 function kiriro_llms_page_md( $content, $max_p = 99 ) {
 	$out = array(); $p = 0;
-	if ( ! preg_match_all( '#<(h2|h3|p)\b[^>]*>(.*?)</\1>|<table\b.*?</table>#su', (string) $content, $m, PREG_SET_ORDER ) ) { return $out; }
+	if ( ! preg_match_all( '#<(h2|h3|p|li)\b[^>]*>(.*?)</\1>|<table\b.*?</table>#su', (string) $content, $m, PREG_SET_ORDER ) ) { return $out; }
 	foreach ( $m as $x ) {
 		if ( 0 === stripos( $x[0], '<table' ) ) {
 			preg_match_all( '#<th\b[^>]*>(.*?)</th>#su', $x[0], $th );
@@ -38,6 +38,7 @@ function kiriro_llms_page_md( $content, $max_p = 99 ) {
 		$t = kiriro_llms_plain( $x[2] ); if ( '' === $t ) { continue; }
 		if ( 'h2' === $x[1] ) { continue; }
 		if ( 'h3' === $x[1] ) { $out[] = '### ' . $t; $out[] = ''; continue; }
+		if ( 'li' === $x[1] ) { $out[] = '- ' . $t; continue; }
 		if ( ++$p > $max_p ) { continue; }
 		$out[] = $t; $out[] = '';
 	}
