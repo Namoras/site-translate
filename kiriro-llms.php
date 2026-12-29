@@ -68,7 +68,7 @@ function kiriro_llms_build( $c ) {
 		$o[] = "- Kontaktai: {$c['email']}, +370 675 37853";
 		$o[] = '- Kalba: lietuvių. Kitomis kalbomis ir į kitas ES šalis tas pačias prekes parduoda https://pinnpatch.eu/'; $o[] = '';
 		if ( $ship_md ) { $o[] = '## Pristatymas (' . $u( get_permalink( $ship ) ) . ')'; $o[] = ''; $o = array_merge( $o, $ship_md ); }
-		if ( $ret ) { $o[] = '## Prekių grąžinimas (' . $u( get_permalink( $ret ) ) . ')'; $o[] = ''; $o = array_merge( $o, kiriro_llms_page_md( $ret->post_content, 4 ) ); }
+		if ( $ret ) { $o[] = '## Prekių grąžinimas (' . $u( get_permalink( $ret ) ) . ')'; $o[] = ''; $o = array_merge( $o, kiriro_llms_page_md( $ret->post_content ) ); }
 		$hp = '## Pagrindiniai puslapiai'; $hc = '## Prekių kategorijos'; $cnt = ' prek.';
 	} else {
 		$langs = array( 'English' ); if ( function_exists( 'sitr_langs' ) ) { foreach ( sitr_langs() as $l ) { if ( ! empty( $l['public'] ) ) { $langs[] = $l['name']; } } }
@@ -81,7 +81,7 @@ function kiriro_llms_build( $c ) {
 		$o[] = "- Contact: {$c['email']}, +370 675 37853";
 		$o[] = '- Site languages (' . count( $langs ) . '): ' . implode( ', ', $langs ); $o[] = '';
 		if ( $ship_md ) { $o[] = '## Shipping (' . $u( get_permalink( $ship ) ) . ')'; $o[] = ''; $o = array_merge( $o, $ship_md ); }
-		if ( $ret ) { $o[] = '## Returns (' . $u( get_permalink( $ret ) ) . ')'; $o[] = ''; $o = array_merge( $o, kiriro_llms_page_md( $ret->post_content, 4 ) ); }
+		if ( $ret ) { $o[] = '## Returns (' . $u( get_permalink( $ret ) ) . ')'; $o[] = ''; $o = array_merge( $o, kiriro_llms_page_md( $ret->post_content ) ); }
 		$hp = '## Main pages'; $hc = '## Product categories'; $cnt = ' products';
 	}
 	$o[] = $hp; $o[] = '';
