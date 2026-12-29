@@ -101,7 +101,7 @@ add_action('template_redirect', function () {
 	if (is_admin() || is_feed() || wp_doing_ajax() || (defined('REST_REQUEST') && REST_REQUEST)) { return; }
 	ob_start(function ($html) {
 		if (!is_string($html) || strpos($html, 'cmplz-message') === false) { return $html; }
-		$out = preg_replace_callback('~(<div class="cmplz-message"[^>]*>)\s*<p>([^<]{120,})</p>\s*(</div>)~u', function ($m) {
+		$out = preg_replace_callback('~(<div class="cmplz-message"[^>]*>)\s*(?:<p>)?([^<]{120,})(?:</p>)?\s*(</div>)~u', function ($m) {
 			$parts = preg_split('~(?<=[.!?;])\s+(?=[\p{Lu}\p{Lt}])~u', trim($m[2]));
 			if (!is_array($parts) || count($parts) < 2) { return $m[0]; }
 			return $m[1] . '<p>' . implode('</p><p>', array_map('trim', $parts)) . '</p>' . $m[3];
