@@ -4,7 +4,7 @@ global $wpdb; $T=$M?sitr_tbl():''; $k=fn($s)=>md5(sitr_norm(html_entity_decode($
 $row=function($l,$s) use($wpdb,$T,$k){ foreach(array_unique([$s,wptexturize($s)]) as $c){ $r=$wpdb->get_row($wpdb->prepare("select src,dst from $T where lang=%s and hash=%s and dst<>''",$l,$k($c))); if($r) return $r; } return null; };
 $BRX='/pin.?n.?patch|pin\s*(?:and|&|&amp;)\s*patch|pinnpatch(\.\w+)?|kabinam(\.lt)?/iu'; $hasPin=fn($t)=>preg_match('/\bpin(s|as|ai|u|us|a)?\b/u',kwn(preg_replace($BRX,' ',(string)$t)));
 $ins=function($t){ $n=0; $r=preg_replace('/(ženkliukas|segė|sagė|smeigtukas|segtukas)(?![\p{L}])/iu','$1 (pinas)',$t,1,$n); if($n) return $r; $r=preg_replace('/(ženkliukai|smeigtukai)(?![\p{L}])/iu','$1 (pinai)',$t,1,$n); return $n?$r:null; };
-$lt=$src==='lt'; $out=[]; $bk=''; $np=0; $nr=0; $st=['jau turi'=>0,'lankomi'=>0,'nėra žodžio'=>0,'kategorijos praleistos'=>0,'kita'=>0];
+if($go){ $bd0=getenv('HOME').'/atsargine-'.str_replace('.','-',$h); @mkdir($bd0); if(!is_dir($bd0)||!is_writable($bd0)) die("nėra kopijų aplanko – nieko nekeista\n"); } $lt=$src==='lt'; $out=[]; $bk=''; $np=0; $nr=0; $st=['jau turi'=>0,'lankomi'=>0,'nėra žodžio'=>0,'kategorijos praleistos'=>0,'kita'=>0];
 foreach($I as $x){ [$id,$ty,$gr,$t0,$y0]=$x; if($gr!==1) continue; $v=$V["lt|$id"]??0;
  if(!$lt){ // lietuvių kalba – vertimas (pinnpatch.eu)
   if(!$M||!sitr_public('lt')) continue; $rt=$row('lt',$t0); $ry=$y0!==$t0?$row('lt',$y0):null; $cur=($rt?sitr_plain($rt->dst):'').' '.($ry?sitr_plain($ry->dst):''); if(trim($cur)===''){ $st['kita']++; continue; } if($hasPin($cur)){ $st['jau turi']++; continue; } if($v>0){ $st['lankomi']++; continue; }
