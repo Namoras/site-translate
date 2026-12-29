@@ -1,0 +1,5 @@
+<?php // pp14.php [go]: t62 F18 – po pp7 kabinam.lt kategorijos t126 meta aprašymas pakeistas tik Yoast nustatyme, o Yoast puslapio įrašas (indexable) liko senas. Perkuria tą įrašą iš nustatymo. Be „go“ – tik parodo.
+error_reporting(E_ERROR); $go=($args[0]??'')==='go'; $h=parse_url(home_url(),PHP_URL_HOST); $tid=126; $tx='product_cat';
+$yt=get_option('wpseo_taxonomy_meta',[]); $opt=(string)($yt[$tx][$tid]['wpseo_desc']??''); $rep=YoastSEO()->classes->get(\Yoast\WP\SEO\Repositories\Indexable_Repository::class); $ind=$rep->find_by_id_and_type($tid,'term'); $before=(string)$ind->description;
+echo "$h t$tid nustatyme: ".mb_substr($opt,-60)." | įraše: ".mb_substr($before,-60)."\n";
+if($go&&$before!==$opt){ YoastSEO()->classes->get(\Yoast\WP\SEO\Builders\Indexable_Builder::class)->build_for_id_and_type($tid,'term',$ind); $ind2=$rep->find_by_id_and_type($tid,'term'); echo "PERKURTA; įraše dabar: ".mb_substr((string)$ind2->description,-60).((string)$ind2->description===$opt?' (sutampa)':' (NESUTAMPA)')."\n"; }
