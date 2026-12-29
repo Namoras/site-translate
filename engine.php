@@ -171,7 +171,7 @@ class Sitr_Page {
         if ($name === 'a' || $name === 'area' || $name === 'form') { $k = $name === 'form' ? 'action' : 'href'; $u = sitr_attr($s, $k); if ($u) { $v = sitr_url($u, $L); if ($v === $u && $name !== 'form') $v = sitr_sister_url($u, $L); if ($v !== $u) $s = sitr_set_attr($s, $k, $v); } }
         elseif ($name === 'html') { if ($L === '') return $s; $loc = sitr_langs()[$L]['locale'] ?? $L; $s = preg_match('~\slang\s*=~i', $s) ? sitr_set_attr($s, 'lang', str_replace('_', '-', $loc)) : str_replace('<html', '<html lang="' . esc_attr(str_replace('_', '-', $loc)) . '"', $s); }
         elseif ($name === 'link' && preg_match('~rel=["\']?(canonical|next|prev)~i', $s)) { $u = (string) sitr_attr($s, 'href'); $v = sitr_no_lang($u); if ($v !== $u && stripos($s, 'canonical') !== false && sitr_path($v) !== sitr_path()) $v = sitr_bare($u); /* the owner may point to another page on purpose */ $s = sitr_set_attr($s, 'href', sitr_url($v, $L)); }
-        elseif ($name === 'meta') { $k = (string) sitr_attr($s, 'property'); if ($k === 'og:url') $s = sitr_set_attr($s, 'content', sitr_url(sitr_no_lang((string) sitr_attr($s, "content")), $L)); elseif ($k === 'og:locale' && $L !== '') $s = sitr_set_attr($s, 'content', sitr_langs()[$L]['locale'] ?? $L); }
+        elseif ($name === 'meta') { $k = (string) sitr_attr($s, 'property'); if ($k === 'og:url') $s = sitr_set_attr($s, 'content', sitr_url(sitr_no_lang((string) sitr_attr($s, "content")), $L)); elseif ($k === 'og:locale' && $L !== '') { $loc = sitr_langs()[$L]['locale'] ?? $L; $s = sitr_set_attr($s, 'content', ['ja' => 'ja_JP', 'fi' => 'fi_FI', 'el' => 'el_GR', 'lv' => 'lv_LV', 'et' => 'et_EE', 'uk' => 'uk_UA', 'hr' => 'hr_HR', 'vi' => 'vi_VN', 'th' => 'th_TH', 'ga' => 'ga_IE'][$loc] ?? $loc); } }
         return $s;
     }
     private function piece($x) { return is_string($x) ? $x : ($x[0] === 'g' ? $this->out_tag($x) : ''); }
@@ -221,6 +221,8 @@ class Sitr_Page {
             elseif (in_array($k, ['url', 'item', 'mainEntityOfPage', '@id'], true)) { if (strpos($v, '/#website') === false) $v = sitr_url(sitr_no_lang($v), $L); }
             elseif ($k === 'inLanguage' && $L !== '') $v = sitr_code($L);
         };
+        $all = []; array_walk_recursive($j, function ($v, $k) use (&$all) { if (is_string($v) && sitr_has_words($v)) { $n = sitr_norm($v); $all[md5($n)] = $n; } });
+        if ($all && $L !== '' && sitr_on('data')) sitr_load($all, $L); /* a text that is only in the structured data of this page, but was translated on another one */
         $was = $j; $walk($j, ''); if ($j === $was) return $s;
         return $m[1] . wp_json_encode($j, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) . $m[3];
     }
