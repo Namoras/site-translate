@@ -23,3 +23,5 @@ c8f7fc|Llavero metálico de disco de pesas: una gran elección para deportistas 
 3dce09|«Spinner» metálico: un llavero único con diseño de rueda de coche y llanta giratoria.
 7ec0ae|Un llavero único de robot hecho con tornillos y tuercas, con brazos y piernas móviles.
 r|/„ ?([^”“„]*?) ?[”“]/u=>«$1»
+
+ff0b97|Llavero plateado con un dado de la suerte. Un regalo ideal y un símbolo de buena suerte.

@@ -23,3 +23,5 @@ c8f7fc|Portachiavi disco per bilanciere in metallo: un’ottima scelta per gli s
 3dce09|«Spinner» in metallo: un portachiavi unico a forma di ruota d’auto con cerchio girevole.
 7ec0ae|Un portachiavi robot unico, fatto di viti e dadi, con braccia e gambe mobili.
 r|/„ ?([^”“„]*?) ?[”“]/u=>“$1”
+
+ff0b97|Portachiavi argentato con dado portafortuna. Un regalo ideale e un simbolo di fortuna.

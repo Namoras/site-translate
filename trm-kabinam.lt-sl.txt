@@ -23,3 +23,49 @@ c8f7fc|Kovinski obesek utežni kolut – odlična izbira za športnike in ljubit
 3dce09|Kovinski »Spinner« – edinstven obesek v obliki avtomobilskega kolesa z vrtljivim platiščem.
 7ec0ae|Edinstven kovinski obesek robot iz vijakov in matic, s premičnimi rokami in nogami.
 r|/„ ?([^”“„]*?) ?[”“]/u=>»$1«
+
+950348|Eleganten rjav gumijast medvedek z napisom „coolso“ – sodoben obesek za ključe za ljubitelje mestne mode.
+c72532|Obesek za ključe, ki se vrti za 360° – miniaturno avtomobilsko platišče z zavorno ploščo in zavorno oblogo. Odlično darilo za ljubitelje avtomobilov!
+be3646|Kovinski obesek za ključe v obliki motornega tesnila – dodatek, primeren za avtomobil in motorno kolo.
+f2b2b3|Eleganten obesek za ključe v obliki zlate palice z napisom „FINE GOLD 999,9 1 oz“ – videti je kot pravo zlato, a je imitacija.
+776d5b|Obeski za ključe v obliki krmilnika PlayStation 5 – zabaven in kakovosten dodatek za ključe, nahrbtnik ali avto.
+8ab86c|Obesek za ključe motorja „BUT DID YOU DIE?“ – trpežen črn material z rdečim vezenim napisom. Trpežen in eleganten dodatek.
+ef3871|Črn obesek za ključe motorja z napisom „Dead Inside But Still Horny“. Trden, zabaven in izstopajoč dodatek za vaše ključe.
+67fc80|Kovinski graviran obesek z duhovitim in pomenljivim napisom – darilo iz srca.
+d08136|Funkcionalen obesek za ključe amortizer – kovinski dodatek z gibljivo rumeno vzmetjo. Idealen za motoriste in voznike.
+2ac75a|Eleganten kovinski obesek turbo polnilnik z vrtljivo turbino – darilo za ljubitelja avtomobilov.
+446d99|Podrobno izdelan obesek v obliki aluminijastega avtomobilskega kolesa – eleganten in trden dodatek.
+d816ab|Vesoljski obesek za ključe – astronavt s prozorno čelado – stil in simbolika v enem.
+b25e15|Umetniški obesek z gravirano silhueto ženske – prefinjen in eleganten dodatek.
+1aae4c|Obesek v obliki igralne karte „Ace of Hearts“ – eleganten, trden in izviren dodatek s simboličnim pomenom.
+a24851|Obesek Freddy – stilski dodatek za oboževalce igre „Five Nights At Freddy’s“.
+df051c|Barvit medvedek z dolarskimi očali – spominski gumijasti obesek za ključe s kančkom humorja.
+ac3b6d|Kovinski karabin s priročnim gumbom – preprost obesek za vsak dan in aktivno življenje.
+bf94c5|Kovinski karabin z detajli iz naravnega usnja – izjemen in trajen obesek za ključe.
+5d054f|Obesek za ključe 0-100 Real Quick – izviren dodatek iz črnega materiala z belim napisom, odlična izbira za ključe motorja, avtomobila in doma.
+d0369f|Obesek „Eat Sleep Ride Repeat“ – izviren črn tekstilni dodatek z napisom „EAT SLEEP RIDE REPEAT“ in štirimi belimi ikonami, odlična izbira za ključe motorja.
+6cd69f|Obesek iz blaga „Drop A Gear And Disappear“ – izviren dodatek z dvema ikonama zobnikov in motivacijskim sporočilom za ključe motorja.
+310f70|Obesek za ključe Back+Body Hurts – črn tekstilni dodatek z vezenim napisom in karirastimi črtami, ki vašim ključem daje edinstven videz.
+efffe6|Paracord obesek „Skeleton Rider“ – izviren dodatek z lobanjo in čelado, spleten iz trpežne vrvice paracord. Odlična izbira za drzne in edinstven slog.
+6706c7|Visokokakovosten pleten usnjen obesek za ključe s karabinom, na voljo v različnih barvah – trpežna in elegantna izbira za vaše ključe.
+fcade4|Obesek za ključe motorja „WARNING“ – črna tkanina z živo rumenim napisom. Trden, lahek in edinstven dodatek.
+0215bb|Črn kovinski obesek za ključe v obliki ročke – simbol stila in moči za športnike in ljubitelje kakovosti.
+d79b09|Drzen roza obesek za ključe motorja z vezenim napisom „LOUDER THAN YOUR MOM LAST NIGHT!!“, izdelan iz trpežnega materiala, za poseben stil.
+0f5360|Trpežen obesek iz blaga z zabavnim napisom – odličen za ključe tvojega motorja ali kot stilno darilo.
+809d10|Obesek za ključe flamingo – ženski dodatek z napisom, odlična izbira za darilo ali vsakodnevni navdih.
+b90bc6|Mini igralni avtomat – eleganten obesek z delujočo ročico in vrtečimi se bobni.
+a53f49|Izrazita značka v obliki strele – odlična izbira za aktivne in stilske ljudi.
+4482f8|Emajlirana značka v obliki marjetice – eleganten dodatek za vsakdanji videz.
+7d948a|Izrazita značka v obliki korenčka – odličen barvit dodatek, ki popestri dan.
+86d7f2|Igriva emajlirana značka z motivom sonca – stilski poudarek za vsak dan.
+d51c0e|Izrazita značka v obliki jagode – eleganten emajliran dodatek za tvoja oblačila.
+b193a6|Igriva značka v obliki paradižnika – živahen emajliran dodatek za tvoj stil.
+e43890|Elegantna kovinska značka srebrne barve z motivom oblakov in strel, trpežna in trajna.
+8be4b2|Kovinska značka z roko okostnjaka in liziko – zbirateljski stilski poudarek.
+50d39e|Barvita značka s korgijem in napisom „I love U“ – po navdihu dirk korgijev, za ljubitelje psov in kot prisrčno darilo.
+ff0d90|Barvita značka s prikupnim korgijem in duhovitim napisom – odlična izbira za vse ljubitelje korgijev in humorja.
+632b97|Zabavno darilo za prijateljico: vezen obesek za ključe z napisom „I, myself, am anxious and confused“.
+s|Tkaninski obesek=>Obesek iz blaga
+s|tkaninski obesek=>obesek iz blaga
+
+ff0b97|Srebrn obesek za ključe z igralno kocko za srečo. Idealno darilo in simbol sreče.

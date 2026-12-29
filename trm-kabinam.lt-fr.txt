@@ -23,3 +23,5 @@ c8f7fc|Porte-clés disque de musculation en métal : un excellent choix pour les
 3dce09|« Spinner » en métal : un porte-clés unique en forme de roue de voiture avec une jante qui tourne.
 7ec0ae|Un porte-clés robot unique, fait de vis et d’écrous, avec des bras et des jambes mobiles.
 r|/„ ?([^”“„]*?) ?[”“]/u=>« $1 »
+
+ff0b97|Porte-clés argenté avec un dé porte-bonheur. Un cadeau idéal et un symbole de chance.
