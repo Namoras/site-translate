@@ -34,6 +34,19 @@ add_action('wp_head', function () {
 			$ns = '<noscript><style>' . $img . ':nth-child(n+2){display:inline-block!important}.woocommerce-product-gallery::after{display:none!important}</style></noscript>';
 		}
 	}
+	// 0) Pagrindinę nuotrauką naršyklė turi pradėti siųstis iškart: HTML didelis (300–400 KiB), o nuotraukos žyma
+	//    jame toli – nuoroda „preload“ puslapio pradžioje sutrumpina laukimą (LCP).
+	if ($product && $product->get_image_id()) {
+		$iid  = (int) $product->get_image_id();
+		$size = apply_filters('woocommerce_gallery_image_size', 'woocommerce_single');
+		$src  = wp_get_attachment_image_src($iid, $size);
+		if ($src && !empty($src[0])) {
+			$srcset = wp_get_attachment_image_srcset($iid, $size);
+			$sizes  = wp_get_attachment_image_sizes($iid, $size);
+			echo '<link rel="preload" as="image" fetchpriority="high" href="' . esc_url($src[0]) . '"'
+				. ($srcset && $sizes ? ' imagesrcset="' . esc_attr($srcset) . '" imagesizes="' . esc_attr($sizes) . '"' : '') . '>' . "\n";
+		}
+	}
 	echo '<style id="kiriro-greitis">' . $css . '</style>' . $ns . "\n";
 }, 1);
 
@@ -63,6 +76,9 @@ add_action('wp_head', function () {
 					$dots = !isset($a['paginateUseDots']) || $a['paginateUseDots'];
 					$s    = '.uagb-slick-carousel.uagb-block-' . $id . ':not(.slick-initialized)';
 					$w    = function ($n) { $p = round(100 / $n, 4); return 'flex:0 0 ' . $p . '%;max-width:' . $p . '%'; };
+					// „Spectra“ bloką slepia (visibility:hidden), kol nepasileidžia jo JS – jei pirma nuotrauka yra
+					// didžiausias ekrano elementas, LCP laukia viso JS. Su eilės išdėstymu bloką galima rodyti iškart.
+					$css .= '.wp-block-uagb-image-gallery.uagb-block-' . $id . '{visibility:visible!important}';
 					$css .= $s . '{display:flex;overflow:hidden' . ($dots ? ';padding-bottom:25px;margin-bottom:30px' : '') . '}'
 						. $s . '>*{' . $w($d) . ';min-width:0}'
 						. '@media(max-width:1023px){' . $s . '>*{' . $w($t) . '}}'
