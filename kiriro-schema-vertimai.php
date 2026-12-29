@@ -39,6 +39,7 @@ add_filter('wpseo_schema_graph', function ($g) {
     foreach ($g as &$v) {
         if (!is_array($v)) continue;
         if (isset($v['caption'])) $v['caption'] = kiriro_sv_zodis($v['caption'], $l);
+        if (($v['@type'] ?? '') === 'WebSite' && isset($v['description'])) $v['description'] = kiriro_sv_zodis($v['description'], $l);
         if (($v['@type'] ?? '') === 'BreadcrumbList') foreach ((array) ($v['itemListElement'] ?? []) as $i => $e) if (isset($e['name'])) $v['itemListElement'][$i]['name'] = kiriro_sv_zodis($e['name'], $l);
     }
     return $g;
