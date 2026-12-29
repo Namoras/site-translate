@@ -42,3 +42,36 @@ add_filter('woocommerce_gallery_image_html_attachment_image_params', function ($
 	if ($main_image && is_array($params)) { $params['data-no-lazy'] = '1'; }
 	return $params;
 }, 10, 4);
+
+// 7) „Spectra“ nuotraukų galerijos karuselė (pvz. kabinam.lt pradžios puslapyje): iki paleidimo visos skaidrės
+//    sudėtos viena po kitos (paslėptos, bet užima vietą), paleidus lieka viena eilė – viskas žemiau pašoka į viršų.
+//    Iki paleidimo skaidrės sudedamos į vieną eilę pagal to paties bloko stulpelių nustatymus.
+add_action('wp_head', function () {
+	if (!is_singular()) { return; }
+	$post = get_queried_object();
+	if (!($post instanceof WP_Post) || strpos((string) $post->post_content, 'wp:uagb/image-gallery') === false) { return; }
+	$css  = '';
+	$walk = function ($blocks) use (&$walk, &$css) {
+		foreach ((array) $blocks as $b) {
+			if (($b['blockName'] ?? '') === 'uagb/image-gallery') {
+				$a = (array) ($b['attrs'] ?? []);
+				if (($a['feedLayout'] ?? 'grid') === 'carousel' && !empty($a['block_id'])) {
+					$id   = preg_replace('/[^a-z0-9]/i', '', (string) $a['block_id']);
+					$d    = max(1, (int) ($a['columnsDesk'] ?? 3));
+					$t    = max(1, (int) ($a['columnsTab'] ?? 3));
+					$m    = max(1, (int) ($a['columnsMob'] ?? 2));
+					$dots = !isset($a['paginateUseDots']) || $a['paginateUseDots'];
+					$s    = '.uagb-slick-carousel.uagb-block-' . $id . ':not(.slick-initialized)';
+					$w    = function ($n) { $p = round(100 / $n, 4); return 'flex:0 0 ' . $p . '%;max-width:' . $p . '%'; };
+					$css .= $s . '{display:flex;overflow:hidden' . ($dots ? ';padding-bottom:25px;margin-bottom:30px' : '') . '}'
+						. $s . '>*{' . $w($d) . ';min-width:0}'
+						. '@media(max-width:1023px){' . $s . '>*{' . $w($t) . '}}'
+						. '@media(max-width:766px){' . $s . '>*{' . $w($m) . '}}';
+				}
+			}
+			if (!empty($b['innerBlocks'])) { $walk($b['innerBlocks']); }
+		}
+	};
+	$walk(parse_blocks((string) $post->post_content));
+	if ($css !== '') { echo '<style id="kiriro-greitis-karusele">' . $css . '</style>' . "\n"; }
+}, 1);
