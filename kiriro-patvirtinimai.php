@@ -7,6 +7,8 @@ add_action('wp_head', function () {
     if (!is_front_page()) { return; }
     $zymos = array(
         'pinnpatch.eu' => array('seznam-wmt' => 'dtqcnue69oY245cr4W5OtlIKbhGX8pw2'),
+        'kabinam.lt' => array('seznam-wmt' => '1BhcV0pslE88s5FrEeUOXdpZp9q7DROJ'),
+        'pinnpatch.lt' => array('seznam-wmt' => '4wFwHm3niUvTmjEHQ6IWbX8ydjB8n8ZI'),
     );
     $h = strtolower((string) wp_parse_url((string) get_option('home'), PHP_URL_HOST));
     foreach ((isset($zymos[$h]) ? $zymos[$h] : array()) as $n => $c) {
