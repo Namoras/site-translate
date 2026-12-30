@@ -3,7 +3,7 @@ Tags: translation, multilingual, translate, language, hreflang
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.21.9
+Stable tag: 1.21.10
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -43,7 +43,7 @@ If you enter an address in “Languages on another site” and WooCommerce is ac
 
 == Changelog ==
 
-= Next =
+= 1.21.10 =
 * Sites where the original has its own part in the address (/lt/): a key or ownership file that another plugin shows in the root of the site (the IndexNow key, Google, Bing, Yandex, Naver) opens again. Before, the address of the site ended with /lt for such a request too, the other plugin did not recognise its own file and the visitor got “page not found”.
 
 = 1.21.9 =
