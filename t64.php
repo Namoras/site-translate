@@ -76,8 +76,8 @@ $t64_new = function ($code) use ($nf, $nu) {
 };
 $lint = function ($php, $name) use ($dir) {
     $tmp = $dir . '/' . $name; file_put_contents($tmp, "<?php\n" . $php); @chmod($tmp, 0600);
-    $o = []; $rc = 1; exec('php -l ' . escapeshellarg($tmp) . ' 2>&1', $o, $rc);
-    return [$rc === 0, $tmp, substr(implode(' ', $o), 0, 160)];
+    try { token_get_all("<?php\n" . $php, TOKEN_PARSE); return [true, $tmp, 'ok']; }
+    catch (\Throwable $e) { return [false, $tmp, substr($e->getMessage(), 0, 120) . ' @' . $e->getLine()]; }
 };
 $parse = function ($tsv) {
     $ln = explode("\n", rtrim($tsv, "\n")); $h = explode("\t", array_shift($ln)); $rows = [];
