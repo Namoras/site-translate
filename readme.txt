@@ -43,6 +43,9 @@ If you enter an address in “Languages on another site” and WooCommerce is ac
 
 == Changelog ==
 
+= Next =
+* Sites where the original has its own part in the address (/lt/): a key or ownership file that another plugin shows in the root of the site (the IndexNow key, Google, Bing, Yandex, Naver) opens again. Before, the address of the site ended with /lt for such a request too, the other plugin did not recognise its own file and the visitor got “page not found”.
+
 = 1.21.9 =
 * Korean: lines of text end between words, not in the middle of a word (word-break: keep-all).
 
