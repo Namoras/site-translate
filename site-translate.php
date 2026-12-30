@@ -110,9 +110,11 @@ function sitr_no_lang($u) {
     return $m[1] . sitr_base() . sitr_slug_path($p, $m[2], true) . ($m[4] ?? '');
 }
 function sitr_site($path) { $h = rtrim((string) get_option('home'), '/') . $path; return is_ssl() ? set_url_scheme($h, 'https') : $h; }
+/** A key or ownership file in the root of the site (IndexNow key, Google, Bing, Yandex, Naver): another plugin compares its address with home_url(), so the address of the site stays without /lt there. */
+function sitr_root_file() { static $r = null; if ($r === null) $r = (bool) preg_match('~^' . preg_quote(sitr_base(), '~') . '/(?:(?=[A-Za-z0-9-]*\d)[A-Za-z0-9-]{8,128}\.txt|google[0-9a-f]+\.html|BingSiteAuth\.xml|yandex_[0-9a-f]+\.html|naver[0-9a-f]+\.html)$~', (string) wp_parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH)); return $r; }
 /* As in TranslatePress: while the original is shown, the address of the site itself ends with /lt, so WordPress finds the pages and makes the links by itself. */
 add_filter('home_url', function ($u) {
-    $x = sitr_prefix(); if ($x === '' || sitr_lang() !== '' || sitr_resting() || is_admin() && !wp_doing_ajax() || defined('WP_CLI') && WP_CLI) return $u;
+    $x = sitr_prefix(); if ($x === '' || sitr_lang() !== '' || sitr_resting() || is_admin() && !wp_doing_ajax() || defined('WP_CLI') && WP_CLI || sitr_root_file()) return $u;
     if (!preg_match('~^((?:https?:)?//[^/?#]+)?' . preg_quote(sitr_base(), '~') . '(/[^?#]*)?([?#].*)?$~i', $u, $m)) return $u;
     $p = $m[2] ?? ''; if (preg_match('~^/(?:wp-(?:admin|content|includes)(?:/|$)|wp-[a-z-]+\.php)|\.[a-z0-9]{2,5}$~i', $p) || preg_match('~^/(' . SITR_CODE . ')(/|$)~', $p, $l) && ($l[1] === $x || isset(sitr_langs()[$l[1]]))) return $u;
     return ($m[1] ?? '') . sitr_base() . '/' . $x . $p . ($m[3] ?? '');
